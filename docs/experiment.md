@@ -49,7 +49,7 @@ Other work did not turn the pass voltage: [1807.05140](https://arxiv.org/abs/180
 | over 16 | Also models that read all weights for every word, 20 times a second, without guessing ahead |
 
 Also failed: more than 1 string in 10,000 blocked at 3.8 V, or over 5 wrong bits in 1,000 before the reads.
-The normal case should fail near 10^6 reads (our assumption for worn cells). If it lasts longer, go on until it fails, or G is only a lower bound.
+The normal case should fail near 10^6 reads (our assumption for worn cells). If it lasts longer, go on until it fails, or G is just a lower bound.
 
 **What to send back.** Maker and type of chip, layers, V or offset, wear, heat, number of reads, wrong bits for 0 and 1 apart, and all three cases. A plain table is enough. **A failure is as useful as a success**, and we will publish either with your name or without, as you wish. The address is at the bottom of [yoonsulee.org/memory](https://yoonsulee.org/memory).
 

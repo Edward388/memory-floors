@@ -14,7 +14,7 @@ A floor follows from named assumptions. It is not a law of nature and not a valu
     python3 share/distance.py          # DRAM, HBM, flash and our design
     python3 share/distance.py 0.05     # your memory: cost of making a gigabyte, $
     python3 share/distance.py --machine 75 --weights 0.671   # second ruler: $ for a trillion weights, one person, 20 words a second
-One file, needs only Python 3. The weakest number is `s`, the cost of one more layer. With twice the `s` the distance is half.
+One file, needs nothing but Python 3. The weakest number is `s`, the cost of one more layer. With twice the `s` the distance is half.
 
 ## Tables
     python3 make_tables.py check       # makes every table again and compares it with results/

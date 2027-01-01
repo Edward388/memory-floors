@@ -1,7 +1,7 @@
 # One test chip: can a memory written once be read for five years?
 December 31, 2026. Nobody has drawn or ordered it. All money values of our design are calculated.
 
-**Why.** We design a memory whose cells are written once, by breaking a thin film, and then just read. On paper it costs $24 with good and $95 with poor assumptions (January 1, 2027). Unknowns that only a chip can settle: how much a half-chosen cell leaks ($241 and not $95 if it is 10 times more than we assume), how small a switch can be that stands the writing voltage ($78), and how small a cell can be ($76). Each value is alone, all else poor. See `docs/ends.md`.
+**Why.** We design a memory whose cells are written once, by breaking a thin film, and then just read. On paper it costs $24 with good and $95 with poor assumptions (January 1, 2027). Unknowns that need a chip to settle: how much a half-chosen cell leaks ($241 and not $95 if it is 10 times more than we assume), how small a switch can be that stands the writing voltage ($78), and how small a cell can be ($76). Each value is alone, all else poor. See `docs/ends.md`.
 
 **Idea.** The thin oxide of the smallest transistors in any 28 nm plant is such a film. So a plain chip of 1 mm2, with no special layer, can show all of them.
 
