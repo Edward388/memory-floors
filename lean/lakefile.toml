@@ -8,4 +8,4 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Floors"
-roots = ["Floor", "OneWall", "Tower", "Wiring", "Dead", "RandomNames", "Readback", "SelfTest", "SumCheck", "Tiers", "Layout"]
+roots = ["Floor", "OneWall", "Tower", "Speed", "Wiring", "Dead", "RandomNames", "Readback", "SelfTest", "SumCheck", "Tiers", "Layout"]
