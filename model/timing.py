@@ -41,14 +41,27 @@ def choose(f,e,r,m,avg,tau,conv=None,key=lambda o:o['cost'],S=None):
         o.update(up=up,mm=mm)
         if best is None or key(o)+price(mm)<key(best)+price(best['mm']): best=o
     return best
+# what is not a product of a matrix: softmax, normalization, SiLU, picking, rounding. Left out until Dec 31, 2026. All memories get the same
+UM=dict(soft=(942.,10081.),norm=(1199.,3684.),silu=(600.,2400.),round=(1200.,2400.),pick=(300.,600.))      # um2 at 28 nm of a lane that takes one number each tick. soft, norm: S, designs computed at 28 nm, not measured: 8 bits (arXiv 2604.23647), and 16 bits / 32 bits as its table tells of earlier ones. One number a tick is our reading of "N ticks for N numbers". The rest E: a table with one product of 8 x 8 / 16 x 16
+TICK=(.7e9,.5e9); USE=(.8,.5)                      # E: ticks a second, share of the lanes with work
+RAM=(.25,.4)                                       # E: mm2 for 1 Mb of SRAM at 28 nm with its circuits
+GROUP=(256,32)                                     # weights that share one scale, E: each group costs one product more
+HURRY=.01                                          # E: share of a pass that waits for normalization; the lanes are made for it
+def odd(e,Tp,tw,ts,ta,K=False,n=2,ctx=None):
+    """-> s lost in a pass, mm2 by kind. tw, ts, ta: s in a pass for weights, looking through the keys, attending"""
+    c=ctx or I.CTX; lay=KL if K else LAY; f=TICK[e]*USE[e]
+    num=dict(soft=n*(KFULL*KHD*c if K else LAY*I.HD*min(c,I.IDX[2])),norm=n*lay*(2*I.HID+I.QR+I.KR+I.IDX[1]),silu=n*lay*9*2*I.FF,round=n*lay*(9*2*2*I.FF+4*I.HID+I.HD*(I.VH+I.KP)),pick=0 if K else n*LAY*c)
+    sec=dict(soft=max(ta,1e-9),norm=HURRY*Tp,silu=tw,round=tw,pick=max(ts,1e-9)); lane={k:math.ceil(num[k]/sec[k]/f) for k in num}
+    mm={k:lane[k]*UM[k][e]*1e-6 for k in num}; mm['memory']=((0 if K else n*c*(1,2)[e]*8/1e6)+min(lane['soft'],n*I.HD)*min(c,I.IDX[2])*16/1e6)*RAM[e]
+    return HURRY*Tp+(0. if e==0 else lay*min(c,I.IDX[2])/TICK[1]),mm      # good: divide by the sum after the products with V; poor: wait for the sum
 @functools.lru_cache(None)
 def need(e,r,B,tau,u=0.,d=None,B2=None,ctx=None,key=None,K=False,S=None):
     """mm2 of multipliers at 28 nm, so that a pass fits; None if it cannot. B: GB/s of the memory; tau: s of a read; u: share of the time lost to pins"""
-    Tp=won(e,K,S)/r; free=Tp*(1-u)-(KL if K else LAY)*(STEPS*PIPE[e]+3*tau); w,b=work(e,ctx,K,S),d or data(e,R.K3 if K else None,S); bw=(B,B2 or B,B2 or B); t=lambda m:sum(max(x/(m*I.MMT*EVEN[e]),y/z) for x,y,z in zip(w,b,bw))
+    Tp=won(e,K,S)/r; n_=(R.K3['n'][e] if guess(e,S) else 1) if K else 2; late=odd(e,Tp,Tp,Tp,Tp,K,n_,ctx)[0]; free=Tp*(1-u)-(KL if K else LAY)*(STEPS*PIPE[e]+3*tau)-late; w,b=work(e,ctx,K,S),d or data(e,R.K3 if K else None,S); w=(w[0]*(1+1/GROUP[e]),)+tuple(w[1:]); bw=(B,B2 or B,B2 or B); t=lambda m:sum(max(x/(m*I.MMT*EVEN[e]),y/z) for x,y,z in zip(w,b,bw))
     if t(1e9)>=free: return None
     lo,hi=1e-3,1e9
     for _ in range(70): m=math.sqrt(lo*hi); lo,hi=(lo,m) if t(m)<=free else (m,hi)
-    return hi
+    sh=[max(x/(hi*I.MMT*EVEN[e]),y/z) for x,y,z in zip(w,b,bw)]; return hi+sum(odd(e,Tp,*sh,K,n_,ctx)[1].values())
 def busy(e,r,m): return sum(work(e))/(m*I.MMT*R.D32['s'][e]/r)
 if __name__=='__main__':
     print('work, 1e9:',[[round(x/1e9) for x in work(e)] for e in e2],'GB a pass:',[[round(x,1) for x in data(e)] for e in e2])

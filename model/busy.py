@@ -3,7 +3,7 @@
 Floor terms: multipliers and sensing circuits for speed; exposures for a bit.
 Placement: each matrix is cut by rows over ALL chips and all tiles, so each multiplier holds a strip of every layer and every expert. Then it works in every step, and it does not matter which expert is called."""
 import math,random
-import ten as T,fewer as FW_,printed as P
+import ten as T,fewer as FW_,printed as P,timing as TI_
 E=T.E; I=T.I; e2=(0,1); W=T.W0; LAY=I.LAY
 LINE=(2.5,1.25)          # GB/s of a wire between neighbouring chips. S: 20 Gb/s over 4.5 mm of ordinary package board, 28 nm, 0.54 pJ a bit (NVIDIA, 2013; abstract, which we read as the rate of each wire); poor E: half
 HOP=(20e-9,50e-9)        # E: s to pass through one chip of the ring
@@ -17,7 +17,7 @@ def parts(e):
 def pas(e): return 1/I.n_pass(W,e,True)[0]
 def plan(e,way='one',pins=None,copies=None,die=None,kind='once',**k):
     """the cheapest timetable. way 'one': all multipliers do everything, a small conversation chip sits on each weight chip; 'two': the conversation has multipliers of its own. k goes to ten.mach"""
-    Tp=pas(e); w0,ws,wa=parts(e); old=T.V.work(e,W,)*1.; a=T.chat(e,W); rate=I.MMT*EVEN[e]; nn=I.n_pass(W,e,True)[1]; best=None
+    Tp=pas(e); w0,ws,wa=parts(e); w0*=1+1/TI_.GROUP[e]; late=TI_.odd(e,Tp,Tp,Tp,Tp)[0]; old=T.V.work(e,W,)*1.; a=T.chat(e,W); rate=I.MMT*EVEN[e]; nn=I.n_pass(W,e,True)[1]; best=None
     for dz in ([die] if die else (100.,150.,200.,300.)):
       n=T.mach(e,kind,W,die=dz,sx=1.,**k)['n']
       for _ in range(3):           # the number of chips and the plan must agree
@@ -25,16 +25,16 @@ def plan(e,way='one',pins=None,copies=None,die=None,kind='once',**k):
         for cp,p in [(c,q) for c in ((0,1) if copies is None else (copies,)) for q in ([pins] if pins else (16,32,64,128,256))]:
             # copies: the two matrices between the short form of a word and its keys and values lie in every chip; less to send, more to multiply
             by=I.out(e,1,bool(cp),sparse=True)[1]*nn; ww=w0+(cp and (n-1)*I.TWO*1e9*I.FW[e]*nn)
-            link=by/(p*LINE[e]*1e9) if n>1 else 0.; O=LAY*STEPS*(PIPE[e]+E.TAU[e])+LAY*5*n*HOP[e]+link; free=Tp-O
+            link=by/(p*LINE[e]*1e9) if n>1 else 0.; O=LAY*STEPS*(PIPE[e]+E.TAU[e])+LAY*5*n*HOP[e]+link+late; free=Tp-O
             if free<=0: continue
             for i in range(0,40):
                 f=.06+i*.022; tw=free*f; tc=free-tw      # f: share of the free time for the weights
                 if way=='one': m=max(ww/tw,(ws+wa)/tc)/rate; ts=ws/(m*rate); ta=wa/(m*rate)
                 else: m=(ww/tw+(ws+wa)/tc)/rate; ts=tc*ws/(ws+wa); ta=tc-ts
                 pin=2*p*n*I.PHY[e] if n>1 else 0.; peak=max(a[2]*Tp/ts,a[3]*Tp/ta); own=2*peak/LINE[e]*T.V.HPHY[e] if way=='one' else 0.
-                x=T.mach(e,kind,W,die=dz,sx=Tp/tw,**{**k,'mm':(m*k.get('mm',1.)+pin+own)/old})
+                od=TI_.odd(e,Tp,tw,ts,ta)[1]; od_=sum(od.values()); x=T.mach(e,kind,W,die=dz,sx=Tp/tw,**{**k,'mm':(m*k.get('mm',1.)+pin+own+od_)/old})
                 c=x['cost']+(n*((.05,.2)[e]+T.Q.WIRE[e]+T.M.TEST[e]*T.H.QUICK) if way=='one' else 0.)
-                if got is None or c<got[0]: got=(c,x,dict(copies=cp,MB=by/1e6,m=m*k.get('mm',1.),pin=pin,own=own,sense=x['sense'],tw=tw,ts=ts,ta=ta,O=O,link=link,p=p,n=n,die=dz,Tp=Tp,peak=peak,busy=(ww+ws+wa)/(m*I.MMT*Tp)))
+                if got is None or c<got[0]: got=(c,x,dict(copies=cp,MB=by/1e6,m=m*k.get('mm',1.),pin=pin,own=own,odd=od,oddmm=od_,late=late,sense=x['sense'],tw=tw,ts=ts,ta=ta,O=O,link=link,p=p,n=n,die=dz,Tp=Tp,peak=peak,busy=(ww+ws+wa)/(m*I.MMT*Tp)))
         if got is None: break
         if got[1]['n']==n: break
         n=got[1]['n']
@@ -83,8 +83,9 @@ def page():
 <li><b>Then it does not matter which expert is called.</b> If each expert stayed whole on one chip, the busiest chip would have {w[0]:.1f} / {w[1]:.1f} times the average work in a pass. With a second copy of every expert it would still be {w2[0]:.1f} / {w2[1]:.1f}. The spread of calls is fitted to what <a href="https://arxiv.org/abs/2611.40668">others measured on DeepSeek R1</a>, one layer; for V3.2 we found no such measurement.</li>
 <li><b>A small conversation chip must sit on each weight chip.</b> Looking through the conversation is {sum(parts(0)[1:])/sum(parts(0))*100:.0f}% of the multiplying. If it had multipliers of its own, both halves would wait for each other and the memory would cost {d([x['cost'] for x in q])}.</li>
 </ul>
-"""+head('In one pass, millionths of a second','Good / poor')+row('Time there is for a pass, 1.9 / 1.85 words',us('Tp'))+row('Weights',us('tw'))+row('Looking through the keys of the conversation',us('ts'))+row('Attending to the words picked',us('ta'))+row('Waiting: steps that start, wires between chips',us('O'))+row('<b>Multipliers have work</b>','<b>'+g(lambda x:f"{x['busy']*100:.0f}%")+'</b>; guessed before 70% / 40%')+END+head('Circuits, mm<sup>2</sup> at 28 nm','Before','With the timetable')+row('Multipliers',' / '.join(f'{x:.0f}' for x in old),g(lambda x:f"{x['m']:.0f}"))+row('Wires between the chips','not counted',g(lambda x:f"{x['pin']+x['own']:.0f}"))+row('Sensing: weights must be read in their share of the time','2 / 40',g(lambda x:f"{x['sense']:.0f}"))+END+f"""
+"""+head('In one pass, millionths of a second','Good / poor')+row('Time there is for a pass, 1.9 / 1.85 words',us('Tp'))+row('Weights',us('tw'))+row('Looking through the keys of the conversation',us('ts'))+row('Attending to the words picked',us('ta'))+row('Waiting: steps that start, wires between chips',us('O'))+row('<b>Multipliers have work</b>','<b>'+g(lambda x:f"{x['busy']*100:.0f}%")+'</b>; guessed before 70% / 40%')+END+head('Circuits, mm<sup>2</sup> at 28 nm','Before','With the timetable')+row('Multipliers',' / '.join(f'{x:.0f}' for x in old),g(lambda x:f"{x['m']:.0f}"))+row('Wires between the chips','not counted',g(lambda x:f"{x['pin']+x['own']:.0f}"))+row('Softmax, normalization, picking words, with their small memories','left out until late on December 31',g(lambda x:f"{x['oddmm']:.1f}"))+row('Sensing: weights must be read in their share of the time','2 / 40',g(lambda x:f"{x['sense']:.0f}"))+END+f"""
 <p><b>So 250 words a second fit,</b> with all steps of a layer one after the other. In the poor case {old[1]-p[1]['m']:.0f} mm<sup>2</sup> of multipliers go away and {p[1]['pin']+p[1]['own']+p[1]['sense']-40:.0f} mm<sup>2</sup> of other circuits come. For one person, other layers cannot work at the same time: each needs the answer of the one before.</p>
+<p><b>Softmax and the like cost little room, but the poor case must wait for them.</b> They take {p[0]["oddmm"]:.1f} / {p[1]["oddmm"]:.1f} mm<sup>2</sup>. In the poor case the sum over 2,048 words must be finished before anything can be divided by it. That takes most of the $3 by which it rose from $139. The sizes come from <a href="https://arxiv.org/abs/2604.23647">circuits designed at 28 nm</a>, computed and not measured.</p>
 <p><b>What this rests on.</b> A wire between chips that carries 20 Gb a second was <a href="https://research.nvidia.com/publication/2013-12_054-pjb-20-gbs-ground-referenced-single-ended-short-reach-serial-link-28-nm">shown at 28 nm</a> over 4.5 mm of ordinary board; we read that as the rate of each wire and take half in the poor case. Its area is our guess. On December 31, 2026 the same timetable went onto flash, DDR5, HBM and the goal at 18 TB a second. Kimi K3 followed later the same day. The tables for V3 still have the older guess.</p>
 <h3 id="eight">Do numbers of 8 bits make the multipliers cheaper?</h3>
 <p><b>Barely: about $1 of {d([now[1]])}.</b> The large part is looking through the conversation, {sum(parts(0)[1:])/sum(parts(0))*100:.0f}% of the multiplying, and that is not the part that DeepSeek runs in 8 bits. Good / poor, 250 words, calculated.</p>
@@ -157,10 +158,10 @@ if __name__=='__main__':
         ww,ws,wa=parts(e); print(('good','poor')[e],'work of a pass, 1e9:',[round(x/1e9) for x in (ww,ws,wa)],'pass ms',round(pas(e)*1e3,2),'today',round(T.cost(e,'once'),1),'mult mm2',round(T.V.work(e,W)),'busy assumed',I.UT[e])
         for way in ('one','two'):
             for p in (None,16,64): 
-                r=plan(e,way,pins=p); print('  ',way,p,r and {k:(round(v*1e6) if k in('tw','ts','ta','O','link') else round(v,2)) for k,v in r.items() if k not in('x','Tp')})
+                r=plan(e,way,pins=p); print('  ',way,p,r and {k:(round(v*1e6) if k in('tw','ts','ta','O','link') else round(v,2)) for k,v in r.items() if k not in('x','Tp','odd')})
         print('   whole experts, busiest over average',[(c,k,round(whole(e,c,k,600),2)) for c in (3,12) for k in (0,26,77,256)])
         for how in ('drawn','hole','half'):
             print('  ',how,[(lm,nl,(lambda x:(round(x['cost'],1),x['L'],round(x['area'])))(layer(e,how,lmax=lm,nl=nl))) for lm in (16,32,64,128,200) for nl in ((None,) if how=='drawn' else (1e3,None))])
-    p=[plan(e) for e in e2]; got=dict(busy=[round(x['m']/T.V.work(e,W),3) for e,x in zip(e2,p)],link=[round(x['pin']+x['own'],1) for x in p],peak=[round(x['Tp']/x['tw'],2) for x in p]); print('for ten.TABLE',got)
+    p=[plan(e) for e in e2]; got=dict(busy=[round(x['m']/T.V.work(e,W),3) for e,x in zip(e2,p)],link=[round(x['pin']+x['own']+x['oddmm'],1) for x in p],peak=[round(x['Tp']/x['tw'],2) for x in p]); print('for ten.TABLE',got)
     assert all(abs(a-b)<=.01*b for k in got for a,b in zip(got[k],T.TABLE[k])),'ten.TABLE is old'
     print('plan',[round(x['cost'],1) for x in p],'ten',[round(T.cost(e,'once'),1) for e in e2])

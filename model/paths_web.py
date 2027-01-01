@@ -89,7 +89,7 @@ def paths():
 <tr><td>Read just what is needed (8 experts of 256)</td><td>circuits $39 / $230 (332 layers)</td><td>circuits $0.5 / $18</td><td><b>Most of all.</b> Already in our machine</td></tr>
 <tr><td>Be as careless as the answer allows (3.6 bits, not 8)</td><td>memory $114 / $155</td><td>$54 / $75</td><td><b>Half.</b> Already in; quality at 3.6 bits is not confirmed</td></tr>
 <tr><td>Let some cells be dead</td><td>process 1</td><td>0.82 / 0.94</td><td>A little, if dead cells do not block others</td></tr>
-<tr><td>Compute where it is stored</td><td>machine $60 / $96</td><td>$53 / $105</td><td>Pins, not money, with poor assumptions</td></tr>
+<tr><td>Compute where it is stored</td><td>machine $60 / $97</td><td>$53 / $106</td><td>Pins, not money, with poor assumptions</td></tr>
 </table></div>
 '''
 def pairs():

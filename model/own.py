@@ -25,7 +25,7 @@ def person(side,e,n,use=1):
         if not o: continue
         if side=='ours' and n==1 and use==1:
             if kind!='base': continue
-            o=MAIN[e]      # the machine of our main goal, $29 / 139, so that the page has one number for it
+            o=MAIN[e]      # the machine of our main goal, $29 / 142, so that the page has one number for it
         idle=STAND[e]+(o['n']*36*MA.HI/141 if side=='hbm' else 0.); fl=0. if n==1 else n*X.D['kv']*(.032,.04)[e]*1.5; five=5*8766/1000*kwh
         z=dict(make=o['cost']+fl,run=o['W']*busy*five,rest=idle*(1-busy)*five,W=o['W'],idle=idle,k=k,busy=busy,name=kind+nd,n=o['n']); z['all']=z['make']+z['run']+z['rest']; z['off']=z['make']+z['run']+(z['rest'] if side=='ours' else STAND[e]*(1-busy)*five)      # HBM may be switched off and filled again from an SSD; the SSD is not counted
         if best is None or z['off']<best['off']: best=z

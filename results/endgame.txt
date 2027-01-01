@@ -13,49 +13,49 @@
      inside 0 short 0 each 1:  $148 (silicon 123) L64 n3333 12 ns 499 mm2 [cells 482 circuits 269 multipliers 396 mending 73] 4.41 pJ 672 W wait 0.00 4.9 Gb/mm2
      inside 0 short 1 each 0:  $175 (silicon 147) L16 n512 10 ns 2,171 mm2 [cells 1,927 circuits 1,702 multipliers 396 mending 73] 2.14 pJ 326 W wait 0.00 1.1 Gb/mm2
      inside 0 short 1 each 1:  $169 (silicon 144) L64 n512 10 ns 588 mm2 [cells 482 circuits 1,702 multipliers 396 mending 73] 2.14 pJ 326 W wait 0.00 4.1 Gb/mm2
-     inside 1 short 0 each 0:  $44 (silicon 40) L64 n3333 12 ns 542 mm2 [cells 482 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 4.5 Gb/mm2
-     inside 1 short 0 each 1:  $115 (silicon 111) L96 n3333 12 ns 332 mm2 [cells 321 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 7.3 Gb/mm2
-     inside 1 short 1 each 0:  $142 (silicon 136) L16 n512 10 ns 1,995 mm2 [cells 1,927 circuits 1,702 multipliers 221 mending 73] 0.24 pJ 36 W wait 0.00 1.2 Gb/mm2
-     inside 1 short 1 each 1:  $132 (silicon 128) L128 n512 10 ns 294 mm2 [cells 241 circuits 1,702 multipliers 221 mending 73] 0.24 pJ 36 W wait 0.00 8.2 Gb/mm2
+     inside 1 short 0 each 0:  $44 (silicon 40) L64 n3333 12 ns 548 mm2 [cells 482 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 4.4 Gb/mm2
+     inside 1 short 0 each 1:  $115 (silicon 111) L96 n3333 12 ns 332 mm2 [cells 321 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 7.3 Gb/mm2
+     inside 1 short 1 each 0:  $142 (silicon 135) L16 n512 10 ns 2,002 mm2 [cells 1,927 circuits 1,702 multipliers 227 mending 73] 0.24 pJ 36 W wait 0.00 1.2 Gb/mm2
+     inside 1 short 1 each 1:  $132 (silicon 128) L128 n512 10 ns 300 mm2 [cells 241 circuits 1,702 multipliers 227 mending 73] 0.24 pJ 36 W wait 0.00 8.1 Gb/mm2
    hole poor
      inside 0 short 0 each 0:  $917 (silicon 797) L8 n333 53 ns 9,587 mm2 [cells 6,424 circuits 8,794 multipliers 720 mending 73] 6.08 pJ 928 W wait 0.01 0.3 Gb/mm2
      inside 0 short 0 each 1:  $1,031 (silicon 949) L32 n333 53 ns 2,705 mm2 [cells 1,606 circuits 8,794 multipliers 720 mending 73] 6.08 pJ 928 W wait 0.01 0.9 Gb/mm2
      inside 0 short 1 each 0:  $2,120 (silicon 1,924) L4 n128 51 ns 23,493 mm2 [cells 12,847 circuits 22,700 multipliers 720 mending 73] 5.95 pJ 908 W wait 0.01 0.1 Gb/mm2
      inside 0 short 1 each 1:  $1,657 (silicon 1,566) L32 n128 51 ns 4,443 mm2 [cells 1,606 circuits 22,700 multipliers 720 mending 73] 5.95 pJ 908 W wait 0.01 0.5 Gb/mm2
-     inside 1 short 0 each 0:  $882 (silicon 823) L8 n333 53 ns 9,891 mm2 [cells 6,424 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
-     inside 1 short 0 each 1:  $969 (silicon 949) L32 n333 53 ns 2,705 mm2 [cells 1,606 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 0.9 Gb/mm2
-     inside 1 short 1 each 0:  $2,125 (silicon 1,986) L4 n128 51 ns 24,255 mm2 [cells 12,847 circuits 22,700 multipliers 1,482 mending 73] 0.67 pJ 102 W wait 0.01 0.1 Gb/mm2
-     inside 1 short 1 each 1:  $1,595 (silicon 1,566) L32 n128 51 ns 4,443 mm2 [cells 1,606 circuits 22,700 multipliers 1,482 mending 73] 0.67 pJ 102 W wait 0.01 0.5 Gb/mm2
+     inside 1 short 0 each 0:  $903 (silicon 842) L8 n333 53 ns 10,131 mm2 [cells 6,424 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
+     inside 1 short 0 each 1:  $969 (silicon 949) L32 n333 53 ns 2,705 mm2 [cells 1,606 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 0.9 Gb/mm2
+     inside 1 short 1 each 0:  $2,145 (silicon 2,006) L4 n128 51 ns 24,491 mm2 [cells 12,847 circuits 22,700 multipliers 1,717 mending 73] 0.67 pJ 102 W wait 0.01 0.1 Gb/mm2
+     inside 1 short 1 each 1:  $1,595 (silicon 1,566) L32 n128 51 ns 4,443 mm2 [cells 1,606 circuits 22,700 multipliers 1,717 mending 73] 0.67 pJ 102 W wait 0.01 0.5 Gb/mm2
    drawn good
      inside 0 short 0 each 0:  $79 (silicon 54) L8 n3333 12 ns 738 mm2 [cells 514 circuits 269 multipliers 396 mending 73] 4.41 pJ 672 W wait 0.00 3.3 Gb/mm2
      inside 0 short 0 each 1:  $86 (silicon 61) L8 n3333 12 ns 648 mm2 [cells 514 circuits 269 multipliers 396 mending 73] 4.41 pJ 672 W wait 0.00 3.7 Gb/mm2
      inside 0 short 1 each 0:  $152 (silicon 124) L2 n512 10 ns 2,171 mm2 [cells 2,056 circuits 1,702 multipliers 396 mending 73] 2.14 pJ 326 W wait 0.00 1.1 Gb/mm2
      inside 0 short 1 each 1:  $118 (silicon 93) L16 n512 10 ns 682 mm2 [cells 257 circuits 1,702 multipliers 396 mending 73] 2.14 pJ 326 W wait 0.00 3.6 Gb/mm2
-     inside 1 short 0 each 0:  $43 (silicon 39) L8 n3333 12 ns 542 mm2 [cells 514 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 4.5 Gb/mm2
-     inside 1 short 0 each 1:  $47 (silicon 43) L16 n3333 12 ns 324 mm2 [cells 257 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 7.5 Gb/mm2
-     inside 1 short 1 each 0:  $124 (silicon 118) L2 n512 10 ns 2,056 mm2 [cells 2,056 circuits 1,702 multipliers 222 mending 73] 0.24 pJ 36 W wait 0.00 1.2 Gb/mm2
-     inside 1 short 1 each 1:  $78 (silicon 75) L32 n512 10 ns 341 mm2 [cells 128 circuits 1,702 multipliers 221 mending 73] 0.24 pJ 36 W wait 0.00 7.1 Gb/mm2
+     inside 1 short 0 each 0:  $44 (silicon 40) L8 n3333 12 ns 548 mm2 [cells 514 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 4.4 Gb/mm2
+     inside 1 short 0 each 1:  $47 (silicon 43) L16 n3333 12 ns 324 mm2 [cells 257 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 7.5 Gb/mm2
+     inside 1 short 1 each 0:  $124 (silicon 118) L2 n512 10 ns 2,056 mm2 [cells 2,056 circuits 1,702 multipliers 227 mending 73] 0.24 pJ 36 W wait 0.00 1.2 Gb/mm2
+     inside 1 short 1 each 1:  $78 (silicon 75) L32 n512 10 ns 341 mm2 [cells 128 circuits 1,702 multipliers 227 mending 73] 0.24 pJ 36 W wait 0.00 7.1 Gb/mm2
    drawn poor
      inside 0 short 0 each 0:  $747 (silicon 627) L1 n333 53 ns 9,587 mm2 [cells 4,111 circuits 8,794 multipliers 720 mending 73] 6.08 pJ 928 W wait 0.01 0.3 Gb/mm2
      inside 0 short 0 each 1:  $785 (silicon 711) L32 n333 53 ns 1,228 mm2 [cells 128 circuits 8,794 multipliers 720 mending 73] 6.08 pJ 928 W wait 0.01 2.0 Gb/mm2
      inside 0 short 1 each 0:  $1,733 (silicon 1,537) L1 n128 51 ns 23,493 mm2 [cells 4,111 circuits 22,700 multipliers 720 mending 73] 5.95 pJ 908 W wait 0.01 0.1 Gb/mm2
      inside 0 short 1 each 1:  $1,816 (silicon 1,732) L32 n128 51 ns 2,966 mm2 [cells 128 circuits 22,700 multipliers 720 mending 73] 5.95 pJ 908 W wait 0.01 0.8 Gb/mm2
-     inside 1 short 0 each 0:  $706 (silicon 647) L1 n333 53 ns 9,891 mm2 [cells 4,111 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
-     inside 1 short 0 each 1:  $723 (silicon 711) L32 n333 53 ns 1,228 mm2 [cells 128 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 2.0 Gb/mm2
-     inside 1 short 1 each 0:  $1,725 (silicon 1,586) L1 n128 51 ns 24,255 mm2 [cells 4,111 circuits 22,700 multipliers 1,482 mending 73] 0.67 pJ 102 W wait 0.01 0.1 Gb/mm2
-     inside 1 short 1 each 1:  $1,754 (silicon 1,732) L32 n128 51 ns 2,966 mm2 [cells 128 circuits 22,700 multipliers 1,482 mending 73] 0.67 pJ 102 W wait 0.01 0.8 Gb/mm2
-    grown $44 (silicon 40) L64 n3333 12 ns 542 mm2 [cells 482 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 4.5 Gb/mm2 | $882 (silicon 823) L8 n333 53 ns 9,891 mm2 [cells 6,424 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
-    glued $47 (silicon 42) L64 n3333 12 ns 542 mm2 [cells 482 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 4.5 Gb/mm2 | $978 (silicon 918) L8 n333 53 ns 9,891 mm2 [cells 6,424 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
-4. shown so far, put together: $191 (silicon 182) L4 n333 10 ns 2,919 mm2 [cells 1,028 circuits 2,609 multipliers 236 mending 73] 0.20 pJ 30 W wait 0.00 0.8 Gb/mm2 | $930 (silicon 872) L4 n333 13 ns 9,792 mm2 [cells 1,028 circuits 8,702 multipliers 1,016 mending 73] 0.74 pJ 113 W wait 0.00 0.2 Gb/mm2
+     inside 1 short 0 each 0:  $723 (silicon 662) L1 n333 53 ns 10,131 mm2 [cells 4,111 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
+     inside 1 short 0 each 1:  $785 (silicon 766) L16 n333 53 ns 2,455 mm2 [cells 257 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 1.0 Gb/mm2
+     inside 1 short 1 each 0:  $1,742 (silicon 1,602) L1 n128 51 ns 24,491 mm2 [cells 4,111 circuits 22,700 multipliers 1,717 mending 73] 0.67 pJ 102 W wait 0.01 0.1 Gb/mm2
+     inside 1 short 1 each 1:  $1,754 (silicon 1,732) L32 n128 51 ns 2,966 mm2 [cells 128 circuits 22,700 multipliers 1,717 mending 73] 0.67 pJ 102 W wait 0.01 0.8 Gb/mm2
+    grown $44 (silicon 40) L64 n3333 12 ns 548 mm2 [cells 482 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 4.4 Gb/mm2 | $903 (silicon 842) L8 n333 53 ns 10,131 mm2 [cells 6,424 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
+    glued $47 (silicon 43) L64 n3333 12 ns 548 mm2 [cells 482 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 4.4 Gb/mm2 | $1,001 (silicon 939) L8 n333 53 ns 10,131 mm2 [cells 6,424 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
+4. shown so far, put together: $191 (silicon 183) L4 n333 10 ns 2,924 mm2 [cells 1,028 circuits 2,609 multipliers 242 mending 73] 0.20 pJ 30 W wait 0.00 0.8 Gb/mm2 | $952 (silicon 892) L4 n333 13 ns 10,029 mm2 [cells 1,028 circuits 8,702 multipliers 1,254 mending 73] 0.74 pJ 113 W wait 0.00 0.2 Gb/mm2
    22 nm chip that was measured: 10.1 Mb a mm2 in its densest block: 240000.0 mm2, $ 10185.9163578813
    reads in 5 years 9.4e+09, tested 5e+07: 187 times
    does it fit under the cells? 28 nm and others, circuits and multipliers mm2
-     65 nm $169 (silicon 160) L16 n3333 12 ns 3,135 mm2 [cells 1,927 circuits 1,450 multipliers 1,292 mending 394] 2.51 pJ 382 W wait 0.00 0.8 Gb/mm2 | $4,240 (silicon 3,892) L1 n333 53 ns 62,284 mm2 [cells 51,389 circuits 47,391 multipliers 14,500 mending 394] 0.80 pJ 123 W wait 0.01 0.0 Gb/mm2
-     28 nm $44 (silicon 40) L64 n3333 12 ns 542 mm2 [cells 482 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 4.5 Gb/mm2 | $882 (silicon 823) L8 n333 53 ns 9,891 mm2 [cells 6,424 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
-     14 nm class $32 (silicon 28) L128 n3333 12 ns 241 mm2 [cells 241 circuits 94 multipliers 68 mending 26] 2.51 pJ 382 W wait 0.00 10.1 Gb/mm2 | $448 (silicon 424) L16 n333 53 ns 3,385 mm2 [cells 3,212 circuits 3,078 multipliers 281 mending 26] 0.80 pJ 123 W wait 0.01 0.7 Gb/mm2
-     7 nm $54 (silicon 50) L128 n512 10 ns 241 mm2 [cells 241 circuits 204 multipliers 23 mending 9] 0.24 pJ 36 W wait 0.00 10.1 Gb/mm2 | $387 (silicon 372) L32 n256 53 ns 1,606 mm2 [cells 1,606 circuits 1,369 multipliers 84 mending 9] 0.74 pJ 114 W wait 0.01 1.5 Gb/mm2
-     3 nm $97 (silicon 94) L128 n256 10 ns 241 mm2 [cells 241 circuits 170 multipliers 10 mending 4] 0.19 pJ 28 W wait 0.00 10.1 Gb/mm2 | $712 (silicon 698) L32 n128 51 ns 1,606 mm2 [cells 1,606 circuits 1,135 multipliers 35 mending 4] 0.67 pJ 102 W wait 0.01 1.5 Gb/mm2
-   $1 at 20 words, same structure: $26 (silicon 22) L128 n3333 12 ns 272 mm2 [cells 241 circuits 261 multipliers 10 mending 1] 2.51 pJ 7 W wait 0.00 8.9 Gb/mm2 | $801 (silicon 747) L8 n333 53 ns 8,982 mm2 [cells 6,424 circuits 8,678 multipliers 303 mending 1] 0.80 pJ 2 W wait 0.00 0.3 Gb/mm2
+     65 nm $170 (silicon 162) L16 n3333 12 ns 3,162 mm2 [cells 1,927 circuits 1,450 multipliers 1,319 mending 394] 2.51 pJ 382 W wait 0.00 0.8 Gb/mm2 | $4,340 (silicon 3,984) L1 n333 53 ns 63,757 mm2 [cells 51,389 circuits 47,391 multipliers 15,972 mending 394] 0.80 pJ 123 W wait 0.01 0.0 Gb/mm2
+     28 nm $44 (silicon 40) L64 n3333 12 ns 548 mm2 [cells 482 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 4.4 Gb/mm2 | $903 (silicon 842) L8 n333 53 ns 10,131 mm2 [cells 6,424 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
+     14 nm class $32 (silicon 28) L128 n3333 12 ns 241 mm2 [cells 241 circuits 94 multipliers 70 mending 26] 2.51 pJ 382 W wait 0.00 10.1 Gb/mm2 | $454 (silicon 430) L16 n333 53 ns 3,440 mm2 [cells 3,212 circuits 3,078 multipliers 337 mending 26] 0.80 pJ 123 W wait 0.01 0.7 Gb/mm2
+     7 nm $54 (silicon 50) L128 n512 10 ns 241 mm2 [cells 241 circuits 204 multipliers 24 mending 9] 0.24 pJ 36 W wait 0.00 10.1 Gb/mm2 | $387 (silicon 372) L32 n256 53 ns 1,606 mm2 [cells 1,606 circuits 1,369 multipliers 103 mending 9] 0.74 pJ 114 W wait 0.01 1.5 Gb/mm2
+     3 nm $97 (silicon 94) L128 n256 10 ns 241 mm2 [cells 241 circuits 170 multipliers 10 mending 4] 0.19 pJ 28 W wait 0.00 10.1 Gb/mm2 | $712 (silicon 698) L32 n128 51 ns 1,606 mm2 [cells 1,606 circuits 1,135 multipliers 43 mending 4] 0.67 pJ 102 W wait 0.01 1.5 Gb/mm2
+   $1 at 20 words, same structure: $26 (silicon 22) L128 n3333 12 ns 273 mm2 [cells 241 circuits 261 multipliers 11 mending 1] 2.51 pJ 7 W wait 0.00 8.9 Gb/mm2 | $802 (silicon 747) L8 n333 53 ns 8,984 mm2 [cells 6,424 circuits 8,680 multipliers 303 mending 1] 0.80 pJ 2 W wait 0.00 0.3 Gb/mm2
 5. processes: $ a mm2 to buy, to make; Gb a mm2 for $30 and $1
    2 nm: 0.4244, 0.1698; 34.3, 1029 (13.7, 412 at making cost); layers of 0.012 / 0.02 um2 for $30: 436 / 727; for $1: 1.31e+04 / 2.18e+04; 300 mm2 each, bought / made, at 10 thousand, 1 million, 100 million: $72650 / $72560, $875 / $785, $157 / $67
    3 nm: 0.2829, 0.1132; 22.9, 686 (9.1, 274 at making cost); layers of 0.012 / 0.02 um2 for $30: 291 / 485; for $1: 8.72e+03 / 1.45e+04; 300 mm2 each, bought / made, at 10 thousand, 1 million, 100 million: $65100 / $65040, $750 / $690, $106 / $46
@@ -66,26 +66,26 @@
    flash plant: 0.0298, 0.0283; 2.4, 72 (2.3, 69 at making cost); layers of 0.012 / 0.02 um2 for $30: 30.6 / 51; for $1: 918 / 1.53e+03; 300 mm2 each, bought / made, at 10 thousand, 1 million, 100 million: $5011 / $5010, $61 / $60, $11 / $10
    rolls, $ a m2 with 8 layers 31 / 380 ; Gb a mm2 for $1 0.0751 / 0.921 ; $30 0.0025 / 0.0307
 6. poor, with one thing good:
-   reading time of a cell, 10 ns and not 50: $873
-   current of a chosen cell against a half-chosen one, 10,000 and not 1,000: $183
-   circuit at the end of a line, 0.3 um2 and not 1: $334
-   sensing circuit, 5 um2 and not 15: $874
-   cell, 0.012 um2 and not 0.02: $869
-   layers, up to 128 and not 32: $882
-   one more layer, $5 a wafer and not $8: $877
-   chips lost for each layer: $872
-   multipliers busy more of the time: $820
-   package, test and power chip: $843
-   faults on each square mm, half as many: $804
-   holes and stairs, $800 a wafer and not $1,200: $805
+   reading time of a cell, 10 ns and not 50: $894
+   current of a chosen cell against a half-chosen one, 10,000 and not 1,000: $199
+   circuit at the end of a line, 0.3 um2 and not 1: $350
+   sensing circuit, 5 um2 and not 15: $895
+   cell, 0.012 um2 and not 0.02: $890
+   layers, up to 128 and not 32: $903
+   one more layer, $5 a wafer and not $8: $898
+   chips lost for each layer: $893
+   multipliers busy more of the time: $821
+   package, test and power chip: $863
+   faults on each square mm, half as many: $823
+   holes and stairs, $800 a wafer and not $1,200: $824
    the two / three largest: 159 159 159 all 46
 7. layers by hand, cell 0.0064 um2, $3,000: 24 698 ; with cost of layers, losses and shell $5 / 17: [47, 165] ; with the circuits and multipliers too: [None, None]
    $1: endless layers, cells alone $ [1.29, 2.07] with our cells [2.42, 6.46]
-   circuits alone $ [28.8, 524.7] ; without multipliers: [30.0, 791.0] ; multipliers W [60, 120]
-   best, 200 W at most in the memory: $44 (silicon 40) L64 n3333 12 ns 542 mm2 [cells 482 circuits 269 multipliers 200 mending 73] 2.51 pJ 382 W wait 0.00 4.5 Gb/mm2 | $882 (silicon 823) L8 n333 53 ns 9,891 mm2 [cells 6,424 circuits 8,794 multipliers 1,024 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
-   grown / glued [43.8, 882.1, 46.5, 977.6]
+   circuits alone $ [29.1, 537.5] ; without multipliers: [30.0, 791.0] ; multipliers W [60, 120]
+   best, 200 W at most in the memory: $44 (silicon 40) L64 n3333 12 ns 548 mm2 [cells 482 circuits 269 multipliers 206 mending 73] 2.51 pJ 382 W wait 0.00 4.4 Gb/mm2 | $903 (silicon 842) L8 n333 53 ns 10,131 mm2 [cells 6,424 circuits 8,794 multipliers 1,264 mending 73] 0.80 pJ 123 W wait 0.01 0.2 Gb/mm2
+   grown / glued [44.2, 902.8, 47.0, 1000.5]
 8. reads in 5 years: average 9.4e+09 always-read part ['9.3e+10', '8.6e+10'] ; rewrites needed if 5e7 reads are safe [1862, 1716]
    conversation: bytes a word 77989 ; 5 years without a pause in its own 10.222222222222221 GB: writes ['1.3e+06', '1.2e+06'] ; at 20 words 2.4e+04 ; bits written at once at 10 us [7001, 6279]
-9. memory $, whole $, memory W; multipliers W 250.0 {'new': [(26.3, 33.0, 85.2), (777.5, 831.1, 30.4)], 'flash': [(128.0, 174.3, 254.3), (501.4, 654.8, 1001.9)], 'hbm': [(1123.0, 1136.2, 275.1), (1581.0, 1611.2, 296.4)]} [30, 60]
-9. memory $, whole $, memory W; multipliers W all 18 TB/s {'new': [(30.0, 45.1, 382.4), (791.0, 885.9, 122.5)], 'flash': [(298.6, 415.9, 901.7), (1075.7, 1538.3, 3081.8)], 'hbm': [(1123.0, 1147.4, 921.9), (1581.0, 1638.0, 921.9)]} [134, 241]
-   from poor to good (alone, added): [('NLIN', 183, 183), ('DRV', 334, 159), ('CELL', 869, 121), ('USE', 820, 98), ('LMAX', 882, 83), ('SA', 874, 70), ('LOSS', 804, 64), ('YL', 872, 59), ('FIX', 805, 55), ('SHE', 843, 50), ('TAU', 873, 48), ('STEP', 877, 46)]
+9. memory $, whole $, memory W; multipliers W 250.0 {'new': [(26.3, 33.1, 85.2), (777.5, 832.9, 30.4)], 'flash': [(128.0, 175.4, 254.3), (501.4, 678.0, 1001.9)], 'hbm': [(1123.0, 1136.3, 275.1), (1581.0, 1612.3, 296.4)]} [30, 60]
+9. memory $, whole $, memory W; multipliers W all 18 TB/s {'new': [(30.0, 45.5, 382.4), (791.0, 906.6, 122.5)], 'flash': [(298.6, 416.3, 901.7), (1075.7, 1558.1, 3081.8)], 'hbm': [(1123.0, 1147.7, 921.9), (1581.0, 1644.1, 921.9)]} [134, 241]
+   from poor to good (alone, added): [('NLIN', 199, 199), ('DRV', 350, 159), ('CELL', 890, 137), ('USE', 821, 98), ('LMAX', 903, 84), ('SA', 895, 69), ('YL', 893, 64), ('FIX', 824, 59), ('SHE', 863, 55), ('LOSS', 823, 50), ('TAU', 894, 48), ('STEP', 898, 46)]

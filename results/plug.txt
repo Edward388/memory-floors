@@ -1,0 +1,11 @@
+passes a second [131.57894736842107, 135.13513513513513] 
+numbers a second {'softmax': ['4.2e+09', '4.3e+09'], 'pick': ['2.1e+09', '2.2e+09'], 'norm': ['2.7e+08', '2.7e+08'], 'silu': ['3e+08', '3e+08'], 'gate': ['3.9e+06', '4e+06'], 'logits': ['3.4e+07', '3.5e+07']}
+GB/s out: 64 best [0.00013473684210526317, 0.00013837837837837836] every score [0.1360842105263158, 0.13976216216216217] CPU does the rest [22.23683368421053, 45.53589621621621]
+largest sum of int8 products 299630592 int32 holds 2147483647 times 7.167104108648559
+flash, GB/s to the processor at 20 words [320.83199113701073, 357.72171543408194]
+Plug | All in the base; 64 best words go out | All in the base; every score of the last step goes out | CPU does softmax, picking and norms
+USB 2.0 | 2% / 2% | too slow / too slow | too slow / too slow
+USB 3.2, 10 Gb/s | under 1% / under 1% | 14% / 15% | too slow / too slow
+USB4, 40 Gb/s | under 1% / under 1% | 4% / 4% | too slow / too slow
+PCIe 4.0, 4 lanes | under 1% / under 1% | 2% / 2% | too slow / too slow
+PCIe 5.0, 16 lanes | under 1% / under 1% | under 1% / under 1% | 50% / 93%

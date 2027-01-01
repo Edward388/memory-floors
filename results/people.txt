@@ -1,69 +1,69 @@
-poor end, 8 layers of ferroelectric cells: $7.41 a GB, long talks at 384 $26,028, loses by [1024, 128, 512, 64]
-poor end, 12 layers of ferroelectric cells: $6.19 a GB, long talks at 384 $23,009, loses by [1024, 256, 1024, 128]
-poor end, 16 layers of ferroelectric cells: $4.73 a GB, long talks at 384 $19,400, loses by [2048, None, 1024, 1024]
-poor end, 24 layers of ferroelectric cells: $3.27 a GB, long talks at 384 $15,797, loses by [None, None, 2048, None]
-poor end, 32 layers of ferroelectric cells: $3.27 a GB, long talks at 384 $15,797, loses by [None, None, 2048, None]
-poor end, 64 layers of ferroelectric cells: $3.27 a GB, long talks at 384 $15,797, loses by [None, None, 2048, None]
+poor end, 8 layers of ferroelectric cells: $7.41 a GB, long talks at 384 $26,181, loses by [1024, 128, 512, 64]
+poor end, 12 layers of ferroelectric cells: $6.19 a GB, long talks at 384 $23,162, loses by [1024, 256, 1024, 128]
+poor end, 16 layers of ferroelectric cells: $4.73 a GB, long talks at 384 $19,553, loses by [2048, None, 1024, 1024]
+poor end, 24 layers of ferroelectric cells: $3.27 a GB, long talks at 384 $15,950, loses by [None, None, 2048, None]
+poor end, 32 layers of ferroelectric cells: $3.27 a GB, long talks at 384 $15,950, loses by [None, None, 2048, None]
+poor end, 64 layers of ferroelectric cells: $3.27 a GB, long talks at 384 $15,950, loses by [None, None, 2048, None]
 As before: just the people being answered
-   8192 0 0 ours $391 (conv 29 fer life 11.7) W 654 | HBM $2,176 W 1,239 | loses $,W [None, None] 
-   8192 0 1 ours $3,310 (conv 1,829 fer life 11.4) W 1,811 | HBM $3,277 W 2,024 | loses $,W [512, None] 
-   131072 0 0 ours $1,100 (conv 472 fer life 11.7) W 1,188 | HBM $14,975 W 3,208 | loses $,W [None, None] 
-   131072 0 1 ours $31,393 (conv 29,076 fer life 11.4) W 2,965 | HBM $21,477 W 4,663 | loses $,W [64, None] 
-   8192 14 0 ours $4,011 (conv 29 fer life 11.6) W 8,814 | HBM $4,379 W 9,410 | loses $,W [None, None] 
-   8192 14 1 ours $12,576 (conv 1,829 fer life 11.3) W 18,130 | HBM $8,242 W 18,761 | loses $,W [512, None] 
-   131072 14 0 ours $7,650 (conv 472 fer life 11.7) W 15,950 | HBM $18,962 W 17,983 | loses $,W [None, None] 
-   131072 14 1 ours $48,157 (conv 29,076 fer life 11.4) W 32,489 | HBM $30,465 W 34,867 | loses $,W [64, None] 
+   8192 0 0 ours $398 (conv 29 fer life 11.7) W 654 | HBM $2,179 W 1,239 | loses $,W [None, None] 
+   8192 0 1 ours $3,366 (conv 1,829 fer life 11.4) W 1,811 | HBM $3,298 W 2,024 | loses $,W [512, None] 
+   131072 0 0 ours $1,131 (conv 472 fer life 11.7) W 1,188 | HBM $14,994 W 3,208 | loses $,W [None, None] 
+   131072 0 1 ours $31,545 (conv 29,076 fer life 11.4) W 2,965 | HBM $21,558 W 4,663 | loses $,W [64, None] 
+   8192 14 0 ours $4,018 (conv 29 fer life 11.6) W 8,814 | HBM $4,383 W 9,410 | loses $,W [None, None] 
+   8192 14 1 ours $12,632 (conv 1,829 fer life 11.3) W 18,130 | HBM $8,272 W 18,761 | loses $,W [512, None] 
+   131072 14 0 ours $7,681 (conv 472 fer life 11.7) W 15,950 | HBM $18,978 W 17,983 | loses $,W [None, None] 
+   131072 14 1 ours $48,310 (conv 29,076 fer life 11.4) W 32,489 | HBM $30,537 W 34,867 | loses $,W [64, None] 
 All open conversations in the fast memory
-   8192 0 0 ours $565 (conv 203 fer life 11.7) W 654 | HBM $7,138 W 1,641 | loses $,W [None, None] 
-   8192 0 1 ours $56,451 (conv 54,970 fer life 11.4) W 1,811 | HBM $38,063 W 4,306 | loses $,W [32, None] 
-   131072 0 0 ours $2,435 (conv 1,807 res life 80.6) W 1,469 | HBM $94,781 W 9,667 | loses $,W [None, None] 
-   131072 0 1 ours $296,815 (conv 294,425 fer+flash life 5.0) W 5,965 | HBM $580,031 W 41,705 | loses $,W [None, None] 
-   8192 14 0 ours $4,185 (conv 203 fer life 11.6) W 8,814 | HBM $9,341 W 9,809 | loses $,W [None, None] 
-   8192 14 1 ours $65,717 (conv 54,970 fer life 11.3) W 18,130 | HBM $43,028 W 20,808 | loses $,W [32, None] 
-   131072 14 0 ours $8,985 (conv 1,807 res life 5.4) W 16,231 | HBM $98,768 W 24,428 | loses $,W [None, None] 
-   131072 14 1 ours $898,414 (conv 879,333 fer life 11.4) W 32,489 | HBM $589,019 W 71,229 | loses $,W [8, None] 
+   8192 0 0 ours $572 (conv 203 fer life 11.7) W 654 | HBM $7,142 W 1,641 | loses $,W [None, None] 
+   8192 0 1 ours $56,507 (conv 54,970 fer life 11.4) W 1,811 | HBM $38,093 W 4,306 | loses $,W [32, None] 
+   131072 0 0 ours $2,466 (conv 1,807 res life 80.6) W 1,469 | HBM $94,798 W 9,667 | loses $,W [None, None] 
+   131072 0 1 ours $296,963 (conv 294,425 fer+flash life 5.0) W 5,965 | HBM $580,112 W 41,705 | loses $,W [None, None] 
+   8192 14 0 ours $4,192 (conv 203 fer life 11.6) W 8,814 | HBM $9,345 W 9,809 | loses $,W [None, None] 
+   8192 14 1 ours $65,773 (conv 54,970 fer life 11.3) W 18,130 | HBM $43,057 W 20,808 | loses $,W [32, None] 
+   131072 14 0 ours $9,016 (conv 1,807 res life 5.4) W 16,231 | HBM $98,785 W 24,428 | loses $,W [None, None] 
+   131072 14 1 ours $898,567 (conv 879,333 fer life 11.4) W 32,489 | HBM $589,091 W 71,229 | loses $,W [8, None] 
 Those at rest in ordinary flash
-   8192 0 0 ours $638 (conv 34 fer life 11.7) W 655 | HBM $2,543 W 1,250 | loses $,W [None, None] | idle $243 1 bit n 57 2 TB wait 6 ms read 2 GB/s W 0 worn 1.00
-   8192 0 1 ours $4,772 (conv 2,226 fer life 11.3) W 1,819 | HBM $4,518 W 2,042 | loses $,W [512, None] | idle $1,066 1 bit n 188 7 TB wait 4 ms read 25 GB/s W 8 worn 1.00
-   131072 0 0 ours $3,804 (conv 541 fer life 11.7) W 1,193 | HBM $19,598 W 3,375 | loses $,W [None, None] | idle $2,635 3 bits n 617 27 TB wait 21 ms read 39 GB/s W 6 worn 1.00
-   131072 0 1 ours $48,225 (conv 35,424 fer life 11.3) W 3,087 | HBM $36,160 W 5,063 | loses $,W [64, None] | idle $10,484 3 bits n 1849 119 TB wait 14 ms read 393 GB/s W 122 worn 1.00
-   8192 14 0 ours $7,624 (conv 34 fer life 11.6) W 8,819 | HBM $8,112 W 9,424 | loses $,W [None, None] | idle $3,609 1 bit n 845 2 TB wait 0 ms read 2 GB/s W 4 worn 1.00
-   8192 14 1 ours $28,945 (conv 2,226 fer life 11.3) W 18,151 | HBM $24,389 W 18,792 | loses $,W [384, None] | idle $15,972 1 bit n 2817 7 TB wait 1 ms read 25 GB/s W 21 worn 1.00
-   131072 14 0 ours $11,328 (conv 541 fer life 11.7) W 15,956 | HBM $24,556 W 18,150 | loses $,W [None, None] | idle $3,609 1 bit n 845 27 TB wait 7 ms read 39 GB/s W 7 worn 1.00
-   131072 14 1 ours $70,585 (conv 35,424 fer life 11.3) W 32,616 | HBM $50,735 W 35,245 | loses $,W [64, None] | idle $16,080 1 bit n 2836 119 TB wait 11 ms read 393 GB/s W 127 worn 0.99
+   8192 0 0 ours $645 (conv 34 fer life 11.7) W 655 | HBM $2,547 W 1,250 | loses $,W [None, None] | idle $243 1 bit n 57 2 TB wait 6 ms read 2 GB/s W 0 worn 1.00
+   8192 0 1 ours $4,828 (conv 2,226 fer life 11.3) W 1,819 | HBM $4,538 W 2,042 | loses $,W [512, None] | idle $1,066 1 bit n 188 7 TB wait 4 ms read 25 GB/s W 8 worn 1.00
+   131072 0 0 ours $3,835 (conv 541 fer life 11.7) W 1,193 | HBM $19,614 W 3,375 | loses $,W [None, None] | idle $2,635 3 bits n 617 27 TB wait 21 ms read 39 GB/s W 6 worn 1.00
+   131072 0 1 ours $48,377 (conv 35,424 fer life 11.3) W 3,087 | HBM $36,231 W 5,063 | loses $,W [64, None] | idle $10,484 3 bits n 1849 119 TB wait 14 ms read 393 GB/s W 122 worn 1.00
+   8192 14 0 ours $7,631 (conv 34 fer life 11.6) W 8,819 | HBM $8,116 W 9,424 | loses $,W [None, None] | idle $3,609 1 bit n 845 2 TB wait 0 ms read 2 GB/s W 4 worn 1.00
+   8192 14 1 ours $29,001 (conv 2,226 fer life 11.3) W 18,151 | HBM $24,419 W 18,792 | loses $,W [384, None] | idle $15,972 1 bit n 2817 7 TB wait 1 ms read 25 GB/s W 21 worn 1.00
+   131072 14 0 ours $11,359 (conv 541 fer life 11.7) W 15,956 | HBM $24,575 W 18,150 | loses $,W [None, None] | idle $3,609 1 bit n 845 27 TB wait 7 ms read 39 GB/s W 7 worn 1.00
+   131072 14 1 ours $70,738 (conv 35,424 fer life 11.3) W 32,616 | HBM $50,816 W 35,245 | loses $,W [64, None] | idle $16,080 1 bit n 2836 119 TB wait 11 ms read 393 GB/s W 127 worn 0.99
 and one copy of the part that is the same
-   8192 0 0 ours $600 (conv 29 fer life 11.7) W 655 | HBM $2,385 W 1,239 | loses $,W [None, None] | idle $209 1 bit n 49 1 TB wait 6 ms read 2 GB/s W 0 worn 1.00
-   8192 0 1 ours $4,315 (conv 1,916 fer life 11.3) W 1,818 | HBM $4,196 W 2,031 | loses $,W [512, None] | idle $919 1 bit n 162 6 TB wait 4 ms read 21 GB/s W 7 worn 1.00
-   131072 0 0 ours $3,357 (conv 465 fer life 11.7) W 1,192 | HBM $16,990 W 3,194 | loses $,W [None, None] | idle $2,264 3 bits n 530 23 TB wait 21 ms read 33 GB/s W 5 worn 1.00
-   131072 0 1 ours $41,805 (conv 30,473 fer life 11.3) W 3,070 | HBM $31,365 W 4,831 | loses $,W [64, None] | idle $9,015 3 bits n 1590 102 TB wait 14 ms read 338 GB/s W 105 worn 1.00
-   8192 14 0 ours $7,116 (conv 29 fer life 11.6) W 8,818 | HBM $7,484 W 9,413 | loses $,W [None, None] | idle $3,105 1 bit n 727 1 TB wait 0 ms read 2 GB/s W 4 worn 1.00
-   8192 14 1 ours $26,396 (conv 1,916 fer life 11.3) W 18,148 | HBM $21,975 W 18,780 | loses $,W [384, None] | idle $13,733 1 bit n 2422 6 TB wait 1 ms read 21 GB/s W 18 worn 1.00
-   131072 14 0 ours $10,748 (conv 465 fer life 11.7) W 15,955 | HBM $21,818 W 17,969 | loses $,W [None, None] | idle $3,105 1 bit n 727 23 TB wait 7 ms read 33 GB/s W 6 worn 1.00
-   131072 14 1 ours $63,383 (conv 30,473 fer life 11.3) W 32,598 | HBM $45,167 W 35,025 | loses $,W [64, None] | idle $13,829 1 bit n 2439 102 TB wait 10 ms read 338 GB/s W 109 worn 0.99
+   8192 0 0 ours $607 (conv 29 fer life 11.7) W 655 | HBM $2,389 W 1,239 | loses $,W [None, None] | idle $209 1 bit n 49 1 TB wait 6 ms read 2 GB/s W 0 worn 1.00
+   8192 0 1 ours $4,371 (conv 1,916 fer life 11.3) W 1,818 | HBM $4,216 W 2,031 | loses $,W [512, None] | idle $919 1 bit n 162 6 TB wait 4 ms read 21 GB/s W 7 worn 1.00
+   131072 0 0 ours $3,388 (conv 465 fer life 11.7) W 1,192 | HBM $17,010 W 3,194 | loses $,W [None, None] | idle $2,264 3 bits n 530 23 TB wait 21 ms read 33 GB/s W 5 worn 1.00
+   131072 0 1 ours $41,957 (conv 30,473 fer life 11.3) W 3,070 | HBM $31,446 W 4,831 | loses $,W [64, None] | idle $9,015 3 bits n 1590 102 TB wait 14 ms read 338 GB/s W 105 worn 1.00
+   8192 14 0 ours $7,123 (conv 29 fer life 11.6) W 8,818 | HBM $7,488 W 9,413 | loses $,W [None, None] | idle $3,105 1 bit n 727 1 TB wait 0 ms read 2 GB/s W 4 worn 1.00
+   8192 14 1 ours $26,452 (conv 1,916 fer life 11.3) W 18,148 | HBM $22,004 W 18,780 | loses $,W [384, None] | idle $13,733 1 bit n 2422 6 TB wait 1 ms read 21 GB/s W 18 worn 1.00
+   131072 14 0 ours $10,779 (conv 465 fer life 11.7) W 15,955 | HBM $21,835 W 17,970 | loses $,W [None, None] | idle $3,105 1 bit n 727 23 TB wait 7 ms read 33 GB/s W 6 worn 1.00
+   131072 14 1 ours $63,536 (conv 30,473 fer life 11.3) W 32,598 | HBM $45,239 W 35,038 | loses $,W [64, None] | idle $13,829 1 bit n 2439 102 TB wait 10 ms read 338 GB/s W 109 worn 0.99
 and 8 bits a number, not 16
-   8192 0 0 ours $504 (conv 17 fer life 11.7) W 656 | HBM $1,939 W 1,217 | loses $,W [None, None] | idle $128 1 bit n 30 1 TB wait 6 ms read 1 GB/s W 0 worn 1.00
-   8192 0 1 ours $3,222 (conv 1,151 fer life 11.3) W 1,797 | HBM $3,318 W 1,937 | loses $,W [1024, 1024] | idle $550 1 bit n 97 4 TB wait 4 ms read 13 GB/s W 4 worn 1.00
-   131072 0 0 ours $2,266 (conv 279 fer life 11.7) W 1,190 | HBM $10,750 W 2,767 | loses $,W [None, None] | idle $1,358 3 bits n 318 14 TB wait 21 ms read 20 GB/s W 3 worn 1.00
-   131072 0 1 ours $26,028 (conv 18,302 fer life 11.3) W 3,010 | HBM $19,719 W 4,191 | loses $,W [128, None] | idle $5,409 3 bits n 954 61 TB wait 14 ms read 203 GB/s W 63 worn 1.00
-   8192 14 0 ours $5,858 (conv 17 fer life 11.6) W 8,817 | HBM $5,877 W 9,389 | loses $,W [None, None] | idle $1,862 1 bit n 436 1 TB wait 0 ms read 1 GB/s W 2 worn 1.00
-   8192 14 1 ours $20,183 (conv 1,151 fer life 11.3) W 18,123 | HBM $15,977 W 18,681 | loses $,W [512, None] | idle $8,244 1 bit n 1454 4 TB wait 0 ms read 13 GB/s W 11 worn 1.00
-   131072 14 0 ours $9,319 (conv 279 fer life 11.7) W 15,953 | HBM $15,238 W 17,546 | loses $,W [None, None] | idle $1,862 1 bit n 436 14 TB wait 7 ms read 20 GB/s W 4 worn 1.00
-   131072 14 1 ours $45,684 (conv 18,302 fer life 11.3) W 32,536 | HBM $31,591 W 34,449 | loses $,W [64, None] | idle $8,301 1 bit n 1464 61 TB wait 6 ms read 203 GB/s W 65 worn 0.99
+   8192 0 0 ours $511 (conv 17 fer life 11.7) W 656 | HBM $1,944 W 1,217 | loses $,W [None, None] | idle $128 1 bit n 30 1 TB wait 6 ms read 1 GB/s W 0 worn 1.00
+   8192 0 1 ours $3,272 (conv 1,151 fer life 11.3) W 1,797 | HBM $3,348 W 1,937 | loses $,W [1024, None] | idle $550 1 bit n 97 4 TB wait 4 ms read 13 GB/s W 4 worn 1.00
+   131072 0 0 ours $2,297 (conv 279 fer life 11.7) W 1,190 | HBM $10,766 W 2,767 | loses $,W [None, None] | idle $1,358 3 bits n 318 14 TB wait 21 ms read 20 GB/s W 3 worn 1.00
+   131072 0 1 ours $26,181 (conv 18,302 fer life 11.3) W 3,010 | HBM $19,791 W 4,191 | loses $,W [128, None] | idle $5,409 3 bits n 954 61 TB wait 14 ms read 203 GB/s W 63 worn 1.00
+   8192 14 0 ours $5,866 (conv 17 fer life 11.6) W 8,817 | HBM $5,881 W 9,389 | loses $,W [None, None] | idle $1,862 1 bit n 436 1 TB wait 0 ms read 1 GB/s W 2 worn 1.00
+   8192 14 1 ours $20,232 (conv 1,151 fer life 11.3) W 18,123 | HBM $16,007 W 18,681 | loses $,W [512, None] | idle $8,244 1 bit n 1454 4 TB wait 0 ms read 13 GB/s W 11 worn 1.00
+   131072 14 0 ours $9,350 (conv 279 fer life 11.7) W 15,953 | HBM $15,257 W 17,546 | loses $,W [None, None] | idle $1,862 1 bit n 436 14 TB wait 7 ms read 20 GB/s W 4 worn 1.00
+   131072 14 1 ours $45,837 (conv 18,302 fer life 11.3) W 32,536 | HBM $31,671 W 34,449 | loses $,W [64, None] | idle $8,301 1 bit n 1464 61 TB wait 6 ms read 203 GB/s W 65 worn 0.99
 and just keys and lately used words in the fast memory
-   8192 0 0 ours $504 (conv 17 fer life 11.7) W 656 | HBM $1,939 W 1,217 | loses $,W [None, None] | idle $128 1 bit n 30 1 TB wait 6 ms read 1 GB/s W 0 worn 1.00
-   8192 0 1 ours $3,222 (conv 1,151 fer life 11.3) W 1,797 | HBM $3,318 W 1,937 | loses $,W [1024, 1024] | idle $550 1 bit n 97 4 TB wait 4 ms read 13 GB/s W 4 worn 1.00
-   131072 0 0 ours $2,266 (conv 279 fer life 11.7) W 1,190 | HBM $5,609 W 2,313 | loses $,W [None, None] | idle $1,358 3 bits n 318 14 TB wait 21 ms read 20 GB/s W 3 worn 1.00
-   131072 0 1 ours $26,028 (conv 18,302 fer life 11.3) W 3,010 | HBM $19,719 W 4,001 | loses $,W [128, None] | idle $5,409 3 bits n 954 61 TB wait 14 ms read 203 GB/s W 63 worn 1.00
-   8192 14 0 ours $5,858 (conv 17 fer life 11.6) W 8,817 | HBM $5,877 W 9,389 | loses $,W [None, None] | idle $1,862 1 bit n 436 1 TB wait 0 ms read 1 GB/s W 2 worn 1.00
-   8192 14 1 ours $20,183 (conv 1,151 fer life 11.3) W 18,123 | HBM $15,977 W 18,681 | loses $,W [512, None] | idle $8,244 1 bit n 1454 4 TB wait 0 ms read 13 GB/s W 11 worn 1.00
-   131072 14 0 ours $9,319 (conv 279 fer life 11.7) W 15,953 | HBM $13,095 W 17,095 | loses $,W [None, None] | idle $1,862 1 bit n 436 14 TB wait 7 ms read 20 GB/s W 4 worn 1.00
-   131072 14 1 ours $45,684 (conv 18,302 fer life 11.3) W 32,536 | HBM $31,591 W 34,282 | loses $,W [64, None] | idle $8,301 1 bit n 1464 61 TB wait 6 ms read 203 GB/s W 65 worn 0.99
+   8192 0 0 ours $511 (conv 17 fer life 11.7) W 656 | HBM $1,944 W 1,217 | loses $,W [None, None] | idle $128 1 bit n 30 1 TB wait 6 ms read 1 GB/s W 0 worn 1.00
+   8192 0 1 ours $3,272 (conv 1,151 fer life 11.3) W 1,797 | HBM $3,348 W 1,937 | loses $,W [1024, None] | idle $550 1 bit n 97 4 TB wait 4 ms read 13 GB/s W 4 worn 1.00
+   131072 0 0 ours $2,297 (conv 279 fer life 11.7) W 1,190 | HBM $5,639 W 2,313 | loses $,W [None, None] | idle $1,358 3 bits n 318 14 TB wait 21 ms read 20 GB/s W 3 worn 1.00
+   131072 0 1 ours $26,181 (conv 18,302 fer life 11.3) W 3,010 | HBM $19,791 W 4,001 | loses $,W [128, None] | idle $5,409 3 bits n 954 61 TB wait 14 ms read 203 GB/s W 63 worn 1.00
+   8192 14 0 ours $5,866 (conv 17 fer life 11.6) W 8,817 | HBM $5,881 W 9,389 | loses $,W [None, None] | idle $1,862 1 bit n 436 1 TB wait 0 ms read 1 GB/s W 2 worn 1.00
+   8192 14 1 ours $20,232 (conv 1,151 fer life 11.3) W 18,123 | HBM $16,007 W 18,681 | loses $,W [512, None] | idle $8,244 1 bit n 1454 4 TB wait 0 ms read 13 GB/s W 11 worn 1.00
+   131072 14 0 ours $9,350 (conv 279 fer life 11.7) W 15,953 | HBM $13,126 W 17,095 | loses $,W [None, None] | idle $1,862 1 bit n 436 14 TB wait 7 ms read 20 GB/s W 4 worn 1.00
+   131072 14 1 ours $45,837 (conv 18,302 fer life 11.3) W 32,536 | HBM $31,671 W 34,282 | loses $,W [64, None] | idle $8,301 1 bit n 1464 61 TB wait 6 ms read 203 GB/s W 65 worn 0.99
 Not shown on this model: 4 bits
-   8192 0 0 ours $440 (conv 10 fer life 11.7) W 656 | HBM $1,635 W 1,160 | loses $,W [None, None] | idle $73 1 bit n 17 1 TB wait 6 ms read 1 GB/s W 0 worn 1.00
-   8192 0 1 ours $2,572 (conv 673 fer life 11.3) W 1,784 | HBM $2,740 W 1,877 | loses $,W [1024, 512] | idle $323 1 bit n 57 2 TB wait 4 ms read 7 GB/s W 2 worn 1.00
-   131072 0 0 ours $1,586 (conv 163 fer life 11.7) W 1,190 | HBM $6,957 W 2,467 | loses $,W [None, None] | idle $794 3 bits n 186 8 TB wait 21 ms read 12 GB/s W 2 worn 1.00
-   131072 0 1 ours $16,197 (conv 10,716 fer life 11.3) W 2,973 | HBM $12,577 W 3,809 | loses $,W [128, None] | idle $3,164 3 bits n 558 36 TB wait 14 ms read 119 GB/s W 37 worn 1.00
-   8192 14 0 ours $5,077 (conv 10 fer life 11.6) W 8,817 | HBM $4,854 W 9,331 | loses $,W [None, None] | idle $1,089 1 bit n 255 1 TB wait 0 ms read 1 GB/s W 1 worn 1.00
-   8192 14 1 ours $16,334 (conv 673 fer life 11.3) W 18,107 | HBM $12,201 W 18,618 | loses $,W [512, None] | idle $4,820 1 bit n 850 2 TB wait 0 ms read 7 GB/s W 6 worn 1.00
-   131072 14 0 ours $8,430 (conv 163 fer life 11.7) W 15,952 | HBM $11,239 W 17,247 | loses $,W [None, None] | idle $1,089 1 bit n 255 8 TB wait 7 ms read 12 GB/s W 2 worn 1.00
-   131072 14 1 ours $34,651 (conv 10,716 fer life 11.3) W 32,498 | HBM $23,255 W 34,092 | loses $,W [128, None] | idle $4,854 1 bit n 856 36 TB wait 5 ms read 119 GB/s W 38 worn 0.99
+   8192 0 0 ours $447 (conv 10 fer life 11.7) W 656 | HBM $1,639 W 1,160 | loses $,W [None, None] | idle $73 1 bit n 17 1 TB wait 6 ms read 1 GB/s W 0 worn 1.00
+   8192 0 1 ours $2,625 (conv 673 fer life 11.3) W 1,784 | HBM $2,770 W 1,877 | loses $,W [1024, 512] | idle $323 1 bit n 57 2 TB wait 4 ms read 7 GB/s W 2 worn 1.00
+   131072 0 0 ours $1,617 (conv 163 fer life 11.7) W 1,190 | HBM $6,977 W 2,467 | loses $,W [None, None] | idle $794 3 bits n 186 8 TB wait 21 ms read 12 GB/s W 2 worn 1.00
+   131072 0 1 ours $16,349 (conv 10,716 fer life 11.3) W 2,973 | HBM $12,658 W 3,822 | loses $,W [128, None] | idle $3,164 3 bits n 558 36 TB wait 14 ms read 119 GB/s W 37 worn 1.00
+   8192 14 0 ours $5,084 (conv 10 fer life 11.6) W 8,817 | HBM $4,858 W 9,331 | loses $,W [None, None] | idle $1,089 1 bit n 255 1 TB wait 0 ms read 1 GB/s W 1 worn 1.00
+   8192 14 1 ours $16,387 (conv 673 fer life 11.3) W 18,107 | HBM $12,231 W 18,618 | loses $,W [512, None] | idle $4,820 1 bit n 850 2 TB wait 0 ms read 7 GB/s W 6 worn 1.00
+   131072 14 0 ours $8,461 (conv 163 fer life 11.7) W 15,952 | HBM $11,255 W 17,248 | loses $,W [None, None] | idle $1,089 1 bit n 255 8 TB wait 7 ms read 12 GB/s W 2 worn 1.00
+   131072 14 1 ours $34,803 (conv 10,716 fer life 11.3) W 32,498 | HBM $23,327 W 34,105 | loses $,W [128, None] | idle $4,854 1 bit n 856 36 TB wait 5 ms read 119 GB/s W 38 worn 0.99

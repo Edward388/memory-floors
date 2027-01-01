@@ -1,76 +1,76 @@
-Short talks, and 14 new words read for each word written 128 0 money ours 1,493 (one, 28 nm) HBM 2,676 (one, 28 nm) ratio 1.79
+Short talks, and 14 new words read for each word written 128 0 money ours 1,494 (one, 28 nm) HBM 2,678 (one, 28 nm) ratio 1.79
 Short talks, and 14 new words read for each word written 128 0 watt ours 2,957 (one, 5 nm) HBM 3,428 (one, 5 nm) ratio 1.16
-Short talks, and 14 new words read for each word written 128 0 five ours 11,318 (one, 5 nm) HBM 14,056 (one, 5 nm) ratio 1.24
-Short talks, and 14 new words read for each word written 128 1 money ours 5,488 (one, 28 nm) HBM 6,346 (one, 28 nm) ratio 1.16
+Short talks, and 14 new words read for each word written 128 0 five ours 11,320 (one, 5 nm) HBM 14,058 (one, 5 nm) ratio 1.24
+Short talks, and 14 new words read for each word written 128 1 money ours 5,505 (one, 28 nm) HBM 6,353 (one, 28 nm) ratio 1.15
 Short talks, and 14 new words read for each word written 128 1 watt ours 6,141 (one, 5 nm) HBM 6,435 (one, 5 nm) ratio 1.05
-Short talks, and 14 new words read for each word written 128 1 five ours 44,628 (one, 5 nm) HBM 47,487 (one, 5 nm) ratio 1.06
-Short talks, and 14 new words read for each word written 384 0 money ours 4,381 (one, 28 nm) HBM 5,877 (one, 28 nm) ratio 1.34
+Short talks, and 14 new words read for each word written 128 1 five ours 44,644 (one, 5 nm) HBM 47,502 (one, 5 nm) ratio 1.06
+Short talks, and 14 new words read for each word written 384 0 money ours 4,385 (one, 28 nm) HBM 5,881 (one, 28 nm) ratio 1.34
 Short talks, and 14 new words read for each word written 384 0 watt ours 8,817 (one, 5 nm) HBM 9,389 (one, 5 nm) ratio 1.06
-Short talks, and 14 new words read for each word written 384 0 five ours 33,684 (one, 5 nm) HBM 37,059 (one, 5 nm) ratio 1.10
-Short talks, and 14 new words read for each word written 384 1 money ours 15,808 (one, 28 nm) HBM 15,977 (one, 28 nm) ratio 1.01
+Short talks, and 14 new words read for each word written 384 0 five ours 33,691 (one, 5 nm) HBM 37,068 (one, 5 nm) ratio 1.10
+Short talks, and 14 new words read for each word written 384 1 money ours 15,842 (one, 28 nm) HBM 16,007 (one, 28 nm) ratio 1.01
 Short talks, and 14 new words read for each word written 384 1 watt ours 18,123 (one, 5 nm) HBM 18,362 (two, writes 5 reads 5) ratio 1.01
-Short talks, and 14 new words read for each word written 384 1 five ours 131,389 (one, 5 nm) HBM 133,750 (two, writes 5 reads 5) ratio 1.02
-Short talks, and 14 new words read for each word written 1024 0 money ours 11,609 (one, 28 nm) HBM 13,814 (one, 28 nm) ratio 1.19
+Short talks, and 14 new words read for each word written 384 1 five ours 131,439 (one, 5 nm) HBM 133,801 (two, writes 5 reads 5) ratio 1.02
+Short talks, and 14 new words read for each word written 1024 0 money ours 11,620 (one, 28 nm) HBM 13,824 (one, 28 nm) ratio 1.19
 Short talks, and 14 new words read for each word written 1024 0 watt ours 23,474 (one, 5 nm) HBM 24,334 (one, 5 nm) ratio 1.04
-Short talks, and 14 new words read for each word written 1024 0 five ours 89,632 (one, 5 nm) HBM 94,695 (one, 5 nm) ratio 1.06
-Short talks, and 14 new words read for each word written 1024 1 money ours 41,652 (one, 28 nm) HBM 39,979 (one, 28 nm) ratio 0.96
-Short talks, and 14 new words read for each word written 1024 1 watt ours 48,121 (one, 5 nm) HBM 48,201 (two, writes 5 reads 5) ratio 1.00
-Short talks, and 14 new words read for each word written 1024 1 five ours 348,589 (one, 5 nm) HBM 348,498 (two, writes 5 reads 5) ratio 1.00
-Short talks, and 14 new words read for each word written 4096 0 money ours 46,201 (one, under the cells) HBM 51,736 (one, 28 nm) ratio 1.12
+Short talks, and 14 new words read for each word written 1024 0 five ours 89,651 (one, 5 nm) HBM 94,714 (one, 5 nm) ratio 1.06
+Short talks, and 14 new words read for each word written 1024 1 money ours 41,735 (one, 28 nm) HBM 40,052 (one, 28 nm) ratio 0.96
+Short talks, and 14 new words read for each word written 1024 1 watt ours 48,121 (one, 5 nm) HBM 48,236 (two, writes 5 reads 5) ratio 1.00
+Short talks, and 14 new words read for each word written 1024 1 five ours 348,722 (one, 5 nm) HBM 348,849 (two, writes 5 reads 5) ratio 1.00
+Short talks, and 14 new words read for each word written 4096 0 money ours 46,248 (one, under the cells) HBM 51,780 (one, 28 nm) ratio 1.12
 Short talks, and 14 new words read for each word written 4096 0 watt ours 93,811 (one, 5 nm) HBM 95,829 (two, writes 5 reads 5) ratio 1.02
-Short talks, and 14 new words read for each word written 4096 0 five ours 358,114 (one, 5 nm) HBM 370,820 (two, writes 5 reads 5) ratio 1.04
-Short talks, and 14 new words read for each word written 4096 1 money ours 164,884 (one, 28 nm) HBM 155,430 (one, 28 nm) ratio 0.94
-Short talks, and 14 new words read for each word written 4096 1 watt ours 191,735 (one, 5 nm) HBM 194,752 (two, writes 5 reads 5) ratio 1.02
-Short talks, and 14 new words read for each word written 4096 1 five ours 1,388,027 (one, 5 nm) HBM 1,400,441 (two, writes 5 reads 5) ratio 1.01
-Long talks, and 14 new words read for each word written 128 0 money ours 2,243 (one, under the cells) HBM 5,795 (one, 28 nm) ratio 2.58
+Short talks, and 14 new words read for each word written 4096 0 five ours 358,192 (one, 5 nm) HBM 370,890 (two, writes 5 reads 5) ratio 1.04
+Short talks, and 14 new words read for each word written 4096 1 money ours 165,189 (one, 28 nm) HBM 155,694 (one, 28 nm) ratio 0.94
+Short talks, and 14 new words read for each word written 4096 1 watt ours 191,735 (one, 5 nm) HBM 194,892 (two, writes 5 reads 5) ratio 1.02
+Short talks, and 14 new words read for each word written 4096 1 five ours 1,388,566 (one, 5 nm) HBM 1,401,780 (two, writes 5 reads 5) ratio 1.01
+Long talks, and 14 new words read for each word written 128 0 money ours 2,250 (one, under the cells) HBM 5,801 (one, 28 nm) ratio 2.58
 Long talks, and 14 new words read for each word written 128 0 watt ours 5,339 (one, 5 nm) HBM 6,144 (one, 5 nm) ratio 1.15
-Long talks, and 14 new words read for each word written 128 0 five ours 19,989 (one, 5 nm) HBM 26,177 (one, 5 nm) ratio 1.31
-Long talks, and 14 new words read for each word written 128 1 money ours 12,805 (one, 28 nm) HBM 11,655 (one, 28 nm) ratio 0.91
-Long talks, and 14 new words read for each word written 128 1 watt ours 10,945 (one, 5 nm) HBM 11,606 (one, 5 nm) ratio 1.06
-Long talks, and 14 new words read for each word written 128 1 five ours 82,614 (one, 5 nm) HBM 85,837 (one, 5 nm) ratio 1.04
-Long talks, and 14 new words read for each word written 384 0 money ours 6,626 (one, under the cells) HBM 15,238 (one, 28 nm) ratio 2.30
+Long talks, and 14 new words read for each word written 128 0 five ours 19,999 (one, 5 nm) HBM 26,186 (one, 5 nm) ratio 1.31
+Long talks, and 14 new words read for each word written 128 1 money ours 12,828 (one, 28 nm) HBM 11,676 (one, 28 nm) ratio 0.91
+Long talks, and 14 new words read for each word written 128 1 watt ours 10,945 (one, 5 nm) HBM 11,610 (one, 5 nm) ratio 1.06
+Long talks, and 14 new words read for each word written 128 1 five ours 82,662 (one, 5 nm) HBM 85,918 (one, 5 nm) ratio 1.04
+Long talks, and 14 new words read for each word written 384 0 money ours 6,645 (one, under the cells) HBM 15,257 (one, 28 nm) ratio 2.30
 Long talks, and 14 new words read for each word written 384 0 watt ours 15,953 (one, 5 nm) HBM 17,546 (one, 5 nm) ratio 1.10
-Long talks, and 14 new words read for each word written 384 0 five ours 59,662 (one, 5 nm) HBM 73,541 (one, 5 nm) ratio 1.23
-Long talks, and 14 new words read for each word written 384 1 money ours 37,745 (one, 28 nm) HBM 31,591 (one, 28 nm) ratio 0.84
+Long talks, and 14 new words read for each word written 384 0 five ours 59,693 (one, 5 nm) HBM 73,569 (one, 5 nm) ratio 1.23
+Long talks, and 14 new words read for each word written 384 1 money ours 37,825 (one, 28 nm) HBM 31,671 (one, 28 nm) ratio 0.84
 Long talks, and 14 new words read for each word written 384 1 watt ours 32,536 (one, 5 nm) HBM 33,817 (two, writes 5 reads 5) ratio 1.04
-Long talks, and 14 new words read for each word written 384 1 five ours 245,334 (one, 5 nm) HBM 248,257 (two, writes 5 reads 5) ratio 1.01
-Long talks, and 14 new words read for each word written 1024 0 money ours 17,618 (one, under the cells) HBM 38,920 (one, 28 nm) ratio 2.21
+Long talks, and 14 new words read for each word written 384 1 five ours 245,487 (one, 5 nm) HBM 248,393 (two, writes 5 reads 5) ratio 1.01
+Long talks, and 14 new words read for each word written 1024 0 money ours 17,670 (one, under the cells) HBM 38,967 (one, 28 nm) ratio 2.21
 Long talks, and 14 new words read for each word written 1024 0 watt ours 42,502 (one, 5 nm) HBM 46,121 (two, writes 5 reads 5) ratio 1.09
-Long talks, and 14 new words read for each word written 1024 0 five ours 158,906 (one, 5 nm) HBM 192,306 (one, 5 nm) ratio 1.21
-Long talks, and 14 new words read for each word written 1024 1 money ours 100,150 (one, 28 nm) HBM 81,872 (one, 28 nm) ratio 0.82
+Long talks, and 14 new words read for each word written 1024 0 five ours 158,992 (one, 5 nm) HBM 192,381 (one, 5 nm) ratio 1.21
+Long talks, and 14 new words read for each word written 1024 1 money ours 100,374 (one, 28 nm) HBM 82,076 (one, 28 nm) ratio 0.82
 Long talks, and 14 new words read for each word written 1024 1 watt ours 86,557 (one, 5 nm) HBM 89,740 (two, writes 5 reads 5) ratio 1.04
-Long talks, and 14 new words read for each word written 1024 1 five ours 652,452 (one, 5 nm) HBM 656,253 (two, writes 5 reads 5) ratio 1.01
-Long talks, and 14 new words read for each word written 4096 0 money ours 70,074 (one, under the cells) HBM 152,282 (one, 28 nm) ratio 2.17
+Long talks, and 14 new words read for each word written 1024 1 five ours 652,853 (one, 5 nm) HBM 656,626 (two, writes 5 reads 5) ratio 1.01
+Long talks, and 14 new words read for each word written 4096 0 money ours 70,283 (one, under the cells) HBM 152,467 (one, 28 nm) ratio 2.17
 Long talks, and 14 new words read for each word written 4096 0 watt ours 169,969 (one, 5 nm) HBM 183,296 (two, writes 5 reads 5) ratio 1.08
-Long talks, and 14 new words read for each word written 4096 0 five ours 635,369 (one, 5 nm) HBM 762,036 (two, writes 5 reads 5) ratio 1.20
-Long talks, and 14 new words read for each word written 4096 1 money ours 398,861 (one, 28 nm) HBM 322,498 (one, 28 nm) ratio 0.81
+Long talks, and 14 new words read for each word written 4096 0 five ours 635,708 (one, 5 nm) HBM 762,342 (two, writes 5 reads 5) ratio 1.20
+Long talks, and 14 new words read for each word written 4096 1 money ours 399,764 (one, 28 nm) HBM 323,313 (one, 28 nm) ratio 0.81
 Long talks, and 14 new words read for each word written 4096 1 watt ours 345,478 (one, 5 nm) HBM 366,875 (two, writes 5 reads 5) ratio 1.06
-Long talks, and 14 new words read for each word written 4096 1 five ours 2,603,497 (one, 5 nm) HBM 2,667,288 (two, writes 5 reads 5) ratio 1.02
+Long talks, and 14 new words read for each word written 4096 1 five ours 2,605,083 (one, 5 nm) HBM 2,668,799 (two, writes 5 reads 5) ratio 1.02
 == why
 128 people, short talks, 14 words read for each written | Memory | Processors | Gluing | Flash for conversations at rest | Cost of making | Watts | Making and 5 years of electricity
-Ours, 5 nm (as it was counted) | $53 / 804 | $1,303 / 3,354 | $6 / 37 | $624 / 2,750 | <b>$1,986 / 6,946</b> | 2,957 / 6,141 | $11,318 / 44,628
-Ours, 28 nm | $53 / 804 | $798 / 1,819 | $19 / 114 | $624 / 2,750 | <b>$1,493 / 5,488</b> | 6,408 / 13,054 | $21,714 / 85,593
-HBM, 5 nm | $1,246 / 1,754 | $1,367 / 3,498 | &ndash; | $624 / 2,750 | <b>$3,237 / 8,003</b> | 3,428 / 6,435 | $14,056 / 47,487
-HBM, 28 nm (the one that beat us) | $1,246 / 1,754 | $806 / 1,841 | &ndash; | $624 / 2,750 | <b>$2,676 / 6,346</b> | 6,881 / 13,453 | $24,391 / 88,894
+Ours, 5 nm (as it was counted) | $53 / 804 | $1,305 / 3,371 | $6 / 37 | $624 / 2,750 | <b>$1,988 / 6,963</b> | 2,957 / 6,141 | $11,320 / 44,644
+Ours, 28 nm | $53 / 804 | $799 / 1,836 | $19 / 115 | $624 / 2,750 | <b>$1,494 / 5,505</b> | 6,408 / 13,054 | $21,715 / 85,610
+HBM, 5 nm | $1,246 / 1,754 | $1,369 / 3,513 | &ndash; | $624 / 2,750 | <b>$3,239 / 8,018</b> | 3,428 / 6,435 | $14,058 / 47,502
+HBM, 28 nm (the one that beat us) | $1,246 / 1,754 | $808 / 1,848 | &ndash; | $624 / 2,750 | <b>$2,678 / 6,353</b> | 6,881 / 13,453 | $24,392 / 88,901
 == when
 Use | What is allowed | Loses on cost of making | Loses on electricity | Loses on making and 5 years of electricity
-Short talks, 8K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 512 | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024
-Short talks, 8K | Both free to choose 28 or 5 nm | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024
+Short talks, 8K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024
+Short talks, 8K | Both free to choose 28 or 5 nm | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024
 Long talks, 128K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
 Long talks, 128K | Both free to choose 28 or 5 nm | not up to 4,096 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
 Short talks, and 14 new words read for each word written | Before: ours held to 5 nm, HBM free to choose | by 512 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
 Short talks, and 14 new words read for each word written | Both free to choose 28 or 5 nm | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
-Short talks, and 14 new words read for each word written | Both may also split reading from writing | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024
+Short talks, and 14 new words read for each word written | Both may also split reading from writing | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
 Long talks, and 14 new words read for each word written | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
 Long talks, and 14 new words read for each word written | Both free to choose 28 or 5 nm | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
 Long talks, and 14 new words read for each word written | Both may also split reading from writing | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096
 == parts
 Use | People | Memory of the machine | One machine | Two machines | Of it: second copy of the weights | Words sent over, GB a second
-Short talks, and 14 new words read for each word written | 128 | Ours | $1,986 / $6,946 | $2,072 / $7,273 | $24 / $158 | 4 / 4
-Short talks, and 14 new words read for each word written | 128 | HBM | $3,237 / $8,003 | $3,504 / $8,370 | $206 / $206 | 4 / 4
-Short talks, and 14 new words read for each word written | 1,024 | Ours | $15,553 / $53,308 | $15,637 / $53,635 | $24 / $158 | 29 / 29
-Short talks, and 14 new words read for each word written | 1,024 | HBM | $17,905 / $52,350 | $18,171 / $52,727 | $206 / $206 | 29 / 29
-Long talks, and 14 new words read for each word written | 128 | Ours | $3,140 / $15,451 | $3,224 / $15,769 | $24 / $158 | 4 / 4
-Long talks, and 14 new words read for each word written | 128 | HBM | $6,786 / $14,621 | $7,056 / $14,997 | $206 / $206 | 4 / 4
-Long talks, and 14 new words read for each word written | 1,024 | Ours | $24,780 / $121,322 | $24,867 / $121,648 | $24 / $158 | 29 / 29
-Long talks, and 14 new words read for each word written | 1,024 | HBM | $46,702 / $105,212 | $46,969 / $105,588 | $206 / $206 | 29 / 29
+Short talks, and 14 new words read for each word written | 128 | Ours | $1,988 / $6,963 | $2,075 / $7,289 | $24 / $158 | 4 / 4
+Short talks, and 14 new words read for each word written | 128 | HBM | $3,239 / $8,018 | $3,506 / $8,385 | $206 / $206 | 4 / 4
+Short talks, and 14 new words read for each word written | 1,024 | Ours | $15,572 / $53,441 | $15,655 / $53,768 | $24 / $158 | 29 / 29
+Short talks, and 14 new words read for each word written | 1,024 | HBM | $17,923 / $52,488 | $18,190 / $52,864 | $206 / $206 | 29 / 29
+Long talks, and 14 new words read for each word written | 128 | Ours | $3,150 / $15,499 | $3,234 / $15,826 | $24 / $158 | 4 / 4
+Long talks, and 14 new words read for each word written | 128 | HBM | $6,796 / $14,675 | $7,066 / $15,043 | $206 / $206 | 4 / 4
+Long talks, and 14 new words read for each word written | 1,024 | Ours | $24,867 / $121,722 | $24,954 / $122,040 | $24 / $158 | 29 / 29
+Long talks, and 14 new words read for each word written | 1,024 | HBM | $46,777 / $105,594 | $47,047 / $105,962 | $206 / $206 | 29 / 29
