@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Owning a big memory alone against sharing one: what one person pays for the whole machine over 5 years. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Owning a big memory alone against sharing one: what one person pays for the whole machine over 5 years. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: bits held for each person (all of the weights if alone). Costs of making, not prices."""
 import math,sys,json
 import dc as X

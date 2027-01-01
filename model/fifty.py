@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The $50 machine and the floor under every machine. DeepSeek 671B, one user, 20 words a second, memory side with its packages. CALCULATED, NEVER BUILT. (good end, poor end)
+"""The $50 machine and the floor under every machine. DeepSeek 671B, one user, 20 words a second, memory side with its packages. CALCULATED, NEVER BUILT. (good end, plain end)
 A floor here is: named assumptions -> no design below. It is a conclusion from the assumptions, not a law of nature (proved as such in lean/Floor.lean)."""
 import math
 import machine as H, spots as P, fewer as F, som as M, circ as CI
@@ -70,4 +70,4 @@ if __name__=='__main__':
     print('charge once, read m layers. energy of a page against today, share 50% / 90%:',*[f'm={m}: {many(.5,m):.2f}/{many(.9,m):.2f}' for m in (1,2,4,8,16,32,332)])
     print('   time under pass voltage, times less:',*[f'm={m}: {wear(m,0):.2f}/{wear(m,1):.2f}' for m in (2,4,8,16,332)]); print('   largest m:',*[mbest(e,3,20*n) for n in (16,128) for e in (0,1)])
     for g in (1.45,5,8,10,12):
-        F.W['m']=(F.W[P.TWO][0],'series',332,2,(g,g)); print(f'   2 bits with {g} times less disturbance, poor: {life("m",1,3):.2g} years')
+        F.W['m']=(F.W[P.TWO][0],'series',332,2,(g,g)); print(f'   2 bits with {g} times less disturbance, plain: {life("m",1,3):.2g} years')

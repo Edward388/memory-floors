@@ -57,7 +57,7 @@ def score(sto,wir,keep,L,bits,read,vp,copies,ecc,fab,e,n=1):
     Y=Y0*math.exp(-(.0003,.001)[e]*(Lb if L>1 else 0)); Y=(Y+c['r']*(1-Y)*(1,.5)[e])/(1+c['o'])
     stack=(.89,.79)[e]
     cost=8*WAFER[e]*W/(A*d*Y*stack*xy)*copies
-    if e and sto=='charge trap' and wir in('series','cut in 4') and L>=112: cost=min(cost,paid(bits,1,r['a'][1]*w['a'][1])*copies)      # poor end: string flash of 112 layers and more can be bought for this. Not used for ladders, which are not sold at these layers
+    if e and sto=='charge trap' and wir in('series','cut in 4') and L>=112: cost=min(cost,paid(bits,1,r['a'][1]*w['a'][1])*copies)      # plain end: string flash of 112 layers and more can be bought for this. Not used for ladders, which are not sold at these layers
     if not e and sto=='charge trap' and wir in('series','cut in 4') and L>=112: cost=max(cost,paid(bits,0,r['a'][0]*w['a'][0])*copies)      # good end, since Dec 31, 2026: no cheaper than what such flash costs when bought today. Before: our model of the newest chips, $0.065 for 1 bit and 332 layers, 2.0 times 3-bit flash where 3.0 is the least
     n=2**bits-1; sense=n/bits; pieces=4 if wir=='cut in 4' else 1
     I=min(s['I'],3.3e-5/(L/pieces)) if wir in('series','cut in 4') else s['I']; I*=(1,.4)[e]

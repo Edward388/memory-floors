@@ -9,12 +9,12 @@ def best():
     for n,p,L in (('<b>1, 160 layers: our machine above</b>',(1,1,1),160),('1.5, 112 layers',(1.5,1.5,1.5),112),('<b>1, 1.5 and 2 by how often it is read, 96 layers</b>',(1,1.5,2,.3),96),('1, 2.5 and 3 by how often it is read, 430 layers',(1,2.5,3,.7),430)):
         m=[B.machine(e,*p,L=L) for e in e2]; o.append(F.row(n,d([x['cost'] for x in m]),d([x['o']['cells'] for x in m]),d([x['o']['reading circuits'] for x in m]),y([x['life'] for x in m]),' / '.join(f'{x["W"]:.0f}' for x in m)))
     return '''<h3 id="best">The best point of flash: how many bits in a cell, and how many layers?</h3>
-<p><b>With poor assumptions it is $64.2, against $75 for our machine above and $84 for the one with 332 layers.</b> It has 96 layers, and 1, 1.5 or 2 bits by how often a place is read. The line for ten times under DDR5 is $62.6, so it misses by $1.6. Same machine as above: memory alone, DeepSeek V3.2, 20 words, no DRAM. Mending bits are counted. Calculated, not built; good / poor assumptions.</p>
+<p><b>With plain assumptions it is $64.2, against $75 for our machine above and $84 for the one with 332 layers.</b> It has 96 layers, and 1, 1.5 or 2 bits by how often a place is read. The line for ten times under DDR5 is $62.6, so it misses by $1.6. Same machine as above: memory alone, DeepSeek V3.2, 20 words, no DRAM. Mending bits are counted. Calculated, not built; good / plain assumptions.</p>
 <div class="wide"><table style="min-width:46em">
 '''+F.head('Bits in a cell','Memory alone','Cells','Circuits that read','Life, years (5 needed)','Watts').replace('<div class="wide"><table>\n','')+'\n'.join(o)+F.END+'''
 <ul>
-<li><b>Why fewer layers:</b> the circuits that read are free as long as they fit under the cells. With 332 layers the chip is so small that they no longer fit. With 160 layers the cells cost $7 more and the circuits $15 less, with poor assumptions. With good ones fewer layers cost more: $54 and not $39.</li>
-<li><b>More bits lose with poor assumptions:</b> 2 bits need 1.5 times longer to read, so more circuits, and they last 0.6 years. 3 bits last three weeks.</li>
+<li><b>Why fewer layers:</b> the circuits that read are free as long as they fit under the cells. With 332 layers the chip is so small that they no longer fit. With 160 layers the cells cost $7 more and the circuits $15 less, with plain assumptions. With good ones fewer layers cost more: $54 and not $39.</li>
+<li><b>More bits lose with plain assumptions:</b> 2 bits need 1.5 times longer to read, so more circuits, and they last 0.6 years. 3 bits last three weeks.</li>
 <li><b>1.5 bits</b> means three levels, two cells for 3 bits. We found no measurement of its speed or wear, so both are our estimate between 1 and 2 bits. If its writes, its harm or its speed is as much as twice as bad, the best machine costs $65. That is why it is not our machine above.</li>
 <li><b>What is already inside both, and not measured:</b> the conversation in flash, a pass voltage 0.3 V lower, and flat packages with 80 data pins after a short test. The best point also rests on 1.5 bits. Shared experts are in neither.</li>
 <li><b>A correction on December 31, 2026:</b> we had counted the flash set aside for the conversation as if it always had 332 layers. Counted at the layers of the machine itself, the best point moved from 112 layers to 96. 112 layers would cost $64.1, but last 4.9 years. Later the same day the <a href="#busy">timetable</a> added $2: from $73 to $75, and from $62.0 to $64.2.</li>
@@ -51,24 +51,24 @@ def paths():
 <p><b>What the machine asks for:</b> 2.8 trillion bits kept, 2.9 to 3.2 trillion read each second. A cell is read once a second on average, and 10.5 to 10.8 times if every word needs it: 1.7 billion times in 5 years. One step must answer in half a millisecond. At 4 millionths of a second for a read, 11 to 13 million bits must be read at once.</p>
 <p><b>For $1,</b> with half of it for cells and half for circuits: a cell may cost $0.00000000000018, about 60 times less than our flash. Flash circuits would have to read in 90 to 370 billionths of a second. At 4 millionths a circuit may cost 4 millionths of a cent. Package, test, controller and board are not in this dollar; in our flash machine they alone cost $6 / $22.</p>
 <h3 id="curves">Cost against the number made</h3>
-<p>Cost = material + process + factories &divide; number made. All factories are new here; flash that exists today has paid for much of its own. Solid: good assumptions. Broken: poor.</p>
+<p>Cost = material + process + factories &divide; number made. All factories are new here; flash that exists today has paid for much of its own. Solid: good assumptions. Broken: plain.</p>
 <div class="wide">'''+C.svg()+'''</div>
 <div class="wide"><table style="min-width:60em">
 '''+F.head('Memory, 302 GB with its shell','What it needs','After 1 million','After 100 million','Where it stops','What stops it','The wall').replace('<div class="wide"><table>\n','')+'\n'.join(R)+F.END+'''
 <ul>
 <li><b>The last two rows are ranges from a theory, not designs.</b> Floors, which nobody can reach, are kept in <a href="#distance">another table</a>.</li>
 <li><b>Number alone never goes below material and process</b> (proved), and factories wear out, so their share does not vanish either. To go lower, the process itself must change: fewer steps for a layer, or more bits in a step.</li>
-<li><b>Passing flash:</b> the pressed film passes our flash machine after about 13 million machines with good assumptions, and never with poor ones. Memory written once passes it after 550 / 590 million machines. Against flash at its best point that one never wins with good assumptions, and with poor ones it wins by $0.4.</li>
+<li><b>Passing flash:</b> the pressed film passes our flash machine after about 13 million machines with good assumptions, and never with plain ones. Memory written once passes it after 550 / 590 million machines. Against flash at its best point that one never wins with good assumptions, and with plain ones it wins by $0.4.</li>
 <li><b>Factories:</b> a flash plant $11.3 billion (<a href="https://noah-news.com/kioxia-and-sandisks-31bn-plan-has-no-capacity-target/">press, 1.8 trillion yen</a>) for 65,000 to 115,000 wafers a month; a display plant <a href="https://www.caixinglobal.com/2017-12-21/boe-makes-big-bet-on-big-screens-101188014.html">$6.95 billion</a> for 14 million m<sup>2</sup> a year. For rolls that press 0.1 um lines we found no public price: $50 to $300 million is our guess. Flash needs the finest drawing machines and vacuum; a display plant needs drawing and vacuum; rolls need a master drawn once, and the metal may still need vacuum.</li>
 </ul>
 <h3 id="film">Pressed film: $1.9 or $103?</h3>
-<p><b>$1.9 with good assumptions, $103 with poor ones. This is a range from a theory, not a design.</b> It holds the cells, the line ends, the circuits that read, 10 / 30% dead cells and 12% mending bits. It does <b>not</b> hold package, test, controller and board; with those it is $7.6 / $126. <b>And we had left out one more part, found on December 31, 2026:</b> the wires and chips that take the bits off the film. Film transistors are slow, so it takes 0.3 / 8 million wires, and that costs $3.5 / $491. With everything the film is $12 / $617. It gives 20 words a second by construction. One assumption at a time made good, the rest poor:</p>
+<p><b>$1.9 with good assumptions, $103 with plain ones. This is a range from a theory, not a design.</b> It holds the cells, the line ends, the circuits that read, 10 / 30% dead cells and 12% mending bits. It does <b>not</b> hold package, test, controller and board; with those it is $7.6 / $126. <b>And we had left out one more part, found on December 31, 2026:</b> the wires and chips that take the bits off the film. Film transistors are slow, so it takes 0.3 / 8 million wires, and that costs $3.5 / $491. With everything the film is $12 / $617. It gives 20 words a second by construction. One assumption at a time made good, the rest plain:</p>
 '''+w+'''
 '''+pairs()+'''
 <ul>
-<li><b>The best three, two at a time and all together,</b> are in the table below. With poor wires the film loses to flash ($75 and $64) in every row. With good wires, any one of the three is enough to beat our machine, and the switch alone or any two beat the best point.</li>
+<li><b>The best three, two at a time and all together,</b> are in the table below. With plain wires the film loses to flash ($75 and $64) in every row. With good wires, any one of the three is enough to beat our machine, and the switch alone or any two beat the best point.</li>
 <li><b>So the slow film transistors now come before the leak:</b> at 0.4 million steps a second the film fails whatever else is good. At 10 million, which has been shown with silicon on steel, it costs $3.5.</li>
-<li><b>$10 is not reached,</b> not even with every poor number made good: that is $11 with a package, and $8.9 <a href="#bare">without one</a>.</li>
+<li><b>$10 is not reached,</b> not even with every plain number made good: that is $11 with a package, and $8.9 <a href="#bare">without one</a>.</li>
 <li><b>Electricity:</b> 1 to 4 W if just the chosen lines move, and 140 to 200 W if all lines of a field are lifted for each read, which is the usual way to stop leaks. This wall is as hard as the cost.</li>
 <li><b>Life is not known.</b> If the film is written once, each cell must stand 1.7 billion reads. We found no such test.</li>
 <li><b>Has the top assumption been measured? In part.</b> A diode on plastic gave a <a href="https://www.researchgate.net/publication/324840076_Low-Temperature-Processed_SiO_x_One_Diode-One_Resistor_Crossbar_Array_and_Its_Flexible_Memory_Application">ratio of 1,000,000</a>, in a field of 8 by 8 cells (read in an extract). It was not on a line with thousands of cells.</li>
@@ -89,14 +89,14 @@ def paths():
 <tr><td>Read just what is needed (8 experts of 256)</td><td>circuits $39 / $230 (332 layers)</td><td>circuits $0.5 / $18</td><td><b>Most of all.</b> Already in our machine</td></tr>
 <tr><td>Be as careless as the answer allows (3.6 bits, not 8)</td><td>memory $114 / $155</td><td>$54 / $75</td><td><b>Half.</b> Already in; quality at 3.6 bits is not confirmed</td></tr>
 <tr><td>Let some cells be dead</td><td>process 1</td><td>0.82 / 0.94</td><td>A little, if dead cells do not block others</td></tr>
-<tr><td>Compute where it is stored</td><td>machine $60 / $96</td><td>$53 / $103</td><td>Pins, not money, with poor assumptions</td></tr>
+<tr><td>Compute where it is stored</td><td>machine $60 / $96</td><td>$53 / $103</td><td>Pins, not money, with plain assumptions</td></tr>
 </table></div>
 '''
 def pairs():
     sh=W.SH[1]; out=[X.leave(e,P.J[1]['Rb'])[0] for e in (1,0)]; v=lambda s:W.val(set(s))['cost']; say={'switch':'switch','end':'line end','tft':'film transistors'}; o=[]
     for s in (('switch',),('end',),('tft',),('switch','end'),('switch','tft'),('end','tft'),('switch','end','tft'),tuple(W.A)):
         c=v(s); n='all nine in the table above' if len(s)>3 else ' + '.join(say[k] for k in s); o.append(F.row(n[0].upper()+n[1:],*[f'${x:.0f}' for x in (c,c+sh,c+sh+out[0],c+sh+out[1])]))
-    return F.head('Good, the rest poor','Film alone','With its package','and wires off the film, poor','and wires off the film, good')+'\n'.join(o)+F.END
+    return F.head('Good, the rest plain','Film alone','With its package','and wires off the film, plain','and wires off the film, good')+'\n'.join(o)+F.END
 if __name__=='__main__':
     if sys.argv[1:]==['write']:
         p='web/memory_next.html'; s=open(p).read()

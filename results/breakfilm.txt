@@ -5,11 +5,11 @@ breaks at 3.0 V in 1 / 10 us: 0.99 / 1.04 nm, leaks 5.1 nA
 breaks at 3.5 V in 1 / 10 us: 1.15 / 1.21 nm, leaks 0.69 nA
 breaks at 4.0 V in 1 / 10 us: 1.31 / 1.39 nm, leaks 0.095 nA
 breaks at 6.0 V in 1 / 10 us: 1.97 / 2.08 nm, leaks 3.3e-05 nA
-while read read 0.5 V: spare at 3 V ['2.3e+24', '1.5e+09'] least writing V [0.84, 1.48] if power is 44 but the rest poor 1.05
-while read read 1.0 V: spare at 3 V ['1.3e+11', '1.4e+00'] least writing V [1.68, 2.97] if power is 44 but the rest poor 2.1
-while read read 1.5 V: spare at 3 V ['2.3e+03', '7.4e-06'] least writing V [2.52, 4.45] if power is 44 but the rest poor 3.15
-while read read 2.0 V: spare at 3 V ['7.3e-03', '1.3e-09'] least writing V [3.35, 5.93] if power is 44 but the rest poor 4.2
-always on read 0.5 V: spare at 3 V ['3.0e+18', '2.0e+03'] least writing V [1.14, 2.33] if power is 44 but the rest poor 1.43
-always on read 1.0 V: spare at 3 V ['1.7e+05', '1.9e-06'] least writing V [2.28, 4.65] if power is 44 but the rest poor 2.85
-always on read 1.5 V: spare at 3 V ['3.1e-03', '9.9e-12'] least writing V [3.42, 6.98] if power is 44 but the rest poor 4.28
-always on read 2.0 V: spare at 3 V ['9.8e-09', '1.8e-15'] least writing V [4.56, 9.31] if power is 44 but the rest poor 5.71
+while read read 0.5 V: spare at 3 V ['2.3e+24', '1.5e+09'] least writing V [0.84, 1.48] if power is 44 but the rest plain 1.05
+while read read 1.0 V: spare at 3 V ['1.3e+11', '1.4e+00'] least writing V [1.68, 2.97] if power is 44 but the rest plain 2.1
+while read read 1.5 V: spare at 3 V ['2.3e+03', '7.4e-06'] least writing V [2.52, 4.45] if power is 44 but the rest plain 3.15
+while read read 2.0 V: spare at 3 V ['7.3e-03', '1.3e-09'] least writing V [3.35, 5.93] if power is 44 but the rest plain 4.2
+always on read 0.5 V: spare at 3 V ['3.0e+18', '2.0e+03'] least writing V [1.14, 2.33] if power is 44 but the rest plain 1.43
+always on read 1.0 V: spare at 3 V ['1.7e+05', '1.9e-06'] least writing V [2.28, 4.65] if power is 44 but the rest plain 2.85
+always on read 1.5 V: spare at 3 V ['3.1e-03', '9.9e-12'] least writing V [3.42, 6.98] if power is 44 but the rest plain 4.28
+always on read 2.0 V: spare at 3 V ['9.8e-09', '1.8e-15'] least writing V [4.56, 9.31] if power is 44 but the rest plain 5.71

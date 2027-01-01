@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Take writing away from reading: contents printed in the plant, a writing machine outside, one circuit for many lines. 250 words, V3.2, multipliers, package, test, conversation included. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Take writing away from reading: contents printed in the plant, a writing machine outside, one circuit for many lines. 250 words, V3.2, multipliers, package, test, conversation included. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: circuits at the ends of lines, which count with the bits and not with the speed."""
 import math
 import ten as T
@@ -8,7 +8,7 @@ HV=T.SWITCH; DRV0=E.DRV
 LOWDRV=(.13,.4); LOWSW=(.08,.2)                 # um2. S: a whole 28 nm SRAM cell of six transistors is 0.127; E: one such cell / three; two switches: two thirds of one / one and a half
 SPARE=(.001,.005)                              # E: dead lines, their contents copied into cells that can be written
 WAY={ # size of a cell um2, $ a wafer for the extra printed pattern of a layer, $ a master, $ a working copy, wafers a copy lasts
- 'drawn, lines of 40 nm':dict(flat=4*.04**2,step=(50.,130.),master=(250e3,500e3),copy=(0.,0.),last=(1e9,1e9)),      # S: $250,000 for a data mask at 22 nm (patent, about 2011); poor: twice, E. step E: a third of a layer with lines
+ 'drawn, lines of 40 nm':dict(flat=4*.04**2,step=(50.,130.),master=(250e3,500e3),copy=(0.,0.),last=(1e9,1e9)),      # S: $250,000 for a data mask at 22 nm (patent, about 2011); plain: twice, E. step E: a third of a layer with lines
  'drawn, lines of 20 nm, 4 exposures':dict(flat=4*.02**2,step=(200.,520.),master=(4*250e3,4*500e3),copy=(0.,0.),last=(1e9,1e9)),      # E: pattern split over four masks
  'pressed, lines of 20 nm':dict(flat=4*.02**2,step=(40.,130.),master=(250e3,1e6),copy=(20e3,60e3),last=(2000,500))}    # S: a copy lasted 81 lots, about 2,000 wafers (Canon); rest E
 class use:
@@ -50,7 +50,7 @@ def page():
     row,head,END=T.F.row,T.F.head,T.F.END; d=T.d; r=rows(); t,p,dr,out,sh,_,ps=[[x[0] for x in a[1]] for a in r]; pl=[[plates(e,P_,p[e][1],q) for e in e2] for q in Q3]; n=masks(None,P_); m=WAY[P_]['master']; a=WAY[D_]; big=[printed(e,L_,1)[0] for e in e2]
     tot=lambda v,w,q:[v[e][0]+(plates(e,w,v[e][1],q) if w else 0) for e in e2]; ev=[even(e,1,t[e][0]) for e in e2]; es=[even(e,64,sh[e][0]) for e in e2]; say=lambda q:'never' if q is None else f'{q/1e6:.1f} million' if q>=1e6 else f'{round(q,-4):,.0f}'
     return f"""<h3 id="printed">What if the chip never has to write?</h3>
-<p><b>Sharing circuits helps more than printing. With 64 lines to a circuit the written-once memory falls from {d([x[0] for x in t])} to {d([x[0] for x in sh])}. With contents pressed in the plant it costs {d(tot(p,P_,1e6))} at a million machines of one model.</b> Neither reaches $10 / $40. Good / poor assumptions, 250 words, multipliers, package, test and the conversation included. Calculated, not built.</p>
+<p><b>Sharing circuits helps more than printing. With 64 lines to a circuit the written-once memory falls from {d([x[0] for x in t])} to {d([x[0] for x in sh])}. With contents pressed in the plant it costs {d(tot(p,P_,1e6))} at a million machines of one model.</b> Neither reaches $10 / $40. Good / plain assumptions, 250 words, multipliers, package, test and the conversation included. Calculated, not built.</p>
 """+head('Design','Each machine, no plates','Of it: circuits','Of it: conversation','With plates, 100,000 machines','1 million','10 million').replace('<table>','<table style="min-width:60em">')+'\n'.join(row(('<b>%s</b>' if i==4 else '%s')%nm,d([x[0][0] for x in v]),d([x[0][1]['circ'] for x in v]),d([x[0][2] for x in v]),*([d(tot([x[0] for x in v],w,q)) for q in Q3] if w else ['the same']*3)) for i,(nm,v,w) in enumerate(r))+END+f"""
 <p><b>Others did this before us.</b></p>
 <ul>
@@ -59,7 +59,7 @@ def page():
 </ul>
 <p><b>1. Contents printed in the plant.</b></p>
 <ul>
-<li><b>The number of plates does not depend on the layers.</b> All bits must be on plates once: 2.6 trillion bits with 20 nm lines fill {n} plates of full size. We take ${m[0]/1e6:.2f} / {m[1]/1e6:.0f} million for each, from a patent's $250,000 for a plate at 22 nm; the poor end is our guess. So one model costs ${n*m[0]/1e6:.1f} / {n*m[1]/1e6:.0f} million in plates, which is {d(pl[0])} a machine at 100,000, {d(pl[1])} at a million, {d(pl[2])} at 10 million. Working copies wear out and are in it: one maker of such machines <a href="https://spectrum.ieee.org/nanoimprint-lithography">reports</a> up to 80 lots of 25 wafers for a copy. We take 2,000 / 500 wafers.</li>
+<li><b>The number of plates does not depend on the layers.</b> All bits must be on plates once: 2.6 trillion bits with 20 nm lines fill {n} plates of full size. We take ${m[0]/1e6:.2f} / {m[1]/1e6:.0f} million for each, from a patent's $250,000 for a plate at 22 nm; the plain end is our guess. So one model costs ${n*m[0]/1e6:.1f} / {n*m[1]/1e6:.0f} million in plates, which is {d(pl[0])} a machine at 100,000, {d(pl[1])} at a million, {d(pl[2])} at 10 million. Working copies wear out and are in it: one maker of such machines <a href="https://spectrum.ieee.org/nanoimprint-lithography">reports</a> up to 80 lots of 25 wafers for a copy. We take 2,000 / 500 wafers.</li>
 <li><b>Do the plates cost less than the circuits they save?</b> Circuits fall from {d([x[1]['circ'] for x in t])} to {d([x[1]['circ'] for x in p])}, because reading needs low voltage. Each layer gets one more print. In sum pressing beats a circuit for each line from {say(ev[0])} / {say(ev[1])} machines of one model. Against shared circuits: {say(es[0])} / {say(es[1])}.</li>
 <li><b>Light is the harder way.</b> Holes at random, 40 nm apart, need about 4 exposures a layer. With lines of 40 nm one is enough, but cells are 4 times larger and the memory costs {d(big)}.</li>
 <li><b>A gain that is not money:</b> there is no thin film that reading could break. The doubt about 5 years of reading then falls on the diode alone.</li>
@@ -69,7 +69,7 @@ def page():
 <p><b>A new model, when the contents are printed:</b> new plates for ${n*m[0]/1e6:.1f} / {n*m[1]/1e6:.0f} million, months in the plant, and a new board for {d([p[e][0]-p[e][2]-p[e][3] for e in e2])} plus its share of the plates. With cells written once it is a board and hours.</p>
 <p><b>Cells printed wrong:</b> a fault on a plate is the same in each chip, so one list mends all; those bits are kept in cells that can be written. Single dead cells are mended by the 6% of extra bits. For dead lines we keep {SPARE[0]*100:.1f}% / {SPARE[1]*100:.1f}% of the data again in resistance cells, for less than $0.1 / {d([p[1][3]])}.</p>
 <p><b>Weakest here:</b> the size of a switch, {HV[0]} / {HV[1]} um<sup>2</sup> for two, and the cost of a pressed plate. We found no public number for either.</p>
-<p><b>The voltage for reading.</b> Good 1 V, poor 1.5 V. <a href="#readvolt">All voltages side by side are below.</a> A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> on such cells gives their current at 2 V; if ours need 2 V, the poor case is ${volt((1.,2.),1):.0f}, against ${sh[1][0]:.0f}. So with lines that rest the voltage hardly matters.</p>
+<p><b>The voltage for reading.</b> Good 1 V, plain 1.5 V. <a href="#readvolt">All voltages side by side are below.</a> A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> on such cells gives their current at 2 V; if ours need 2 V, the plain case is ${volt((1.,2.),1):.0f}, against ${sh[1][0]:.0f}. So with lines that rest the voltage hardly matters.</p>
 """
 def volt(v,e):
     with use(VR=v): return today(e,64)[0]
@@ -80,6 +80,6 @@ if __name__=='__main__':
         print(n)
         for e in e2:
             for s in (1,None):
-                v,sh=(f(e,1),1) if s else best(e,lambda s:f(e,s)); x=v[1]; print(f'  {("good","poor")[e]} share {sh}: ${v[0]:.1f} conversation {v[2]:.1f} spare {v[3]:.1f} | circ {x["circ"]:.1f} store {x["store"]:.1f} shell {x["shell"]:.1f} L{x["L"]} k{x["k"]:.0f} area {x["area"]:.0f} cells {x["cells"]:.0f} lines {x["lines"]:.0f} mult {x["mult"]:.0f} W {x["W"]:.0f}'+('' if n not in WAY else f' masks {masks(x,n)} plates at 1e5/1e6/1e7 '+' '.join(f'{plates(e,n,x,q):.2f}' for q in (1e5,1e6,1e7))))
-    print('reading at 0.5 V, good; at 2 V, poor',volt((.5,1.5),0),volt((1.,2.),1))
+                v,sh=(f(e,1),1) if s else best(e,lambda s:f(e,s)); x=v[1]; print(f'  {("good","plain")[e]} share {sh}: ${v[0]:.1f} conversation {v[2]:.1f} spare {v[3]:.1f} | circ {x["circ"]:.1f} store {x["store"]:.1f} shell {x["shell"]:.1f} L{x["L"]} k{x["k"]:.0f} area {x["area"]:.0f} cells {x["cells"]:.0f} lines {x["lines"]:.0f} mult {x["mult"]:.0f} W {x["W"]:.0f}'+('' if n not in WAY else f' masks {masks(x,n)} plates at 1e5/1e6/1e7 '+' '.join(f'{plates(e,n,x,q):.2f}' for q in (1e5,1e6,1e7))))
+    print('reading at 0.5 V, good; at 2 V, plain',volt((.5,1.5),0),volt((1.,2.),1))
     print('busy at once over lines there are',[(x:=today(e)[1])and (E.PERWORD[e]*T.W0*8*E.CODE*x['t'])/(T.BITS/x['k']*1.125) for e in e2])

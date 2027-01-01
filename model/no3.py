@@ -7,7 +7,7 @@ import sieve as S, c8_fair as F, ladder as LA, flashline as FN, som as M, goal a
 HIT=G.FAST; LINE=G.READ                                    # 20 ns inside a DRAM chip [E], line 50 ns
 sc=lambda *a:[S.score(*a,e) for e in (0,1)]
 one=sc('charge trap','series','native',332,1,'wide',0,1,'strong','leading'); la1=sc(*LA.lad(128,1)); la2=sc(*LA.lad(128,2)); c8=F.c8(200)
-# name: chip $/GB (good, poor), first read s (good, poor), program/erase cycles (good, poor), source of the read time
+# name: chip $/GB (good, plain), first read s (good, plain), program/erase cycles (good, plain), source of the read time
 BACK={'plain flash, 3 bits':(FN.FL[1],(40e-6,58e-6),(3000,1000),'read S: TLC at ISSCC 2021; cycles E'),
  'fast flash, 1 bit':([x['cost'] for x in one],(3e-6,5e-6),(1.5e5,5e4),'read S: Kioxia XL-FLASH, 3 us is a prototype; cycles S prototype / E; cost ours, small blocks as in HBF'),
  'C8, 1 bit, rewritten often':([x['cost'] for x in c8],[x['first'] for x in c8],[x['E'] for x in c8],'ours'),
@@ -46,13 +46,13 @@ WA=(1.5,3.)                                                # E: pages moved insi
 def wear(d,x,b,e,k='wb'):                                  # whole-device rewrites in 5 years nonstop, wear spread evenly; flash as large as what the program touched
     r=rates(d,x); L=BACK[b][1][e]; miss=(r['plain'] if k=='wb' else r['pf2'])*d['mem']; t=(d['instr']*.33e-9+miss*L)/d['thr']; return r[k]/d['pages']*WA[e]/t*5*365*86400
 if __name__=='__main__':
-    print(f'cost by part, $ per GB, good/poor. A {CAP:.0f} GB part of 16 chips. DDR5 chips ${S.DDR[0]:.2f}; a tenth ${S.DDR[0]/10:.3f}. DDR5 packed and tested ${ddrpk(0):.2f}/{ddrpk(1):.2f}')
+    print(f'cost by part, $ per GB, good/plain. A {CAP:.0f} GB part of 16 chips. DDR5 chips ${S.DDR[0]:.2f}; a tenth ${S.DDR[0]/10:.3f}. DDR5 packed and tested ${ddrpk(0):.2f}/{ddrpk(1):.2f}')
     for b in BACK:
         print(f'  {b} ({BACK[b][3]})')
         for x in FR:
             p=[parts(b,x,e) for e in (0,1)]; ch=[q['flash']+q['dram'] for q in p]; al=[sum(q.values()) for q in p]
             print(f'    DRAM {x:4.0%}: '+', '.join(f'{k} {p[0][k]:.3f}/{p[1][k]:.3f}' for k in p[0])+f' | chips {ch[0]:.3f}/{ch[1]:.3f} = {ch[0]/S.DDR[0]*10:.1f}/{ch[1]/S.DDR[1]*10:.1f} of the line | all {al[0]:.3f}/{al[1]:.3f} = {al[0]/ddrpk(0)*10:.1f}/{al[1]/ddrpk(1)*10:.1f} of a tenth of packed DDR5')
-        print(f'    DRAM that fits under the line: {max(0,room(b,0)):.1%} good, {max(0,room(b,1)):.1%} poor. misses allowed for {LINE*1e9:.0f} ns on average: {(LINE-HIT)/BACK[b][1][0]:.2%} good, {(LINE-HIT)/BACK[b][1][1]:.2%} poor. worst: behind a paused erase about {(BACK[b][1][1]+G.ERASE)*1e6:.0f} us [E], behind a whole one 5,000 us (S, arXiv 2104.09611)')
+        print(f'    DRAM that fits under the line: {max(0,room(b,0)):.1%} good, {max(0,room(b,1)):.1%} plain. misses allowed for {LINE*1e9:.0f} ns on average: {(LINE-HIT)/BACK[b][1][0]:.2%} good, {(LINE-HIT)/BACK[b][1][1]:.2%} plain. worst: behind a paused erase about {(BACK[b][1][1]+G.ERASE)*1e6:.0f} us [E], behind a whole one 5,000 us (S, arXiv 2104.09611)')
     for d0 in sys.argv[1:]:
         for p in sorted(glob.glob(d0+'/*.1[24]')):
             try: d=load(p)
@@ -61,5 +61,5 @@ if __name__=='__main__':
             print(f"{os.path.basename(p)}: pages of {d['ps']//1024} KiB, touched {d['pages']*d['ps']/2**30:.2f} GiB; references {d['refs']:.3g}, reached memory {d['mem']:.3g} = {d['mem']/d['refs']:.2%}; new pages {d['new']/d['mem']:.3%}; written back {d['writeback']/d['mem']:.0%}")
             for x in FR:
                 r=rates(d,x); avg=lambda q,b,e:(HIT+q*BACK[b][1][e])*1e9
-                print(f"          rewrites of the flash in 5 years, good/poor (it stands): "+'; '.join(f"{b.split(',')[0]} {wear(d,x,b,0):.2g}/{wear(d,x,b,1):.2g} ({BACK[b][2][0]:.0g}/{BACK[b][2][1]:.0g})" for b in BACK if '2 bits' not in b))
+                print(f"          rewrites of the flash in 5 years, good/plain (it stands): "+'; '.join(f"{b.split(',')[0]} {wear(d,x,b,0):.2g}/{wear(d,x,b,1):.2g} ({BACK[b][2][0]:.0g}/{BACK[b][2][1]:.0g})" for b in BACK if '2 bits' not in b))
                 print(f"    {x:4.0%}: misses of memory reads: plain {r['plain']:.3%}, ahead {r['pf2']:.3%} (late {r['late2']:.3%}), best possible {r['best']:.3%}; of all references {r['plain']*d['mem']/d['refs']:.4%} | average ns plain/ahead/best: "+'; '.join(f"{b.split(',')[0]} {avg(r['plain'],b,0):.0f}/{avg(r['pf45'] if 'plain' in b else r['pf2'],b,0):.0f}/{avg(r['best'],b,0):.0f}" for b in BACK if '2 bits' not in b)+f" | flash reads x{r['rdpf']/max(1,r['rd']):.2f}, writes x{r['wbpf']/max(1,r['wb']):.2f}, fetched in vain {r['waste']:.0%}")

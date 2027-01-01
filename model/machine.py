@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One machine for one user: DeepSeek 671B, 8 bits, 128K, 20 or 50 words a second. Memory side only, no processor. CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""One machine for one user: DeepSeek 671B, 8 bits, 128K, 20 or 50 words a second. Memory side only, no processor. CALCULATED, NEVER BUILT. (good end, plain end)"""
 import math
 import circ as CI, spots as P, fewer as F, som as M
 S=F.S; D=P.D; GB=685.; KV=9.2
@@ -7,7 +7,7 @@ S=F.S; D=P.D; GB=685.; KV=9.2
 CELL=(8.,30.)                    # S2: reading flash. 8: HBF row of arXiv 2610.40000 t.1; 30: "reported for contemporary devices", arXiv 2603.01175 s.3.2. Neither says what is inside
 HB=248.; HI=39.; HR=4.52         # S measured on three H200, 141 GB of HBM3E: W at 4.52 TB/s, W idle with refresh (read by us from fig. 22, 34-45), TB/s. arXiv 2610.14244
 HRD=(HB-HI)/(HR*8)               # D: 5.8 pJ, everything inside the stack and its pins
-WAY=(2.,HRD)                     # E good; poor: as much as a whole HBM read. Way from the cells to the pins, and the controller
+WAY=(2.,HRD)                     # E good; plain: as much as a whole HBM read. Way from the cells to the pins, and the controller
 SSDW=9.0/(14.8*8)*1e3            # D: a whole drive, 9.0 W at 14.8 GB/s (Samsung 9100 PRO 4 TB, as listed by StorageReview)
 DI,DR=1.17/16,(3.6,9.2)          # S2: DDR5, W idle for a GB and pJ, from data sheet maximum currents (arXiv 2612.09494, seen in a summary)
 STK=(20.,60.); CTRL=(4.,10.)     # E: stacking and test of one stack, for HBM and for ours alike; controller

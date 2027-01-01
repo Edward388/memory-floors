@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why ours loses when long questions are read, and two machines instead of one: one reads questions, one writes answers. Both sides may choose the same processors and the same split. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Why ours loses when long questions are read, and two machines instead of one: one reads questions, one writes answers. Both sides may choose the same processors and the same split. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: multiplications for each word; the split changes none of them, it adds a second copy of the weights."""
 import math,sys,json
 import dc as X,people as P

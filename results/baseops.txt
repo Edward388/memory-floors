@@ -38,8 +38,8 @@ attend 8                                             $26.1 (-0.20) mult 78 mm2 /
 attend 10                                            $26.1 (-0.20) mult 82 mm2 / $78.9 (-4.81) mult 119 mm2
 attend 12                                            $26.1 (-0.20) mult 77 mm2 / $80.1 (-3.56) mult 129 mm2
 attend 14                                            $26.1 (-0.20) mult 80 mm2 / $81.6 (-2.16) mult 134 mm2
-our poor design                                      $30.3 (+4.06) mult 107 mm2 / $88.9 (+5.15) mult 176 mm2
-our poor design, products of 8 bits instead          $31.1 (+4.81) mult 157 mm2 / $98.2 (+14.51) mult 241 mm2
+our plain design                                      $30.3 (+4.06) mult 107 mm2 / $88.9 (+5.15) mult 176 mm2
+our plain design, products of 8 bits instead          $31.1 (+4.81) mult 157 mm2 / $98.2 (+14.51) mult 241 mm2
 store 4                                              $28.7 (+2.46) mult 88 mm2 / $88.1 (+4.37) mult 146 mm2
 store 8                                              $49.3 (+23.03) mult 104 mm2 / $151.1 (+67.44) mult 300 mm2
 window 7: weights of 8 bits kept, input 16 as two    $49.3 (+23.03) mult 103 mm2 / $151.2 (+67.45) mult 304 mm2

@@ -26,15 +26,15 @@ Say whether it is built or on paper. A memory that is slower than 20 words a sec
 """
 import argparse
 RULER={'good':dict(W=2000.,s=.0025,A=63617.25,d=.0291,b=3.),   # W: fits what Sandisk paid for wafers in fiscal 2025
-       'poor':dict(W=2000.,s=.004,A=63617.25,d=.0291,b=3.)}    # s: our estimate; d: from the published size of a 332-layer chip
+       'plain':dict(W=2000.,s=.004,A=63617.25,d=.0291,b=3.)}    # s: our estimate; d: from the published size of a 332-layer chip
 EXAMPLES=(('HBM3E, chips alone',2.04,2.04),('DDR5',.68,.68),('Flash, 3 bits in a cell',.032,.032),
-          ('Our flash, 1 bit, calculated, not built',.1056,.1584))      # $ for a GB, good / poor; all are estimates
+          ('Our flash, 1 bit, calculated, not built',.1056,.1584))      # $ for a GB, good / plain; all are estimates
 RIVALS=(('DeepSeek V3.2',.671,(('HBM3E','built',1123,1581),('DDR5','built',411,621),('Ordinary SSDs','built',949,1192),
           ('HBF at $0.64 a GB, one analyst','announced',221,229),('Ours, no DRAM','on paper, calculated',52.7,73.3))),
         ('DeepSeek V3, our example before',.671,(('HBM3E','built',1123,1581),('DDR5','built',426,626),('Ordinary SSDs','built',903,1140),
           ('HBF at $0.64 a GB, one analyst','announced',220,228),('Ours, no DRAM','on paper, calculated',53.2,75.9))),
         ('Kimi K3, 2.8 trillion',2.78,(('HBM3E','built',4332,6090),('DDR5','built',1495,2252),('Ordinary SSDs','built',3542,3949),
-          ('HBF at $0.64 a GB, one analyst','announced',834,853),('Ours, no DRAM','on paper, calculated',201,262))))      # $ for the whole memory, good / poor; our calculation, 20 words a second
+          ('HBF at $0.64 a GB, one analyst','announced',834,853),('Ours, no DRAM','on paper, calculated',201,262))))      # $ for the whole memory, good / plain; our calculation, 20 words a second
 def floor(W,s,A,d,b): return 8*W*s/(A*d*b)
 def distance(cost,**r): return cost/floor(**r)
 if __name__=='__main__':
@@ -48,10 +48,10 @@ if __name__=='__main__':
     if a.machine: print(f'yours: ${a.machine/a.weights:,.0f} for a trillion weights')
     if a.machine or len(__import__('sys').argv)==1:
         for m,t,v in RIVALS:
-            print(f'{m}, $ for a trillion weights, one person, 20 words a second (good / poor)')
+            print(f'{m}, $ for a trillion weights, one person, 20 words a second (good / plain)')
             for n,b,g,q in v: print(f'  {n} [{b}]: {g/t:,.0f} / {q/t:,.0f}')
         if a.machine: raise SystemExit
     r={e:v|ch for e,v in RULER.items()}
-    print('floor, $ for a GB: '+' / '.join(f'{floor(**r[e]):.4f}' for e in r)+'  (good / poor assumptions)')
+    print('floor, $ for a GB: '+' / '.join(f'{floor(**r[e]):.4f}' for e in r)+'  (good / plain assumptions)')
     for n,g,q in (EXAMPLES if a.cost is None else (('yours',a.cost,a.cost),)):
-        print(f'{n}: {distance(g,**r["good"]):.1f} / {distance(q,**r["poor"]):.1f} times above the floor')
+        print(f'{n}: {distance(g,**r["good"]):.1f} / {distance(q,**r["plain"]):.1f} times above the floor')

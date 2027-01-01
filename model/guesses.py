@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The main goal, poor case: which numbers are still guesses, and how much each one weighs. CALCULATED, NEVER BUILT.
+"""The main goal, plain case: which numbers are still guesses, and how much each one weighs. CALCULATED, NEVER BUILT.
 Floor term changed: none; this is a list of what the count rests on."""
 import ten as T, endgame as E
 from ends import put
@@ -52,5 +52,5 @@ def table():
     return now,sorted(o,key=lambda x:-(x['bad']-min(now,x['good'] or now)))
 def count(o): return {k:sum(x['kind']==k for x in o) for k in (G,P,M,C)}
 if __name__=='__main__':
-    now,o=table(); print('poor case now',round(now,1),count(o))
-    for x in o: print(f"{x['name']} | good {x['v'][0]:.3g} poor {x['v'][1]:.3g} | at the good value ${x['good'] or now:.0f} | {x['f']:.3g} times: ${x['bad']:.0f} | {x['kind']} | {x['note']}")
+    now,o=table(); print('plain case now',round(now,1),count(o))
+    for x in o: print(f"{x['name']} | good {x['v'][0]:.3g} plain {x['v'][1]:.3g} | at the good value ${x['good'] or now:.0f} | {x['f']:.3g} times: ${x['bad']:.0f} | {x['kind']} | {x['note']}")

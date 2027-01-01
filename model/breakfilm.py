@@ -5,7 +5,7 @@ import math
 # S2 (a thesis, search extract, telling Wu et al. 1999): 1.8 nm of oxide, 3.3 V: 1 hour; 3.0 V: 2.6 days
 V1,T1,V2,T2,D0=3.3,3600.,3.,2.6*86400,1.8
 NV=math.log(T2/T1)/math.log(V1/V2)          # D: time goes as voltage to the power -NV. Others fitted 40 to 45, and 30 above 5.3 V (search extracts)
-POW=(44.,30.)                               # good, poor
+POW=(44.,30.)                               # good, plain
 BETA=(1.5,1.)                               # E: how even the breaking times are (Weibull)
 HEAT=(1.,100.)                              # E: times sooner at 85 degrees than at writing
 F=1e-3                                      # share of cells that may be wrong on either side
@@ -24,4 +24,4 @@ if __name__=='__main__':
     print(f'power {NV:.1f}; check: 2.0 nm, 100 ns: {volts(1e-7,2.):.1f} V, measured 5.9 V (patent)'); print('1.2 nm, 100 ns:',round(volts(1e-7,1.2),2),'V; measured: around 3 V in the newest transistors, thickness not told in the extract')
     for v in (2.5,3.,3.5,4.,6.): print(f'breaks at {v} V in 1 / 10 us: {thick(v,1e-6):.2f} / {thick(v,1e-5):.2f} nm, leaks {leak(thick(v,1e-5))*1e9:.2g} nA')
     for s,nm in ((CHOSEN,'while read'),(YEARS,'always on')):
-        for vr in (.5,1.,1.5,2.): print(nm,f'read {vr} V: spare at 3 V',[f'{spare(3.,vr,e,s):.1e}' for e in (0,1)],'least writing V',[round(least(vr,e,s),2) for e in (0,1)],'if power is 44 but the rest poor',round(least(vr,1,s,44.),2))
+        for vr in (.5,1.,1.5,2.): print(nm,f'read {vr} V: spare at 3 V',[f'{spare(3.,vr,e,s):.1e}' for e in (0,1)],'least writing V',[round(least(vr,e,s),2) for e in (0,1)],'if power is 44 but the rest plain',round(least(vr,1,s,44.),2))

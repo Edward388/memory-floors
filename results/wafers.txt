@@ -9,10 +9,10 @@ check 2027 (forecast): HBM 30% of wafers, 13% of bits: 2.87 wafers for one of or
 1 GB of HBM replaced sets free the wafers of this many GB of DDR5
   C8, rewritten flash                           HBM3E 3.00  HBM4E (forecast) 4.00  | flash fab | takes the place of HBM: weights only | wears out in 0.27 to 19 years
   Ladder flash                                  HBM3E 3.00  HBM4E (forecast) 4.00  | flash fab | takes the place of HBM: weights only | cost
-  No. 1, ladder flash + ferroelectric ladder    HBM3E 3.00  HBM4E (forecast) 4.00  | flash fab + a new film | takes the place of HBM: yes | cost at the poor end
+  No. 1, ladder flash + ferroelectric ladder    HBM3E 3.00  HBM4E (forecast) 4.00  | flash fab + a new film | takes the place of HBM: yes | cost at the plain end
   No. 2, vertical one-film memory               HBM3E 3.00  HBM4E (forecast) 4.00  | flash fab + a new film; circuits from an older logic fab | takes the place of HBM: no | reads wear it: 1.6 to 16 times short
   Flash + 5% fast DRAM layer                    HBM3E 2.95  HBM4E (forecast) 3.95  | flash fab + DRAM fab | takes the place of HBM: weights only | waits of microseconds, up to 1 ms
-  C4, oxide transistors                         HBM3E 3.00  HBM4E (forecast) 4.00  | new line | takes the place of HBM: conversation only | cost at the poor end, one layer shown
+  C4, oxide transistors                         HBM3E 3.00  HBM4E (forecast) 4.00  | new line | takes the place of HBM: conversation only | cost at the plain end, one layer shown
   Adding inside DDR5                            HBM3E 1.61  HBM4E (forecast) 2.61  | DRAM fab | takes the place of HBM: yes | uses the same scarce wafers
 share of HBM replaced, by something that uses no DRAM wafers: growth of all ordinary DRAM (DDR5, phone DRAM and the rest)
   2026            10%: +2.8%  30%: +8.5%  50%: +14.1%

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Which spot wears out first, and does storing rarely read experts with 2 bits pay? DeepSeek 671B. CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""Which spot wears out first, and does storing rarely read experts with 2 bits pay? DeepSeek 671B. CALCULATED, NEVER BUILT. (good end, plain end)"""
 import math,heapq
 import fewer as F
 F.lowpass(); S=F.S; Y=F.Y; D='DeepSeek 671B, 128K'; TAU=F.M[D][5]; ONE='C8, 332 layers, 1 bit'; BASE='C8, 1 bit, 0.3 V less'; LOW='C8, 1 bit, pass voltage 3.8 V'; TWO='C8, 332 layers, 2 bits'
 # cost of flash from Sandisk's wafers, fiscal 2025 (flashcost.py): $0.032 per GB sold, average of generations
 WIDE=S.READ['wide']['a']         # E 1.1 / 1.5: area for many reading circuits
 def real(b,e,wide=True): return S.paid(b,e,WIDE[e] if wide else 1)
-def cost(b,e): return F.W[ONE if b==1 else TWO][0][e]['cost']   # good: newest 332 layers, our model; poor: what Sandisk really paid, if lower
+def cost(b,e): return F.W[ONE if b==1 else TWO][0][e]['cost']   # good: newest 332 layers, our model; plain: what Sandisk really paid, if lower
 def simulate(n,e,rate,blocks=600,spare=.02,scale=20.):
     """event by event, endurance cut by `scale`: share of the ideal swapped life that is reached"""
     cl=F.classes(D,e,rate/TAU[e]); tot=sum(g for g,_ in cl); ev=[]; worn=[]; i=0
@@ -38,13 +38,13 @@ if __name__=='__main__':
     print('1. cost from real purchases, $ per GB: ordinary chip: '+', '.join(f'{b} bit {p(lambda e:"%.3f"%real(b,e,False))}' for b in (1,2,3))+' | with many reading circuits: '+', '.join(f'{b} bit {p(lambda e:"%.3f"%real(b,e))}' for b in (1,2))+' | our model: '+', '.join(f'{b} bit {p(lambda e:"%.3f"%F.W[n][0][e]["cost"])}' for b,n in ((1,ONE),(2,TWO)))+' | used: '+', '.join(f'{b} bit {p(lambda e:"%.3f"%cost(b,e))}' for b in (1,2)))
     print('2. life of the most-read spot: data stays | swapped')
     for c,n in (('today',ONE),('3.8 V',LOW),('2 bits',TWO)):
-        for r in (20,50): v=[F.lives(n,D,e,r/TAU[e]) for e in (0,1)]; print(f'  {c}, {r}: {v[0][1]:.3g}/{v[1][1]:.3g} | {v[0][0]:.3g}/{v[1][0]:.3g}  gain x{v[0][0]/v[0][1]:.1f}/x{v[1][0]/v[1][1]:.1f}; simulated share of ideal at the poor end {simulate(n,1,r):.2f}')
-    print('3. 1 bit for the most-read, 2 bits for the rest. poor end (and good). skew none = topics change so that no expert stays popular')
+        for r in (20,50): v=[F.lives(n,D,e,r/TAU[e]) for e in (0,1)]; print(f'  {c}, {r}: {v[0][1]:.3g}/{v[1][1]:.3g} | {v[0][0]:.3g}/{v[1][0]:.3g}  gain x{v[0][0]/v[0][1]:.1f}/x{v[1][0]/v[1][1]:.1f}; simulated share of ideal at the plain end {simulate(n,1,r):.2f}')
+    print('3. 1 bit for the most-read, 2 bits for the rest. plain end (and good). skew none = topics change so that no expert stays popular')
     for one,nm in ((ONE,'1-bit part at today\'s voltage'),(LOW,'1-bit part at 3.8 V, not tested')):
         for r in (20,50):
             for sk,sn in ((0.,'none'),(.65,'30% get 55%'),(1.05,'30% get 70%')):
                 t,v=least(1,r,one,sk); w=v[2]+rest(1,r); print(f'  {nm}, {r} words, skew {sn}: '+(f'2 bits for {1-t:.0%} of the experts; life {v[0]:.1f} y (kept apart: {v[1]:.1f}); weights ${v[2]:.3f}, whole ${w:.3f} = x{w/F.TEN:.2f} the line' if t is not None else f'no share lasts 5 years; all in 1 bit {v[0]:.1f} y'))
-    for e in (0,1): print(f'  {("good","poor")[e]}, all 1 bit: whole x{(cost(1,e)*685/680.2+rest(e,20))/F.TEN:.2f}; all 2 bits x{(cost(2,e)*685/680.2+rest(e,20))/F.TEN:.2f}, life {F.lives(TWO,D,e,20/TAU[e])[0]:.2g} y')
+    for e in (0,1): print(f'  {("good","plain")[e]}, all 1 bit: whole x{(cost(1,e)*685/680.2+rest(e,20))/F.TEN:.2f}; all 2 bits x{(cost(2,e)*685/680.2+rest(e,20))/F.TEN:.2f}, life {F.lives(TWO,D,e,20/TAU[e])[0]:.2g} y')
     print('4. moving data while reading, 3 stacks')
     for c,n in (('today',ONE),('3.8 V',LOW)):
         for r in (20,50): print(f'  {c}, {r}: '+' | '.join((lambda v:f'{v[0]/1e6:.0f} MB/s rewritten; a plane is busy writing {v[1]:.2%} of the time, reading {v[3]:.0%}; an expert meets a busy plane {v[2]:.0%}; {v[4]:,.0f} blocks, table {v[5]/1e6:.1f} MB')(moving(e,r,n)) for e in (0,1)))

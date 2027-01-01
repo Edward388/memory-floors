@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How far down can each kind of memory go as more are made? cost = material + process + factories / number made (lean/Speed.lean). One machine: DeepSeek V3.2, 302 GB, 20 words. CALCULATED, NEVER BUILT. (good end, poor end)
+"""How far down can each kind of memory go as more are made? cost = material + process + factories / number made (lean/Speed.lean). One machine: DeepSeek V3.2, 302 GB, 20 words. CALCULATED, NEVER BUILT. (good end, plain end)
 usage: scale.py [svg]"""
 import math,sys
 import bits as B, speed as P
@@ -21,7 +21,7 @@ def options():
     def fl(n,pl,L,why,made,fast=(1,1),dev=(0,0),avg=(1,1)):
         m=[flashlike(e,pl[e],L[e],fast[e]) for e in e2]; w=[area(e,L[e],m[e]['avg']) for e in e2]; add(n,0,[x['cost'] for x in m],(FLASHFAB,)*2,[(WPM[0] if L[e]<=128 else WPM[e])*12*AGE[e]/w[e] for e in e2],True,why,made,dev); return m
     one=((1,1,1),)*2
-    fl('Flash, 1 bit, our machine today',one,(160,160),'stacking and etching of layers; package and test at the poor end','cells sold, machine on paper')
+    fl('Flash, 1 bit, our machine today',one,(160,160),'stacking and etching of layers; package and test at the plain end','cells sold, machine on paper')
     fl('Flash at its best point, 1 to 3 bits',((1,2.5,3,.7),(1,1.5,2,.3)),(430,96),'the same, and wear','cells sold, machine on paper')
     best=[min(((flashlike(e,(1,1,1),L,5)['cost'],L) for L in B.LAY)) for e in e2]
     fl('Written once, on a flash line',one,(best[0][1],best[1][1]),'the same stack of layers as flash, 1 bit in a cell','patents for the stack; flat kind was sold',(5,5),DEV)
@@ -40,7 +40,7 @@ def brain():
     print('3. like a brain, one thing at a time')
     for e in e2:
         m=B.machine(e,1,1,1); r=303*J[e]['pas']; sl=B.slow(e,332,1); arr=CI.array(J[e]['N']/8e9/Q.CODE*Q.RES); c=lambda fl:max(0.,CI.kb(e,fl,sl)*CI.MM[e]-arr)*CI.CW[e]/(S.A*CI.YC)
-        print(f'   {("good","poor")[e]}: read only what is asked: {J[e]["fl"]:.0f} GB/s instead of {r:.0f}; circuits ${c(J[e]["fl"]):.1f} instead of ${c(r):.0f}')
+        print(f'   {("good","plain")[e]}: read only what is asked: {J[e]["fl"]:.0f} GB/s instead of {r:.0f}; circuits ${c(J[e]["fl"]):.1f} instead of ${c(r):.0f}')
 COL=('#257de0','#0f9d6b','#8a5bd6','#c2410c','#b8860b')
 def svg():
     W,H=760,430; x0,x1,y0,y1=64,560,24,370; X=lambda q:x0+(math.log10(q)-3)/7*(x1-x0); Y=lambda c:y1-(math.log10(c)-0)/5*(y1-y0); o=options(); s=[]
@@ -57,7 +57,7 @@ def svg():
     return f'<svg viewBox="0 0 {W} {H}" style="width:100%;min-width:640px;max-width:860px" role="img" aria-label="Cost of one machine against the number made, for five kinds of memory" font-family="inherit" font-size="12" fill="#111">'+''.join(s)+'</svg>'
 if __name__=='__main__':
     if 'svg' in sys.argv: print(svg()); sys.exit()
-    o=options(); print('1. cost of memory for one machine, good / poor, after so many machines; then where it stops')
+    o=options(); print('1. cost of memory for one machine, good / plain, after so many machines; then where it stops')
     print('   layers of the memory written once:',best_layers()); [print('   crossing lines:',k,[(lambda x:{z:(round(v,7) if not isinstance(v,tuple) else [round(t,2) for t in v]) for z,v in x.items()})(P.bestfilm(e,k)) for e in e2]) for k in P.FAB]
     for a in o:
         print(f'   {a["n"]}: '+'; '.join(f'1e{d}: '+' / '.join(f'{unit(a,e,10**d):,.0f}' for e in e2) for d in (4,5,6,7,8,9))+f' | stops at ${a["end"][0]:.1f} / ${a["end"][1]:.1f}, of it factory ${a["F"][0]/a["life"][0]:.2f} / ${a["F"][1]/a["life"][1]:.2f}; one factory makes {a["life"][0]:.1e} / {a["life"][1]:.1e} machines; stopped by {a["why"]}')

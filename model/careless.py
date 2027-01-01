@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A memory that may be made carelessly: cost of a good bit = p(f) / (1 - f) x extra for code and map. CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""A memory that may be made carelessly: cost of a good bit = p(f) / (1 - f) x extra for code and map. CALCULATED, NEVER BUILT. (good end, plain end)"""
 import math
 import undrawn as U, shell as H
 C0=.032                                   # $/GB, Sandisk 2025 average, wafers bought; unusable chips and blocks are already paid for in it
@@ -21,7 +21,7 @@ def svg():
     T=lambda x,y,s,an='start',c='#111':a(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{an}" fill="{c}">{s}</text>')
     for c in (.005,.01,.02,.05,.1,.2): a(f'<path d="M70 {YY(c):.1f}H630" stroke="#e5e7eb"/>'); T(62,YY(c)+4,f'${c:g}','end')
     for f in range(0,61,10): T(X(f/100),360,f'{f}%','middle')
-    T(350,382,'Share of dead cells','middle'); T(70,24,'Cost of a good gigabyte, $, good to poor assumptions (log scale)')
+    T(350,382,'Share of dead cells','middle'); T(70,24,'Cost of a good gigabyte, $, good to plain assumptions (log scale)')
     def draw(fn,c,lo,hi):
         p=[lo+(hi-lo)*i/40 for i in range(41)]; q=lambda e,s:' '.join(f'{X(f):.1f},{YY(fn(f,e)):.1f}' for f in s)
         a(f'<polygon points="{q(0,p)} {q(1,p[::-1])}" fill="{c}" opacity=".18"/>')
@@ -47,6 +47,6 @@ if __name__=='__main__':
     for N in (700,400): print(f'  grid {N} x {N}, a shorted crossing takes its two wires: to lose 10%, 1 crossing in {1/qfor(.1,2*N-1):,.0f}')
     print(f'  one layer of 332 lost but still conducting: {1/332:.1%}; a whole chip of 16 lost, mended by one spare chip: {1/16:.1%}')
     for g in (16,8):
-        x=H.last(g)[1]; c=x['cells']+x['reading circuits']; print(f'machine, poor, {g} GB: now ${H.tot(x):.0f}; cells with circuits ${c:.0f}; with less care and no cell dead ${H.tot(x)-c*(1-Y[1]*r1(1)):.0f}')
+        x=H.last(g)[1]; c=x['cells']+x['reading circuits']; print(f'machine, plain, {g} GB: now ${H.tot(x):.0f}; cells with circuits ${c:.0f}; with less care and no cell dead ${H.tot(x)-c*(1-Y[1]*r1(1)):.0f}')
     import os; os.makedirs('docs',exist_ok=True)
     open('docs/careless.svg','w').write(svg())

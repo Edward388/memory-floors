@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ferroelectric cells in many layers: what stops 24? Poor end of ten.py, 8 bits, conversations at rest in flash (people.py). CALCULATED, NEVER BUILT.
+"""Ferroelectric cells in many layers: what stops 24? Plain end of ten.py, 8 bits, conversations at rest in flash (people.py). CALCULATED, NEVER BUILT.
 Floor term: cells on one area (layers). Checks: the voltage to tell 0 from 1, pulses on cells that were not chosen, depth of the hole."""
 import sys,json
 import people as P,dc as X
@@ -20,13 +20,13 @@ def rows():
     return o
 SWITCHED=(2.,1.5)            # E: with a film switch in every cell: times the area of a cell, times the cost of making a layer. Nobody's measurement
 def cost(l,clin=None,switch=False):
-    """$ for a GB, the machine with 384 people and long talks, and from how many people it loses on cost in the four uses, poor end"""
+    """$ for a GB, the machine with 384 people and long talks, and from how many people it loses on cost in the four uses, plain end"""
     a,b,c,d=T.LF,T.CLIN,E.CELL,E.STEP; T.LF=(a[0],l); T.CLIN=b if clin is None else (b[0],clin)
     if switch: E.CELL=(c[0],c[1]*SWITCHED[0]); E.STEP=(d[0],d[1]*SWITCHED[1])
     X.setup(**P.STEPS[4][1]); z=P.both(1,384,131072)[0]; g=z['conv']/X.model(384,1,131072,0)['kv']; w=[[P.first(1,n,k,m) for n,k,_ in X.SIT] for m in ('money','watt')]; T.LF,T.CLIN,E.CELL,E.STEP=a,b,c,d; X.setup(); return g,z['cost'],w
 def table():
     o=[[l,f'${cost(l)[0]:.2f}',f'{v:.2f}'+(' (too little)' if v<T.DVF[1] else ''),f'{a:,.0f} billion',f'{m:,.0f} minutes',f'{w:,.0f} times'] for l,v,_,n,m,_,d,w in rows() for a in (n/1e9,)]
-    return X.T_(o,('Layers','$ for 1 GB, poor case','Volts between 0 and 1 (0.10 needed)','Pulses on a cell that was not chosen, 5 years','Write it again every','Depth of the hole against its width'))
+    return X.T_(o,('Layers','$ for 1 GB, plain case','Volts between 0 and 1 (0.10 needed)','Pulses on a cell that was not chosen, 5 years','Write it again every','Depth of the hole against its width'))
 if __name__=='__main__':
     if sys.argv[1:]==['page']: print(json.dumps(dict(fer=table()))); sys.exit()
     for sw in (False,True):

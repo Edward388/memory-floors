@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute in the circuit wafer under the flash cells and send out only results. DeepSeek 671B, one person, no DRAM. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Compute in the circuit wafer under the flash cells and send out only results. DeepSeek 671B, one person, no DRAM. CALCULATED, NEVER BUILT. (good end, plain end)
 Term of the floor it changes: none for bits; it removes the wide package, which no floor holds.
 The structure is not ours: KVNAND (2512.03608), Cambricon-LLM (2409.15654), NVLLM (2604.25699)."""
 import math
@@ -10,17 +10,17 @@ HID,LAY,DENSE,X,SH,FF,DF,QR,KR,KP,VH,HD,VOC=7168,61,3,8,1,2048,18432,1536,512,64
 CTX=131072
 IDX=(64,128,2048)                 # V3.2: heads of the indexer, width, words kept
 AB,SB=(1,2),(2,4)                 # E: bytes of a number sent in; of a partial sum
-PIN8=(3.6,2.4)                    # GB/s of an ordinary chip with 8 data pins. S: 3.6 sold (ONFI 5.2, as KVNAND says); poor E: two thirds of it, for turning the bus around and commands
+PIN8=(3.6,2.4)                    # GB/s of an ordinary chip with 8 data pins. S: 3.6 sold (ONFI 5.2, as KVNAND says); plain E: two thirds of it, for turning the bus around and commands
 # multipliers. S: TPU, 28 nm: 65,536 of 8 bits at 700 MHz, a quarter of a die of at most 331 mm2 (half of 662), 40 W busy for the whole chip
 TM=65536*.7e9; MMT=TM/(331/4); PJ=40/TM*1e12
-SC,SE=(1.,(65/28)**2),(1.,3.)     # good: 28 nm, as in NVLLM; poor: 65 nm, as in Cambricon-LLM. Energy of 65 nm against 28: E
+SC,SE=(1.,(65/28)**2),(1.,3.)     # good: 28 nm, as in NVLLM; plain: 65 nm, as in Cambricon-LLM. Energy of 65 nm against 28: E
 def wide(a,b,s):
     """area of one multiplier of a x b bits with a sum of s bits, against 8 x 8 into 32. S: 28 nm, 48% multiplier, 46% sum (arXiv 2007.13242). Tables at 45 nm agree: a multiplier of 16 bits is 4.05 times one of 8 bits, and with sums of 40 and 32 bits 2.6 times (arXiv 2106.12810, table IV; the sum of 40 bits between their 32 and a straight line)"""
     return (96*a*b/64+91*s/32+12)/199
-FK=(wide(16,8,32),wide(16,16,40)); FW=(1.,wide(16,8,40))            # attention, and weights x 16-bit inputs in the poor case. Until Dec 31, 2026 we priced them as several products of 8 bits: (2, 4) and (1, 2)
+FK=(wide(16,8,32),wide(16,16,40)); FW=(1.,wide(16,8,40))            # attention, and weights x 16-bit inputs in the plain case. Until Dec 31, 2026 we priced them as several products of 8 bits: (2, 4) and (1, 2)
 FS=(1.,wide(16,8,32)); AW=None                  # FS: the same for the keys, if other than FW; AW: bytes of a number sent in for the weights, if other than AB
 UT=(.7,.4)                        # E: share of the time the multipliers find work
-# mending wrong bits. good: NVLLM, 28 nm: 0.406 mm2 and 0.267 W for 100 GB/s. poor: KVNAND, 20 nm: 0.1478 mm2 and 5.24 mW for 14.6 Gb/s, brought to 65 nm by area
+# mending wrong bits. good: NVLLM, 28 nm: 0.406 mm2 and 0.267 W for 100 GB/s. plain: KVNAND, 20 nm: 0.1478 mm2 and 5.24 mW for 14.6 Gb/s, brought to 65 nm by area
 EA=(.4059/100,.1478*8/14.6*(65/20)**2); EP=(.26735/800*1e3,5.24/14.6*3)        # mm2 for a GB/s; pJ for a bit
 def n_pass(r,e,spec): return (r/D['s'][e],D['n'][e]) if spec else (r,1)        # passes a second, words in one
 def macs(ctx=CTX,sparse=False,e=None):
@@ -85,11 +85,11 @@ def hotter(extra,packs,rth=(1.,3.),ea=1.05,base=328.):
     """times faster charge is lost when the circuits below add `extra` W to each package. ea S: 1.01-1.08 eV fitted on 3D flash. rth, K for a W: E"""
     return [math.exp(ea/8.617e-5*(1/base-1/(base+x*t))) for x,t in zip([a/b for a,b in zip(extra,packs)],rth)]
 def node(nm,r=20,sparse=True):
-    """poor end, if the circuits under the cells are drawn at `nm`"""
+    """plain end, if the circuits under the cells are drawn at `nm`"""
     global SC,SE,EA; o=SC,SE,EA; SC=(1.,(nm/28)**2); SE=(1.,1+2*(nm-28)/37); EA=(EA[0],.1478*8/14.6*(nm/20)**2); m=best(1,r,CTX,sparse)
     SC,SE,EA=o; return m
 def why(r=20,sparse=True):
-    """poor end: what each cause adds to the inside machine, each one taken away alone"""
+    """plain end: what each cause adds to the inside machine, each one taken away alone"""
     global SC,SE,EA,PIN8; o=(SC,SE,EA,PIN8); a=best(1,r,CTX,sparse); f=lambda **k:machine(1,r,CTX,sparse,chips=a['chips'],copies=a['copies'],**k)['cost']; v={}
     SC=(1.,1.); v['multipliers drawn at 65 nm, not 28']=a['cost']-f(); SC=o[0]
     EA=(o[2][0],o[2][1]*(28/65)**2); v['mending drawn at 65 nm, not 28']=a['cost']-f(); EA=o[2]
@@ -119,7 +119,7 @@ if __name__=='__main__':
     print('estimate by hand, GB/s at 20 words, 8 / 16 bits:',[round(x,2) for x in small()])
     for sp in (0,1): print('V3.2, sparse' if sp else 'V3, all words',': multiplications for a word, billion: weights %.0f, attention %.0f; conversation read %.1f GB'%(macs(sparse=sp)[0]/1e9,macs(sparse=sp)[1]/1e9,kv(sparse=sp)))
     for e in e2:
-        for nm,k in (('as it is',{}),('copies',dict(copies=1)),('experts cut by inputs',dict(sums=1))): b=out(e,8,**k); print('good' if not e else 'poor',nm,': MB a word, one chip: in %.1f out %.1f; experts alone %.1f + %.1f; all 8 chips at 20 words %.1f GB/s'%(b[0]/1e6,b[1]/1e6,b[2]/1e6,b[3]/1e6,sum(b[:2])*8*20/1e9))
+        for nm,k in (('as it is',{}),('copies',dict(copies=1)),('experts cut by inputs',dict(sums=1))): b=out(e,8,**k); print('good' if not e else 'plain',nm,': MB a word, one chip: in %.1f out %.1f; experts alone %.1f + %.1f; all 8 chips at 20 words %.1f GB/s'%(b[0]/1e6,b[1]/1e6,b[2]/1e6,b[3]/1e6,sum(b[:2])*8*20/1e9))
     print('TPU: %.2f T a second for a mm2, %.2f pJ'%(MMT/1e12,PJ)); g=lambda v,k,f='.0f':' / '.join(format(x[k],f) if x else 'no' for x in v)
     for ctx,sp in ((8192,0),(CTX,0),(CTX,1)):
         for r in (20,50,100):
@@ -129,15 +129,15 @@ if __name__=='__main__':
     for sp in (0,1):
         v=[best(e,20,CTX,sp) for e in e2]; ex=[x['w']['mult']+x['w']['mend'] for x in v]; h=hotter(ex,[x['packs'] for x in v]); print('heat from below, W',[round(x,1) for x in ex],'K',[round(a/x['packs']*b,1) for a,x,b in zip(ex,v,(1,3))],'charge lost faster x',[round(x,1) for x in h],'life y',[round(life(e,v[e],1,sp),1) for e in e2],'->',[round(life(e,v[e],h[e],sp),1) for e in e2])
         for L in (100,2048,15777,CTX): print('  reading',L,'words, s: multipliers, pins, flash',[[round(x,1) for x in prompt(e,v[e],L,sp)] for e in e2])
-    for nm in (65,55,40,28): m=node(nm); print(f'poor end, circuits of {nm} nm, V3.2, 20 words: ${m["cost"]:.0f}, {m["W"]:.0f} W, mult {m["lm"]:.0f} mend {m["em"]:.0f} mm2')
+    for nm in (65,55,40,28): m=node(nm); print(f'plain end, circuits of {nm} nm, V3.2, 20 words: ${m["cost"]:.0f}, {m["W"]:.0f} W, mult {m["lm"]:.0f} mend {m["em"]:.0f} mm2')
     print('the wide machine without its processor, V3.2:',[round(x['cost']-x['o']['processor'],1) for x in (machine(e,20,CTX,1,False) for e in e2)])
     import re
     for t in (flow(),table()): print(re.sub('<[^>]+>','|',t).replace('||','|'),'\n')
-    a,w,v,wb=why(); print(f'poor end, V3.2, 20 words: inside ${a["cost"]:.1f}, outside ${w["cost"]:.1f}, difference {a["cost"]-w["cost"]:.1f}')
+    a,w,v,wb=why(); print(f'plain end, V3.2, 20 words: inside ${a["cost"]:.1f}, outside ${w["cost"]:.1f}, difference {a["cost"]-w["cost"]:.1f}')
     print('  piece by piece, inside less outside:',{k:round(a['o'][k]-w['o'][k],1) for k in a['o']})
     for k,x in v.items(): print(f'  {k}: ${x:.1f}')
     print(f'  bad chips cost the outside machine ${wb:.1f}; processor outside $'+' / '.join(f'{machine(e,20,CTX,1,False)["o"]["processor"]:.1f}' for e in e2))
     q,c=shared(2); print('one multiplier chip for 2 or more flash chips: a flash chip without multipliers needs',q,'data pins; 8 pins can carry',[f'{x:.0%}' for x in c],'of what it reads')
     for y in (0,.01,.02,.03,.04,.05): m=[machine(e,20,CTX,1,chips=8,copies=best(e,20,CTX,1)['copies'],away=y) for e in e2]; print(f'  {y:.0%} of the multiplying moved outside: $',[round(x['cost'],1) if x else None for x in m],'pins busy',[round(x['u'],2) if x else None for x in m])
     for sp in (0,1): print('outside with chips of 8 pins, as sold:',[(round(x['cost'],1),x['chips']) for x in (machine(e,20,CTX,sp,False,wide=8) for e in e2)],'V3.2' if sp else 'V3')
-    o=EA; EA=(EA[0],EA[0]*SC[1]); m=best(1,20,CTX,1); print(f'poor end with the mending circuit of NVLLM, drawn at 65 nm: ${m["cost"]:.1f}, mending {m["em"]:.0f} mm2; the two papers differ {o[1]/EA[1]:.0f} times in area for the same speed'); EA=o
+    o=EA; EA=(EA[0],EA[0]*SC[1]); m=best(1,20,CTX,1); print(f'plain end with the mending circuit of NVLLM, drawn at 65 nm: ${m["cost"]:.1f}, mending {m["em"]:.0f} mm2; the two papers differ {o[1]/EA[1]:.0f} times in area for the same speed'); EA=o

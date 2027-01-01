@@ -29,6 +29,6 @@ if __name__=='__main__':
             for m in MID:
                 for e in (0,1):
                     z=best(d,m,e)
-                    if z is None: print(f"   {m}, {('good','poor')[e]}: no room under the line"); continue
+                    if z is None: print(f"   {m}, {('good','plain')[e]}: no room under the line"); continue
                     av,b,m1,m2,a=z; q=N.rates(d,a+b*0); two=min((N.HIT+N.rates(d,x)['plain']*PL[1][e],x) for x in (.05 if e else .07,)); l=life(d,a,b,e,av); l5=life(d,a,b,e,av,512)
-                    print(f"   {m}, {('good','poor')[e]}: DRAM {a:.0%} + middle {b:.0%}: misses {m1:.2%} then {m2:.3%}; average {av*1e9:.0f} ns = {av/N.LINE:.1f}x the line (DRAM + dense only: {two[0]*1e9:.0f}); years middle/dense {l[0]:.2g}/{l[1]:.2g}, in a 512 GB part {l5[0]:.2g}/{l5[1]:.2g}")
+                    print(f"   {m}, {('good','plain')[e]}: DRAM {a:.0%} + middle {b:.0%}: misses {m1:.2%} then {m2:.3%}; average {av*1e9:.0f} ns = {av/N.LINE:.1f}x the line (DRAM + dense only: {two[0]*1e9:.0f}); years middle/dense {l[0]:.2g}/{l[1]:.2g}, in a 512 GB part {l5[0]:.2g}/{l5[1]:.2g}")

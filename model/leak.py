@@ -18,7 +18,7 @@ back=lambda e,v:lin(BACK[e],v)
 ratio=lambda i,v,a=None:amp(i,v)/amp(i,a or v/2)
 DRIFT=.05; WRITTEN=.5                # E: V a line may move while it is left alone; half of the cells are written
 def split(e,a,heat=1.,v=None):
-    """lines rest so that a half-chosen cell gets a volts forward and a resting cell v-2a backward. The chosen cell is a weak one (our current, a fifth of the curve in the poor case); the leaks are those of the whole curve"""
+    """lines rest so that a half-chosen cell gets a volts forward and a resting cell v-2a backward. The chosen cell is a weak one (our current, a fifth of the curve in the plain case); the leaks are those of the whole curve"""
     v=v or E.VR[e]; i=1-0*e if e else 0; b=v-2*a; on=E.ION[e]; r=on/(WRITTEN*amp(i,a+DRIFT)*heat); back_=back(e,max(b,.25))*heat*WRITTEN
     hold=DRIFT*E.CC[e]/back_; rest=T.BITS*(1+1/8)*back_*b; return dict(a=a,b=b,r=r,hold=hold,rest=rest,swing=(v-a)/(v/2))
 STEP_=5e-9                          # E: s to set one line again by 0.05 V: 0.3 to 3 ns for the charge through the switch, and the wire
@@ -63,7 +63,7 @@ if __name__=='__main__':
     for i,n in enumerate(CURVE): print(n,{v:f'{amp(i,v)*1e6:.2g} uA; against half of it {ratio(i,v):.0f}; against 0.25 V {ratio(i,v,.25):.0f}, 0.3 V {ratio(i,v,.3):.0f}' for v in (1.,1.5,2.)})
     print('spread of the chosen cell:',SPREAD)
     print('now',[round(T.cost(e,K),1) for e in e2],'split',[{k:float(f'{v:.3g}') for k,v in split(e,AT).items()} for e in e2])
-    print('lines at half, poor, ratio 175:',round(cost(1,r=ratio(1,1.5))['c']),'good, 1,000 and 2,450:',[round(cost(0,r=r)['c']) for r in (ratio(1,1.),ratio(0,1.))])
+    print('lines at half, plain, ratio 175:',round(cost(1,r=ratio(1,1.5))['c']),'good, 1,000 and 2,450:',[round(cost(0,r=r)['c']) for r in (ratio(1,1.),ratio(0,1.))])
     for n,k in (('as measured',{}),('leaks 3 times more, heat',dict(heat=3.)),('10 times',dict(heat=10.)),('30 times',dict(heat=30.)),('a smaller cell, all currents / 3',dict(small=1/3)),('/ 10',dict(small=.1)),('/ 40, like the area',dict(small=.025)),('/ 10 and heat 10',dict(small=.1,heat=10.))):
         for e in e2:
-            x=least(e,**k); print(n,('good','poor')[e],{a:float(f'{b:.3g}') for a,b in x.items()})
+            x=least(e,**k); print(n,('good','plain')[e],{a:float(f'{b:.3g}') for a,b in x.items()})

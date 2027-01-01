@@ -1,9 +1,9 @@
-1. cost of memory for one machine, good / poor, after so many machines; then where it stops
+1. cost of memory for one machine, good / plain, after so many machines; then where it stops
    layers of the memory written once: [500, 332]
    crossing lines: display plant, lines of 1.5 um [{'cost': 987.2985114, 'c': [983.47, 1.72, 2.11], 'tau': 7e-06, 'M': 22206280.9068916, 'area': 7.0247738, 'L': 4, 'n': 11585.237503, 'ends': 538982769.0600466, 'k': 954.6317735}, {'cost': 2959.9610123, 'c': [2845.03, 93.55, 21.38], 'tau': 1.74e-05, 'M': 61888624.3411242, 'area': 9.031852, 'L': 4, 'n': 2896.3093757, 'ends': 2771911383.7373824, 'k': 129.3321309}]
    crossing lines: rolls that press lines, 0.5 um [{'cost': 14.3108775, 'c': [12.1, 1.22, 0.99], 'tau': 3.3e-06, 'M': 10474117.6204985, 'area': 0.3902652, 'L': 8, 'n': 16384.0, 'ends': 381118370.9450619, 'k': 900.5493105}, {'cost': 291.3497696, 'c': [190.67, 93.55, 7.13], 'tau': 5.8e-06, 'M': 20629904.7210115, 'area': 0.5017696, 'L': 8, 'n': 2896.3093757, 'ends': 2771911383.7373824, 'k': 43.1114694}]
    crossing lines: rolls that press lines, 0.1 um [{'cost': 1.9027162, 'c': [0.48, 1.22, 0.2], 'tau': 7e-07, 'M': 2101079.1082518, 'area': 0.0156106, 'L': 8, 'n': 16384.0, 'ends': 381118370.9450619, 'k': 180.6477081}, {'cost': 102.6041227, 'c': [7.63, 93.55, 1.43], 'tau': 1.2e-06, 'M': 4126416.8729664, 'area': 0.0200708, 'L': 8, 'n': 2896.3093757, 'ends': 2771911383.7373824, 'k': 8.6232049}]
-   Flash, 1 bit, our machine today: 1e4: 1,130,044 / 1,130,052; 1e5: 113,044 / 113,052; 1e6: 11,344 / 11,352; 1e7: 1,174 / 1,182; 1e8: 157 / 165; 1e9: 56 / 75 | stops at $53.6 / $75.5, of it factory $9.32 / $23.56; one factory makes 1.2e+09 / 4.8e+08 machines; stopped by stacking and etching of layers; package and test at the poor end
+   Flash, 1 bit, our machine today: 1e4: 1,130,044 / 1,130,052; 1e5: 113,044 / 113,052; 1e6: 11,344 / 11,352; 1e7: 1,174 / 1,182; 1e8: 157 / 165; 1e9: 56 / 75 | stops at $53.6 / $75.5, of it factory $9.32 / $23.56; one factory makes 1.2e+09 / 4.8e+08 machines; stopped by stacking and etching of layers; package and test at the plain end
    Flash at its best point, 1 to 3 bits: 1e4: 1,130,025 / 1,130,051; 1e5: 113,025 / 113,051; 1e6: 11,325 / 11,351; 1e7: 1,155 / 1,181; 1e8: 138 / 164; 1e9: 36 / 64 | stops at $26.3 / $64.2, of it factory $1.52 / $13.09; one factory makes 7.4e+09 / 8.6e+08 machines; stopped by the same, and wear
    Written once, on a flash line: 1e4: 1,180,032 / 1,330,050; 1e5: 118,032 / 133,050; 1e6: 11,832 / 13,350; 1e7: 1,212 / 1,380; 1e8: 150 / 183; 1e9: 44 / 64 | stops at $34.9 / $61.6, of it factory $2.98 / $11.35; one factory makes 3.8e+09 / 1.0e+09 machines; stopped by the same stack of layers as flash, 1 bit in a cell
    Crossing lines, display plant, 1.5 um: 1e4: 745,450 / 897,469; 1e5: 74,950 / 91,969; 1e6: 7,900 / 11,419; 1e7: 1,195 / 3,674; 1e8: 1,002 / 3,494; 1e9: 998 / 3,476 | stops at $997.4 / $3474.2, of it factory $547.52 / $1005.64; one factory makes 1.3e+07 / 6.9e+06 machines; stopped by area: lines too wide
@@ -15,6 +15,6 @@
    flash made in 2025: about 1,040 EB (market report) = 3.0e+09 machines
 3. like a brain, one thing at a time
    good: read only what is asked: 321 GB/s instead of 3189; circuits $0.5 instead of $39
-   poor: read only what is asked: 358 GB/s instead of 3276; circuits $17.8 instead of $230
+   plain: read only what is asked: 358 GB/s instead of 3276; circuits $17.8 instead of $230
 4. weights fixed in metal (Taalas HC1: 8 billion weights on 815 mm2, 6 nm): 68,358 mm2 = 1.07 wafers with no loss, 84 different chips; other weights need new masks for each of them: 2 x 84 = 168 masks
 5. tape at $5.11 a TB (price, Dec 2026): $1.54 for 302 GB, and 802 drives for the speed; disc at $2.10 each for 25 GB (old price of a run of 10,000): $27

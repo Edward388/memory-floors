@@ -5,7 +5,7 @@
    a flash circuit costs $ 4.74e-07 / 1.73e-06 so flash must read in ns 138 / 37.9 ; waiting alone takes the whole second when a read takes us 9.25 / 10
 2. flash at that speed:
    good $299, 902 W, 2.3e+03 years, bits (1, 1, 1), 160 layers, waits 0.28 of each second
-   poor $1,076, 3,082 W, 6.3 years, bits (1, 1, 1), 96 layers, waits 0.26 of each second
+   plain $1,076, 3,082 W, 6.3 years, bits (1, 1, 1), 96 layers, waits 0.26 of each second
    electricity: 1 pJ a bit is 144.0 W; 200 W is 1.3888888888888888 pJ; HBM3E measured 5.779867256637169 -> 832.3008849557523 W; flash [1440.0, 5152.300884955752]
 3. cells stacked over 28 nm
    hole good
@@ -17,7 +17,7 @@
      inside 1 short 0 each 1:  $128 (silicon 124) L96 n3333 12 ns 332 mm2 [cells 321 circuits 270 multipliers 188 mending 73] 0.34 pJ 52 W wait 0.00 7.3 Gb/mm2
      inside 1 short 1 each 0:  $141 (silicon 135) L16 n512 10 ns 1,984 mm2 [cells 1,927 circuits 1,703 multipliers 209 mending 73] 0.19 pJ 29 W wait 0.00 1.2 Gb/mm2
      inside 1 short 1 each 1:  $148 (silicon 145) L128 n512 10 ns 294 mm2 [cells 241 circuits 1,703 multipliers 209 mending 73] 0.19 pJ 29 W wait 0.00 8.2 Gb/mm2
-   hole poor
+   hole plain
      inside 0 short 0 each 0:  $916 (silicon 796) L8 n333 29 ns 9,573 mm2 [cells 6,424 circuits 8,780 multipliers 720 mending 73] 5.96 pJ 910 W wait 0.00 0.3 Gb/mm2
      inside 0 short 0 each 1:  $801 (silicon 718) L32 n333 29 ns 2,703 mm2 [cells 1,606 circuits 8,780 multipliers 720 mending 73] 5.96 pJ 910 W wait 0.00 0.9 Gb/mm2
      inside 0 short 1 each 0:  $2,119 (silicon 1,922) L4 n128 27 ns 23,477 mm2 [cells 12,847 circuits 22,684 multipliers 720 mending 73] 5.91 pJ 903 W wait 0.00 0.1 Gb/mm2
@@ -35,7 +35,7 @@
      inside 1 short 0 each 1:  $52 (silicon 49) L16 n3333 12 ns 325 mm2 [cells 257 circuits 270 multipliers 188 mending 73] 0.34 pJ 52 W wait 0.00 7.5 Gb/mm2
      inside 1 short 1 each 0:  $132 (silicon 126) L2 n512 10 ns 2,056 mm2 [cells 2,056 circuits 1,703 multipliers 210 mending 73] 0.19 pJ 29 W wait 0.00 1.2 Gb/mm2
      inside 1 short 1 each 1:  $88 (silicon 85) L32 n512 10 ns 341 mm2 [cells 128 circuits 1,703 multipliers 209 mending 73] 0.19 pJ 29 W wait 0.00 7.1 Gb/mm2
-   drawn poor
+   drawn plain
      inside 0 short 0 each 0:  $771 (silicon 651) L1 n333 29 ns 9,573 mm2 [cells 4,111 circuits 8,780 multipliers 720 mending 73] 5.96 pJ 910 W wait 0.00 0.3 Gb/mm2
      inside 0 short 0 each 1:  $583 (silicon 509) L32 n333 29 ns 1,226 mm2 [cells 128 circuits 8,780 multipliers 720 mending 73] 5.96 pJ 910 W wait 0.00 2.0 Gb/mm2
      inside 0 short 1 each 0:  $1,794 (silicon 1,598) L1 n128 27 ns 23,477 mm2 [cells 4,111 circuits 22,684 multipliers 720 mending 73] 5.91 pJ 903 W wait 0.00 0.1 Gb/mm2
@@ -65,7 +65,7 @@
    65 to 180 nm: 0.0289, 0.0217; 2.3, 70 (1.7, 52 at making cost); layers of 0.012 / 0.02 um2 for $30: 29.7 / 49.5; for $1: 890 / 1.48e+03; 300 mm2 each, bought / made, at 10 thousand, 1 million, 100 million: $1010 / $1008, $20 / $18, $10 / $8
    flash plant: 0.0298, 0.0283; 2.4, 72 (2.3, 69 at making cost); layers of 0.012 / 0.02 um2 for $30: 30.6 / 51; for $1: 918 / 1.53e+03; 300 mm2 each, bought / made, at 10 thousand, 1 million, 100 million: $5011 / $5010, $61 / $60, $11 / $10
    rolls, $ a m2 with 8 layers 31 / 380 ; Gb a mm2 for $1 0.0751 / 0.921 ; $30 0.0025 / 0.0307
-6. poor, with one thing good:
+6. plain, with one thing good:
    reading time of a cell, 10 ns and not 26: $871
    current of a chosen cell against a half-chosen one, 10,000 and not 1,000: $179
    circuit at the end of a line, 0.3 um2 and not 1: $327
@@ -88,4 +88,4 @@
    conversation: bytes a word 77989 ; 5 years without a pause in its own 10.222222222222221 GB: writes ['1.3e+06', '1.2e+06'] ; at 20 words 2.4e+04 ; bits written at once at 10 us [7001, 6279]
 9. memory $, whole $, memory W; multipliers W 250.0 {'new': [(26.3, 32.7, 11.5), (777.2, 825.9, 25.9)], 'flash': [(132.0, 177.5, 254.3), (501.4, 661.8, 1001.9)], 'hbm': [(1123.0, 1135.9, 275.1), (1581.0, 1608.8, 296.4)]} [28, 44]
 9. memory $, whole $, memory W; multipliers W all 18 TB/s {'new': [(30.1, 44.2, 51.6), (789.6, 880.1, 104.3)], 'flash': [(298.6, 415.1, 901.7), (1075.7, 1538.6, 3081.8)], 'hbm': [(1123.0, 1146.8, 921.9), (1581.0, 1634.4, 921.9)]} [126, 176]
-   from poor to good (alone, added): [('NLIN', 179, 179), ('DRV', 327, 159), ('CELL', 864, 117), ('USE', 819, 98), ('LMAX', 876, 85), ('SA', 869, 67), ('YL', 867, 61), ('LOSS', 799, 57), ('SHE', 837, 52), ('FIX', 800, 48), ('STEP', 872, 46), ('TAU', 871, 45)]
+   from plain to good (alone, added): [('NLIN', 179, 179), ('DRV', 327, 159), ('CELL', 864, 117), ('USE', 819, 98), ('LMAX', 876, 85), ('SA', 869, 67), ('YL', 867, 61), ('LOSS', 799, 57), ('SHE', 837, 52), ('FIX', 800, 48), ('STEP', 872, 46), ('TAU', 871, 45)]

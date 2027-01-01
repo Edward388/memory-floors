@@ -38,7 +38,7 @@ if __name__=='__main__':
     for m,(w,k,a) in AI.items():
         o=[]
         for e in (0,1): wr=k/TURN[e]*5*Y; o.append((k/TURN[e]*1e3,wr/1e6,wr/(1.5e5,5e4)[e]))
-        print(f'  {m}: weights {w} GB, conversation {k:.1f} GB; {o[0][0]:.0f}/{o[1][0]:.0f} MB/s, {o[0][1]:.1f}/{o[1][1]:.0f} PB; 1-bit flash of at least {o[0][2]:.0f}/{o[1][2]:.0f} GB = {o[0][2]/k:.1f}/{o[1][2]/k:.0f} times the conversation; in dense flash {wr/(3000):.0f} GB (poor)')
+        print(f'  {m}: weights {w} GB, conversation {k:.1f} GB; {o[0][0]:.0f}/{o[1][0]:.0f} MB/s, {o[0][1]:.1f}/{o[1][1]:.0f} PB; 1-bit flash of at least {o[0][2]:.0f}/{o[1][2]:.0f} GB = {o[0][2]/k:.1f}/{o[1][2]/k:.0f} times the conversation; in dense flash {wr/(3000):.0f} GB (plain)')
     print('4. whole memory, with enough flash for the speed: flash is added until all weights can be read 20 times a second (37 of 671 GB for the last). 1% of the weights as DRAM; the conversation where it is cheaper')
     for m in AI:
         for wn in SHOW:

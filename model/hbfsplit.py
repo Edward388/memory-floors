@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HBF is put at $0.64 a gigabyte by an analyst. What is in it that we do not use? CALCULATED, NEVER BUILT. (good end, poor end)
+"""HBF is put at $0.64 a gigabyte by an analyst. What is in it that we do not use? CALCULATED, NEVER BUILT. (good end, plain end)
 No report we could open splits the $0.64 or the 6.5. The split below is ours."""
 import ruler as R, nodram as N
 S,Q,P,F=R.S,R.Q,R.P,R.F; e2=(0,1); TLC=S.PAID
@@ -22,7 +22,7 @@ def table():
     return F.head('If this is right','Wafers, times 3-bit flash','Our machine, no DRAM','Times cheaper than DDR5','Times cheaper than HBM')+'\n'.join(F.row(n,'&ndash;' if m is None else f(m,'.1f',''),'<b>'+f(v)+'</b>',f([dd[e]/v[e] for e in e2],'.1f',''),f([hh[e]/v[e] for e in e2],'.1f','')) for n,m,v in rows())+F.END
 def pieces():
     w=TIMES*TLC; one=[TLC*x for x in ONE]; f=lambda v:' / '.join(f'${x:.2f}' for x in v); u=lambda k:[us[e]['o'][k]/gb[e] for e in e2]
-    return F.head('Piece, $ for a gigabyte','HBF, our split','Ours, good / poor')+'\n'.join((F.row('Flash cells with 1 bit',f(one),f(u('cells'))),F.row('More silicon: small blocks, reading circuits, room for the vertical wires',f([w-x for x in one]),f(u('reading circuits'))+' (no vertical wires)'),
+    return F.head('Piece, $ for a gigabyte','HBF, our split','Ours, good / plain')+'\n'.join((F.row('Flash cells with 1 bit',f(one),f(u('cells'))),F.row('More silicon: small blocks, reading circuits, room for the vertical wires',f([w-x for x in one]),f(u('reading circuits'))+' (no vertical wires)'),
       F.row('Vertical wires, tall stack, base chip, packaging, test, losses',f'${HBF-w:.2f}',f([rest(e)/gb[e] for e in e2])+' (flat; no base chip)'),F.row('<b>All</b>',f'<b>${HBF:.2f}</b>','<b>'+f([us[e]['cost']/gb[e] for e in e2])+'</b>')))+F.END
 if __name__=='__main__':
     import re

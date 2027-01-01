@@ -14,7 +14,7 @@ def gap(n,e,f):
     g,w,L,b,x=W[n]; ser=w=='series'; R=S.STO['charge trap']['R'][e]*{1:1,2:.7,3:.5}[b]*((S.VP2,1.)[e]*x[e] if ser else 1)
     return min(KEEP[e] if ser else S.STO['charge trap']['ret'][e],R/(f*(S.shakes(L) if ser else 1)))
 def cyc(n,e): return (3000.,1000.)[e] if W[n][3]==3 else W[n][0][e]['E']
-# model: weights GB, conversation GB, draft name, draft GB, draft conversation GB, tau, speedup, draft steps for each read; (good, poor)
+# model: weights GB, conversation GB, draft name, draft GB, draft conversation GB, tau, speedup, draft steps for each read; (good, plain)
 M={'Qwen2.5 7B, 32K':(7.6,1.88,'Qwen2.5 1.5B',1.6,.94,(13.82,6.44),(6.61,3.26),(28,13)),                          # S tau: arXiv 2509.18344 t.1, greedy mean / T 0.6 CNN-DM. Short prompts. steps E = 2 tau
  'Llama 70B, 8K':(70,2.7,'EAGLE-3 head',1.6,.034,(5.88,4.88),(4.12,3.11),(8,8)),                                 # S arXiv 2503.01840 t.1: greedy mean / T 1 CNN-DM. head 3.15 GB in 16 bit; steps E
  'Llama 70B, 128K':(70,42.9,'Llama 8B',8,17.2,(10.91,6.08),(2.04,1.00),(15,15)),                                 # S arXiv 2511.22972 t.2-3, SpS rows: T 0 mean / T 1 MBPP
@@ -97,7 +97,7 @@ def tables():
     return T
 if __name__=='__main__':
     p=lambda x,y,f='%.2f':f%x+'/'+f%y
-    print('1. guessing ahead, one user, 20 words a second, weights in C8 332 layers 1 bit. good/poor. GB of weights read for each word; flash times; life; $/GB weights, conversation, draft, all; times a tenth of DDR5; times under HBM')
+    print('1. guessing ahead, one user, 20 words a second, weights in C8 332 layers 1 bit. good/plain. GB of weights read for each word; flash times; life; $/GB weights, conversation, draft, all; times a tenth of DDR5; times under HBM')
     for n in ('C8, 332 layers, 1 bit',):
         for m in M:
             for sp in (False,True):

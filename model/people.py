@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""The place for conversations when many people talk: what is large in it, and what helps. Ours (processor of 5 nm glued on) and HBM get the same help. CALCULATED, NEVER BUILT. (good end, poor end)
+"""The place for conversations when many people talk: what is large in it, and what helps. Ours (processor of 5 nm glued on) and HBM get the same help. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: bits that must be held for each person. 'People' = people being answered at the same moment; the others are at rest and were not counted before, on either side."""
 import math,sys,json
 import dc as X
 e2=(0,1); Y=X.Y; Q=X.Q; T=X.T; MA=X.MA
 # S: share of the time of an open conversation in which the model writes. 14.5%: TraceLab (43 developers), pauses cut at an hour; 13.7% median in Copilot (3.2 million users). 3.3%: TraceLab, all pauses
 ACTIVE=(.145,.033)
-# S: kept though nothing is written, because a tool runs. Good: Copilot, medians 2% tools to 13.7% writing. Poor: TraceLab 59.8 to 41.0, with the 4% of calls that take 85% of the time put to rest
+# S: kept though nothing is written, because a tool runs. Good: Copilot, medians 2% tools to 13.7% writing. Plain: TraceLab 59.8 to 41.0, with the 4% of calls that take 85% of the time put to rest
 HOLD=(1+2/13.7,1+.598/.41*.15)
-TURN=(102.,10.)          # s of writing for one question. Good S: TraceLab mean; poor E: a chat of 500 words
+TURN=(102.,10.)          # s of writing for one question. Good S: TraceLab mean; plain E: a chat of 500 words
 SHARE=.14                # S: part of the words read that is the system prompt, Copilot, mean. E that it is the same for everybody, and that chats have as much
 ROW8=640                 # bytes: 512 numbers of 8 bits and 64 of 16, as SnapMLA did on DeepSeek V3.1
 ROW4=1152/3.59           # QuantMLA's measured saving. Quality shown on four other models, not on V3.2
@@ -51,7 +51,7 @@ def first(e,c,ask,m,r=50):
     return next((u for u in X.UU if behind(u)),None)
 LAYERS=(8,12,16,24,32,64)
 def layers():
-    """poor end, 8 bits, conversations at rest in flash: what more layers of ferroelectric cells would do. Returns (layers, $ for a GB, cost of ours long, loses by ...)"""
+    """plain end, 8 bits, conversations at rest in flash: what more layers of ferroelectric cells would do. Returns (layers, $ for a GB, cost of ours long, loses by ...)"""
     o=[]; old=T.LF
     for l in LAYERS:
         T.LF=(old[0],l); X.setup(**STEPS[4][1]); z=both(1,384,131072)[0]; g=X.model(384,1,131072,0)['kv']; o.append((l,z['conv']/g,z['cost'],[first(1,c,a,'money') for c,a,_ in X.SIT]))
@@ -74,14 +74,14 @@ def page():
     X.setup(); p=[]
     for c in (8192,131072):
         for e in e2:
-            g=X.model(384,e,c,0); q=X.parts(g,e,50,384,c)[2]; kv=g['kv']; wr=50*5*Y/c/X.EVEN; k=max(1.,wr/X.END['res'][e]); f=lambda kind,gb,r=1e-3:X.cells_(e,kind,gb,r)['cost']; z=(q[1]+q[2])*50/X.D['s'][e]; a,b=f('fer',kv),f('fer',kv,z); r1,r2=f('res',kv),f('res',kv*k); p.append([('Short' if c==8192 else 'Long')+' talks, '+('good','poor')[e],f'{kv:,.0f} GB',f'${a:,.0f}',f'${max(0,b-a):,.0f}',f'${r1:,.0f}',f'${r2-r1:,.0f}',f"${kv/36*(36*X.F.HBM+MA.STK[e]+X.H.LAY[e]):,.0f}"])
+            g=X.model(384,e,c,0); q=X.parts(g,e,50,384,c)[2]; kv=g['kv']; wr=50*5*Y/c/X.EVEN; k=max(1.,wr/X.END['res'][e]); f=lambda kind,gb,r=1e-3:X.cells_(e,kind,gb,r)['cost']; z=(q[1]+q[2])*50/X.D['s'][e]; a,b=f('fer',kv),f('fer',kv,z); r1,r2=f('res',kv),f('res',kv*k); p.append([('Short' if c==8192 else 'Long')+' talks, '+('good','plain')[e],f'{kv:,.0f} GB',f'${a:,.0f}',f'${max(0,b-a):,.0f}',f'${r1:,.0f}',f'${r2-r1:,.0f}',f"${kv/36*(36*X.F.HBM+MA.STK[e]+X.H.LAY[e]):,.0f}"])
     u=X.T_(p,('384 people, the conversations alone','Held','Ferroelectric: holding','Ferroelectric: reading circuits','Resistance: holding','Resistance: more cells, so that writing lasts 5 years','The same in HBM'))
-    y=layers(); z=X.T_([[l,f'${g:.2f}',f'${c:,.0f}',X.ppl(x[0]),X.ppl(x[1])] for l,g,c,x in y],('Layers, poor case','$ for 1 GB','Our machine, long talks, 384 people','Loses on cost, short','Loses on cost, long'))
+    y=layers(); z=X.T_([[l,f'${g:.2f}',f'${c:,.0f}',X.ppl(x[0]),X.ppl(x[1])] for l,g,c,x in y],('Layers, plain case','$ for 1 GB','Our machine, long talks, 384 people','Loses on cost, short','Loses on cost, long'))
     return dict(why=u,steps=s,when=t,layers=z)
 if __name__=='__main__':
     if sys.argv[1:]==['page']: print(json.dumps(page())); sys.exit()
     R=run(); json.dump(R,open(sys.argv[1],'w')) if len(sys.argv)>1 else None
-    for l,g,d,x in layers(): print(f'poor end, {l} layers of ferroelectric cells: ${g:.2f} a GB, long talks at 384 ${d:,.0f}, loses by',x)
+    for l,g,d,x in layers(): print(f'plain end, {l} layers of ferroelectric cells: ${g:.2f} a GB, long talks at 384 ${d:,.0f}, loses by',x)
     for n,v in R:
         print(n)
         for k,x in v.items():

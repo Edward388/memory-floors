@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A solar panel plant as the anchor for a wide sheet of memory: what a m2 costs there and in a chip plant, what pressed fine lines add, and the cell that $10 allows. CALCULATED, NEVER BUILT. (good end, poor end)
+"""A solar panel plant as the anchor for a wide sheet of memory: what a m2 costs there and in a chip plant, what pressed fine lines add, and the cell that $10 allows. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor terms: cost of area, and circuits."""
 import math
 import dollar as DO,endgame as E,speed as P,bare as X
@@ -30,7 +30,7 @@ def page():
 <li><b>Panels of thin film</b> cost {DO.SOLAR:.0f} dollars a m<sup>2</sup> to make at one large maker in 2025, with glass, frame and freight. Glass is <a href="https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf">15 to 20%</a>. We could not open the public studies with each step, so we give no more steps.</li>
 </ul>
 <p><b>Add one thing: lines pressed with a stamp.</b> Stamps have made lines of <a href="https://www.technologyreview.com/2009/09/02/210150/nano-printing-goes-large/">50 nm on a band of 15 cm</a> at a metre a minute. We found no measured cost for a m<sup>2</sup>. Our guess is $3 / $45 for one layer of memory with its lines, so a sheet with one layer costs ${BASE[0]+IMP[0]:.0f} / {BASE[1]+IMP[1]:.0f} a m<sup>2</sup>.</p>
-<p><b>What cell does $10 allow?</b> If all but the sheet were free, at $25 a m<sup>2</sup>: {a:.1f} m<sup>2</sup>, one layer, cells of {c:.0f} nm, so lines of {c/2:.0f} nm. With the rest paid, at 20 words and with good assumptions: {g[0]:.2f} m<sup>2</sup> and cells of {g[1]:.0f} nm, lines of {g[1]/2:.0f} nm. The circuits at the line ends need {g[3]:.3f} m<sup>2</sup>, so there is room. With poor assumptions the rest alone costs ${p[2]:,.0f}, and no cell is small enough.</p>
+<p><b>What cell does $10 allow?</b> If all but the sheet were free, at $25 a m<sup>2</sup>: {a:.1f} m<sup>2</sup>, one layer, cells of {c:.0f} nm, so lines of {c/2:.0f} nm. With the rest paid, at 20 words and with good assumptions: {g[0]:.2f} m<sup>2</sup> and cells of {g[1]:.0f} nm, lines of {g[1]/2:.0f} nm. The circuits at the line ends need {g[3]:.3f} m<sup>2</sup>, so there is room. With plain assumptions the rest alone costs ${p[2]:,.0f}, and no cell is small enough.</p>
 <p><b>At 250 words the sheet fails.</b> Chips that take the bits off it would cost ${P.leave(0,P.job(0,250)['Rb'])[0]:.0f} / {P.leave(1,P.job(1,250)['Rb'])[0]:,.0f} by themselves. A sheet stays a candidate for 20 words, and after that one must compute on the sheet.</p>
 '''
 if __name__=='__main__':

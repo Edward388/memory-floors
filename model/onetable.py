@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The one table of machines on the page: DeepSeek 671B, one user; every memory gets weights of the same size. CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""The one table of machines on the page: DeepSeek 671B, one user; every memory gets weights of the same size. CALCULATED, NEVER BUILT. (good end, plain end)"""
 import fifty as Q
 H,F,P=Q.H,Q.F,Q.P; z=H.z
 two=lambda f,s='':' / '.join(s+z(f(e)) for e in (0,1))

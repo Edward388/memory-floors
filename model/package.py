@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can 12 flat flash chips with 80 data pins each feed one person's machine? DeepSeek 671B, no DRAM. CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""Can 12 flat flash chips with 80 data pins each feed one person's machine? DeepSeek 671B, no DRAM. CALCULATED, NEVER BUILT. (good end, plain end)"""
 import math
 import ruler as R, nodram as N
 e2=(0,1); D=R.DS; Q=R.Q; CI=R.CI; z=N.person(); PAD=80

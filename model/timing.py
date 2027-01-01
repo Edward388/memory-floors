@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One timetable for every memory, DeepSeek V3.2 and Kimi K3, one person. CALCULATED. (good end, poor end)
+"""One timetable for every memory, DeepSeek V3.2 and Kimi K3, one person. CALCULATED. (good end, plain end)
 A pass has three kinds of work that follow one another in each layer: weights, looking through the keys, attending. In each, either the memory or the multipliers are the slower one.
 Until Dec 31, 2026 the multipliers were counted as busy for 70% / 40% of the time and the memory was taken at its average speed."""
 import math,functools
@@ -53,7 +53,7 @@ def odd(e,Tp,tw,ts,ta,K=False,n=2,ctx=None):
     num=dict(soft=n*(KFULL*KHD*c if K else LAY*I.HD*min(c,I.IDX[2])),norm=n*lay*(2*I.HID+I.QR+I.KR+I.IDX[1]),silu=n*lay*9*2*I.FF,round=n*lay*(9*2*2*I.FF+4*I.HID+I.HD*(I.VH+I.KP)),pick=0 if K else n*LAY*c)
     sec=dict(soft=max(ta,1e-9),norm=HURRY*Tp,silu=tw,round=tw,pick=max(ts,1e-9)); lane={k:math.ceil(num[k]/sec[k]/f) for k in num}
     mm={k:lane[k]*UM[k][e]*1e-6 for k in num}; mm['memory']=((0 if K else n*c*(1,2)[e]*8/1e6)+min(lane['soft'],n*I.HD)*min(c,I.IDX[2])*16/1e6)*RAM[e]
-    return HURRY*Tp+(0. if e==0 else lay*min(c,I.IDX[2])/TICK[1]),mm      # good: divide by the sum after the products with V; poor: wait for the sum
+    return HURRY*Tp+(0. if e==0 else lay*min(c,I.IDX[2])/TICK[1]),mm      # good: divide by the sum after the products with V; plain: wait for the sum
 @functools.lru_cache(None)
 def need(e,r,B,tau,u=0.,d=None,B2=None,ctx=None,key=None,K=False,S=None):
     """mm2 of multipliers at 28 nm, so that a pass fits; None if it cannot. B: GB/s of the memory; tau: s of a read; u: share of the time lost to pins"""
@@ -68,4 +68,4 @@ if __name__=='__main__':
     import v32 as V
     for r in (20,50,100,250):
         for e in e2:
-            avg=sum(R.traffic(R.D32,e,r)[:2]); print(r,('good','poor')[e],f'average {avg:.0f} GB/s; before {V.work(e,r):.1f} mm2; now at times the average:',{u:(lambda m:None if m is None else round(m,1))(need(e,r,avg*u,(3e-6,4e-6)[e])) for u in (1,1.1,1.25,1.5,2,3)},'HBM',round(need(e,r,10800,DRAMT),1))
+            avg=sum(R.traffic(R.D32,e,r)[:2]); print(r,('good','plain')[e],f'average {avg:.0f} GB/s; before {V.work(e,r):.1f} mm2; now at times the average:',{u:(lambda m:None if m is None else round(m,1))(need(e,r,avg*u,(3e-6,4e-6)[e])) for u in (1,1.1,1.25,1.5,2,3)},'HBM',round(need(e,r,10800,DRAMT),1))

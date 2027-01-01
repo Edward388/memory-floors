@@ -6,7 +6,7 @@ No board of its own, soldered beside the processor: $52.3 / $91.4 | cells 29.5/3
 Quick test in the factory, the rest by itself in use: $49.4 / $92.3 | cells 29.5/32.5, reading circuits 1.5/19.3, DRAM 10.9/10.9, packages 2.6/6.8, test 1.2/4.0, thrown away 0.7/12.8, controller 1.0/3.0, board, power 2.0/3.0
 8 GB of DRAM: about 65,000 words of conversation: $43.0 / $80.2 | cells 29.5/32.5, reading circuits 1.5/19.3, DRAM 5.4/5.4, packages 2.2/5.6, test 0.9/3.0, thrown away 0.5/8.4, controller 1.0/3.0, board, power 2.0/3.0
 |
-|Piece|Now, good / poor|With the thin shell|
+|Piece|Now, good / plain|With the thin shell|
 |Cells|$30 / $32|$30 / $32|
 |Circuits that read them|$1 / $19|$1 / $19|
 |16 GB of DRAM|$11 / $11|$11 / $11|
@@ -19,7 +19,7 @@ Quick test in the factory, the rest by itself in use: $49.4 / $92.3 | cells 29.5
 |
 same scope {0: {'ours': 65.3005845152, 'core': 53.3005845152, 'hbm': 840.96, 'hbmall': 1122.96}, 1: {'ours': 124.64852228088742, 'core': 104.64852228088742, 'hbm': 1200.96, 'hbmall': 1580.96}}
 no shell at all: [41.9, 62.6] with 8 GB: [36.5, 57.2]
-quick test pays below 0.94% bad chips, poor
+quick test pays below 0.94% bad chips, plain
 floor [18.1, 23.6]
 chip area mm2 with 8 and 20 chips [[39, 54], [16, 21]]
 bad 0.001 thrown away, one package, 16 chips: $1.2

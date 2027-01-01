@@ -19,7 +19,7 @@
       film $0.7: 5.6 times; rest $0.3: 10.8 times
       film $0.8: 4.9 times; rest $0.2: 16.3 times
       walls: lines cannot go under 15 nm here; film alone with everything but the line width free is [5.61, 5.23, 5.03, 4.91, 4.86, 4.82] for lines [100, 71, 50, 33, 25, 16] nm
-   poor today $670.8 (film 596.52 rest 7.20); k=498.4: film 0.98, rest 0.01, lines 15 nm, layers 8, cells a line 2896, line end 0.7 um, $/m2 a layer 0.09, base 0.04, transistors $0.3 a m2, sensing 5 um, area 0.0005 m2, off the film 0.98, pieces [0.0, 0.0, 0.0]
+   plain today $670.8 (film 596.52 rest 7.20); k=498.4: film 0.98, rest 0.01, lines 15 nm, layers 8, cells a line 2896, line end 0.7 um, $/m2 a layer 0.09, base 0.04, transistors $0.3 a m2, sensing 5 um, area 0.0005 m2, off the film 0.98, pieces [0.0, 0.0, 0.0]
       1 bits: 498.4 times
       2 bits: 498.2 times
       film $0.5: 982.1 times; rest $0.5: 14.4 times

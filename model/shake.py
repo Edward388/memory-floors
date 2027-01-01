@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 import ten as T, endgame as E
 from ends import put
 N=10000; SEED=20270101; K='once'
-LINES=(('the goal, good','below',10.),('the goal, poor','below',40.),('HBM, memory alone, good','above',1123.))
+LINES=(('the goal, good','below',10.),('the goal, plain','below',40.),('HBM, memory alone, good','above',1123.))
 # group: (name, module, attribute, good, worst). One draw moves a whole group. Values are fixed here, not read from the results
 g=lambda o,n,f=2.:(o,n,getattr(o,n)[0],getattr(o,n)[1]*f)
 def groups():
@@ -66,13 +66,13 @@ def run(r,how='log',alone=False,n=N):
     if not alone: o['tie']=sorted(((tie([u[k] for u in d],c),k) for k in sets(r)),reverse=True)
     return o
 def check():
-    """with every number at the poor value the cost must be the poor case, before anything is shaken"""
+    """with every number at the plain value the cost must be the plain case, before anything is shaken"""
     with put(E,LOSS=E.LOSS):
         for r in 'AB':
             us={}
             for k,v in sets(r).items():
                 for i,(o,n,a,b) in enumerate(v):
-                    poor={'NODE':1.,'busy':T.TABLE['busy'][1],'link':T.TABLE['link'][1]}.get(n) or getattr(o,n)[1]; us[(k,i)]=math.log(poor/a)/math.log(b/a)
+                    plain={'NODE':1.,'busy':T.TABLE['busy'][1],'link':T.TABLE['link'][1]}.get(n) or getattr(o,n)[1]; us[(k,i)]=math.log(plain/a)/math.log(b/a)
             assert abs(price(r,us)-T.cost(1,K))<1e-6*T.cost(1,K),(r,price(r,us),T.cost(1,K))
 def told():
     """what the run printed, kept in results/shake.txt: {(run, how): {name: number}}, with bins and ties"""
@@ -91,17 +91,17 @@ def picture(o,now):
     s+=f'<rect x="{X(o["lo"]):.1f}" y="40" width="{X(o["hi"])-X(o["lo"]):.1f}" height="{y0-40}" fill="#5b6770" opacity=".12"/><text x="{X(o["hi"])+6:.1f}" y="56" fill="#555">9 of 10 land in the grey part</text>'
     s+=''.join(f'<rect x="{X(10*i)+1:.1f}" y="{y0-h(c):.1f}" width="{w-2:.1f}" height="{h(c):.1f}" fill="#2a78d6"><title>${10*i} to ${10*i+10}: {c:,} of {sum(b):,}</title></rect>' for i,c in enumerate(b[:n]) if c)
     s+=f'<line x1="{x0}" y1="{y0}" x2="{W-16}" y2="{y0}" stroke="#999"/>'+''.join(f'<text x="{X(v):.1f}" y="{y0+18}" text-anchor="middle" fill="#555">${v}</text>' for v in range(0,10*n+1,50))
-    for v,t,y in ((40,'our goal, poor: $40',20),(now,f'our poor case: ${now:.0f}',36)): s+=f'<line x1="{X(v):.1f}" y1="{y+4}" x2="{X(v):.1f}" y2="{y0}" stroke="#111" stroke-dasharray="4 3"/><text x="{X(v)+5:.1f}" y="{y}">{t}</text>'
+    for v,t,y in ((40,'our goal, plain: $40',20),(now,f'our plain case: ${now:.0f}',36)): s+=f'<line x1="{X(v):.1f}" y1="{y+4}" x2="{X(v):.1f}" y2="{y0}" stroke="#111" stroke-dasharray="4 3"/><text x="{X(v)+5:.1f}" y="{y}">{t}</text>'
     return s+f'<text x="{x0}" y="{H-12}" fill="#555">Cost of the whole memory. HBM for the same job, $1,123, lies far off to the right.</text></svg></div>\n'
 NAME={'current of a small cell':'Current of a small cell','leak of half-chosen cells':'Leak of half-chosen cells','telling 0 from 1':'Telling 0 from 1: size of the circuit, its time, the step it needs','switches at line ends':'Switches at the ends of lines','drawing and wafers':'Price of drawing layers and of wafers','multipliers and wires':'Multipliers and wires between chips','faults':'Faults','package and test':'Package and test','lines':'Charge and resistance of lines','resistance cells':'Cells for the conversation'}
 def page():
     t=told(); a,b=t['A','log','groups'],t['B','log','groups']; ae,be=t['A','even','groups'],t['B','even','groups']; aa,ba=t['A','log','alone'],t['B','log','alone']; now=T.cost(1,K); D=lambda v:f'${v:,.0f}'; pc=lambda v:'none' if v==0 else f'{v:.2%}' if v<.01 else f'{v:.0%}'; R,H_,END=T.F.row,T.F.head,T.F.END
     c=t['B','corners'][0]; ta=dict(a['tie']); m=lambda *v:f'{D(min(v))} to {D(max(v))}'
-    return f"""<h3 id="shake">How sure is the poor case? All guesses moved at the same time</h3>
-<p><b>Our poor case is not the worst case.</b> We drew all numbers we do not know for our cell {N:,} times. Half of the costs came out under {D(b['mid'])}, and 9 of 10 between {D(b['lo'])} and {D(b['hi'])}. The dearest was {D(b['worst'])}. The poor case, {D(now)}, lies near the middle: {pc(b['over'])} came out dearer. Just {b['goal40']*N:.0f} of {N:,} came under our goal of $40, and none cost more than HBM. So the goal needs better numbers than we have, or a better design.</p>
+    return f"""<h3 id="shake">How sure is the plain case? All guesses moved at the same time</h3>
+<p><b>Our plain case is not the worst case.</b> We drew all numbers we do not know for our cell {N:,} times. Half of the costs came out under {D(b['mid'])}, and 9 of 10 between {D(b['lo'])} and {D(b['hi'])}. The dearest was {D(b['worst'])}. The plain case, {D(now)}, lies near the middle: {pc(b['over'])} came out dearer. Just {b['goal40']*N:.0f} of {N:,} came under our goal of $40, and none cost more than HBM. So the goal needs better numbers than we have, or a better design.</p>
 """+picture(b,now)+H_('What moved','Middle','9 of 10 land between','Dearest','Under $10','Under $40','Dearer than HBM, $1,123')+R('The 14 numbers we had guessed',D(a['mid']),f"{D(a['lo'])} to {D(a['hi'])}",D(a['worst']),pc(a['goal10']),pc(a['goal40']),pc(a['hbm']))+R('<b>All that is not known for our cell: 21 numbers</b>','<b>'+D(b['mid'])+'</b>',f"<b>{D(b['lo'])} to {D(b['hi'])}</b>",D(b['worst']),pc(b['goal10']),pc(b['goal40']),pc(b['hbm']))+END+f"""
 <ul>
-<li><b>The ranges were written down before the run,</b> and we did not touch them after it. Each number goes from its good value to twice its poor one, and a few of the published ones less far. For the current of a cell we went further, down to the case where its resistance lies in the silicon.</li>
+<li><b>The ranges were written down before the run,</b> and we did not touch them after it. Each number goes from its good value to twice its plain one, and a few of the published ones less far. For the current of a cell we went further, down to the case where its resistance lies in the silicon.</li>
 <li><b>Things that belong together move together:</b> the switch and the circuit that drives a line, the charge and the resistance of a line, and so on.</li>
 <li><b>These shares are not chances.</b> Nobody knows which value in a range is more likely. We drew each factor equally often. If each amount is drawn equally often, the middle is {D(be['mid'])} and 9 of 10 land between {D(be['lo'])} and {D(be['hi'])}. If nothing moves together: {D(ba['mid'])}, and {D(ba['lo'])} to {D(ba['hi'])}.</li>
 <li><b>Even with all of them at the good end it is {D(c)}, not {D(T.cost(0,K))}.</b> Our good case is also kinder in things we did not move here, such as the voltage and the bytes read for a word.</li>
@@ -114,7 +114,7 @@ def page():
 """
 if __name__=='__main__':
     check()
-    if 'check' in sys.argv: print('all at the poor value gives the poor case: ok'); sys.exit()
+    if 'check' in sys.argv: print('all at the plain value gives the plain case: ok'); sys.exit()
     for r in 'AB': print(r,'corners: all at the good end %.1f, all at the worst end %.1f'%tuple(price(r,{k:u for k in sets(r)}) for u in (0.,1.)))
     for r in 'AB':
         for how,alone in (('log',False),('even',False),('log',True)):

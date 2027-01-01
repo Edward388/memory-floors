@@ -6,7 +6,7 @@ import random,math,json,sys
 import ten as T, endgame as E, ends as N, fewer as FW_, inflash as I
 from concurrent.futures import ProcessPoolExecutor
 H=I.HID; e2=(0,1)
-SEEN=dict(order=.970,dead=.936,chance=.638)      # what this program found for the poor end (checked when it runs); ends.py prints them
+SEEN=dict(order=.970,dead=.936,chance=.638)      # what this program found for the plain end (checked when it runs); ends.py prints them
 def steps(A=5.,X=3.47,G=8.):
     """what is read in one layer, step by step, in bits: lists of matrices that work at the same moment. A: bits of a weight that is always read, X: of an expert's (fewbits.py), G: of the small one that picks experts; 'x' marks a matrix of each called expert"""
     q,kv=I.QR,I.KR+I.KP; hd=I.HD
@@ -75,11 +75,11 @@ def need(e):
 if __name__=='__main__':
     jobs=[]; 
     for e in e2:
-        F,g,u=need(e); print(('good','poor')[e],'fields',F,'circuits at work together in a field',round(g,1),'needed',round(u,3))
+        F,g,u=need(e); print(('good','plain')[e],'fields',F,'circuits at work together in a field',round(g,1),'needed',round(u,3))
         for way,bad in (('laid out',0.),('laid out',.01),('by chance',0.)):
             for s in range(3): jobs.append((e,(way,F,g,s,1,bad)))
     with ProcessPoolExecutor(8) as p: out=list(p.map(run,[j[1] for j in jobs]))
     d={}
     for (e,z),o in zip(jobs,out): d.setdefault((e,z[0],z[5]),[]).append(o)
-    for k,v in d.items(): print(('good','poor')[k[0]],k[1],'dead pieces',k[2],'even:',[round(i/r,3) for i,r,_ in v],'worst step',round(min(x[2] for x in v),2))
+    for k,v in d.items(): print(('good','plain')[k[0]],k[1],'dead pieces',k[2],'even:',[round(i/r,3) for i,r,_ in v],'worst step',round(min(x[2] for x in v),2))
     for n,k in (('order',(1,'laid out',0.)),('dead',(1,'laid out',.01)),('chance',(1,'by chance',0.))): assert abs(sum(i/r for i,r,_ in d[k])/3-SEEN[n])<.006,(n,d[k])

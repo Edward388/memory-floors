@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cells and reading circuits of the 302 GB machine: why $2 and $16, 1.5 bits in a cell, bits by how often a place is read. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Cells and reading circuits of the 302 GB machine: why $2 and $16, 1.5 bits in a cell, bits by how often a place is read. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor terms changed: bits in a cell (cost of cells), and the sensing circuits, which the cost floor leaves out."""
 import math
 import shell as H, passv as V
@@ -41,16 +41,16 @@ def rows(): return [(n,[plan(e,a,x,m=m) for e in (0,1)]) for n,a,x,m in PLANS]
 def table():
     r=[]
     for n,v in rows(): r.append(F.row(n,' / '.join(f'${x["cells"]:.0f}' for x in v),' / '.join(f'${x["circ"]:.0f}' for x in v),' / '.join(F.z2(x['life']) for x in v),*('<b>'+' / '.join(f'${v[e]["cells"]+v[e]["circ"]+rest(e,g):.0f}' for e in (0,1))+'</b>' for g in (16,8))))
-    return F.head('Bits in a cell','Cells, good / poor','Reading circuits','Life, years','Machine, 16 GB of DRAM','8 GB')+'\n'.join(r)+F.END
+    return F.head('Bits in a cell','Cells, good / plain','Reading circuits','Life, years','Machine, 16 GB of DRAM','8 GB')+'\n'.join(r)+F.END
 def need(b):
-    """poor end, b bits everywhere: times less harm than at today's voltage for 5 years, and the volts for it"""
+    """plain end, b bits everywhere: times less harm than at today's voltage for 5 years, and the volts for it"""
     x=5/plan(1,b,b,0,0)['life']; return x,math.log10(x)/V.DEC[1],drop(b,1,9)
 if __name__=='__main__':
     import re
     print(re.sub('<[^>]+>','|',table()).replace('||','|'))
-    for b in (1,1.5,2): print(b,'bits: poor end, harm must be %.1f times less = %.2f V lower; can go %.2f V lower'%need(b),'| life at today\'s voltage %.2f / %.2f'%tuple(plan(e,b,b,0,0)['life'] for e in (0,1)))
-    for e in (0,1): x=plan(e,1,1); print(('good','poor')[e],{k:round(v,1) for k,v in x.items()},'machine',round(H.build(e,(16,20)[e])['reading circuits'],1),'rest 16/8 GB',round(rest(e,16),1),round(rest(e,8),1))
-    o=(CI.MM,CI.TR,CI.CW,CI.STAIR); print('poor end, one assumption at a time set to its good value:')
+    for b in (1,1.5,2): print(b,'bits: plain end, harm must be %.1f times less = %.2f V lower; can go %.2f V lower'%need(b),'| life at today\'s voltage %.2f / %.2f'%tuple(plan(e,b,b,0,0)['life'] for e in (0,1)))
+    for e in (0,1): x=plan(e,1,1); print(('good','plain')[e],{k:round(v,1) for k,v in x.items()},'machine',round(H.build(e,(16,20)[e])['reading circuits'],1),'rest 16/8 GB',round(rest(e,16),1),round(rest(e,8),1))
+    o=(CI.MM,CI.TR,CI.CW,CI.STAIR); print('plain end, one assumption at a time set to its good value:')
     for i,n in enumerate(('circuit area','read time','cost of a circuit wafer','stairs')):
         t=[list(x) for x in o]; t[i][1]=t[i][0]; CI.MM,CI.TR,CI.CW,CI.STAIR=t; print(f'  {n}: ${plan(1,1,1)["circ"]:.1f}')
-    CI.MM,CI.TR,CI.CW,CI.STAIR=o; print('least poor machine with 5 years:',min((v[1]['cells']+v[1]['circ']+rest(1,8),n) for n,v in rows() if v[1]['life']>=5))
+    CI.MM,CI.TR,CI.CW,CI.STAIR=o; print('least plain machine with 5 years:',min((v[1]['cells']+v[1]['circ']+rest(1,8),n) for n,v in rows() if v[1]['life']>=5))

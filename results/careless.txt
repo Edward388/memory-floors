@@ -15,5 +15,5 @@ whole units: chain of 332, a blocking cell takes the chain
   grid 700 x 700, a shorted crossing takes its two wires: to lose 10%, 1 crossing in 13,279
   grid 400 x 400, a shorted crossing takes its two wires: to lose 10%, 1 crossing in 7,584
   one layer of 332 lost but still conducting: 0.3%; a whole chip of 16 lost, mended by one spare chip: 6.2%
-machine, poor, 16 GB: now $92; cells with circuits $52; with less care and no cell dead $79
-machine, poor, 8 GB: now $80; cells with circuits $52; with less care and no cell dead $67
+machine, plain, 16 GB: now $92; cells with circuits $52; with less care and no cell dead $79
+machine, plain, 8 GB: now $80; cells with circuits $52; with less care and no cell dead $67

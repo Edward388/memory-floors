@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which code do our cells need, how large is its circuit, and is the small one enough? CALCULATED, NEVER BUILT. (good end, poor end)
+"""Which code do our cells need, how large is its circuit, and is the small one enough? CALCULATED, NEVER BUILT. (good end, plain end)
 Order: errors when a page is rewritten -> errors a word must be able to mend -> area at 65 and 28 nm -> cost of the machine."""
 import math
 import inflash as I, passv as V
@@ -39,7 +39,7 @@ def careful(p,e):
     o=V.Z,V.cur(V.VREF[e]-V.BASE,1,e); a=V.levels(1,e)
     V.Z=z; b=V.levels(1,e); c=V.cur(V.VREF[e]-V.BASE,1,e); V.Z=o[0]; return z,b[0][1]-a[0][1],b[1],c/o[1]
 def cost(a65,pj,r=20,sparse=1,nm=65):
-    """poor end, inside and outside, with this mending circuit"""
+    """plain end, inside and outside, with this mending circuit"""
     o=I.EA,I.EP,I.SC,I.SE; I.EA=(o[0][0],a65); I.EP=(o[1][0],pj)
     if nm==28: I.EA=(o[0][0],a65/S65); I.SC=(1.,1.); I.SE=(1.,1.)
     a=I.best(1,r,I.CTX,sparse); b=I.machine(1,r,I.CTX,sparse,False); I.EA,I.EP,I.SC,I.SE=o; return a,b
@@ -63,5 +63,5 @@ if __name__=='__main__':
     q,p=small(); print(f'small circuit: can mend {q:.1%} of the words, so at most {p:.1e} wrong bits; ours {RB[1]:.0e}: {RB[1]/p:.0f} times too many')
     print('mm2 for a GB/s at 65 nm:',{'KVNAND':round(KV['a65'],3),'two BCH':round(CB['a65'],3),'LDPC':round(LD['a65'],2),'NVLLM':round(NV['a28']*S65,4)})
     for pj in (1e-4,1e-5,5e-6,1e-6):
-        for e in e2: a=careful(pj,e); print(f'written higher, errors {pj:.0e}, {("good","poor")[e]}: Z {a[0]:.2f}, {a[1]:.2f} V higher, lowest pass voltage {a[2]:.2f} V against {V.VREF[e]-V.BASE:.1f} used, current x{a[3]:.2f}')
+        for e in e2: a=careful(pj,e); print(f'written higher, errors {pj:.0e}, {("good","plain")[e]}: Z {a[0]:.2f}, {a[1]:.2f} V higher, lowest pass voltage {a[2]:.2f} V against {V.VREF[e]-V.BASE:.1f} used, current x{a[3]:.2f}')
     for n,a,pj,*_ in OPT: x,o=cost(a,pj); w,o2=cost(a,pj,nm=28); print(f'{n}: inside ${x["cost"]:.1f} W {x["W"]:.0f} mend {x["em"]:.0f} mm2 | at 28 nm ${w["cost"]:.1f} | outside ${o["cost"]:.1f} / {o2["cost"]:.1f}; energy {x["w"]["mend"]:.1f} W')

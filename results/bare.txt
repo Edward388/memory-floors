@@ -52,6 +52,6 @@ signal: loss dB at 5, 10, 20 cm, 4.8 Gb/s: [1.4, 2.8, 5.7] at 3.6: [1.2, 2.4, 4.
 good slip 0.001 $52.0 spare False, with a package $53.6
 good slip 0.003 $53.2 spare False, with a package $53.6
 good slip 0.01 $55.8 spare True, with a package $53.6
-poor slip 0.01 $70.9 spare True, with a package $75.5
-poor slip 0.03 $74.3 spare True, with a package $75.5
-poor slip 0.1 $109.7 spare True, with a package $75.5
+plain slip 0.01 $70.9 spare True, with a package $75.5
+plain slip 0.03 $74.3 spare True, with a package $75.5
+plain slip 0.1 $109.7 spare True, with a package $75.5

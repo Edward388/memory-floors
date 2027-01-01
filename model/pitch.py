@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Floor term changed: density. Thinner layers in a hole of the same depth, possible because we keep 1 bit for a day, not 3 bits for ten years. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Floor term changed: density. Thinner layers in a hole of the same depth, possible because we keep 1 bit for a day, not 3 bits for ten years. CALCULATED, NEVER BUILT. (good end, plain end)
 S: 40 nm today, about 30 um of stack, hole 80 nm; 30 nm BUILT with 5 layers of plates, 15 nm plate + 15 nm oxide, 1,000 cycles (imec, IMW 2025 and IEDM 2026). 25 and 20 nm: not built."""
 import math
 import fifty as Q, floor3 as T, passv as PV
@@ -26,11 +26,11 @@ def extra(p,e,m=1,cut=False):
         if years(p,e,3,i*.01,m,cut)>=5: return i*.01
     return None
 if __name__=='__main__':
-    q=lambda f:' / '.join(f(e) for e in (0,1)); print('pitch | layers | cost of a bit, wafer costs the same | every layer costs the same | field 1 bit, 3 bits MV/cm | push of neighbours V | plate delay x | keep, h at the poor end | life y | volts more off for 5 y, poor | with 8 pages a fill')
+    q=lambda f:' / '.join(f(e) for e in (0,1)); print('pitch | layers | cost of a bit, wafer costs the same | every layer costs the same | field 1 bit, 3 bits MV/cm | push of neighbours V | plate delay x | keep, h at the plain end | life y | volts more off for 5 y, plain | with 8 pages a fill')
     for p in (40,30,25,20):
         print(f'{p} nm | {layers(p)} | {q(lambda e:"%.2f"%rel(p,e,0))} | {q(lambda e:"%.2f"%rel(p,e,1))} | {field(p,DV[1]):.1f}, {field(p,DV[3]):.1f} | {near(p):.2f} | {(P0/p)**2:.1f} | {24*keep(p):.0f} | {q(lambda e:"%.3g"%years(p,e))} | {extra(p,1)} | {extra(p,1,8)}; cut film {extra(p,1,1,True)}')
     print('hole 80 -> 70 nm with the same wall between holes: density x%.2f; wall of films 2 x 20 nm leaves %d -> %d nm for channel and core; hole is %.0f -> %.0f times as deep as wide (30 um in one go)'%((1/(1-10/185))**2,80-40,70-40,30000/80,30000/70))
-    print('machine with 302 GB, 1 bit a cell, $ good / poor')
+    print('machine with 302 GB, 1 bit a cell, $ good / plain')
     for n,mk in (('16 GB, 16/20 chips, as the main form',lambda e:sum(Q.flat(e,3,1,16)[0].values())),('A4: 8 chips, 8 GB, own test, same packages, controller in the processor',lambda e:T.small(e,1,8,test=.25,shared=True,ctrl=(1,3)))):
         for p in (40,30,25,20):
             c=[P.cost(1,e)*Q.FILE[3]*Q.RES for e in (0,1)]; print(f'  {n}, {p} nm: kind {q(lambda e:"%.0f"%(mk(e)-c[e]*(1-rel(p,e,0))))}; harsh {q(lambda e:"%.0f"%(mk(e)-c[e]*(1-rel(p,e,1))))}')

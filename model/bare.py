@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The shell taken apart, and then left out: bare flash chips on a wiring film, and a pressed film that is its own board and package. CALCULATED, NEVER BUILT. (good end, poor end)
+"""The shell taken apart, and then left out: bare flash chips on a wiring film, and a pressed film that is its own board and package. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term changed: none (no floor holds a shell). V3.2, 20 words, memory alone."""
 import math
 import bits as B, speed as P, spread as W, v32 as V
@@ -43,7 +43,7 @@ def table(what):
 def sums(): return {n:[[sum(v[i].values()) for v in ([film(e) for e in e2] if n=='film' else [flash(e,*PLANS[n]) for e in e2])] for i in (0,1)] for n in ('160','best','film')}
 def page():
     return '''<h3 id="bare">Can we leave out the package?</h3>
-<p><b>On paper yes, but it saves little for flash: $1 or $2.</b> For the pressed film it is the natural way, since the film can be its own board. Calculated, not built; good / poor. Memory alone, DeepSeek V3.2, 20 words.</p>
+<p><b>On paper yes, but it saves little for flash: $1 or $2.</b> For the pressed film it is the natural way, since the film can be its own board. Calculated, not built; good / plain. Memory alone, DeepSeek V3.2, 20 words.</p>
 <p><b>Flash, our machine with 160 layers.</b> Bare chips pressed on a plastic film with copper lines, 8 / 13 of them.</p>
 '''+table('160')+'''
 <p><b>Flash at its best point, 96 layers.</b></p>
@@ -51,8 +51,8 @@ def page():
 <p><b>Pressed film (a range from a theory, not a design).</b></p>
 '''+table('film')+'''
 <ul>
-<li><b>Film got dearer, not cheaper, because we had left out a part:</b> the wires and chips that take the bits off it. With them it is $12 / $617 in a package and $8.9 / $670 without. The $7.6 / $126 we showed before was too low. In the poor case a large sheet with 10% losses costs more to throw away than a package saves.</li>
-<li><b>The poor case of flash wins just with one spare chip.</b> A bad chip on the film cannot be replaced, so we put 13 chips where 12 are needed, and the machine leaves the bad one out. We let 0.3% / 3% bad chips through a short test. At 10% it would cost $110.</li>
+<li><b>Film got dearer, not cheaper, because we had left out a part:</b> the wires and chips that take the bits off it. With them it is $12 / $617 in a package and $8.9 / $670 without. The $7.6 / $126 we showed before was too low. In the plain case a large sheet with 10% losses costs more to throw away than a package saves.</li>
+<li><b>The plain case of flash wins just with one spare chip.</b> A bad chip on the film cannot be replaced, so we put 13 chips where 12 are needed, and the machine leaves the bad one out. We let 0.3% / 3% bad chips through a short test. At 10% it would cost $110.</li>
 <li><b>Can such a film carry 4.8 Gb/s?</b> By our calculation 10 cm of line lose 2.8 dB at 4.8 Gb/s, and 2.4 at 3.6. A bit lasts 208 ps and a pad needs about 55 to rise. Chips that drive displays sit on such film and take <a href="https://www.paradetech.com/products/tc2101/">2.1 Gb/s a lane</a>. Cables of the same plastic have been measured <a href="https://www.magazines007.com/pdf/LCP%20Flex%20Feature%201_25_07.pdf">at 5 and 10 Gb/s</a>, and got worse when damp. So each half exists. We found nobody who showed 80 such lines beside a bare flash chip.</li>
 <li><b>Room for the pads:</b> 80 data lines with ground and supply need 4.1 mm of chip edge in two rows at 45 um. Display chips are made <a href="https://global.sharp/corporate/info/rd/tj3/pdf/12.pdf">at 35 to 45 um</a>. Flash chips sold today have 8 data pads, so the chip must change.</li>
 <li><b>Test in the factory shrinks to 10% / 20%,</b> if the machine tests itself each time it starts and keeps a map of dead places. <b>One condition:</b> no wrong answer may leave silently. So each read is checked with a code, also in use, and a read that fails is done again or taken from the SSD. Proved in Lean: as long as the number of wrong bits stays below what the code can tell, whatever it gives back is right. With more wrong bits than that, a wrong answer can slip through with a small chance; a checksum makes the chance smaller, not zero.</li>
@@ -67,4 +67,4 @@ if __name__=='__main__':
     print('signal: loss dB at 5, 10, 20 cm, 4.8 Gb/s:',[round(loss(c),1) for c in (5,10,20)],'at 3.6:',[round(loss(c,1.8),1) for c in (5,10,20)],f'; length of a bit at 4.8 Gb/s {1e12/4.8e9:.0f} ps; pad of 1 pF with two ends of 50 ohm: {25*1e-12*2.2*1e12:.0f} ps to rise; chip edge for 80 data pins {pads():.1f} mm in two rows, {pads(rows=1):.1f} in one')
     for e in e2:
         for sl in ((.001,.01),(.003,.03),(.01,.1)):
-            o=SLIP; SLIP=sl; v=flash(e,*PLANS['160']); print(('good','poor')[e],'slip',sl[e],f'${sum(v[1].values()):.1f} spare {v[2]["spare"]}, with a package ${sum(v[0].values()):.1f}'); SLIP=o
+            o=SLIP; SLIP=sl; v=flash(e,*PLANS['160']); print(('good','plain')[e],'slip',sl[e],f'${sum(v[1].values()):.1f} spare {v[2]["spare"]}, with a package ${sum(v[0].values()):.1f}'); SLIP=o

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cost against speed for one person, memory alone, V3.2: flash and pressed film, up to the speed one person gets from HBM; what $10 buys; and the cost when so many are made. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Cost against speed for one person, memory alone, V3.2: flash and pressed film, up to the speed one person gets from HBM; what $10 buys; and the cost when so many are made. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term changed: circuits for speed."""
 import math
 import bits as B, speed as P, scale as C, bare as X, v32 as V
@@ -65,7 +65,7 @@ def svg():
     fs=(lambda e,r:flash(e,r)['cost'],lambda e,r:R.ddr(D,e,r)[0],lambda e,r:R.hbm(D,e,r)[0],lambda e,r:film(e,r)['cost']); rr=[20*(250/20)**(k/16) for k in range(17)]; lab=[]
     for (n,c),f in zip(COL,fs):
         for e in e2:
-            q=[(r,f(e,r)) for r in rr]; s.append(f'<polyline points="{" ".join(f"{X(r):.1f},{Y(v):.1f}" for r,v in q)}" fill="none" stroke="{c}" stroke-width="2"'+(' stroke-dasharray="5 4"' if e else '')+f'><title>{n}, {("good","poor")[e]}: ${q[0][1]:,.0f} at 20 words, ${q[-1][1]:,.0f} at 250</title></polyline>'); lab.append([Y(q[-1][1]),f'{n}, {("good","poor")[e]}',c])
+            q=[(r,f(e,r)) for r in rr]; s.append(f'<polyline points="{" ".join(f"{X(r):.1f},{Y(v):.1f}" for r,v in q)}" fill="none" stroke="{c}" stroke-width="2"'+(' stroke-dasharray="5 4"' if e else '')+f'><title>{n}, {("good","plain")[e]}: ${q[0][1]:,.0f} at 20 words, ${q[-1][1]:,.0f} at 250</title></polyline>'); lab.append([Y(q[-1][1]),f'{n}, {("good","plain")[e]}',c])
     last=-99
     for y,n,c in sorted(lab): z=max(y,last+15); last=z; s.append(f'<line x1="{x1+2}" y1="{y:.0f}" x2="{x1+12}" y2="{z:.0f}" stroke="{c}" stroke-width="2"/><text x="{x1+16}" y="{z+4:.0f}">{n}</text>')
     s.append(f'<text x="{(x0+x1)/2:.0f}" y="{y1+40}" text-anchor="middle">words a second, for one person</text>')
@@ -73,20 +73,20 @@ def svg():
 def page():
     return '''<h3 id="fast">How fast for one person, and for how much?</h3>
 <p><b>The aim in three lines:</b> memory under $10, DeepSeek V3.2 as a whole, and a speed that one person cannot tell from HBM. <b>We do not reach it. On paper flash reaches the speed but not $10. Film reaches $10 in the good case of a theory, and then at 26 words a second.</b></p>
-<p>Memory alone. Solid: good assumptions. Broken: poor. The film is its own package here, and it is a range from a theory and not a design. Calculated, not built.</p>
+<p>Memory alone. Solid: good assumptions. Broken: plain. The film is its own package here, and it is a range from a theory and not a design. Calculated, not built.</p>
 <div class="wide">'''+svg()+'''</div>
 '''+table()+'''
 <ul>
 <li><b>One person, equal at 250 words a second.</b> That is the fastest we found measured for one person with a model of this size on HBM: <a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-world-record-deepseek-r1-inference-performance/">over 250 words a second</a>, DeepSeek-R1 on eight processors with HBM3E. On paper our flash gives the same speed for $128 / $501, against $1,123 / $1,581. Many people at once are another matter: HBM serves them and ours does not.</li>
 <li><b>For HBM4 we found no measured speed for one person.</b> Nine stacks could send enough for 1,850 / 1,400 words a second if memory were the limit. It is not: the measured 250 words are 6 to 7% of what the memory of those eight processors could send. Computing and the links between processors stop it before that.</li>
-<li><b>Where the processor stops us:</b> multipliers for V3.2 fill a chip of 800 mm<sup>2</sup> at about 540 / 230 words, at 28 nm. So in the poor case 250 words need more than one such chip. Before our <a href="#busy">timetable</a> we had said 2,150 / 600.</li>
-<li><b>Under $10:</b> flash never. The cheapest flash machine of any kind, at 1 word a second, costs $16 / $31. Film: 26 words with good assumptions, and no speed at all with poor ones.</li>
-<li><b>Five years:</b> with good assumptions at every speed here. With poor ones flash holds five years up to 47 words a second; at 250 it lasts 0.9 years. How long film lasts is not known.</li>
-<li><b>Electricity:</b> if the memory may use 300 W, flash can go to 295 / 75 words. At 250 it uses 254 / 1,000 W. The poor case is too hot for a desk.</li>
+<li><b>Where the processor stops us:</b> multipliers for V3.2 fill a chip of 800 mm<sup>2</sup> at about 540 / 230 words, at 28 nm. So in the plain case 250 words need more than one such chip. Before our <a href="#busy">timetable</a> we had said 2,150 / 600.</li>
+<li><b>Under $10:</b> flash never. The cheapest flash machine of any kind, at 1 word a second, costs $16 / $31. Film: 26 words with good assumptions, and no speed at all with plain ones.</li>
+<li><b>Five years:</b> with good assumptions at every speed here. With plain ones flash holds five years up to 47 words a second; at 250 it lasts 0.9 years. How long film lasts is not known.</li>
+<li><b>Electricity:</b> if the memory may use 300 W, flash can go to 295 / 75 words. At 250 it uses 254 / 1,000 W. The plain case is too hot for a desk.</li>
 <li><b>With the three open tricks</b> (3.8 V, 8 layers on one charge, bad chips found early) 250 words would cost $110 / $370 and last over 15 years, at 200 / 780 W. If confirmed.</li>
-<li>This table uses more packages than the table at the top, so that none gets hotter than 30 W. Fewer chips in a package also means less thrown away, so the poor case is a little lower: $125 and not $133 at 50 words.</li>
+<li>This table uses more packages than the table at the top, so that none gets hotter than 30 W. Fewer chips in a package also means less thrown away, so the plain case is a little lower: $125 and not $133 at 50 words.</li>
 </ul>
-<p><b>Sold at cost, what would one machine cost?</b> The memory alone, 20 words a second, good / poor. The earliest ones are very dear, because the design and the factory are shared by few.</p>
+<p><b>Sold at cost, what would one machine cost?</b> The memory alone, 20 words a second, good / plain. The earliest ones are very dear, because the design and the factory are shared by few.</p>
 '''+made()+'''
 <p>Design, masks and trials of a new flash chip: $50 / $300 million, our guess. A new flash plant is $11.3 billion. <b>With 10,000 machines each would cost $5,000 to $30,000 even in a plant that exists,</b> more than the HBM it replaces. With flash from a plant that exists, it is cheaper than DDR5 after about 140,000 / 550,000 machines.</p>
 '''

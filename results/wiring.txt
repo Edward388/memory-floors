@@ -9,7 +9,7 @@
 good one row is cheapest while a = b is below 0.145%
   less care pays with a row while a + b small: survive > 0.82 : a below 0.060%
   at 1% + 1% process cost must fall to 0.54 of today; least care can give with side lines: 0.66
-poor one row is cheapest while a = b is below 0.204%
+plain one row is cheapest while a = b is below 0.204%
   less care pays with a row while a + b small: survive > 0.94 : a below 0.019%
   at 1% + 1% process cost must fall to 0.45 of today; least care can give with side lines: 0.55
 Moore-Shannon square of 4 for one bit, 1% + 1%: blocks 3.96e-04, always on 2.00e-04; row of 332 such: 0.877 usable, 4 cells a bit

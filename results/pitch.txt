@@ -1,10 +1,10 @@
-pitch | layers | cost of a bit, wafer costs the same | every layer costs the same | field 1 bit, 3 bits MV/cm | push of neighbours V | plate delay x | keep, h at the poor end | life y | volts more off for 5 y, poor | with 8 pages a fill
+pitch | layers | cost of a bit, wafer costs the same | every layer costs the same | field 1 bit, 3 bits MV/cm | push of neighbours V | plate delay x | keep, h at the plain end | life y | volts more off for 5 y, plain | with 8 pages a fill
 40 nm | 332 | 1.00 / 1.00 | 1.00 / 1.00 | 4.0, 6.0 | 0.24 | 1.0 | 24 | 563 / 5.98 | 0.0 | 0.0; cut film 0.0
 30 nm | 443 | 0.77 / 0.84 | 0.91 / 1.00 | 5.3, 8.0 | 0.32 | 1.8 | 14 | 418 / 4.52 | 0.04 | 0.0; cut film 0.04
 25 nm | 531 | 0.66 / 0.76 | 0.87 / 1.02 | 6.4, 9.6 | 0.38 | 2.6 | 9 | 342 / 3.78 | 0.11 | 0.0; cut film 0.11
 20 nm | 664 | 0.55 / 0.70 | 0.83 / 1.09 | 8.0, 12.0 | 0.48 | 4.0 | 6 | 263 / 3.02 | 0.2 | 0.04; cut film 0.19
 hole 80 -> 70 nm with the same wall between holes: density x1.12; wall of films 2 x 20 nm leaves 40 -> 30 nm for channel and core; hole is 375 -> 429 times as deep as wide (30 um in one go)
-machine with 302 GB, 1 bit a cell, $ good / poor
+machine with 302 GB, 1 bit a cell, $ good / plain
   16 GB, 16/20 chips, as the main form, 40 nm: kind 65 / 125; harsh 65 / 125
   16 GB, 16/20 chips, as the main form, 30 nm: kind 58 / 117; harsh 62 / 125
   16 GB, 16/20 chips, as the main form, 25 nm: kind 54 / 113; harsh 61 / 126

@@ -16,8 +16,8 @@ DRAM: words of conversation 8 GB: 65,650 (room 7.0 GB, speed allows 4.6 GB) 12 G
 charge once, read m layers. energy of a page against today, share 50% / 90%: m=1: 1.00/1.00 m=2: 0.75/0.55 m=4: 0.63/0.33 m=8: 0.57/0.22 m=16: 0.53/0.16 m=32: 0.52/0.13 m=332: 0.50/0.11
    time under pass voltage, times less: m=2: 1.20/1.26 m=4: 1.33/1.45 m=8: 1.41/1.56 m=16: 1.45/1.63 m=332: 1.50/1.70
    largest m: {'slot': 0.0007377049180327869, 'pages': 51499.177618340196, 'each': 160.93493005731312, 'mtime': 245, 'm': 245, 'planes': 210.2007249728171} {'slot': 0.0007377049180327869, 'pages': 56722.62536351456, 'each': 177.258204260983, 'mtime': 91, 'm': 91, 'planes': 623.325553445215} {'slot': 0.0007377049180327869, 'pages': 51499.177618340196, 'each': 20.11686625716414, 'mtime': 245, 'm': 245, 'planes': 210.2007249728171} {'slot': 0.0007377049180327869, 'pages': 56722.62536351456, 'each': 22.157275532622876, 'mtime': 91, 'm': 91, 'planes': 623.325553445215}
-   2 bits with 1.45 times less disturbance, poor: 0.82 years
-   2 bits with 5 times less disturbance, poor: 2.8 years
-   2 bits with 8 times less disturbance, poor: 4.4 years
-   2 bits with 10 times less disturbance, poor: 5.5 years
-   2 bits with 12 times less disturbance, poor: 6.5 years
+   2 bits with 1.45 times less disturbance, plain: 0.82 years
+   2 bits with 5 times less disturbance, plain: 2.8 years
+   2 bits with 8 times less disturbance, plain: 4.4 years
+   2 bits with 10 times less disturbance, plain: 5.5 years
+   2 bits with 12 times less disturbance, plain: 6.5 years

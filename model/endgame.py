@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The last goal: V3.2 in $30 of memory at the speed of HBM4 (18 TB/s in all, and the most words one person can get from that), and $1 at 20 words, with any process. Solved backwards. CALCULATED, NEVER BUILT. (good end, poor end)
+"""The last goal: V3.2 in $30 of memory at the speed of HBM4 (18 TB/s in all, and the most words one person can get from that), and $1 at 20 words, with any process. Solved backwards. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor terms: R tau circuits (lean/Speed.lean, speed_floor: bits read at once >= R tau), area for a bit."""
 import math,itertools
 import fast as X,bits as B,speed as P,inflash as I,v32 as V,shell as H
@@ -29,16 +29,16 @@ def _flash():
         g=[(X.flash(e,WORDS[e],pl,L,t),pl,L) for pl in ((1,1,1),(1,1.5,2,.3),(1,2,3,.3)) for L in (96,160,332,500) for t in ((),('good','layers','volt'))]; b=min(g,key=lambda x:x[0]['cost']); o.append(b)
     return o
 # --- cells that are not flash, stacked over circuits of 28 nm
-TAU=(10e-9,26e-9)                        # good: 5 ns sensing was measured on a 22 nm chip (ISSCC 2019, 3.6 Mb), twice that; poor S2 (abstract): 26 ns measured on a written-once memory of 512 Kb at 90 nm with cells under 0.2 uA (JSSC 2013); the time to fill its lines is in it, and we add ours again. 50 was our guess until Jan 1, 2027
+TAU=(10e-9,26e-9)                        # good: 5 ns sensing was measured on a 22 nm chip (ISSCC 2019, 3.6 Mb), twice that; plain S2 (abstract): 26 ns measured on a written-once memory of 512 Kb at 90 nm with cells under 0.2 uA (JSSC 2013); the time to fill its lines is in it, and we add ours again. 50 was our guess until Jan 1, 2027
 CC=(5e-17,1e-16); VR=(1.,1.5); ION=(5e-6,1e-6); DV=(.05,.1)     # E: F a cell on a line; V; A; V a circuit can tell
-NLIN=(1e4,1e3)                           # poor: over 1,000 measured, four layers stacked (Nanoscale 2017, search extract); good E. Half-chosen cells on a line: a third of it at most
+NLIN=(1e4,1e3)                           # plain: over 1,000 measured, four layers stacked (Nanoscale 2017, search extract); good E. Half-chosen cells on a line: a third of it at most
 SA=(5.71,24.15); DRV=(.3,1.)             # um2 at 28 nm of a sensing circuit, S2: smallest and largest of three layouts told in search extracts (5.71: 2026 paper; 14 and 24.15: TCAS-I 2023, post-layout, 28 nm); 5 and 15 were our guess until Jan 1, 2027. Of a line end: E
 LOC=(.1,.5); SENSE=(1e-14,5e-14)         # E: pJ a bit for about a mm of wire to the multipliers; J of a sensing
 CELL=(.012,.02); LMAX=(128,32)           # E: um2 of a cell seen from above when one hole goes through all layers; layers tried
 FLAT=4*.02**2                            # S: 0.0016 um2, lines of 20 nm drawn for each layer (TechInsights, 3D XPoint; 4 layers sold)
 FIX=(800.,1200.); STEP=(5.,8.)           # E: $ a wafer: holes, stairs, lines on top; one more layer, as for flash
 STEPW=(3000/52,3500/52)                  # $ a wafer for the average of 52 drawing steps of a 28 nm process. S2: $3,000, today's estimated price (vlsi.kr, 2026); $3,500 cost of making and the 52 steps, Gartner told by SemiEngineering (2015)
-DRAW=(3*STEPW[0],4*STEPW[1])             # one drawing of 20 nm lines. S2: double patterning costs 3 times a single exposure (ASU design kit, search extract); poor: one more step to cut line ends, E. l layers need l+1 drawings, since lines are shared (S2: Chen 2020, 5 for four layers; 13 if each pillar is drawn by itself). Until Jan 1, 2027: a guess of $150 / 400 a layer
+DRAW=(3*STEPW[0],4*STEPW[1])             # one drawing of 20 nm lines. S2: double patterning costs 3 times a single exposure (ASU design kit, search extract); plain: one more step to cut line ends, E. l layers need l+1 drawings, since lines are shared (S2: Chen 2020, 5 for four layers; 13 if each pillar is drawn by itself). Until Jan 1, 2027: a guess of $150 / 400 a layer
 JOIN=(100.,300.); BLANK=100.             # E: gluing two wafers; the second wafer itself
 YL=(.0005,.002)                          # E: share of chips lost for each layer
 BASE=PROC['28 nm'][0]; MEND=I.EA[0]       # mm2 a GB/s at 28 nm
@@ -89,7 +89,7 @@ SHORT=(512,128)
 def levers(e,kind='hole'): return {k:build(e,kind,k[0],SHORT[e] if k[1] else False,k[2]) for k in itertools.product((False,True),repeat=3)}
 GOOD=dict(TAU='reading time of a cell, 10 ns and not 26',NLIN='current of a chosen cell against a half-chosen one, 10,000 and not 1,000',DRV='circuit at the end of a line, 0.3 um2 and not 1',SA='sensing circuit, 5 um2 and not 15',CELL='cell, 0.012 um2 and not 0.02',LMAX='layers, up to 128 and not 32',STEP='one more layer, $5 a wafer and not $8',YL='chips lost for each layer',USE='multipliers busy more of the time',SHE='package, test and power chip',LOSS='faults on each square mm, half as many',FIX='holes and stairs, $800 a wafer and not $1,200')
 def one(names,**kw):
-    """everything poor but the named"""
+    """everything plain but the named"""
     g=globals(); o={k:g[k] for k in names}
     for k in names: g[k]=(o[k][0],)*2
     try: return build(1,**kw)
@@ -121,7 +121,7 @@ def sides(r):
         c=R.hbm(D,e,20)[0]; o['hbm'].append((c,c+V.proc(e,w,'hbm',D,9 if r else 18,B=9*1200. if r else TB/1e9),PERWORD[e]*(r or WORDS[e])*8e-12*B.MA.HRD+9*36*B.MA.HI/141))     # HBM4 has twice the pins; its GB at the cost of HBM3E
     return o
 def stairs():
-    """from all poor to all good, each time the piece that saves most"""
+    """from all plain to all good, each time the piece that saves most"""
     left=list(GOOD); got=[]; o=[]
     while left:
         k=min(left,key=lambda k:one(got+[k])['cost']); got.append(k); left.remove(k); o.append((k,one([k])['cost'],one(got)['cost']))
@@ -130,24 +130,24 @@ LAY=(4,8,16,32,64,128)
 def fast_page():
     row,head,END=F.row,F.head,F.END; t=[(n,sides(x)) for n,x in (('250 words a second',FAST),('All of HBM4, 18 TB a second; 500 words',None))]; NM=dict(new='New memory',flash='Flash',hbm='HBM'); z=lambda v,i:d([x[i] for x in v]); b=stairs(); lead=lambda c:c[0].upper()+c[1:].replace('um2','um<sup>2</sup>')
     ratio=lambda nl:build(1,rb=PERWORD[1]*FAST*8,words=FAST,mul=False,nl=nl)['cost']
-    f=dict((n,o) for n,o in t); a=f['250 words a second']; lay=[('All good',lambda L:build(0,L=L)),('All poor',lambda L:build(1,L=L)),('Poor, but 10,000 to 1',lambda L:one(['NLIN'],L=L)),('The same, and small line ends',lambda L:one(['NLIN','DRV'],L=L))]
+    f=dict((n,o) for n,o in t); a=f['250 words a second']; lay=[('All good',lambda L:build(0,L=L)),('All plain',lambda L:build(1,L=L)),('Plain, but 10,000 to 1',lambda L:one(['NLIN'],L=L)),('The same, and small line ends',lambda L:one(['NLIN','DRV'],L=L))]
     return f'''<h3 id="endfast">The same memory at two speeds, next to flash and HBM</h3>
-<p><b>At 250 words a second, the fastest measured for one person on HBM, the new memory costs {z(a['new'],0)} on paper, and flash {z(a['flash'],0)}. So it beats flash with good assumptions and loses with poor ones.</b> The memory alone and the whole machine are kept apart, and every side gets a processor for that speed.</p>
+<p><b>At 250 words a second, the fastest measured for one person on HBM, the new memory costs {z(a['new'],0)} on paper, and flash {z(a['flash'],0)}. So it beats flash with good assumptions and loses with plain ones.</b> The memory alone and the whole machine are kept apart, and every side gets a processor for that speed.</p>
 '''+head('Speed','Memory','Memory alone','Whole machine','Memory, W','Multipliers, W').replace('<table>','<table style="min-width:44em">')+'\n'.join(row(n,NM[k],z(o[k],0),z(o[k],1),g([x[2] for x in o[k]]),g([macw(e,FAST if '250' in n else FULL) for e in e2])) for n,o in t for k in ('new','flash','hbm'))+END+f'''
 <ul>
-<li><b>At the full speed the memory alone is {z(t[1][1]['new'],0)}.</b> With every assumption good it stands on the $30 line, not under it. With poor ones it is 26 times over. The {d([x['cost'] for x in (build(0),build(1))])} above has the multipliers in it, which HBM needs too, in its processor.</li>
+<li><b>At the full speed the memory alone is {z(t[1][1]['new'],0)}.</b> With every assumption good it stands on the $30 line, not under it. With plain ones it is 26 times over. The {d([x['cost'] for x in (build(0),build(1))])} above has the multipliers in it, which HBM needs too, in its processor.</li>
 <li><b>Counted again on December 31, 2026</b> with one timetable for all of them. Before, 18 TB a second was said to give one person over 1,000 words. With {FULL:.0f} words fewer multipliers are needed, so the sums fell, and so did the speed.</li>
 <li><b>The processors are ideal:</b> just the multipliers, pins and mending at 28 nm. The measured 250 words took eight large processors. We found no speed for one person measured at the full bandwidth of HBM4. Its cost for a GB is taken as that of HBM3E.</li>
 <li><b>Flash at 250 words lasts {' / '.join(F.z2(X.flash(e,FAST)['life']) for e in e2)} years.</b> For the new memory we cannot give years. Each bit is read {PERWORD[0]*FAST/303e9*Y/1e9:.1f} / {PERWORD[1]*FAST/303e9*Y/1e9:.1f} billion times in 5 years on average, and about {FAST/D['s'][1]*Y/1e9:.0f} billion times in the part that each word needs. Tests stopped near 50 million. If just that many are safe, that part must be written again about {FAST/D['s'][1]*Y/5e7:.0f} times.</li>
 </ul>
-<p><b>What makes the {build(1)['cost']/build(0)['cost']:.0f} times between good and poor.</b> Full speed, multipliers included. One piece made good alone, and then one after the other, the largest saving next:</p>
-'''+head('Good instead of poor','Alone','Added to those above')+row('All poor','',d([build(1)['cost']]))+'\n'.join(row(lead(GOOD[k]),d([x]),d([y])) for k,x,y in b)+END+f'''
+<p><b>What makes the {build(1)['cost']/build(0)['cost']:.0f} times between good and plain.</b> Full speed, multipliers included. One piece made good alone, and then one after the other, the largest saving next:</p>
+'''+head('Good instead of plain','Alone','Added to those above')+row('All plain','',d([build(1)['cost']]))+'\n'.join(row(lead(GOOD[k]),d([x]),d([y])) for k,x,y in b)+END+f'''
 <p>The last step is {d([b[-1][2]])} and not {d([build(0)['cost']])}: the speed in words and small pieces of the reading current still differ.</p>
-<p><b>Layers are not what makes it.</b> With poor assumptions more layers do not help, because the circuits under the cells fill the base, not the cells.</p>
+<p><b>Layers are not what makes it.</b> With plain assumptions more layers do not help, because the circuits under the cells fill the base, not the cells.</p>
 '''+head('Layers',*[str(x) for x in LAY])+'\n'.join(row(n,*[d([fn(L)['cost']]) for L in LAY]) for n,fn in lay)+END+f'''
 <ul>
-<li><b>Under $300:</b> from 8 layers with good assumptions; with poor ones at no number of layers. If a chosen cell passes 10,000 times more than a half-chosen one, from 16 to 91 layers. Four have been shown.</li>
-<li><b>How much better must the cell be?</b> At 250 words with all else poor, the memory costs {d([ratio(1e3)])} at 1,000 to 1, {d([ratio(2e3)])} at 2,000, {d([ratio(3e3)])} at 3,000 and {d([ratio(1e4)])} at 10,000. So about 2,000 to 1 is enough to beat flash there. Over 1,000 has been shown, in a small stack.</li>
+<li><b>Under $300:</b> from 8 layers with good assumptions; with plain ones at no number of layers. If a chosen cell passes 10,000 times more than a half-chosen one, from 16 to 91 layers. Four have been shown.</li>
+<li><b>How much better must the cell be?</b> At 250 words with all else plain, the memory costs {d([ratio(1e3)])} at 1,000 to 1, {d([ratio(2e3)])} at 2,000, {d([ratio(3e3)])} at 3,000 and {d([ratio(1e4)])} at 10,000. So about 2,000 to 1 is enough to beat flash there. Over 1,000 has been shown, in a small stack.</li>
 </ul>
 '''
 def page():
@@ -162,7 +162,7 @@ def page():
     nodes=[(n,[build(e,node=c,base=PROC[p][0]) for e in e2],PROC[p][3]) for n,p,c in (('65 nm','65 to 180 nm',(65/28)**2),('<b>28 nm, our base</b>','28 nm',1.),('14 nm class, to compare','14 nm class',.35),('7 nm, to compare','7 nm',.12),('3 nm, to compare','3 nm',.05))]
     procs=[(('<b>'+p+'</b>' if p=='28 nm' else p),f'{PROC[p][0]:,.0f} / {PROC[p][0]*(1-PROC[p][1]):,.0f}',' / '.join(f'{density(p,a):,.0f}' if density(p,a)>=100 else f'{density(p,a):.1f}' for a in (30,1)),' / '.join(f'{density(p,a)*.0064*1000:,.0f}' for a in (30,1)),*[d(by_number(p,300,q)) for q in (1e4,1e6,1e8)],PROC[p][3]) for p in PROC]
     return f'''<h3 id="endgoal">Path 2, the last goal: not flash, not DRAM, at the speed of HBM4 for $30</h3>
-<p><b>Not reached. On paper it costs {d([x['cost'] for x in b])}, good / poor, which is {b[0]['cost']/30:.1f} / {b[1]['cost']/30:.0f} times too much.</b> The goals: (a) $30 at the full speed of HBM4, 18 TB a second in all; (b) $1 at 20 words a second. DeepSeek V3.2 as a whole, with package and test, no DRAM, at least 5 years. The base is a chip of 28 nm or older, which three or more companies can make. Calculated, not built. The multipliers are in this cost; <a href="#endfast">the memory alone</a> is less.</p>
+<p><b>Not reached. On paper it costs {d([x['cost'] for x in b])}, good / plain, which is {b[0]['cost']/30:.1f} / {b[1]['cost']/30:.0f} times too much.</b> The goals: (a) $30 at the full speed of HBM4, 18 TB a second in all; (b) $1 at 20 words a second. DeepSeek V3.2 as a whole, with package and test, no DRAM, at least 5 years. The base is a chip of 28 nm or older, which three or more companies can make. Calculated, not built. The multipliers are in this cost; <a href="#endfast">the memory alone</a> is less.</p>
 <p><b>What $30 asks for.</b> 600 GB a second for each dollar; HBM4 itself gives {g([TB/1e9/R.hbm(D,e,20)[0] for e in e2])} by our cost. If memory were the limit, one person would get {g(WORDS)} words a second. It is not: weights, keys and picked words follow one another, and the multipliers must keep up. With our <a href="#busy">timetable</a> we count {FULL:.0f} words, for all three memories in this section. By the <a href="#speedlaw">theorem above</a>, bits read at once are at least speed times the time of a read: 1.5 million at 10 ns, 610 million at the 4 millionths of a second of flash. With $15 for keeping and $10 for reading, a circuit may cost $0.0000066 at 10 ns, and $0.000000016 at 4 millionths.</p>
 <p><b>Flash cannot do it: {d([x[0]['cost'] for x in fl])} and {g([x[0]['W'] for x in fl])} W at that speed.</b> Its circuits cost $0.0000005 / $0.0000017 each, so it would have to read in {10/(P.silicon(0)*RB*CODE)*1e9:.0f} / {10/(P.silicon(1)*RB*CODE)*1e9:.0f} ns. It needs about 4,000.</p>
 <p><b>Which cells are left.</b> Sorted by what others have measured. We ask that reads do not wear it out, that it keeps without power, and that three companies could make it. Writing may be slow.</p>
@@ -188,8 +188,8 @@ def page():
 <p><b>Electricity and waiting.</b> At 18 TB a second each pJ for a bit is 144 W. Under 200 W it must be below 1.4 pJ; HBM3E was measured at 5.8 without its idle part. Ours is {g([x['pj'] for x in b],'.2f')} by calculation. <b>With 1 V for reading, the good case takes 382 W and misses the 200.</b> Until today we had taken 0.5 V, and 110 W. Shorter lines bring it under 200 W for $41, or $28 with 64 lines to a circuit, memory alone. The multipliers add {g([mulw(e) for e in e2])} W at {FULL:.0f} words. Waiting for reads takes under 2% of the time.</p>
 <p><b>The conversation</b> stays in the same cells, so there is no DRAM. At full speed without a pause, its 10 GB would be written {1.25:.2f} million times in 5 years, and 24,000 times at 20 words a second. A sold chip of this kind is rated for <a href="https://cdn.sparkfun.com/assets/c/3/8/0/7/MB85AS8MT_datasheet.pdf">1 million</a>. So at full speed it must move around in the whole memory; then each place is written about 42,000 times.</p>
 <p><b>Do reads wear it out?</b> Not known. In 5 years a bit is read 9 billion times on average, and 90 billion in the part that each word needs. The longest <a href="https://par.nsf.gov/servlets/purl/10181614">test</a> we found stopped near 50 million. If just that many are safe, everything must be written again about 1,900 times in 5 years, which such cells stand.</p>
-<p><b>What decides the cost,</b> with everything else poor:</p>
-'''+head('Good instead of poor','Cost, not '+d([b[1]['cost']]))+'\n'.join(row(v[0].upper()+v[1:].replace('um2','um<sup>2</sup>'),d([one([k])['cost']])) for k,v in sorted(GOOD.items(),key=lambda x:one([x[0]])['cost'])[:5])+row('The two largest together',d([one(['NLIN','DRV'])['cost']]))+END+f'''
+<p><b>What decides the cost,</b> with everything else plain:</p>
+'''+head('Good instead of plain','Cost, not '+d([b[1]['cost']]))+'\n'.join(row(v[0].upper()+v[1:].replace('um2','um<sup>2</sup>'),d([one([k])['cost']])) for k,v in sorted(GOOD.items(),key=lambda x:one([x[0]])['cost'])[:5])+row('The two largest together',d([one(['NLIN','DRV'])['cost']]))+END+f'''
 <ul>
 <li><b>With what has been shown so far: {d([x['cost'] for x in sh])}, never shown together in one device.</b> That is four layers, 5 ns to sense, 1,000 to 1 and cells of 40 nm, each from a different device. It is {sh[0]['cost']/30:.0f} / {sh[1]['cost']/30:.0f} times from $30.</li>
 <li><b>(b) $1 at 20 words:</b> this design costs {d([x['cost'] for x in lo])}. The pressed film is nearer at <a href="#dollar">$8.9 / $671</a>, a range from a theory and not a design.</li>
@@ -203,13 +203,13 @@ if __name__=='__main__':
     for s in (10,15,20):
         print(f'   ${s} to keep, ${AIM-s-5:.0f} to read, $5 shell: ${s/303:.3f} a GB; a circuit at',', '.join(f'{x*1e9:.0f} ns: ${(AIM-s-5)/(RB*CODE*x):.1e}' for x in (10e-9,50e-9,1e-6,4e-6)),'; circuits at once',', '.join(f'{RB*CODE*x:.1e}' for x in (10e-9,50e-9,1e-6,4e-6)))
     print('   a flash circuit costs $',t(lambda e:P.silicon(e)),'so flash must read in ns',t(lambda e:10/(P.silicon(e)*RB*CODE)*1e9),'; waiting alone takes the whole second when a read takes us',t(lambda e:1e6/(WORDS[e]/D['s'][e]*183)))
-    print('2. flash at that speed:'); [print('  ',('good','poor')[e],f'${b[0]["cost"]:,.0f}, {b[0]["W"]:,.0f} W, {b[0]["life"]:.2g} years, bits {b[1]}, {b[2]} layers, waits {b[0]["wait"]:.2f} of each second') for e,b in enumerate(flash())]
+    print('2. flash at that speed:'); [print('  ',('good','plain')[e],f'${b[0]["cost"]:,.0f}, {b[0]["W"]:,.0f} W, {b[0]["life"]:.2g} years, bits {b[1]}, {b[2]} layers, waits {b[0]["wait"]:.2f} of each second') for e,b in enumerate(flash())]
     print('   electricity: 1 pJ a bit is',RB/1e12,'W; 200 W is',200/(RB/1e12),'pJ; HBM3E measured',B.MA.HRD,'->',B.MA.HRD*RB/1e12,'W; flash',[(B.MA.CELL[e]+B.MA.WAY[e])*RB/1e12 for e in e2])
     print('3. cells stacked over 28 nm')
     f=lambda o:f'${o["cost"]:,.0f} (silicon {o["sil"]:,.0f}) L{o["L"]} n{o["n"]:.0f} {o["tau"]*1e9:.0f} ns {o["area"]:,.0f} mm2 [cells {o["cells"]:,.0f} circuits {o["cir"]:,.0f} multipliers {o["mult"]:,.0f} mending {o["mend"]:.0f}] {o["pj"]:.2f} pJ {o["W"]:,.0f} W wait {o["wait"]:.2f} {o["gb"]:.1f} Gb/mm2'
     for k in ('hole','drawn'):
         for e in e2:
-            print('  ',k,('good','poor')[e]); [print('     inside %d short %d each %d: '%c,f(o)) for c,o in levers(e,k).items()]
+            print('  ',k,('good','plain')[e]); [print('     inside %d short %d each %d: '%c,f(o)) for c,o in levers(e,k).items()]
     for j in ('grown','glued'): print('   ',j,' | '.join(f(build(e,join=j)) for e in e2))
     print('4. shown so far, put together:',' | '.join(f(build(e,'drawn',**SHOWN)) for e in e2)); print('   22 nm chip that was measured: 10.1 Mb a mm2 in its densest block:',N/10.1e6,'mm2, $',N/10.1e6*BASE/WAF); print(f'   reads in 5 years {READS[0]:.1e}, tested {READS[1]:.0e}: {READS[0]/READS[1]:.0f} times')
     print('   does it fit under the cells? 28 nm and others, circuits and multipliers mm2')
@@ -219,10 +219,10 @@ if __name__=='__main__':
     print('5. processes: $ a mm2 to buy, to make; Gb a mm2 for $30 and $1'); 
     for p in PROC: print(f'   {p}: {mm2(p):.4f}, {mm2(p)*(1-PROC[p][1]):.4f}; {density(p,30):.1f}, {density(p,1):.0f} ({density(p,30,1):.1f}, {density(p,1,1):.0f} at making cost); layers of 0.012 / 0.02 um2 for $30: '+' / '.join(f'{density(p,30)*c*CODE*1000:.3g}' for c in CELL)+'; for $1: '+' / '.join(f'{density(p,1)*c*CODE*1000:.3g}' for c in CELL)+'; 300 mm2 each, bought / made, at 10 thousand, 1 million, 100 million: '+', '.join('$%.0f / $%.0f'%by_number(p,300,q) for q in (1e4,1e6,1e8)))
     print('   rolls, $ a m2 with 8 layers',t(lambda e:ROLLM2[e]),'; Gb a mm2 for $1',t(lambda e:N/1e9/(1/ROLLM2[e]*1e6)),'; $30',t(lambda e:N/1e9/(30/ROLLM2[e]*1e6)))
-    print('6. poor, with one thing good:'); [print(f'   {v}: ${one([k])["cost"]:,.0f}') for k,v in GOOD.items()]; print('   the two / three largest:',round(one(['DRV','NLIN'])['cost']),round(one(['DRV','NLIN','TAU'])['cost']),round(one(['DRV','NLIN','TAU','SA'])['cost']),'all',round(one(list(GOOD))['cost']))
+    print('6. plain, with one thing good:'); [print(f'   {v}: ${one([k])["cost"]:,.0f}') for k,v in GOOD.items()]; print('   the two / three largest:',round(one(['DRV','NLIN'])['cost']),round(one(['DRV','NLIN','TAU'])['cost']),round(one(['DRV','NLIN','TAU','SA'])['cost']),'all',round(one(list(GOOD))['cost']))
     print('7. layers by hand, cell 0.0064 um2, $3,000:',layers_for(30,.0064,3000),layers_for(1,.0064,3000),'; with cost of layers, losses and shell $5 / 17:',[layers_for(30,.0064,3000,STEP[e],FIX[e],0,(.8,.6)[e],(5,17)[e]) for e in e2],'; with the circuits and multipliers too:',[layers_for(30,.0064,3000,STEP[e],FIX[e],build(e)['cir']+build(e)['mult']+build(e)['mend'],(.8,.6)[e],(5,17)[e]) for e in e2]); print('   $1: endless layers, cells alone $',[round(endless(e,.0064,STEP[e]),2) for e in e2],'with our cells',[round(endless(e,CELL[e],STEP[e]),2) for e in e2])
     b=[build(e) for e in e2]; print('   circuits alone $',[round((x['cir']+x['mult']+x['mend'])*BASE/WAF/.8,1) for x in b],'; without multipliers:',[round(build(e,mul=False)['cost'],1) for e in e2],'; multipliers W',[round(mulw(e)) for e in e2])
     print('   best, 200 W at most in the memory:',' | '.join(f(x) for x in b)); print('   grown / glued',[round(build(e,join=j)['cost'],1) for j in ('grown','glued') for e in e2])
     print('8. reads in 5 years: average',f'{READS[0]:.1e}','always-read part',[f'{x*Y:.1e}' for x in PAS],'; rewrites needed if 5e7 reads are safe',[round(x*Y/5e7) for x in PAS]); print('   conversation: bytes a word',round(KVW),'; 5 years without a pause in its own',D['kv'],'GB: writes',[f'{WORDS[e]*KVW*Y/(D["kv"]*1e9):.1e}' for e in e2],'; at 20 words',f'{20*KVW*Y/(D["kv"]*1e9):.1e}','; bits written at once at 10 us',[round(WORDS[e]*KVW*8*1e-5) for e in e2])
     for x in (FAST,None): print('9. memory $, whole $, memory W; multipliers W',x or 'all 18 TB/s',{k:[tuple(round(y,1) for y in w) for w in v] for k,v in sides(x).items()},[round(macw(e,x or WORDS[e])) for e in e2])
-    print('   from poor to good (alone, added):',[(k,round(a),round(b)) for k,a,b in stairs()])
+    print('   from plain to good (alone, added):',[(k,round(a),round(b)) for k,a,b in stairs()])

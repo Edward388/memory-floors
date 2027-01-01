@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The starting cost (design, masks, trials) shared by the number made; $10 a machine at 20 words a second without flash; from how many machines we beat HBM and DDR5; the cheapest chip that works. CALCULATED, NEVER BUILT. (good end, poor end)
+"""The starting cost (design, masks, trials) shared by the number made; $10 a machine at 20 words a second without flash; from how many machines we beat HBM and DDR5; the cheapest chip that works. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: none. The floor has no starting cost; this is what stands on top of it."""
 import endgame as E,fast as X,scale as C
 R,D,F=E.R,E.D,E.F; e2=(0,1); AIM=10.; M6=1e6

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One ruler: cost of making the memory that holds a trillion weights, for one person, at 20, 50 or 100 words a second. CALCULATED, NEVER BUILT. (good end, poor end)
+"""One ruler: cost of making the memory that holds a trillion weights, for one person, at 20, 50 or 100 words a second. CALCULATED, NEVER BUILT. (good end, plain end)
 Memory side only, with packages, test, controller and board on every side. No processor. 128K words of conversation in DRAM."""
 import math
 import fifty as Q, shell as H, steps as T
@@ -15,7 +15,7 @@ def v32(w=3):
     """kv: GB kept for 128K words, with the indexer's keys; kvr: GB read in a pass, at worst one page of 16 KB for each word kept"""
     a,x,xs=Q.perpass(w); b=a*8/16.6; return dict(DS,name='DeepSeek V3.2',gb=Q.FILE[w]+IW*2,a=a+.55*b/ALW+IW*2,x=x,xs=xs,kv=9.2*(1+128/1152),kvr=(128*131072+2048*16384)*61/1e9)
 K3=dict(name='Kimi K3, 2.8 trillion',size=2.78,gb=K3E*EXB/8+57.2*ALW/8,a=K3A*ALW/8,x=K3X*EXB/8,xs=K3E*EXB/8,kv=3.84,N=56,n=(9,4),tau=(4.11,2.66),s=(4.11*435/110/6.42,2.15),draft=((10,1),(6,3)),state=2)          # state: one 2 GB DRAM chip, for the part of the conversation rewritten with every word
-# tau, s good: vLLM, DSpark: 4.11 on average of nine kinds of text; 110 -> 435 words/s with 6.42 kept. Poor: EAGLE-3.1 card: 2.66 on a mixed workload, 2.15 times faster for one user
+# tau, s good: vLLM, DSpark: 4.11 on average of nine kinds of text; 110 -> 435 words/s with 6.42 kept. Plain: EAGLE-3.1 card: 2.66 on a mixed workload, 2.15 times faster for one user
 D32=v32()
 K3F=dict(K3,name='Kimi K3, files as released',gb=1560.9,a=K3A*K3R/57.2,x=K3X*4.25/8,xs=K3E*4.25/8)
 LAYERS=160             # layers of our flash, 1 bit in a cell. 332 until Dec 31, 2026: see bits.py

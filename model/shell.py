@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The shell around the cells of the 302 GB machine: packages, test, controller, board. Floor term changed: none (no floor holds them). CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""The shell around the cells of the 302 GB machine: packages, test, controller, board. Floor term changed: none (no floor holds them). CALCULATED, NEVER BUILT. (good end, plain end)"""
 import math
 import fifty as Q, floor3 as T
 H,F,S,M,P=Q.H,Q.F,Q.S,Q.M,Q.P; W=3
@@ -29,12 +29,12 @@ def table():
     r=[]; old=None
     for n,v in chain():
         t=[tot(x) for x in v]; r.append(F.row(n,' / '.join(f'${x:.0f}' for x in t),'&ndash;' if old is None else ' / '.join(f'{y-x:+.1f}'.replace('-','&minus;').replace('+','') if abs(y-x)>.05 else '0' for x,y in zip(old,t)),f'${t[1]-50:.0f}')); old=t
-    return F.head('Step, each on top of the last','Cost, good / poor','Change, $','Above $50, poor')+'\n'.join(r)+F.END
+    return F.head('Step, each on top of the last','Cost, good / plain','Change, $','Above $50, plain')+'\n'.join(r)+F.END
 def last(gb=16): return [build(e,n=8,gb=gb,cmos=True,one=True,solder=True,quick=True) for e in (0,1)]
 def pieces():
     a=[build(e,(16,20)[e]) for e in (0,1)]; b=last(16); say={'cells':'Cells','reading circuits':'Circuits that read them','DRAM':'16 GB of DRAM','packages':'Packages','test':'Test','thrown away':'Packages thrown away for one bad chip','controller':'Controller','board, power':'Board and power'}
     f=lambda v,k:' / '.join(f'${x[k]:.0f}' for x in v)
-    return F.head('Piece','Now, good / poor','With the thin shell')+'\n'.join(F.row(say[k],f(a,k),f(b,k)) for k in NAMES)+'\n'+F.row('<b>All</b>',*['<b>'+' / '.join(f'${tot(x):.0f}' for x in v)+'</b>' for v in (a,b)])+F.END
+    return F.head('Piece','Now, good / plain','With the thin shell')+'\n'.join(F.row(say[k],f(a,k),f(b,k)) for k in NAMES)+'\n'+F.row('<b>All</b>',*['<b>'+' / '.join(f'${tot(x):.0f}' for x in v)+'</b>' for v in (a,b)])+F.END
 def scope():
     """the same pieces on both sides. HBM's line never had a controller or a board"""
     o={}
@@ -42,12 +42,12 @@ def scope():
         a=build(e,(16,20)[e]); h,n=Q.hbm(e,W); o[e]=dict(ours=tot(a),core=tot(a)-a['controller']-a['board, power'],hbm=h,hbmall=h+n*LAY[e]+H.CTRL[e]+M.BOARD[e])
     return o
 def even(): 
-    """share of bad chips at which the quick test stops paying, one package of 16 chips, poor"""
+    """share of bad chips at which the quick test stops paying, one package of 16 chips, plain"""
     a=build(1,n=8,cmos=True,one=True,solder=True); k=16; save=a['test']*(1-QUICK); v=sum(a[x] for x in ('cells','reading circuits','DRAM','packages'))+a['test']*QUICK; return 1-(1+save/v)**(-1/k)
 if __name__=='__main__':
     import re
     for n,v in chain(): print(f'{n}: ${tot(v[0]):.1f} / ${tot(v[1]):.1f} | '+', '.join(f'{k} {v[0][k]:.1f}/{v[1][k]:.1f}' for k in NAMES))
     print(re.sub('<[^>]+>','|',pieces()).replace('||','|')); print('same scope',scope())
-    b=[build(e,(16,20)[e]) for e in (0,1)]; print('no shell at all:',[round(x['cells']+x['reading circuits']+x['DRAM'],1) for x in b],'with 8 GB:',[round(x['cells']+x['reading circuits']+x['DRAM']/2,1) for x in b]); print(f'quick test pays below {even():.2%} bad chips, poor')
+    b=[build(e,(16,20)[e]) for e in (0,1)]; print('no shell at all:',[round(x['cells']+x['reading circuits']+x['DRAM'],1) for x in b],'with 8 GB:',[round(x['cells']+x['reading circuits']+x['DRAM']/2,1) for x in b]); print(f'quick test pays below {even():.2%} bad chips, plain')
     print('floor',[round(T.Q.floor_cost(e,3,1,332)+T.Q.floor_dram(e,H.KV),1) for e in (0,1)]); print('chip area mm2 with 8 and 20 chips',[[round(Q.FILE[W]*Q.RES*8*Q.CODE/(S.STO['charge trap']['d']*332/P.WIDE[e])/n) for e in (0,1)] for n in (8,20)])
     for q in (.001,.003,.01,.03): BAD=(q,q); print('bad',q,'thrown away, one package, 16 chips: $%.1f'%build(1,n=8,cmos=True,one=True,solder=True,quick=True)['thrown away'])

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Many users at once: DeepSeek V3.2 on new memory, flash and HBM, whole machines with multipliers. CALCULATED, NEVER BUILT. (good end, poor end)
+"""Many users at once: DeepSeek V3.2 on new memory, flash and HBM, whole machines with multipliers. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: circuits for speed are shared by all users of one read; the conversations are not shared and grow with the users."""
 import math,functools,sys
 import ten as T,timing as TI,nodram as N_
@@ -17,13 +17,13 @@ def rest(o,e,r,u,c,ask):
         i=CFG['idle'](e,r,u,c,ask,o.get('where','').endswith('+flash')); o=dict(o,cost=o['cost']+i['cost'],W=o['W']+i['W'],idle=i)
     return o
 def full(o,e): return o['cost']+FIVE[e]*o['W']      # every memory is built for the lowest sum of making and five years of electricity
-HOP=(.54,5.)          # pJ a bit between chips. good S: NVIDIA's wire at 28 nm, as in busy.py; poor E: a board
+HOP=(.54,5.)          # pJ a bit between chips. good S: NVIDIA's wire at 28 nm, as in busy.py; plain E: a board
 GS=(1,4,16,61)        # groups of chips; 61: a layer each
 UPS=(1.05,1.2,1.5,2.,3.,5.); CTXS=(131072,8192)
 # processors: pJ for a multiplication of 8 bits with all around it, multiplications a second on 1 mm2, $ a bought wafer. Same numbers beside HBM and beside ours.
-# 5/4 nm S2: two dies of about 750 mm2, 5e15 operations of 8 bits a second, 1,000 W. 3 nm S2: 17.5e15 operations at 1,800 W (poor: 16e15), two dies of at most 858 mm2, poor end E. 7 nm: between 28 and 5, E. Wafers S2: press reports, the makers do not publish them
+# 5/4 nm S2: two dies of about 750 mm2, 5e15 operations of 8 bits a second, 1,000 W. 3 nm S2: 17.5e15 operations at 1,800 W (plain: 16e15), two dies of at most 858 mm2, plain end E. 7 nm: between 28 and 5, E. Wafers S2: press reports, the makers do not publish them
 NODE={'28':dict(pj=(I.PJ,)*2,rate=(I.MMT,)*2,wafer=(I.FAB,)*2),'7':dict(pj=(.5,.7),rate=(1e12,)*2,wafer=(1e4,1e4)),'5':dict(pj=(.4,.4),rate=(1.7e12,)*2,wafer=(16000.,20000.)),'3':dict(pj=(.206,.25),rate=(5.1e12,3.4e12),wafer=(20000.,27000.))}
-SIDE=(.54,1.1); EDGE=(659.,56.); ONE=60.      # b: pJ a bit from the 28 nm base to the chip beside it, good S as HOP, poor E twice; GB/s for 1 mm of edge S2: 3 nm links measured, dense package / plain board; mm of edge of one processor used for it E
+SIDE=(.54,1.1); EDGE=(659.,56.); ONE=60.      # b: pJ a bit from the 28 nm base to the chip beside it, good S as HOP, plain E twice; GB/s for 1 mm of edge S2: 3 nm links measured, dense package / plain board; mm of edge of one processor used for it E
 CABLE=(5.,10.); CARD=(30.,80.); INTO=(1800.,900.); SERD=.05      # c, all E: pJ a bit through a cable; $ of board, connectors and cable for a card; GB/s into one card; mm2 for a GB/s
 def model(u,e,c,page):
     """u users, c words of conversation each. page: bytes that must be read for each picked word"""

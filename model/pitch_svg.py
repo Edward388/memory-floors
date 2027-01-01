@@ -7,7 +7,7 @@ PS=(40,30,25,20,15); W=3; B,O,G,R='#257de0','#e0820f','#8a5cc2','#b3261e'       
 MACH=[sum(Q.flat(e,W,1,16)[0].values()) for e in (0,1)]; C=[P.cost(1,e)*Q.FILE[W]*Q.RES/P.WIDE[e] for e in (0,1)]; G0=Q.FILE[W]*Q.RES
 def read(p,e): return Q.CI.cost(e,G0,Q.reads(e,W),0.,layers=Z.layers(p))               # thinner layers: less room for circuits below
 def cost(p,e,harsh): return MACH[e]-C[e]*(1+Q.CI.STAIR[e])*(1-Z.rel(p,e,harsh))+read(p,e)-read(40,e)
-LINES=(('good',0,0),('poor',1,1),('poor, if a wafer costs the same',1,0))
+LINES=(('good',0,0),('plain',1,1),('plain, if a wafer costs the same',1,0))
 def floor(p,e):
     L=Z.layers(p); k=Z.ST['k'][e]; w=Z.BASE0[e]+k*(332 if e==0 else L); return 8*S.WAFER[e]*w/(S.A*Z.ST['d']*L)*Q.FILE[W]+Q.floor_dram(e,Q.H.KV)
 def days(p,e): return F.KEEP[e]*Z.keep(p)/86400
@@ -27,19 +27,19 @@ def svg():
     a(f'<line x1="60" x2="570" y1="{Y(50):.1f}" y2="{Y(50):.1f}" stroke="{R}" stroke-width="1.5" stroke-dasharray="7 4"/>'); T(576,Y(50)-4,'aim: $50',c='#111')
     fine=[40-.5*i for i in range(51)]
     for e in (0,1): a(f'<polyline fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="2 3" points="{" ".join(f"{X(p):.1f},{Y(floor(p,e)):.1f}" for p in fine)}"/>')
-    T(576,Y(floor(15,0))+8,'floor, good',c='#111'); T(576,Y(floor(15,1))-2,'floor, poor',c='#111')
+    T(576,Y(floor(15,0))+8,'floor, good',c='#111'); T(576,Y(floor(15,1))-2,'floor, plain',c='#111')
     for n,e,h in LINES:
         d=' stroke-dasharray="5 4" opacity=".55"' if e and not h else ''; a(f'<polyline fill="none" stroke="#333" stroke-width="2"{d} points="{" ".join(f"{X(p):.1f},{Y(cost(p,e,h)):.1f}" for p in fine)}"/>')
         for p in PS: a(f'<circle cx="{X(p):.1f}" cy="{Y(cost(p,e,h)):.1f}" r="5" fill="{dot(p)}" stroke="#fff" stroke-width="1.5"><title>{n}, {p} nm: ${cost(p,e,h):.0f}</title></circle>')
         if not (e and not h):
             for p in PS: T(X(p),Y(cost(p,e,h))-10,f'{cost(p,e,h):.0f}','middle','#111')
-        T(576,Y(cost(15,e,h))+(4 if e else 9),{'good':'good','poor':'poor'}.get(n,'poor, if a wafer'),c='#111')
+        T(576,Y(cost(15,e,h))+(4 if e else 9),{'good':'good','plain':'plain'}.get(n,'plain, if a wafer'),c='#111')
         if e and not h: T(576,Y(cost(15,e,h))+19,'costs the same',c='#111')
-    t=turn(1,1); a(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{Y(cost(t,1,1))-8:.1f}" y2="{Y(90):.1f}" stroke="{R}" stroke-width="1.5"/>'); T(X(t)+6,Y(90)+2,f'poor: thinner than {t:.0f} nm gains nothing',c='#111')
+    t=turn(1,1); a(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{Y(cost(t,1,1))-8:.1f}" y2="{Y(90):.1f}" stroke="{R}" stroke-width="1.5"/>'); T(X(t)+6,Y(90)+2,f'plain: thinner than {t:.0f} nm gains nothing',c='#111')
     def small(y0,title,f,top,fmt,log=False):
         y=lambda v:y0+100-(v/top*90); T(80,y0-4,title); a(f'<line x1="60" x2="570" y1="{y0+100}" y2="{y0+100}" stroke="#999"/>')
         for v in (0,top/2,top): T(54,y(v)+4,f'{v:g}','end')
-        for e,nm in ((0,'good'),(1,'poor')):
+        for e,nm in ((0,'good'),(1,'plain')):
             if f(40,0)==f(40,1) and e: continue
             a(f'<polyline fill="none" stroke="#333" stroke-width="2" points="{" ".join(f"{X(p):.1f},{y(f(p,e)):.1f}" for p in fine)}"/>')
             for p in PS: a(f'<circle cx="{X(p):.1f}" cy="{y(f(p,e)):.1f}" r="4.5" fill="{dot(p)}" stroke="#fff" stroke-width="1.5"/>'); T(X(p),y(f(p,e))+(-9 if e==0 or top>10 else 18),fmt(f(p,e)),'middle','#111')
@@ -71,4 +71,4 @@ def table():
     return F.head('Distance','Layers','Machine','Field between plates when writing, 1 bit / 3 bits, MV/cm','Life, years','Traps deeper by','What must be solved')+'\n'.join(r)+F.END
 if __name__=='__main__':
     for p in PS: print(p,Z.layers(p),[round(cost(p,e,h),1) for _,e,h in LINES],'floor',[round(floor(p,e),1) for e in (0,1)],'days',[round(days(p,e),2) for e in (0,1)],'W',[round(watt(p,e),1) for e in (0,1)],'life',[round(Z.years(p,e),2) for e in (0,1)],'extra V',Z.extra(p,1),'deeper %.3f'%deeper(p))
-    print('turning points: poor, each layer costs as today',turn(1,1),'; poor, wafer costs the same',turn(1,0),'; good',turn(0,0))
+    print('turning points: plain, each layer costs as today',turn(1,1),'; plain, wafer costs the same',turn(1,0),'; good',turn(0,0))

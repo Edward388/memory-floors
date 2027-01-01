@@ -9,7 +9,7 @@
 |
 DDR5 (625.6, 13.738010036822814, 10) a tenth 62.56
 experts shared by themselves in V3.1, D: (0.2195923839251932, [30.531005859375, 37.57691192626953])
-160 poor
+160 plain
   layers+good        $64.27 + 19.1, 17.9 y, 62 W, 12 chips | memory 9.73, whole 7.67 times
   volt+layers+good   $64.27 + 19.1, 73.9 y, 62 W, 12 chips | memory 9.73, whole 7.67 times
   volt+good          $68.26 + 20.5, 65.9 y, 80 W, 12 chips | memory 9.17, whole 7.20 times
@@ -28,7 +28,7 @@ experts shared by themselves in V3.1, D: (0.2195923839251932, [30.531005859375, 
   layers+good        $53.59 + 6.6, 1293.8 y, 16 W, 12 chips | memory 7.67, whole 6.93 times
   volt+layers+good   $53.59 + 6.6, 2305.6 y, 16 W, 12 chips | memory 7.67, whole 6.93 times
   no trick at all, conversation in DRAM: $98.2 = 6.4 times; if neighbours share as in V3.1: $74.3; the dropped trick, .332: $73.6
-best poor
+best plain
   layers+good        $53.35 + 19.3, 8.6 y, 70 W, 12 chips | memory 11.73, whole 8.80 times
   volt+layers+good   $53.35 + 19.3, 12.4 y, 70 W, 12 chips | memory 11.73, whole 8.80 times
   good               $58.21 + 20.6, 5.6 y, 83 W, 12 chips | memory 10.75, whole 8.11 times

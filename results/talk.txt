@@ -27,7 +27,7 @@ good keys 1.02 GB, rest 4.61 GB; reads 135 + 18.9 GB/s (two words looked at, 1.9
       fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 22.63, 'keys': 0.71, 'sram': 13.76, 'chips': 8.16, 'n': 3, 'last': '84 us', 'life': 17.31}
       fast flash, 128 Gb no SRAM shown {'cost': 558.11, 'keys': 0.71, 'sram': 0.0, 'chips': 557.4, 'n': 205, 'last': '12 us', 'life': 1183.16}
       fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 19.74, 'keys': 0.71, 'sram': 0.0, 'chips': 19.03, 'n': 7, 'last': '128 us', 'life': 40.4}
-poor keys 1.02 GB, rest 9.21 GB; reads 138 + 38.9 GB/s (two words looked at, 1.85 won); without guessing 256 + 36.0; writes 17.6 MB/s; places 31.2 M/s, after SRAM 4.72 M/s; layer 65.6 us
+plain keys 1.02 GB, rest 9.21 GB; reads 138 + 38.9 GB/s (two words looked at, 1.85 won); without guessing 256 + 36.0; writes 17.6 MB/s; places 31.2 M/s, after SRAM 4.72 M/s; layer 65.6 us
   hot rows, MB, mm2, $ (4831.232, 339.50033510400004, 689.864680931328, 36.59845801157801)
    32768 cells {'cost': 2.0727588018085212, 'rewrites': 1203918.45703125, 'W': 0.42579431157002784}
       ordinary flash, used as 1 bit SRAM shown None

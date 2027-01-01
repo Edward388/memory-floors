@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DeepSeek V3.2 in one person's machine, and the same model in HBM and DDR5: memory alone, and the whole machine with its processor. CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""DeepSeek V3.2 in one person's machine, and the same model in HBM and DDR5: memory alone, and the whole machine with its processor. CALCULATED, NEVER BUILT. (good end, plain end)"""
 import ruler as R, nodram as N, inflash as I
 F,Q,S=R.F,R.Q,R.S; e2=(0,1); z=N.person(); d=lambda v:' / '.join('$'+Q.H.z(x) for x in v); g=lambda v:' / '.join(Q.H.z(x) for x in v)
 HPHY=(.011,.02)                 # E: mm2 of a data pin of HBM on the processor side: very short wires, so far less than for other memory

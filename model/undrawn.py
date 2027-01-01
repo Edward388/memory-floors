@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A memory that is not drawn: fine wires grow where they like, coarse wires touch them by chance, a map is made afterwards. CALCULATED, NEVER BUILT. (good end, poor end)
+"""A memory that is not drawn: fine wires grow where they like, coarse wires touch them by chance, a map is made afterwards. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor assumptions broken: `room` (every cell sits at a drawn, known place) and the part of `price` that pays for drawing (lean/Floor.lean)."""
 import math
 import fifty as Q, shell as H

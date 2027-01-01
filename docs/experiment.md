@@ -2,7 +2,7 @@
 
 # One experiment: does a lower pass voltage make reads disturb 3D flash less, with 1 bit in a cell?
 > **Changed on December 31, 2026: start at 0.3 V below the normal pass voltage, not at 3.8 V.** For one user at 20 words a second that is enough (need: 1.7 times less disturbance, 2.0 without guessing ahead). Three ways, in this order:
-> - **A. No special command.** In 3D chips the two layers beside the read one get about 0.4 V more than the rest (STRAW). Read one layer up to 2 x 10^7 times in 1-bit mode; compare wrong bits in its neighbours and in far layers. g = life far / life near. **Pass: g of 2.0 or more; 2.5 without guessing ahead. Less: failed at the poor end.** Doubts: the maker may not raise the neighbours in 1-bit mode, and neighbours differ in other ways.
+> - **A. No special command.** In 3D chips the two layers beside the read one get about 0.4 V more than the rest (STRAW). Read one layer up to 2 x 10^7 times in 1-bit mode; compare wrong bits in its neighbours and in far layers. g = life far / life near. **Pass: g of 2.0 or more; 2.5 without guessing ahead. Less: failed at the plain end.** Doubts: the maker may not raise the neighbours in 1-bit mode, and neighbours differ in other ways.
 > - **B. The steps below,** at every read level the chip allows, to get the slope.
 > - **C. The maker's test mode,** for the point itself.
 >
@@ -41,7 +41,7 @@ Other work did not turn the pass voltage: [1807.05140](https://arxiv.org/abs/180
 **Time.** One read takes about 25 to 52 us, so 2 x 10^7 reads take 8 to 17 minutes. Six voltages, 2 temperatures, 3 wear levels and 3 blocks are 108 runs, or 15 to 31 hours on one chip, without the two controls. Wearing a block 30,000 times takes some hours (our estimate). Plan one to two weeks with set-up. We found no public price for a board of this kind.
 
 **Result.** Let G = reads at V / reads at the normal pass voltage, for the same number of added wrong bits (take away the unread block). Use the block with 30,000 cycles at 70 C.
-| G at 3.8 V | Meaning, with our poor assumptions, for 5 years |
+| G at 3.8 V | Meaning, with our plain assumptions, for 5 years |
 |---|---|
 | under 1.7 | **Failed.** Even one user at 20 words a second wears it out |
 | 1.7 to 4.2 | One user, 20 words a second (2.0 without guessing ahead) |
@@ -63,7 +63,7 @@ Numbers: `model/volts.py`, `model/passv.py`. All of ours are calculated.
 # Second experiment: does one cell stand out among 3,000 on one line?
 For the pressed film (`docs/two_paths.md`). Written December 31, 2026. Nobody here has done it. Calculated needs, not measured.
 
-**Why.** Lines cross without a transistor at each cell. If half-chosen cells leak too much, lines must be short, each short line needs a transistor at its end, and that is most of the cost of the film. In our count, with all else poor, the film alone costs $103 at a ratio of 10,000 and $32 at 100,000. The best ratio we found on plastic is 1,000,000, in a field of 8 by 8 cells ([read in an extract](https://www.researchgate.net/publication/324840076_Low-Temperature-Processed_SiO_x_One_Diode-One_Resistor_Crossbar_Array_and_Its_Flexible_Memory_Application)), not on a long line.
+**Why.** Lines cross without a transistor at each cell. If half-chosen cells leak too much, lines must be short, each short line needs a transistor at its end, and that is most of the cost of the film. In our count, with all else plain, the film alone costs $103 at a ratio of 10,000 and $32 at 100,000. The best ratio we found on plastic is 1,000,000, in a field of 8 by 8 cells ([read in an extract](https://www.researchgate.net/publication/324840076_Low-Temperature-Processed_SiO_x_One_Diode-One_Resistor_Crossbar_Array_and_Its_Flexible_Memory_Application)), not on a long line.
 
 | You need | Notes |
 |---|---|
@@ -88,13 +88,13 @@ For the pressed film (`docs/two_paths.md`). Written December 31, 2026. Nobody he
 | under 1 | **Failed.** The cell cannot be seen |
 | 1 to 3 | Failed for us; shorter lines, and the film costs more than $103 |
 | 3 or more | **Pass.** About 10,000 between a chosen and a half-chosen cell |
-| 30 or more | About 100,000. The film alone at $32 with all else poor |
+| 30 or more | About 100,000. The film alone at $32 with all else plain |
 
 Also failed: more than 30% of the crossings shorted or broken, or the far cell below half of the near one.
 
 **Time and cost.** Our guess: two to four weeks in a clean room. We found no public price.
 
-**What it cannot show.** Speed, wear over 1.7 billion reads, lines of 0.1 um, and the slow wires that take the bits off the film. In the poor case those wires cost $491, more than everything else, so a pass here does not make the film cheap by itself.
+**What it cannot show.** Speed, wear over 1.7 billion reads, lines of 0.1 um, and the slow wires that take the bits off the film. In the plain case those wires cost $491, more than everything else, so a pass here does not make the film cheap by itself.
 
 **What to send back.** Materials and thickness, V, all currents, shorts, heat, and the single cell. A failure is as useful as a success.
 

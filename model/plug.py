@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The new memory plugged into an ordinary computer: what passes the plug, what the CPU does, and whether whole numbers are enough for the base. V3.2, 250 words a second. CALCULATED, NEVER BUILT. (good end, poor end)
+"""The new memory plugged into an ordinary computer: what passes the plug, what the CPU does, and whether whole numbers are enough for the base. V3.2, 250 words a second. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: none. It removes the separate processor chip."""
 import json,sys
 import ten as T,inflash as I,ruler as R
@@ -14,7 +14,7 @@ C=[(2*N['softmax'][e]+N['pick'][e]+2*N['norm'][e])*B[e]/1e9+ALL[e] for e in e2]
 TRIPS=6                      # E: times a layer waits for the CPU in C: pick, softmax, norms before and after
 PLUG=(('USB 2.0',.04,100.),('USB 3.2, 10 Gb/s',1.,66.),('USB4, 40 Gb/s',4.,66.),('PCIe 4.0, 4 lanes',7.,2.),('PCIe 5.0, 16 lanes',55.,2.))        # GB/s that arrive E (below the line rate); microseconds there and back: 66 measured between two machines over USB4 (one forum test), the rest E
 def slow(gbs,trips,plug,e): return trips*plug[2]*1e-6*P[e]+gbs/plug[1]        # share of all the time that the plug takes
-# room in the base for what is not a product is in timing.py (odd) since the same day; the guess made here, 0.6 / 52 mm2, was far too large in the poor case
+# room in the base for what is not a product is in timing.py (odd) since the same day; the guess made here, 0.6 / 52 mm2, was far too large in the plain case
 # exact sums in int32: the longest row, products of int8
 LONG=max(18432,I.HD*I.VH); BIG=LONG*128*127
 FLASH=[sum(R.traffic(R.D32,e,20,True)[:2]) for e in e2]

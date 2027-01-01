@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The best point of flash for one person's machine: bits in a cell, layers, length of a string, and other bits for other data. DeepSeek V3.2, 20 words, 3.6 bits a weight, no DRAM. CALCULATED, NEVER BUILT. (good end, poor end)
+"""The best point of flash for one person's machine: bits in a cell, layers, length of a string, and other bits for other data. DeepSeek V3.2, 20 words, 3.6 bits a weight, no DRAM. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor terms changed: bits in a cell and layers. No unmeasured trick is used except the pass voltage 0.3 V lower where the levels leave room for it."""
 import math,itertools
 import v32 as V,passv as PV,nodram as N
@@ -8,7 +8,7 @@ BITS=(1,1.5,2,2.5,3); LV={1:2,1.5:3,2:4,2.5:6,3:8}                     # 2 cells
 TIME={1:1.,1.5:1.5**.5,2:1.5,2.5:(1.5*2.5)**.5,3:2.5}                   # read time; 2 and 3 as on the rest of the page (E), the half steps geometric means (E)
 SEN={b:(LV[b]-1)/b for b in BITS}                                       # levels tried for each bit read: electricity
 HURT={1:1.,1.5:.7**.5,2:.7,2.5:.35**.5,3:.5}                            # harm a cell stands, as in sieve.py; half steps geometric means (E)
-CODE={1:Q.CODE,1.5:1.13,2:1.14,2.5:1.16,3:1.17}                        # extra bits. 1 bit: 12% as on the rest of the page, although mending.py needs 6 / 11%, so that the poor end is not made milder here. 3 bits: a code of rate .85; between: E
+CODE={1:Q.CODE,1.5:1.13,2:1.14,2.5:1.16,3:1.17}                        # extra bits. 1 bit: 12% as on the rest of the page, although mending.py needs 6 / 11%, so that the plain end is not made milder here. 3 bits: a code of rate .85; between: E
 E1=[F.cyc(P.ONE,e) for e in e2]; CYC={1:E1,2:[.3*x for x in E1],3:[3000.,1000.]}; CYC[1.5]=[math.sqrt(.3)*x for x in E1]; CYC[2.5]=[math.sqrt(a*b) for a,b in zip(CYC[2],CYC[3])]
 CUT={1:(1.,1.),2:(1.15,1.4),4:(1.3,1.9)}                                # a string cut in k parts that are read apart: area. 4 as in sieve.py, 2 between (E)
 LAY=(96,112,128,160,200,332,430,500)
@@ -75,12 +75,12 @@ if __name__=='__main__':
     g1=grid(SAME); g2=grid(MIX)
     for n,g in (('same bits',g1),('mixed',g2)):
         for e in e2:
-            b=best(g,e); print(f'2. {n}: cheapest with 5 years, {("good","poor")[e]} end:',f(b) if b else 'none')
-        b=best(g,1,True); print('   cheapest at the poor end with 5 years at both:',f(b) if b else 'none')
+            b=best(g,e); print(f'2. {n}: cheapest with 5 years, {("good","plain")[e]} end:',f(b) if b else 'none')
+        b=best(g,1,True); print('   cheapest at the plain end with 5 years at both:',f(b) if b else 'none')
     for b in BITS:
         for e in e2:
-            x=best([y for y in g1 if y[0][0]==b],e); print(f'   {b} bits, {("good","poor")[e]}:',f(x) if x else 'no layers or cut give 5 years; longest '+f(max((y for y in g1 if y[0][0]==b),key=lambda y:y[3][e]['life'])))
-    print('3. the cheapest poor point if one of our estimates is worse'); k=best(g2,1,True); pl,L,c,_=k; keep=dict(CYC),dict(TIME),dict(HURT)
+            x=best([y for y in g1 if y[0][0]==b],e); print(f'   {b} bits, {("good","plain")[e]}:',f(x) if x else 'no layers or cut give 5 years; longest '+f(max((y for y in g1 if y[0][0]==b),key=lambda y:y[3][e]['life'])))
+    print('3. the cheapest plain point if one of our estimates is worse'); k=best(g2,1,True); pl,L,c,_=k; keep=dict(CYC),dict(TIME),dict(HURT)
     def try_(n): x=machine(1,*pl,L=L,k=c); g=[(p,l,q,[None,machine(1,*p,L=l,k=q)]) for p in SAME+MIX for l in (96,112,128,160,200) for q in (1,)]; g=[y for y in g if y[3][1]['life']>=5]; b=min(g,key=lambda y:y[3][1]['cost']); print(f'   {n}: same point ${x["cost"]:.1f}, {x["life"]:.2g} y; cheapest that still lasts 5 years ${b[3][1]["cost"]:.1f}, bits {b[0]}, {b[1]} layers')
     try_('as it is')
     CYC[1.5]=[x/2 for x in CYC[1.5]]; CYC[2]=[x/2 for x in CYC[2]]; try_('1.5 and 2 bits stand half the writes'); CYC.update(keep[0])

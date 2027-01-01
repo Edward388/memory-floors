@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numbers sent into the multipliers: 16 bits, whole numbers of 8 bits, floating numbers of 8 bits. DeepSeek V3.2, 250 words, the memory written once. CALCULATED. (good end, poor end)
+"""Numbers sent into the multipliers: 16 bits, whole numbers of 8 bits, floating numbers of 8 bits. DeepSeek V3.2, 250 words, the memory written once. CALCULATED. (good end, plain end)
 Floor term: multipliers for speed."""
 import contextlib
 import busy as Y, timing as TI

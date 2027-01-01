@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables of the page for one person: no DRAM, one ruler, speed, what makes speed dear, reading long text, sizes. CALCULATED, NEVER BUILT. (good end, poor end)"""
+"""Tables of the page for one person: no DRAM, one ruler, speed, what makes speed dear, reading long text, sizes. CALCULATED, NEVER BUILT. (good end, plain end)"""
 import ruler as R, nodram as N
 F,P,Q,H=R.F,R.P,R.Q,R.H; E2=(0,1); z=Q.H.z
 d=lambda v:' / '.join('$'+z(x) for x in v); g=lambda v:' / '.join(z(x) for x in v); yr=lambda v:' / '.join(F.z2(x) for x in v)
@@ -19,11 +19,11 @@ def speed():
             o.append(F.row(m['name'],str(r),'<b>'+d([a['cost'] for a in v])+'</b>',yr([a['life'] for a in v]),yr([a['life'] for a in l]),g([a['watts'] for a in v]),d(fl),g([a['cost']/b for a,b in zip(v,fl)]),d([a[0] for a in x])+f'; {x[0][1]} / {x[1][1]} modules; '+g([a[3] for a in x])+' W'))
     return F.head('Model','Words a second','Ours, no DRAM','Life in years, 0.3 V lower','Life at 3.8 V (not measured)','Reading, W','Floor at this speed','Times above it','DDR5 at the same speed')+'\n'.join(o)+F.END
 def dearer():
-    """where the money of speed goes, poor end"""
+    """where the money of speed goes, plain end"""
     o=[]
     for k,say in (('cells','Cells'),('reading circuits','Circuits that read them'),('packages','Packages'),('test','Test'),('thrown away','Thrown away for a bad chip')): o.append(F.row(say,*[f'${R.ours(m,1,r,zero=SP)["o"][k]:.0f}' for m in (R.DS,R.K3) for r in (20,50,100)]))
     o.append(F.row('Flash chips',*[str(R.ours(m,1,r,zero=SP)['n']) for m in (R.DS,R.K3) for r in (20,50,100)]))
-    return F.head('Poor assumptions','DeepSeek, 20 words','50','100','Kimi K3, 20 words','50','100')+'\n'.join(o)+F.END
+    return F.head('Plain assumptions','DeepSeek, 20 words','50','100','Kimi K3, 20 words','50','100')+'\n'.join(o)+F.END
 def five(r=50):
     def bad(f):
         o=H.BAD; H.BAD=(.001,.001); v=f(); H.BAD=o; return v

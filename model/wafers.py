@@ -6,10 +6,10 @@ PIM=1/(1-.28)                                 # as in flips.py D
 D=[ # design, DRAM wafers it uses for 1 GB (DDR5 = 1), where [E], can it take HBM's place today on paper, why not
  ('C8, rewritten flash',0,'flash fab','weights only','wears out in 0.27 to 19 years'),
  ('Ladder flash',0,'flash fab','weights only','cost'),
- ('No. 1, ladder flash + ferroelectric ladder',0,'flash fab + a new film','yes','cost at the poor end'),
+ ('No. 1, ladder flash + ferroelectric ladder',0,'flash fab + a new film','yes','cost at the plain end'),
  ('No. 2, vertical one-film memory',0,'flash fab + a new film; circuits from an older logic fab','no','reads wear it: 1.6 to 16 times short'),
  ('Flash + 5% fast DRAM layer',.05,'flash fab + DRAM fab','weights only','waits of microseconds, up to 1 ms'),
- ('C4, oxide transistors',0,'new line','conversation only','cost at the poor end, one layer shown'),
+ ('C4, oxide transistors',0,'new line','conversation only','cost at the plain end, one layer shown'),
  ('Adding inside DDR5',PIM,'DRAM fab','yes','uses the same scarce wafers')]
 def gain(x,s): return x*s/(1-s)               # freed wafers all make ordinary DRAM, same yield
 INF=(.38,.50,.67)      # S2: share of AI computing that is inference: 38% one count for 2025; about half in 2025 and two thirds in 2026, Deloitte's forecast. Nobody splits HBM this way: taken to be the same share [E]

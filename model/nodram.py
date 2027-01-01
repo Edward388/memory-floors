@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""No DRAM at all: the conversation in 1-bit flash, with a little SRAM in the circuit wafer. CALCULATED, NEVER BUILT. (good end, poor end)
+"""No DRAM at all: the conversation in 1-bit flash, with a little SRAM in the circuit wafer. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term changed: the DRAM part, $5.3 of the floor. It breaks the assumption that the conversation is in DRAM."""
 import ruler as R
 F,P,Q=R.F,R.P,R.Q; WORDS=131072; Y5=5*F.Y; END=(1.5e5,5e4)           # writes a cell of 1-bit flash bears when it must remember for a day: as in ai4.py
 OLD=F.A.TURN                                                          # E, our old assumption: a whole new conversation every 10 / 2 minutes, for five years
-HIT=(.956,.88)                                                        # S: part of the words sent again that was already there. TraceLab, 52 users of coding agents: 109.2 of 114.2 billion. Poor: one person's log (dev.to)
-DAY=((317e3+25e3),(1.19e6+.396e6)); OUT=(25e3,.396e6)                 # S: new words in a day, in and out. Good: TraceLab, average over 52 users and 304 calendar days (D). Poor: one engineer's "normal day"
+HIT=(.956,.88)                                                        # S: part of the words sent again that was already there. TraceLab, 52 users of coding agents: 109.2 of 114.2 billion. Plain: one person's log (dev.to)
+DAY=((317e3+25e3),(1.19e6+.396e6)); OUT=(25e3,.396e6)                 # S: new words in a day, in and out. Good: TraceLab, average over 52 users and 304 calendar days (D). Plain: one engineer's "normal day"
 LAY={'DeepSeek 671B':61,'Kimi K3, 2.8 trillion':24}; PAGE=16384
 SPOT,NSPOT=50.17/2,9.236/64*3                                         # PRICES, $ a GB, Dec 22 2026: DDR5 16 Gb chip $50.17, 512 Gb wafer of 3 bits $9.236 (TrendForce); flash used with 1 bit
 def spare(m,e,new,active,cell=P.BASE,layers=1,r=20):

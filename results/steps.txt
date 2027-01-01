@@ -1,6 +1,6 @@
 floor [7.479969379861727, 8.78377056290931] good now 6.609391577131649
 |
-|Step|Cost, poor assumptions|Times above the floor of $8.8|What must be solved|
+|Step|Cost, plain assumptions|Times above the floor of $8.8|What must be solved|
 ||Now: 1 bit in a cell, thin shell||$92|10.5|Flash chips with about 80 data pins; a pass voltage 0.3 V lower|
 ||$50||$49|5.6|2 bits in a cell that last five years: 5.7 times less harm by reading, even with 8 layers read on one charge. Reading circuits at 0.30 mm&sup2; for 1 KB, not 0.51, and a read in 3 millionths of a second. 8 GB of DRAM|
 ||5 times||$43|4.9|Bad chips must be found before they go into a package: 1 in 1,000 may slip through, not 1 in 100. The controller takes a third of the area we allow now|

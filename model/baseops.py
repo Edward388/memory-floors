@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What the base of the new memory can compute, and what one more bit costs. DeepSeek V3.2, 250 words a second, 28 nm. CALCULATED, NEVER BUILT. (good end, poor end)
+"""What the base of the new memory can compute, and what one more bit costs. DeepSeek V3.2, 250 words a second, 28 nm. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor term: multipliers for speed."""
 import sys,math,json
 from concurrent.futures import ProcessPoolExecutor
@@ -19,7 +19,7 @@ def run(z):
         with P8.use(c.get('fw') or area(c['a'],c['b'],c['sw']),c.get('fs') or area(c['q'],c['k'],c['sk']),c['a']/8,c.get('fk') or area(c['x'],c['y'],c['sx'])): p=B.plan(e)
     finally: E.N,E.PERWORD=keep
     return (p['cost'],p['m'],p['odd'],p['n']) if p else None
-CASES=[('base',{})]+[(f'in {a}',dict(a=a,sw=max(32,need(a,8,18432)))) for a in (4,6,9,10,12,16)]+[('in 16 as two products of 8',dict(a=16,fw=2.))]+[(f'weight {b}',dict(b=b)) for b in (4,5,6)]+[(f'sum {s}',dict(sw=s)) for s in (24,28,36,40,48,64)]+[(f'keys {q}',dict(q=q,k=q,sk=32)) for q in (4,6,10,12,16)]+[(f'keys sum {s}',dict(sk=s)) for s in (23,24,28)]+[(f'attend {x}',dict(x=x,y=x,sx=need(x,x,128))) for x in (8,10,12,14)]+[('our poor design',dict(a=16,sw=40,q=16,k=8,sk=32)),('our poor design, products of 8 bits instead',dict(a=16,fw=2.,fs=2.,fk=4.)),('store 4',dict(store=4.)),('store 8',dict(store=8.))]+[('window 7: weights of 8 bits kept, input 16 as two',dict(store=8.,a=16,fw=2.))]
+CASES=[('base',{})]+[(f'in {a}',dict(a=a,sw=max(32,need(a,8,18432)))) for a in (4,6,9,10,12,16)]+[('in 16 as two products of 8',dict(a=16,fw=2.))]+[(f'weight {b}',dict(b=b)) for b in (4,5,6)]+[(f'sum {s}',dict(sw=s)) for s in (24,28,36,40,48,64)]+[(f'keys {q}',dict(q=q,k=q,sk=32)) for q in (4,6,10,12,16)]+[(f'keys sum {s}',dict(sk=s)) for s in (23,24,28)]+[(f'attend {x}',dict(x=x,y=x,sx=need(x,x,128))) for x in (8,10,12,14)]+[('our plain design',dict(a=16,sw=40,q=16,k=8,sk=32)),('our plain design, products of 8 bits instead',dict(a=16,fw=2.,fs=2.,fk=4.)),('store 4',dict(store=4.)),('store 8',dict(store=8.))]+[('window 7: weights of 8 bits kept, input 16 as two',dict(store=8.,a=16,fw=2.))]
 if __name__=='__main__':
     with ProcessPoolExecutor(6) as X: r=list(X.map(run,[(e,c) for _,c in CASES for e in e2]))
     d=[B.plan(e) for e in e2]; print('our design: products of 8 bits for an input, a key, an attention product',I.FW,I.FS,I.FK,[round(x['cost'],1) for x in d])

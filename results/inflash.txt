@@ -4,9 +4,9 @@ V3.2, sparse : multiplications for a word, billion: weights 37, attention 83; co
 good as it is : MB a word, one chip: in 12.6 out 9.1; experts alone 1.6 + 0.2; all 8 chips at 20 words 3.5 GB/s
 good copies : MB a word, one chip: in 4.6 out 2.5; experts alone 1.6 + 0.2; all 8 chips at 20 words 1.1 GB/s
 good experts cut by inputs : MB a word, one chip: in 12.6 out 14.3; experts alone 1.6 + 5.4; all 8 chips at 20 words 4.3 GB/s
-poor as it is : MB a word, one chip: in 25.2 out 18.2; experts alone 3.1 + 0.4; all 8 chips at 20 words 6.9 GB/s
-poor copies : MB a word, one chip: in 9.2 out 5.0; experts alone 3.1 + 0.4; all 8 chips at 20 words 2.3 GB/s
-poor experts cut by inputs : MB a word, one chip: in 25.2 out 28.6; experts alone 3.1 + 10.7; all 8 chips at 20 words 8.6 GB/s
+plain as it is : MB a word, one chip: in 25.2 out 18.2; experts alone 3.1 + 0.4; all 8 chips at 20 words 6.9 GB/s
+plain copies : MB a word, one chip: in 9.2 out 5.0; experts alone 3.1 + 0.4; all 8 chips at 20 words 2.3 GB/s
+plain experts cut by inputs : MB a word, one chip: in 25.2 out 28.6; experts alone 3.1 + 10.7; all 8 chips at 20 words 8.6 GB/s
 TPU: 0.55 T a second for a mm2, 0.87 pJ
 8192 V3 20 INSIDE: $52 / 89 W 17 / 81 T/s 2.2 / 2.3 (weights 0.8 / 0.8) mm2: mult 8 / 125 mend 1 / 345 under cells 610 / 620 sense 280 / 803 | pins GB/s a chip 0.46 / 0.31 busy 0.13 / 0.13 chips 8 / 9 packs 1 / 3 copies 0 / 1 flash 277 / 361
       {'cells': [44.2, 41.9], 'reading circuits': [2.2, 11.3], 'multipliers, mending, buffers': [0.0, 16.0], 'packages': [1.8, 8.7], 'test': [0.6, 2.2], 'thrown away': [0.4, 2.5], 'controller': [1.3, 3.8], 'board, power': [2.0, 3.0], 'processor': [0.0, 0.0]} {'read': [13.1, 64.1], 'mult': [2.6, 13.4], 'mend': [0.8, 3.5], 'pins': [0.1, 0.1]}
@@ -51,10 +51,10 @@ heat from below, W [3.3, 15.3] K [3.3, 15.3] charge lost faster x [1.5, 5.2] lif
   reading 2048 words, s: multipliers, pins, flash [[38.2, 13.1, 0.9], [38.7, 14.1, 0.7]]
   reading 15777 words, s: multipliers, pins, flash [[389.8, 100.5, 7.5], [398.0, 108.8, 6.0]]
   reading 131072 words, s: multipliers, pins, flash [[4636.6, 835.2, 60.2], [4596.0, 903.7, 47.6]]
-poor end, circuits of 65 nm, V3.2, 20 words: $103, 88 W, mult 230 mend 389 mm2
-poor end, circuits of 55 nm, V3.2, 20 words: $98, 85 W, mult 165 mend 278 mm2
-poor end, circuits of 40 nm, V3.2, 20 words: $91, 82 W, mult 112 mend 147 mm2
-poor end, circuits of 28 nm, V3.2, 20 words: $87, 80 W, mult 89 mend 72 mm2
+plain end, circuits of 65 nm, V3.2, 20 words: $103, 88 W, mult 230 mend 389 mm2
+plain end, circuits of 55 nm, V3.2, 20 words: $98, 85 W, mult 165 mend 278 mm2
+plain end, circuits of 40 nm, V3.2, 20 words: $91, 82 W, mult 112 mend 147 mm2
+plain end, circuits of 28 nm, V3.2, 20 words: $87, 80 W, mult 89 mend 72 mm2
 the wide machine without its processor, V3.2: [52.6, 74.3]
 |
 |What goes through the pins at 20 words a second|One chip, GB/s|8 chips, GB/s|
@@ -73,7 +73,7 @@ the wide machine without its processor, V3.2: [52.6, 74.3]
 |V3.2: picks 2,048 earlier words|100|12.6 / 13.0|0.9 / 1.8|24% / 73%||$87 / $2261||105 / 490|$95 / $269|118 / 425|
 | 
 
-poor end, V3.2, 20 words: inside $102.8, outside $94.8, difference 8.0
+plain end, V3.2, 20 words: inside $102.8, outside $94.8, difference 8.0
   piece by piece, inside less outside: {'cells': 0.6, 'reading circuits': 9.5, 'multipliers, mending, buffers': 19.1, 'packages': -0.9, 'test': -0.8, 'thrown away': 0.2, 'controller': 0.8, 'board, power': 0.0, 'processor': -20.5}
   multipliers drawn at 65 nm, not 28: $6.5
   mending drawn at 65 nm, not 28: $9.0
@@ -90,4 +90,4 @@ one multiplier chip for 2 or more flash chips: a flash chip without multipliers 
   5% of the multiplying moved outside: $ [122.7, None] pins busy [0.76, None]
 outside with chips of 8 pins, as sold: [(82.6, 90), (177.8, 96)] V3
 outside with chips of 8 pins, as sold: [(77.3, 80), (159.0, 90)] V3.2
-poor end with the mending circuit of NVLLM, drawn at 65 nm: $92.0, mending 10 mm2; the two papers differ 39 times in area for the same speed
+plain end with the mending circuit of NVLLM, drawn at 65 nm: $92.0, mending 10 mm2; the two papers differ 39 times in area for the same speed

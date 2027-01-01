@@ -39,7 +39,7 @@
 |
 == where speed costs
 |
-|Poor assumptions|DeepSeek, 20 words|50|100|Kimi K3, 20 words|50|100|
+|Plain assumptions|DeepSeek, 20 words|50|100|Kimi K3, 20 words|50|100|
 |Cells|$41|$41|$41|$166|$166|$166|
 |Circuits that read them|$12|$45|$100|$30|$148|$356|
 |Packages|$6|$9|$18|$14|$34|$71|

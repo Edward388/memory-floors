@@ -1,8 +1,8 @@
 1. backwards: levels, lowest pass voltage, current, speed, reads for each write
   1 bit good: levels -2.00, 0.67 V; lowest pass 1.39 V; at 1.39 V current 27 nA (today 99), speed x0.56, disturbance / 4.4e+10
-  1 bit poor: levels -1.00, 1.55 V; lowest pass 2.76 V; at 2.76 V current 16 nA (today 40), speed x0.58, disturbance / 382
+  1 bit plain: levels -1.00, 1.55 V; lowest pass 2.76 V; at 2.76 V current 16 nA (today 40), speed x0.58, disturbance / 382
   2 bit good: levels -2.00, 0.67, 1.79, 2.92 V; lowest pass 3.63 V; at 3.63 V current 36 nA (today 99), speed x0.66, disturbance / 2.95e+05
-  2 bit poor: levels -1.00, 1.55, 3.60, 5.65 V; lowest pass 6.83 V (above today: no gain); at 5.00 V current 0 nA (today 40), speed x1.00, disturbance / 1
+  2 bit plain: levels -1.00, 1.55, 3.60, 5.65 V; lowest pass 6.83 V (above today: no gain); at 5.00 V current 0 nA (today 40), speed x1.00, disturbance / 1
   1 bit, step by step (volts: current nA, speed, disturbance less by)
    good 6.0: 141, 1.00, 1
    good 5.6: 132, 1.00, 8.4
@@ -16,15 +16,15 @@
    good 2.4: 55, 0.81, 2.08e+08  beyond the measured step
    good 2.0: 44, 0.74, 1.75e+09  beyond the measured step
    good 1.6: 33, 0.63, 1.47e+10  beyond the measured step
-   poor 5.0: 39, 0.99, 1
-   poor 4.6: 35, 0.93, 2.9
-   poor 4.2: 31, 0.88, 8.4  beyond the measured step
-   poor 3.8: 27, 0.81, 24.3  beyond the measured step
-   poor 3.4: 23, 0.73, 70.6  beyond the measured step
-   poor 3.0: 19, 0.64, 205  beyond the measured step
+   plain 5.0: 39, 0.99, 1
+   plain 4.6: 35, 0.93, 2.9
+   plain 4.2: 31, 0.88, 8.4  beyond the measured step
+   plain 3.8: 27, 0.81, 24.3  beyond the measured step
+   plain 3.4: 23, 0.73, 70.6  beyond the measured step
+   plain 3.0: 19, 0.64, 205  beyond the measured step
   check on the slope: tunnelling through 15 nm, 240 MV/cm [E], from 6 V on a cell at -2 V: decades for a volt 2.6 ; planar measured 8.6 ; 3D used 2.3 / 1.2
 
-2. DeepSeek 671B, 128K: times over the line | life | times under HBM; good/poor
+2. DeepSeek 671B, 128K: times over the line | life | times under HBM; good/plain
   C8, 332 layers, 1 bit, 1 users: 20: x1.7/2.8, 1.8e+02/2.5 y, 18/10.7x, flash x1.0 ; 50: x1.7/2.9, 99/1.2 y, 17/10.5x, flash x1.0 ; 100: x1.8/3.1, 49/0.6 y, 17/9.6x, flash x1.0
   C8, 332 layers, 1 bit, 8 users: 20: x1.7/5.2, 53/0.6 y, 18/5.8x, flash x1.0 ; 50: x2.0/5.8, 21/0.36 y, 15/5.2x, flash x1.3 ; 100: x3.8/10.5, 21/0.36 y, 8/2.9x, flash x2.5
   C8, 332 layers, 1 bit, 32 users: 20: x1.7/11.1, 28/0.48 y, 18/2.7x, flash x1.1 ; 50: x3.9/13.8, 25/0.48 y, 8/2.2x, flash x2.7 ; 100: x7.8/24.4, 25/0.48 y, 6/1.9x, flash x5.3
@@ -47,6 +47,6 @@
   ladder flash, 332 layers, 2 bits, 8 users: 20: x0.9/5.2, 7.5e+02/22 y, 33/5.8x, flash x1.0 ; 50: x1.4/5.8, 4e+02/19 y, 21/5.2x, flash x1.2 ; 100: x2.7/10.4, 4e+02/19 y, 11/2.9x, flash x2.4
   ladder flash, 332 layers, 2 bits, 32 users: 20: x1.2/11.1, 4.8e+02/23 y, 25/2.7x, flash x1.0 ; 50: x2.9/13.7, 4.8e+02/23 y, 10/2.2x, flash x2.6 ; 100: x5.8/24.3, 4.8e+02/23 y, 8/1.9x, flash x5.2
 
-  needed at the poor end: life 0.36 y -> 5 y, disturbance 14 times less; the measured step (0.4 V) gives 2.9 to 8.4
+  needed at the plain end: life 0.36 y -> 5 y, disturbance 14 times less; the measured step (0.4 V) gives 2.9 to 8.4
 
-3. where the poor cost sits, DeepSeek, 1 user, 20 words: {'all': 0.191, 'w': 0.156, 'k': 0.028, 'd': 0.0, 'more': 1, 'life': 81.059, 'fixed': 52.561, 'kin': 'HBM', 'din': '', 'reads': 37.0, 'tot': 129.617}
+3. where the plain cost sits, DeepSeek, 1 user, 20 words: {'all': 0.191, 'w': 0.156, 'k': 0.028, 'd': 0.0, 'more': 1, 'life': 81.059, 'fixed': 52.561, 'kin': 'HBM', 'din': '', 'reads': 37.0, 'tot': 129.617}
