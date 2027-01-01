@@ -1,5 +1,7 @@
 > **Order of the experiments (decided December 31, 2026).** 1. Flash, 0.3 V lower: this page. It can be tried on a chip that is sold, and a machine of chips like those on sale depends on it. 2. Read one place of a sold resistance memory 21 billion times: about a day at 4 us a read. 3. One cell among 3,000 (second part below): it decides more money, but needs a test line that somebody must make. 4. Written-once cells: hold the read voltage on written and unwritten cells for 210 s, equal to 21 billion reads of 10 ns, then at two higher voltages. Fails if more than 1 in 1,000 changes.
 
+> **One page each (January 1, 2027):** [flash](exp_flash.md), [test chip](test_chip.md), [film switch](exp_film.md). This file is the longer version.
+
 # One experiment: does a lower pass voltage make reads disturb 3D flash less, with 1 bit in a cell?
 > **Changed on December 31, 2026: start at 0.3 V below the normal pass voltage, not at 3.8 V.** For one user at 20 words a second that is enough (need: 1.7 times less disturbance, 2.0 without guessing ahead). Three ways, in this order:
 > - **A. No special command.** In 3D chips the two layers beside the read one get about 0.4 V more than the rest (STRAW). Read one layer up to 2 x 10^7 times in 1-bit mode; compare wrong bits in its neighbours and in far layers. g = life far / life near. **Pass: g of 2.0 or more; 2.5 without guessing ahead. Less: failed at the plain end.** Doubts: the maker may not raise the neighbours in 1-bit mode, and neighbours differ in other ways.
@@ -38,7 +40,7 @@ Other work did not turn the pass voltage: [1807.05140](https://arxiv.org/abs/180
 7. Repeat for V from the highest you can set down to 3.8 V, in steps of 0.2 V, each time on freshly written data. If the data sheet gives no volts, use its offset steps and say so.
 8. **Does it still conduct?** This trick cannot show fully whether a whole string conducts at a low pass voltage. But with V on X, cells of X that read as "off" would block the string. Count them before the reads.
 
-**Time.** One read takes about 25 to 52 us, so 2 x 10^7 reads take 8 to 17 minutes. Six voltages, 2 temperatures, 3 wear levels and 3 blocks are 108 runs, or 15 to 31 hours on one chip, without the two controls. Wearing a block 30,000 times takes some hours (our estimate). Plan one to two weeks with set-up. We found no public price for a board of this kind.
+**Time.** One read takes about 25 to 52 us, so 2 x 10^7 reads take 8 to 17 minutes. Six voltages, 2 temperatures, 3 wear levels and 3 blocks are 108 runs, or 15 to 31 hours on one chip, without the two controls. Wearing a block 30,000 times takes some hours (our estimate). Plan one to two weeks with set-up. We found no public price for a board of this kind; [one study](https://arxiv.org/abs/2605.05119) built its own from a socket and a USB module.
 
 **Result.** Let G = reads at V / reads at the normal pass voltage, for the same number of added wrong bits (take away the unread block). Use the block with 30,000 cycles at 70 C.
 | G at 3.8 V | Meaning, with our plain assumptions, for 5 years |

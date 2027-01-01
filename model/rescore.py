@@ -123,9 +123,11 @@ def told():
         else: o[k]['tie']=[(x.strip().rsplit(' ',1)[0],float(x.strip().rsplit(' ',1)[1][:-1])) for x in l.split('|')]
     return o
 TAG=lambda m,lo,hi,w:f'<span class="rng"> (middle ${m:.0f}; 9 of 10: ${lo:.0f} to ${hi:.0f}; worst ${w:.0f})</span>'
+def _rest():
+    import design1 as X; u=X.told(); g=lambda n:TAG(*[u[n][k] for k in ('mid','lo','hi','worst')]); return {'$204 / $266':g('K3'),'$46 / $64':g('best point'),'$45.8 / $64.2':g('best point')}
 def tags():
     """what stands beside the two costs wherever a part of the page names them"""
-    t=told(); return {f"${t['now']['case'][0]:.0f} / ${T.cost(1,K):.0f}":TAG(*[t['now'][k] for k in ('mid','lo','hi','worst')]),'$54 / $75':TAG(*[t['flash'][k] for k in ('mid','lo','hi','worst')])}
+    t=told(); return {f"${t['now']['case'][0]:.0f} / ${T.cost(1,K):.0f}":TAG(*[t['now'][k] for k in ('mid','lo','hi','worst')]),'$54 / $75':TAG(*[t['flash'][k] for k in ('mid','lo','hi','worst')]),**_rest()}
 WARN='We chose the ranges, the shares are not chances, and a design that fails outright is not in them.'
 SAY=('Our design now','1. Line switches in a film over the base, not in silicon','2. And multipliers for weights of 4 bits, same answer','3. And no package','4. Like 3, with holes through 48 layers','5. Like 3, on a base of 14 nm')
 def page():

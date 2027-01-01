@@ -1,0 +1,15 @@
+aim | plain 61.4 | mid 62.27 lo 39.63 hi 98.53 worst 182.3 best 24.85 u40 548 u1123 1e+04
+film switch fails | plain 75.1 | mid 79.78 lo 48.52 hi 139.6 worst 269.9 best 29.25 u40 84 u1123 1e+04
+small cells pass little current | plain 76.9 | mid 71.09 lo 43.97 hi 120.2 worst 215.9 best 26.87 u40 224 u1123 1e+04
+printing is no cheaper | plain 65.0 | mid 69.88 lo 45.05 hi 107.8 worst 197.1 best 30.05 u40 162 u1123 1e+04
+circuit that tells 0 from 1 at its worst | plain 85.2 | mid 84.03 lo 57.08 hi 132.4 worst 232 best 38.68 u40 3 u1123 1e+04
+all four | plain 179.5 | mid 184.1 lo 119.1 hi 270.1 worst 406.1 best 84.24 u40 0 u1123 1e+04
+film switch at its best | plain 58.1 | mid 58.26 lo 37.26 hi 90.47 worst 148.6 best 24.7 u40 879 u1123 1e+04
+current at its best | plain 54.5 | mid 58.68 lo 38.08 hi 89.12 worst 146.2 best 24.85 u40 756 u1123 1e+04
+printing at its best | plain 54.3 | mid 56.35 lo 36.08 hi 89.22 worst 176.4 best 22.94 u40 1106 u1123 1e+04
+circuit at its best | plain 47.6 | mid 54.24 lo 35.66 hi 82.42 worst 117.3 best 23.93 u40 1211 u1123 1e+04
+all four at their best | plain 36.8 | mid 45.07 lo 30.13 hi 67.82 worst 102.5 best 20.37 u40 3194 u1123 1e+04
+flash, K3 | good 203.6 plain 265.7 life 964 16.9 | mid 381.4 lo 226.9 hi 678.1 worst 1136 best 150.7 u50 0 u225.184 460 u1495.04 1e+04 u4332.4 1e+04 | dearer than plain 8661 | years: middle 43.2 9 of 10 5.5 to 203.5 under five 296 | DDR5 1495 2252 HBM 4332 6090
+    circuits that read 38% | price of flash cells 29% | what a layer costs 10% | bad chips in a package 6%
+flash, best point | good 45.8 plain 64.2 life 584 5.57 | mid 97.08 lo 52.87 hi 199.9 worst 355.8 best 31.42 u50 362 u62.56 1240 u411.28 1e+04 u1122.96 1e+04 | dearer than plain 8611 | years: middle 8.9 9 of 10 0.9 to 62.0 under five 3765 | DDR5 411 626 HBM 1123 1581
+    circuits that read 57% | price of flash cells 12% | what a layer costs 10% | a wafer of circuits 5%

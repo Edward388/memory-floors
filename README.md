@@ -35,7 +35,12 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 | `SumCheck`, `SelfTest`, `Readback` | wrong answers that are always noticed |
 | `Tiers`, `Layout` | what was written is read back across layers; often used data on short lines |
 
-## An experiment anyone with a flash chip can do
+## Design 1.0
+`docs/design_1_0.md` (Korean, with pictures) and `model/design1.py`: what we have, the design we aim at ($14 / $61, middle $62, 9 of 10: $40 to $99, worst $182), and what must be true for it. It rests on four things nobody has confirmed, and it does not reach the goal.
+
+## Three experiments, one page each
+`docs/exp_flash.md`, `docs/test_chip.md`, `docs/exp_film.md`: what to make, what to measure, when it passes, money and time.
+
 `docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it. `docs/test_chip.md`: one page for a small test chip of a memory written once. `model/own.py`: one person owning the whole machine against sharing one, electricity included. `docs/center.md` (Korean) and `model/dc.py`: many users at once against HBM. With a 5 nm processor glued on the memory at the good end it loses nowhere up to 4,096 users on paper, but at the plain end it loses on cost from 128 to 1,024 users, depending on the use, because of the place for the conversations. `docs/rram_pc.md` (Korean) and `model/rram_pc.py`: resistance memory for ordinary computers, calculated from counts of nine programs. Closed: $0.140 / 0.82 a gigabyte against a line of $0.068, with what would have to be measured to open it again.
 
 ## Not ours
@@ -46,6 +51,6 @@ Apache License 2.0, see `LICENSE`. No files of others are included.
 ## Goals that are not reached (January 1, 2027)
 Good / plain assumptions, DeepSeek V3.2, memory alone. Calculated, never built. "Plain" was called "poor" until January 1, 2027; the Korean documents still say 나쁜 가정. It is not the worst case. When all numbers we do not know move at the same time (`docs/shake.md`, `docs/rescore.md`), the flash machine ($54 / $75) has its middle at $105, 9 of 10 draws between $64 and $184, the worst at $301. We chose the ranges, the shares are not chances, and designs that fail outright are not in them.
 - Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $26 / $89 on paper (middle $95; 9 of 10: $58 to $160; worst $314), cells written once, 64 lines to a circuit, one switch for each line (`model/ten.py`, `model/ends.py`, `model/leak.py`, `model/even.py`, `model/guesses.py`, `model/shake.py`, `model/rescore.py`, `model/dense.py`, `docs/ends.md`, `docs/dense.md`); $33 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
-- Flash at $30 / $50: the best point is $46 / $64; $28 / $48 if four further steps are confirmed (`model/goal50.py`).
+- Flash at $30 / $50: the best point is $46 / $64 (middle $97; 9 of 10: $53 to $200; worst $356; 38% of the draws last under five years); $28 / $48 if four further steps are confirmed (`model/goal50.py`).
 - Not flash, at the speed of HBM4 (18 TB/s), $30: $43 / $876 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
 - Not flash, 20 words a second, $1: the closest is a pressed film at $8.9 / $671, a range from a theory and not a design (`model/dollar.py`).
