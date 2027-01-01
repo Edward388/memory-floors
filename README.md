@@ -45,7 +45,7 @@ Apache License 2.0, see `LICENSE`. No files of others are included.
 
 ## Goals that are not reached (January 1, 2027)
 Good / poor assumptions, DeepSeek V3.2, memory alone. Calculated, never built.
-- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $24 / $97 on paper, cells written once, 64 lines to a circuit, one switch for each line (`model/ten.py`, `model/ends.py`, `model/leak.py`, `model/even.py`, `docs/ends.md`); $33 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
+- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $26 / $97 on paper, cells written once, 64 lines to a circuit, one switch for each line (`model/ten.py`, `model/ends.py`, `model/leak.py`, `model/even.py`, `model/guesses.py`, `docs/ends.md`); $33 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
 - Flash at $30 / $50: the best point is $46 / $64; $28 / $48 if four further steps are confirmed (`model/goal50.py`).
-- Not flash, at the speed of HBM4 (18 TB/s), $30: $43 / $878 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
+- Not flash, at the speed of HBM4 (18 TB/s), $30: $43 / $885 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
 - Not flash, 20 words a second, $1: the closest is a pressed film at $8.9 / $671, a range from a theory and not a design (`model/dollar.py`).

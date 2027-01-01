@@ -32,12 +32,13 @@ def _flash():
 TAU=(10e-9,50e-9)                        # good: 5 ns sensing was measured on a 22 nm chip (ISSCC 2019, 3.6 Mb), twice that; poor E
 CC=(5e-17,1e-16); VR=(1.,1.5); ION=(5e-6,1e-6); DV=(.05,.1)     # E: F a cell on a line; V; A; V a circuit can tell
 NLIN=(1e4,1e3)                           # poor: over 1,000 measured, four layers stacked (Nanoscale 2017, search extract); good E. Half-chosen cells on a line: a third of it at most
-SA=(5.,15.); DRV=(.3,1.)                 # E: um2 at 28 nm of a sensing circuit, of a line end
+SA=(5.71,24.15); DRV=(.3,1.)             # um2 at 28 nm of a sensing circuit, S2: smallest and largest of three layouts told in search extracts (5.71: 2026 paper; 14 and 24.15: TCAS-I 2023, post-layout, 28 nm); 5 and 15 were our guess until Jan 1, 2027. Of a line end: E
 LOC=(.1,.5); SENSE=(1e-14,5e-14)         # E: pJ a bit for about a mm of wire to the multipliers; J of a sensing
 CELL=(.012,.02); LMAX=(128,32)           # E: um2 of a cell seen from above when one hole goes through all layers; layers tried
 FLAT=4*.02**2                            # S: 0.0016 um2, lines of 20 nm drawn for each layer (TechInsights, 3D XPoint; 4 layers sold)
 FIX=(800.,1200.); STEP=(5.,8.)           # E: $ a wafer: holes, stairs, lines on top; one more layer, as for flash
-DRAW=(150.,400.)                         # E: $ a wafer for one more layer when its lines are drawn
+STEPW=(3000/52,3500/52)                  # $ a wafer for the average of 52 drawing steps of a 28 nm process. S2: $3,000, today's estimated price (vlsi.kr, 2026); $3,500 cost of making and the 52 steps, Gartner told by SemiEngineering (2015)
+DRAW=(3*STEPW[0],4*STEPW[1])             # one drawing of 20 nm lines. S2: double patterning costs 3 times a single exposure (ASU design kit, search extract); poor: one more step to cut line ends, E. l layers need l+1 drawings, since lines are shared (S2: Chen 2020, 5 for four layers; 13 if each pillar is drawn by itself). Until Jan 1, 2027: a guess of $150 / 400 a layer
 JOIN=(100.,300.); BLANK=100.             # E: gluing two wafers; the second wafer itself
 YL=(.0005,.002)                          # E: share of chips lost for each layer
 BASE=PROC['28 nm'][0]; MEND=I.EA[0]       # mm2 a GB/s at 28 nm
@@ -78,7 +79,7 @@ def _build(e,kind='hole',inside=True,short=True,each=False,join='grown',L=None,n
                 mult+=q_*node
             if each: cir_b=mult+mend; extra=DRAW[e]; area=max(cells+cir*4/l,cir_b)                 # film transistors four times larger, on each layer
             else: extra=0.; area=max(cells,cir+mult+mend)
-            mem=FIX[e]+l*STEP[e] if kind=='hole' else l*DRAW[e]
+            mem=FIX[e]+l*STEP[e] if kind=='hole' else (l+1)*DRAW[e]
             w=base+mem+extra*l+(JOIN[e]+BLANK if join=='glued' else 0); dies=max(1,math.ceil(area/100)); a=area/dies; y=.9*math.exp(-a*LOSS[e])*(1-YL[e])**l*(.98 if join=='glued' else 1)
             sil=area*w/WAF/y; q=SHE[e]; sh=dies*(Q.WIRE[q]+M.TEST[q]*H.QUICK)+H.BIG[q]*(1 if inside else 2)+H.POWER[q]+(0 if inside else (20.,60.)[e])   # E: plate of fine wires beside the processor
             pj=(k*CC[e]*VR[e]**2*(1+REST(k))+ION[e]*VR[e]*t+SENSE[e])*1e12+(LOC[e] if inside else B.MA.WAY[e]); o=dict(cost=sil+sh,sil=sil,shell=sh,L=l,n=k,tau=t,M=m,area=area,cells=cells,cir=cir,mult=mult,mend=mend,pj=pj,W=pj*1e-12*rb*CODE,wafer=w,gb=N/1e9/area,wait=words/D['s'][e]*183*t)
@@ -172,7 +173,7 @@ def page():
 <ul>
 <li><b>Compute where it is stored helps most.</b> It takes electricity from {lv[0][(False,)*3]['W']:.0f} / {lv[1][(False,)*3]['W']:.0f} W to {b[0]['W']:.0f} / {b[1]['W']:.0f}. A bit that travels to another chip costs more than reading it.</li>
 <li><b>Short lines save electricity and cost money.</b> Each line needs a circuit at its end, and halving the line doubles those.</li>
-<li><b>Circuits on each layer make this design dearer.</b> They must be drawn for each layer, and that loses the gain of one hole. Without them, one more layer costs about $5 / $8 a wafer and no fine drawing. With them, $150 / $400.</li>
+<li><b>Circuits on each layer make this design dearer.</b> They must be drawn for each layer, and that loses the gain of one hole. Without them, one more layer costs about $5 / $8 a wafer and no fine drawing. With them, $173 / $269.</li>
 </ul>
 <p><b>Does it fit on 28 nm?</b> With good assumptions, at {b[0]['area']:.0f} mm<sup>2</sup> in several chips. But circuits and multipliers alone then cost ${(b[0]['cir']+b[0]['mult']+b[0]['mend'])*BASE/WAF/.8:.0f}, over the goal before any cell. Without the multipliers it would be {d([x['cost'] for x in nom])}. This table lets every circuit shrink with the base. Circuits that must stand the writing voltage may not, and then newer bases are dearer.</p>
 '''+head('Base','Cost','Area of the base, mm<sup>2</sup>','Who has it')+'\n'.join(row(n,d([x['cost'] for x in v]),g([x['area'] for x in v]),w) for n,v,w in nodes)+END+f'''

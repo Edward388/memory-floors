@@ -1,9 +1,9 @@
-two switches, all lines lifted [28.7, 130.4]
-lines rest, two switches [28.7, 123.0]
-and one switch, guessed leak [23.9, 95.4]
-measured leak, two resting voltages [23.9, 97.3]
-{'circ': 8.87, 'store': 10.72, 'shell': 3.8, 'L': 24, 'k': 4096, 'area': 171.3, 'cells': 171.3, 'lines': 59.77, 'sense': 5.74, 'mult': 88.88, 'mend': 16.28, 'n': 2, 'W': 15.79, 'cost': 23.39} 12.5 ns
-{'circ': 36.73, 'store': 39.18, 'shell': 14.1, 'L': 8, 'k': 3333.33, 'area': 638.64, 'cells': 513.89, 'lines': 243.9, 'sense': 136.32, 'mult': 240.28, 'mend': 18.15, 'n': 7, 'W': 79.78, 'cost': 90.01} 84.6 ns
-{('sw', 0.16): 84.8, ('sw', 0.12): 79.9, ('sw', 0.08): 78.3, ('sw', 0.04): 78.3, ('vr', 1.0): 97.3, ('vr', 2.0): 97.3, 'none': 75.5, ('free', 0.6): 97.3, ('free', 0.4): 101.2, ('free', 0.25): 116.9, ('rl', 4.0): 112.3, ('rl', 16.0): 116.9, 'cell': 77.0, 'hv': 97.3}
-{'k': 4100.0, 'pF': 0.205, 'ms': 5.12, 'turn': 0.802, 'used': 0.104, 'perfield': 7.5, 'fields': 153000.0, 'sag': 0.0307, 'wl': 0.0576, 'rc': 0.239, 't': 12.5, 'half': 0.041, 'jump': 0.125, 'refresh': 0.00124, 'rest': 0.000353, 'lines': 706000000.0} half write A 0.0307
-{'k': 3330.0, 'pF': 0.333, 'ms': 1.25, 'turn': 5.41, 'used': 0.671, 'perfield': 39.3, 'fields': 231000.0, 'sag': 0.00667, 'wl': 0.0655, 'rc': 0.633, 't': 84.6, 'half': 0.333, 'jump': 0.188, 'refresh': 0.00624, 'rest': 0.0065, 'lines': 867000000.0} half write A 0.0044
+two switches, all lines lifted [31.1, 133.7]
+lines rest, two switches [31.1, 118.1]
+and one switch, guessed leak [26.1, 97.2]
+measured leak, two resting voltages [26.1, 97.2]
+{'circ': 8.85, 'store': 12.9, 'shell': 3.8, 'L': 24, 'k': 4096, 'area': 171.3, 'cells': 171.3, 'lines': 59.77, 'sense': 6.7, 'mult': 87.45, 'mend': 16.28, 'n': 2, 'W': 15.79, 'cost': 25.55} 12.5 ns
+{'circ': 41.17, 'store': 33.25, 'shell': 15.4, 'L': 8, 'k': 3333.33, 'area': 717.97, 'cells': 513.89, 'lines': 230.35, 'sense': 175.55, 'mult': 293.93, 'mend': 18.15, 'n': 8, 'W': 79.78, 'cost': 89.82} 84.6 ns
+{('sw', 0.16): 85.7, ('sw', 0.12): 81.5, ('sw', 0.08): 77.6, ('sw', 0.04): 73.0, ('vr', 1.0): 97.2, ('vr', 2.0): 97.2, 'none': 70.7, ('free', 0.6): 98.9, ('free', 0.4): 102.2, ('free', 0.25): 112.0, ('rl', 4.0): 104.3, ('rl', 16.0): 112.0, 'cell': 81.7, 'hv': 97.2}
+{'k': 4100.0, 'pF': 0.205, 'ms': 5.12, 'turn': 0.802, 'used': 0.106, 'perfield': 7.66, 'fields': 153000.0, 'sag': 0.0307, 'wl': 0.0588, 'rc': 0.239, 't': 12.5, 'half': 0.041, 'jump': 0.125, 'refresh': 0.00124, 'rest': 0.000353, 'lines': 706000000.0} half write A 0.0307
+{'k': 3330.0, 'pF': 0.333, 'ms': 1.25, 'turn': 5.41, 'used': 0.536, 'perfield': 31.4, 'fields': 231000.0, 'sag': 0.00667, 'wl': 0.0524, 'rc': 0.633, 't': 84.6, 'half': 0.333, 'jump': 0.188, 'refresh': 0.00624, 'rest': 0.0065, 'lines': 867000000.0} half write A 0.0044

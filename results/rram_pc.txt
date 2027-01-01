@@ -1,24 +1,24 @@
-64 GB: $/GB 0.140 / 0.819 times the line 2.1 / 12.0 DDR5 (0.68, 0.68) parts [{'circ': 0.042, 'store': 0.02, 'shell': 0.05}, {'circ': 0.458, 'store': 0.212, 'shell': 0.121}] layers [128, 24]
-512 GB: $/GB 0.100 / 0.753 times the line 1.5 / 11.1 DDR5 (0.68, 0.68) parts [{'circ': 0.043, 'store': 0.021, 'shell': 0.008}, {'circ': 0.46, 'store': 0.213, 'shell': 0.052}] layers [128, 24]
-against DDR5, times as dear: 64 GB 0.21 / 1.20 512 GB 0.15 / 1.11
+64 GB: $/GB 0.140 / 0.819 times the line 2.1 / 12.1 DDR5 (0.68, 0.68) parts [{'circ': 0.021, 'store': 0.041, 'shell': 0.05}, {'circ': 0.458, 'store': 0.212, 'shell': 0.121}] layers [128, 24]
+512 GB: $/GB 0.100 / 0.753 times the line 1.5 / 11.1 DDR5 (0.68, 0.68) parts [{'circ': 0.022, 'store': 0.042, 'shell': 0.008}, {'circ': 0.46, 'store': 0.213, 'shell': 0.052}] layers [128, 24]
+against DDR5, times as dear: 64 GB 0.21 / 1.21 512 GB 0.15 / 1.11
 poor case, $/GB by um2 of the two switches of a line: 0.5: 1.43 0.4: 1.19 0.3: 0.95 0.25: 0.82 0.2: 0.70 0.16: 0.61 0.1: 0.61 0.05: 0.61
 writes a place must stand for 5 years: 1.77e+06 in all nine, 2.84e+05 without the largest
 no SRAM, ns [21, 63] SRAM $ [1.81, 1.81]
-webcache     good raw 20.5 wait 13.1 miss 0.493 mbs 112 need 2.84e+05 life 17.6 bad 0.906 own 2.15e+06
+webcache     good raw 21.1 wait 13.4 miss 0.493 mbs 112 need 2.84e+05 life 17.6 bad 0.907 own 2.15e+06
 webcache     poor raw 63.3 wait 36.2 miss 0.493 mbs 105 need 2.66e+05 life 0.188 bad 0.00969 own 2.01e+06
-redis        good raw 20.5 wait 7.88 miss 0.238 mbs 16.5 need 4.19e+04 life 119 bad 6.15 own 2.77e+05
+redis        good raw 21.1 wait 8.03 miss 0.238 mbs 16.5 need 4.19e+04 life 119 bad 6.15 own 2.77e+05
 redis        poor raw 63.3 wait 20.1 miss 0.238 mbs 16 need 4.08e+04 life 1.23 bad 0.0632 own 2.7e+05
-redis_flat   good raw 20.5 wait 7.92 miss 0.239 mbs 22.4 need 5.69e+04 life 87.9 bad 4.53 own 3.76e+05
+redis_flat   good raw 21.1 wait 8.06 miss 0.239 mbs 22.4 need 5.68e+04 life 88 bad 4.54 own 3.76e+05
 redis_flat   poor raw 63.3 wait 20.2 miss 0.239 mbs 21.5 need 5.46e+04 life 0.916 bad 0.0472 own 3.62e+05
-redis_write  good raw 20.5 wait 7.46 miss 0.217 mbs 18.4 need 4.67e+04 life 107 bad 5.52 own 3.09e+05
+redis_write  good raw 21.1 wait 7.59 miss 0.217 mbs 18.4 need 4.67e+04 life 107 bad 5.52 own 3.09e+05
 redis_write  poor raw 63.3 wait 18.7 miss 0.217 mbs 18.3 need 4.64e+04 life 1.08 bad 0.0556 own 3.07e+05
-sqlite       good raw 20.5 wait 4.16 miss 0.0564 mbs 65.6 need 1.67e+05 life 30 bad 1.55 own 1.93e+06
+sqlite       good raw 21.1 wait 4.19 miss 0.0564 mbs 65.5 need 1.67e+05 life 30 bad 1.55 own 1.93e+06
 sqlite       poor raw 63.3 wait 8.57 miss 0.0564 mbs 64.6 need 1.64e+05 life 0.304 bad 0.0157 own 1.9e+06
-tpch         good raw 20.5 wait 4.27 miss 0.0616 mbs 696 need 1.77e+06 life 2.83 bad 0.146 own 7.72e+06
+tpch         good raw 21.1 wait 4.3 miss 0.0616 mbs 695 need 1.77e+06 life 2.83 bad 0.146 own 7.72e+06
 tpch         poor raw 63.3 wait 8.9 miss 0.0616 mbs 660 need 1.68e+06 life 0.0298 bad 0.00154 own 7.32e+06
-compile      good raw 20.5 wait 3.83 miss 0.0403 mbs 86 need 2.19e+05 life 22.9 bad 1.18 own 3.84e+07
+compile      good raw 21.1 wait 3.85 miss 0.0403 mbs 86 need 2.19e+05 life 22.9 bad 1.18 own 3.84e+07
 compile      poor raw 63.3 wait 7.55 miss 0.0403 mbs 85.2 need 2.17e+05 life 0.231 bad 0.0119 own 3.81e+07
-qwen         good raw 20.5 wait 3.32 miss 0.0157 mbs 13.6 need 3.45e+04 life 145 bad 7.48 own 2.61e+05
+qwen         good raw 21.1 wait 3.33 miss 0.0157 mbs 13.6 need 3.44e+04 life 145 bad 7.48 own 2.61e+05
 qwen         poor raw 63.3 wait 5.99 miss 0.0157 mbs 12.6 need 3.21e+04 life 1.56 bad 0.0802 own 2.44e+05
-qwenlong     good raw 20.5 wait 3.87 miss 0.0424 mbs 4.01 need 1.02e+04 life 491 bad 25.3 own 6.34e+04
+qwenlong     good raw 21.1 wait 3.9 miss 0.0424 mbs 4.01 need 1.02e+04 life 491 bad 25.3 own 6.34e+04
 qwenlong     poor raw 63.3 wait 7.69 miss 0.0424 mbs 3.8 need 9.65e+03 life 5.18 bad 0.267 own 6.01e+04

@@ -20,7 +20,7 @@ DVF=(.05,.1); LF=(64,8)  # E: V to tell; layers tried. Made: two (32 Gb, one cap
 PT=(0.,.06)              # um2 of base for the transistor of a pillar; good: a film transistor in the pillar itself. E
 FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide); over 1e12 in single capacitors (the review)
 HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the poor end does not let them shrink with the base
-TABLE=dict(busy=(0.9036,0.7214),link=(10.27,63.78),peak=(2.695,2.833),die=(100.,100.)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
+TABLE=dict(busy=(0.9232,0.8978),link=(7.14,74.27),peak=(2.754,2.266),die=(100.0,100.0)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
 NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
 def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=None,sx=None,dio=False):
     """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory; die: mm2 of a chip at most; sx: how much faster than the average bits must be read"""
@@ -45,7 +45,7 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
             drv=DR/sh_+(x('SW',SWITCH)*(2 if kind=='fer' else 1) if sh_>1 else 0.)        # ferroelectric: still two, a floating line may disturb a cell that reading empties; not studied
             if kind!='fer' and (one*x('ION',E.ION)*x('RL',RL)*k/8>SAG*x('VR',E.VR)): continue      # each circuit reads one line of its group; the current of a word line, which up to 8 layers share as one switch, must not pull it down
             cells=BITS/bits*c0*cell*1e-6/l; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*sx*lv*1e-6*sz; area=max(cells,lines+sense+mult+mend)
-            top_=l*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP); n=max(1,math.ceil(area/die)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**l
+            top_=(l+1)*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP); n=max(1,math.ceil(area/die)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**l
             s=lambda a,u:a*u/E.WAF/y; she=0 if 'SHE' in good else e
             sh=n*(H.BIG[she]*0+ (.05,.2)[she]+M.TEST[she]*H.QUICK)+(1.,3.)[she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
             if tab: sh+=n*MATE(she)

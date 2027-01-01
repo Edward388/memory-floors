@@ -23,21 +23,37 @@ def split(e,a,heat=1.,v=None):
     hold=DRIFT*E.CC[e]/back_; rest=T.BITS*(1+1/8)*back_*b; return dict(a=a,b=b,r=r,hold=hold,rest=rest,swing=(v-a)/(v/2))
 STEP_=5e-9                          # E: s to set one line again by 0.05 V: 0.3 to 3 ns for the charge through the switch, and the wire
 AT=.3                               # V forward on a half-chosen cell, chosen: room for 3 times more leak forward, and little leak backward
-def cost(e,a=None,heat=1.,r=None,small=1.):
-    """-> the whole memory. a None: lines rest at half, with the ratio r. small: a smaller cell passes this much less of every current"""
+def cost(e,a=None,heat=1.,r=None,small=1.,on=None):
+    """-> the whole memory. a None: lines rest at half, with the ratio r. small: a smaller cell passes this much less of every current; on: of the reading current, if that differs"""
+    on=small if on is None else on
     tup=lambda old,x:tuple(x if i==e else y for i,y in enumerate(old)); one=dict(SWING=tup(T.SWING,1.),BACKW=tup(T.BACKW,0.),AGAIN=tup(T.AGAIN,0.))
     if a is None:
         with N.put(T,DIODE=tup(T.DIODE,r),**one): return dict(c=T.cost(e,K),two=0)
-    s=split(e,a,heat); s['hold']/=small; s['rest']*=small; best=None
+    s=split(e,a,heat); s['r']*=on/small; s['hold']/=small; s['rest']*=small; best=None
     for two in (0,1):
         busy=64*STEP_/s['hold']
         if not two and busy>.4: continue
-        with N.put(T,DIODE=tup(T.DIODE,min(s['r'],1e5)),SWITCH=tuple(x*(1+two) for x in T.SWITCH),SWING=tup(T.SWING,s['swing']),BACKW=tup(T.BACKW,s['rest']),AGAIN=tup(T.AGAIN,0. if two else busy)),N.put(E,ION=tup(E.ION,E.ION[e]*small)):
+        with N.put(T,DIODE=tup(T.DIODE,min(s['r'],1e5)),SWITCH=tuple(x*(1+two) for x in T.SWITCH),SWING=tup(T.SWING,s['swing']),BACKW=tup(T.BACKW,s['rest']),AGAIN=tup(T.AGAIN,0. if two else busy)),N.put(E,ION=tup(E.ION,E.ION[e]*on)):
             try: c=T.cost(e,K); m=T.mach(e,K)
             except Exception: continue
         if c<1e4 and (best is None or c<best['c']): best=dict(s,c=c,two=two,busy=busy,k=m['k'],W=m['W'])
     return best
 def least(e,**k): return min((x for x in (cost(e,a,**k) for a in (.1,.15,.2,.25,.3,.35,.4)) if x),key=lambda x:x['c'])
+def series(i):
+    """curve i as a diode and one fixed resistance: V for a factor of ten, log10 A at 0 V, ohm. The resistance is the median over the points from 1.25 V up"""
+    c=list(CURVE.values())[i]; lo=[p for p in c if .35<=p[0]<=.8]; n=len(lo); x=sum(p[0] for p in lo)/n; y=sum(p[1] for p in lo)/n; b=sum((p[0]-x)*(p[1]-y) for p in lo)/sum((p[0]-x)**2 for p in lo); a=y-b*x
+    r=sorted((v-(z-a)/b)/10**z for v,z in c if v>=1.25); return 1/b,a,r[len(r)//2]
+def smaller(i,v,area=1/40,res=1.):
+    """A at v when the diode has `area` of the one measured and the resistance is `res` times larger"""
+    d,a,r=series(i); lo,hi=0.,1e-2
+    for _ in range(80):
+        q=(lo+hi)/2
+        if q*r*res+(math.log10(q/area)-a)*d>v: hi=q
+        else: lo=q
+    return lo
+def sizes(e):
+    """the cell 40 times smaller in area: cost if the resistance belongs to the broken spot, and if it belongs to the silicon"""
+    i=1 if e else 0; v=E.VR[e]; now=smaller(i,v,1.); return [(smaller(i,v,1/40,k),least(e,small=1/40,on=smaller(i,v,1/40,k)/now)['c']) for k in (1.,40.)]
 def check():
     """the numbers that ten.py uses are the ones of these curves"""
     s=[split(e,AT) for e in e2]; near=lambda a,b:abs(a-b)<=.01*abs(b)

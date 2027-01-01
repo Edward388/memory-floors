@@ -20,53 +20,53 @@ good keys 1.02 GB, rest 4.61 GB; reads 135 + 18.9 GB/s (two words looked at, 1.9
       fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 19.27, 'keys': 0.24, 'sram': 0.0, 'chips': 19.03, 'n': 7, 'last': '128 us', 'life': 40.4}
    1048576 cells {'cost': 2.935747345940273, 'rewrites': 37622.45178222656, 'W': 2.5221322091356546}
       ordinary flash, used as 1 bit SRAM shown None
-      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 104.16, 'keys': 0.7, 'sram': 13.76, 'chips': 89.69, 'n': 21, 'last': '125 us', 'life': 318.16}
+      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 104.16, 'keys': 0.71, 'sram': 13.76, 'chips': 89.69, 'n': 21, 'last': '125 us', 'life': 318.16}
       ordinary flash, used as 1 bit no SRAM shown None
-      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 1025.74, 'keys': 0.7, 'sram': 0.0, 'chips': 1025.04, 'n': 240, 'last': '125 us', 'life': 3636.06}
-      fast flash, 128 Gb SRAM shown {'cost': 63.41, 'keys': 0.7, 'sram': 13.76, 'chips': 48.94, 'n': 18, 'last': '12 us', 'life': 103.89}
-      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 22.62, 'keys': 0.7, 'sram': 13.76, 'chips': 8.16, 'n': 3, 'last': '84 us', 'life': 17.31}
-      fast flash, 128 Gb no SRAM shown {'cost': 558.1, 'keys': 0.7, 'sram': 0.0, 'chips': 557.4, 'n': 205, 'last': '12 us', 'life': 1183.16}
-      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 19.74, 'keys': 0.7, 'sram': 0.0, 'chips': 19.03, 'n': 7, 'last': '128 us', 'life': 40.4}
+      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 1025.75, 'keys': 0.71, 'sram': 0.0, 'chips': 1025.04, 'n': 240, 'last': '125 us', 'life': 3636.06}
+      fast flash, 128 Gb SRAM shown {'cost': 63.41, 'keys': 0.71, 'sram': 13.76, 'chips': 48.94, 'n': 18, 'last': '12 us', 'life': 103.89}
+      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 22.63, 'keys': 0.71, 'sram': 13.76, 'chips': 8.16, 'n': 3, 'last': '84 us', 'life': 17.31}
+      fast flash, 128 Gb no SRAM shown {'cost': 558.11, 'keys': 0.71, 'sram': 0.0, 'chips': 557.4, 'n': 205, 'last': '12 us', 'life': 1183.16}
+      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 19.74, 'keys': 0.71, 'sram': 0.0, 'chips': 19.03, 'n': 7, 'last': '128 us', 'life': 40.4}
 poor keys 1.02 GB, rest 9.21 GB; reads 138 + 38.9 GB/s (two words looked at, 1.85 won); without guessing 256 + 36.0; writes 17.6 MB/s; places 31.2 M/s, after SRAM 4.72 M/s; layer 65.6 us
   hot rows, MB, mm2, $ (4831.232, 339.50033510400004, 689.864680931328, 36.59845801157801)
-   32768 cells {'cost': 2.07723171520792, 'rewrites': 1203918.45703125, 'W': 0.44822359026511976}
+   32768 cells {'cost': 2.1011139728612074, 'rewrites': 1203918.45703125, 'W': 0.44822359026511976}
       ordinary flash, used as 1 bit SRAM shown None
-      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 740.4, 'keys': 0.72, 'sram': 36.6, 'chips': 703.08, 'n': 124, 'last': '120 us', 'life': 281.79}
+      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 740.41, 'keys': 0.73, 'sram': 36.6, 'chips': 703.08, 'n': 124, 'last': '120 us', 'life': 281.79}
       ordinary flash, used as 1 bit no SRAM shown None
-      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 4638.78, 'keys': 0.72, 'sram': 0.0, 'chips': 4638.06, 'n': 818, 'last': '120 us', 'life': 1858.94}
-      fast flash, 128 Gb SRAM shown {'cost': 306.52, 'keys': 0.72, 'sram': 36.6, 'chips': 269.2, 'n': 62, 'last': '10 us', 'life': 53.68}
-      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 63.37, 'keys': 0.72, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
-      fast flash, 128 Gb no SRAM shown {'cost': 1763.57, 'keys': 0.72, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
-      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 39.8, 'keys': 0.72, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
-   131072 cells {'cost': 7.3230718927806615, 'rewrites': 300979.6142578125, 'W': 1.081009835345289}
+      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 4638.79, 'keys': 0.73, 'sram': 0.0, 'chips': 4638.06, 'n': 818, 'last': '120 us', 'life': 1858.94}
+      fast flash, 128 Gb SRAM shown {'cost': 306.53, 'keys': 0.73, 'sram': 36.6, 'chips': 269.2, 'n': 62, 'last': '10 us', 'life': 53.68}
+      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 63.38, 'keys': 0.73, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
+      fast flash, 128 Gb no SRAM shown {'cost': 1763.58, 'keys': 0.73, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
+      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 39.81, 'keys': 0.73, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
+   131072 cells {'cost': 7.395418095879971, 'rewrites': 300979.6142578125, 'W': 1.081009835345289}
       ordinary flash, used as 1 bit SRAM shown None
-      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 740.91, 'keys': 1.23, 'sram': 36.6, 'chips': 703.08, 'n': 124, 'last': '120 us', 'life': 281.79}
+      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 740.96, 'keys': 1.28, 'sram': 36.6, 'chips': 703.08, 'n': 124, 'last': '120 us', 'life': 281.79}
       ordinary flash, used as 1 bit no SRAM shown None
-      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 4639.29, 'keys': 1.23, 'sram': 0.0, 'chips': 4638.06, 'n': 818, 'last': '120 us', 'life': 1858.94}
-      fast flash, 128 Gb SRAM shown {'cost': 307.04, 'keys': 1.23, 'sram': 36.6, 'chips': 269.2, 'n': 62, 'last': '10 us', 'life': 53.68}
-      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 63.89, 'keys': 1.23, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
-      fast flash, 128 Gb no SRAM shown {'cost': 1764.09, 'keys': 1.23, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
-      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 40.31, 'keys': 1.23, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
-   1048576 cells {'cost': 58.97979382124669, 'rewrites': 37622.45178222656, 'W': 6.987014789426868}
+      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 4639.34, 'keys': 1.28, 'sram': 0.0, 'chips': 4638.06, 'n': 818, 'last': '120 us', 'life': 1858.94}
+      fast flash, 128 Gb SRAM shown {'cost': 307.08, 'keys': 1.28, 'sram': 36.6, 'chips': 269.2, 'n': 62, 'last': '10 us', 'life': 53.68}
+      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 63.93, 'keys': 1.28, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
+      fast flash, 128 Gb no SRAM shown {'cost': 1764.13, 'keys': 1.28, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
+      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 40.36, 'keys': 1.28, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
+   1048576 cells {'cost': 59.466753279733105, 'rewrites': 37622.45178222656, 'W': 6.987014789426868}
       ordinary flash, used as 1 bit SRAM shown None
-      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 746.47, 'keys': 6.79, 'sram': 36.6, 'chips': 703.08, 'n': 124, 'last': '120 us', 'life': 281.79}
+      ordinary flash, used as 1 bit SRAM hidden by 2 layers {'cost': 746.91, 'keys': 7.23, 'sram': 36.6, 'chips': 703.08, 'n': 124, 'last': '120 us', 'life': 281.79}
       ordinary flash, used as 1 bit no SRAM shown None
-      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 4644.85, 'keys': 6.79, 'sram': 0.0, 'chips': 4638.06, 'n': 818, 'last': '120 us', 'life': 1858.94}
-      fast flash, 128 Gb SRAM shown {'cost': 312.59, 'keys': 6.79, 'sram': 36.6, 'chips': 269.2, 'n': 62, 'last': '10 us', 'life': 53.68}
-      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 69.44, 'keys': 6.79, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
-      fast flash, 128 Gb no SRAM shown {'cost': 1769.64, 'keys': 6.79, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
-      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 45.87, 'keys': 6.79, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
-the $110: {'lines': 14.0, 'mult': 13.8, 'sense': 7.8, 'mend': 1.0} base not filled, and layers 39.177340923944044 shell 14.100000000000001 all 90.00609804014158
+      ordinary flash, used as 1 bit no SRAM hidden by 2 layers {'cost': 4645.29, 'keys': 7.23, 'sram': 0.0, 'chips': 4638.06, 'n': 818, 'last': '120 us', 'life': 1858.94}
+      fast flash, 128 Gb SRAM shown {'cost': 313.04, 'keys': 7.23, 'sram': 36.6, 'chips': 269.2, 'n': 62, 'last': '10 us', 'life': 53.68}
+      fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 69.88, 'keys': 7.23, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
+      fast flash, 128 Gb no SRAM shown {'cost': 1770.09, 'keys': 7.23, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
+      fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 46.31, 'keys': 7.23, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
+the $110: {'lines': 13.2, 'mult': 16.9, 'sense': 10.1, 'mend': 1.0} base not filled, and layers 33.25122815039494 shell 15.4 all 89.81941538421725
 down:
-  (None, 97.32916993292224)
-  ('Drawing each layer', 72.84333185545722)
-  ('Circuits at the ends of lines: size, and that they do not shrink', 58.780564117690346)
-  ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 46.689341809454746)
-  ('Smaller cells: half the area', 37.55344821170564)
-  ('Time of a read', 28.53854201762767)
-  ('Package, test, power chip', 24.36354201762767)
-  ('Multipliers for weights of 4 bits, exact', 21.825491260721115)
-  ('Faults on each mm2 and for each layer', 20.1233232744279)
-  ('Holes, stairs, layers', 19.849211787913863)
-  ('A chosen cell against half-chosen ones', 18.457458394359936)
-  ('2 bits in a cell', 13.46504119055129)
+  (None, 97.21483348009723)
+  ('Circuits at the ends of lines: size, and that they do not shrink', 76.45989526390336)
+  ('Smaller cells: half the area', 62.10113408765373)
+  ('Package, test, power chip', 54.32613408765374)
+  ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 48.47282607264346)
+  ('Time of a read', 30.52980376852012)
+  ('Drawing each layer', 25.911222990773904)
+  ('Multipliers for weights of 4 bits, exact', 23.29852009226624)
+  ('Faults on each mm2 and for each layer', 21.45129157283969)
+  ('Holes, stairs, layers', 21.178032464296532)
+  ('A chosen cell against half-chosen ones', 19.923778437844174)
+  ('2 bits in a cell', 14.403934603012353)

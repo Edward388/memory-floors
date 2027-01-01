@@ -1,0 +1,23 @@
+poor case now 97.2 {'guess': 14, 'public, partly': 5, 'measured elsewhere': 2, 'our choice': 1}
+Drawing one layer, $ a wafer | good 173 poor 269 | at the good value $85 | 2 times: $130 | public, partly | average step of a 28 nm process, times 3 for double patterning; the step that cuts line ends is a guess
+Switch at the end of each line, um2 at 28 nm | good 0.08 poor 0.25 | at the good value $78 | 2 times: $118 | guess | it must hold the writing voltage
+Circuit that tells 0 from 1, um2 | good 5.71 poor 24.1 | at the good value $81 | 2 times: $112 | public, partly | three layouts at 28 nm, from search extracts; made for other memories
+Multipliers, mm2 | good 80.3 poor 220 | at the good value $81 | 1.5 times: $110 | public, partly | from published multipliers at 45 nm; the timetable is ours
+Time to tell 0 from 1, ns | good 10 poor 50 | at the good value $87 | 2 times: $111 | guess | 5 ns was measured on a 22 nm chip, resistance cells
+Area lost to faults, share for each mm2 | good 0.001 poor 0.002 | at the good value $90 | 2 times: $113 | guess | no published number for 28 nm found
+Wires between chips, mm2 | good 7.14 poor 74.3 | at the good value $89 | 2 times: $106 | public, partly | speed shown at 28 nm, area a guess
+Chosen against half-chosen cell | good 1e+05 poor 1e+04 | at the good value $97 | 0.5 times: $112 | measured elsewhere | larger cells, not hot
+Charge of a line, fF a cell | good 0.05 poor 0.1 | at the good value $93 | 2 times: $107 | guess | 
+Step that a circuit can tell, V | good 0.05 poor 0.1 | at the good value $93 | 2 times: $107 | guess | 
+Current of a cell, uA | good 5 poor 1 | at the good value $98 | 0.5 times: $107 | measured elsewhere | larger cells; see the two cases above
+Placing a chip and its wires, $ | good 0.1 poor 0.3 | at the good value $94 | 2 times: $102 | guess | 
+Test of a chip, $ | good 0.3 poor 1 | at the good value $94 | 2 times: $101 | guess | 
+Price of a 28 nm wafer, $ | good 3e+03 poor 3e+03 | at the good value $97 | 1.15 times: $104 | public, partly | an estimate by others; makers do not publish it
+Power chip, $ | good 2 poor 3 | at the good value $96 | 2 times: $100 | guess | 
+Circuit that drives a line, um2, shared | good 0.3 poor 1 | at the good value $96 | 2 times: $99 | guess | 
+Package, $ | good 1 poor 2 | at the good value $96 | 2 times: $99 | guess | 
+Resistance cells for the conversation, um2 | good 0.012 poor 0.02 | at the good value $97 | 2 times: $100 | guess | seen from above, holes through all layers
+Share of chips lost for each layer | good 0.0005 poor 0.002 | at the good value $96 | 2 times: $99 | guess | 
+Holes and stairs for those cells, $ a wafer | good 800 poor 1.2e+03 | at the good value $97 | 2 times: $99 | guess | 
+Resistance of a line, ohm a cell | good 3 poor 6 | at the good value $97 | 2 times: $99 | guess | from the thickness of the line and a guess for narrow metal
+Reading voltage, V | good 1 poor 1.5 | at the good value $97 | 1.33 times: $97 | our choice | films that break at 3 V must stand it

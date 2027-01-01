@@ -1,21 +1,21 @@
 US7285464 fig. 3, diode {1.0: '1.4 uA; against half of it 2427; against 0.25 V 201837, 0.3 V 90157', 1.5: '11 uA; against half of it 178; against 0.25 V 1584893, 0.3 V 707946', 2.0: '23 uA; against half of it 16; against 0.25 V 3260869, 0.3 V 1456577'}
 US7830697 fig. 10, programmed {1.0: '0.49 uA; against half of it 977; against 0.25 V 52481, 0.3 V 23988', 1.5: '5 uA; against half of it 174; against 0.25 V 537032, 0.3 V 245471', 2.0: '14 uA; against half of it 29; against 0.25 V 1522299, 0.3 V 695825'}
 spread of the chosen cell: US7706177 fig. 6: 8 cells, 2 to 35 uA at 2 V, median 15; US7830697 fig. 14: 13 cells, 6 to 20 uA
-now [23.9, 97.3] split [{'a': 0.3, 'b': 0.4, 'r': 234000.0, 'hold': 0.000143, 'rest': 0.0203, 'swing': 1.4}, {'a': 0.3, 'b': 0.9, 'r': 46900.0, 'hold': 1.68e-06, 'rest': 7.74, 'swing': 1.6}]
-lines at half, poor, ratio 175: 1078 good, 1,000 and 2,450: [70, 40]
-as measured good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 2.85e-05, 'rest': 0.203, 'swing': 1.8, 'c': 23.9, 'two': 0.0, 'busy': 0.0112, 'k': 4100.0, 'W': 18.8}
-as measured poor {'a': 0.1, 'b': 1.3, 'r': 1050000.0, 'hold': 9.76e-07, 'rest': 19.2, 'swing': 1.87, 'c': 97.3, 'two': 0.0, 'busy': 0.328, 'k': 3330.0, 'W': 99.0}
-leaks 3 times more, heat good {'a': 0.4, 'b': 0.2, 'r': 12800.0, 'hold': 0.000118, 'rest': 0.0122, 'swing': 1.2, 'c': 23.9, 'two': 0.0, 'busy': 0.00271, 'k': 4270.0, 'W': 14.8}
-leaks 3 times more, heat poor {'a': 0.1, 'b': 1.3, 'r': 350000.0, 'hold': 3.25e-07, 'rest': 57.7, 'swing': 1.87, 'c': 123.0, 'two': 1.0, 'busy': 0.984, 'k': 2560.0, 'W': 125.0}
-10 times good {'a': 0.1, 'b': 0.8, 'r': 631000.0, 'hold': 2.85e-06, 'rest': 2.03, 'swing': 1.8, 'c': 23.9, 'two': 0.0, 'busy': 0.112, 'k': 4100.0, 'W': 20.6}
-10 times poor {'a': 0.2, 'b': 1.1, 'r': 21400.0, 'hold': 1.2e-07, 'rest': 132.0, 'swing': 1.73, 'c': 123.0, 'two': 1.0, 'busy': 2.66, 'k': 2560.0, 'W': 196.0}
-30 times good {'a': 0.1, 'b': 0.8, 'r': 210000.0, 'hold': 9.49e-07, 'rest': 6.09, 'swing': 1.8, 'c': 23.9, 'two': 0.0, 'busy': 0.337, 'k': 4100.0, 'W': 24.7}
-30 times poor {'a': 0.4, 'b': 0.7, 'r': 301.0, 'hold': 7.83e-08, 'rest': 129.0, 'swing': 1.47, 'c': 1210.0, 'two': 1.0, 'busy': 4.09, 'k': 100.0, 'W': 155.0}
-a smaller cell, all currents / 3 good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 8.54e-05, 'rest': 0.0677, 'swing': 1.8, 'c': 24.1, 'two': 0.0, 'busy': 0.00375, 'k': 4100.0, 'W': 17.5}
-a smaller cell, all currents / 3 poor {'a': 0.1, 'b': 1.3, 'r': 1050000.0, 'hold': 2.93e-06, 'rest': 6.42, 'swing': 1.87, 'c': 112.0, 'two': 0.0, 'busy': 0.109, 'k': 3330.0, 'W': 84.2}
-/ 10 good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 0.000285, 'rest': 0.0203, 'swing': 1.8, 'c': 24.9, 'two': 0.0, 'busy': 0.00112, 'k': 4100.0, 'W': 17.0}
-/ 10 poor {'a': 0.1, 'b': 1.3, 'r': 1050000.0, 'hold': 9.76e-06, 'rest': 1.92, 'swing': 1.87, 'c': 121.0, 'two': 0.0, 'busy': 0.0328, 'k': 2050.0, 'W': 57.9}
-/ 40, like the area good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 0.00114, 'rest': 0.00508, 'swing': 1.8, 'c': 28.4, 'two': 0.0, 'busy': 0.000281, 'k': 4100.0, 'W': 16.9}
-/ 40, like the area poor {'a': 0.1, 'b': 1.3, 'r': 1050000.0, 'hold': 3.9e-05, 'rest': 0.481, 'swing': 1.87, 'c': 190.0, 'two': 0.0, 'busy': 0.0082, 'k': 1020.0, 'W': 39.3}
-/ 10 and heat 10 good {'a': 0.1, 'b': 0.8, 'r': 631000.0, 'hold': 2.85e-05, 'rest': 0.203, 'swing': 1.8, 'c': 24.9, 'two': 0.0, 'busy': 0.0112, 'k': 4100.0, 'W': 17.2}
-/ 10 and heat 10 poor {'a': 0.2, 'b': 1.1, 'r': 21400.0, 'hold': 1.2e-06, 'rest': 13.2, 'swing': 1.73, 'c': 125.0, 'two': 0.0, 'busy': 0.266, 'k': 2560.0, 'W': 74.6}
+now [26.1, 97.2] split [{'a': 0.3, 'b': 0.4, 'r': 234000.0, 'hold': 0.000143, 'rest': 0.0203, 'swing': 1.4}, {'a': 0.3, 'b': 0.9, 'r': 46900.0, 'hold': 1.68e-06, 'rest': 7.74, 'swing': 1.6}]
+lines at half, poor, ratio 175: 1121 good, 1,000 and 2,450: [75, 43]
+as measured good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 2.85e-05, 'rest': 0.203, 'swing': 1.8, 'c': 26.1, 'two': 0.0, 'busy': 0.0112, 'k': 4100.0, 'W': 18.8}
+as measured poor {'a': 0.3, 'b': 0.9, 'r': 46900.0, 'hold': 1.68e-06, 'rest': 7.74, 'swing': 1.6, 'c': 97.2, 'two': 0.0, 'busy': 0.19, 'k': 3330.0, 'W': 79.8}
+leaks 3 times more, heat good {'a': 0.1, 'b': 0.8, 'r': 2100000.0, 'hold': 9.49e-06, 'rest': 0.609, 'swing': 1.8, 'c': 26.1, 'two': 0.0, 'busy': 0.0337, 'k': 4100.0, 'W': 19.2}
+leaks 3 times more, heat poor {'a': 0.1, 'b': 1.3, 'r': 350000.0, 'hold': 3.25e-07, 'rest': 57.7, 'swing': 1.87, 'c': 118.0, 'two': 1.0, 'busy': 0.984, 'k': 3070.0, 'W': 133.0}
+10 times good {'a': 0.1, 'b': 0.8, 'r': 631000.0, 'hold': 2.85e-06, 'rest': 2.03, 'swing': 1.8, 'c': 26.1, 'two': 0.0, 'busy': 0.112, 'k': 4100.0, 'W': 20.6}
+10 times poor {'a': 0.25, 'b': 1.0, 'r': 9800.0, 'hold': 1.42e-07, 'rest': 102.0, 'swing': 1.67, 'c': 118.0, 'two': 1.0, 'busy': 2.25, 'k': 3070.0, 'W': 172.0}
+30 times good {'a': 0.1, 'b': 0.8, 'r': 210000.0, 'hold': 9.49e-07, 'rest': 6.09, 'swing': 1.8, 'c': 26.1, 'two': 0.0, 'busy': 0.337, 'k': 4100.0, 'W': 24.7}
+30 times poor {'a': 0.4, 'b': 0.7, 'r': 301.0, 'hold': 7.83e-08, 'rest': 129.0, 'swing': 1.47, 'c': 1260.0, 'two': 1.0, 'busy': 4.09, 'k': 100.0, 'W': 155.0}
+a smaller cell, all currents / 3 good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 8.54e-05, 'rest': 0.0677, 'swing': 1.8, 'c': 26.2, 'two': 0.0, 'busy': 0.00375, 'k': 4100.0, 'W': 17.5}
+a smaller cell, all currents / 3 poor {'a': 0.1, 'b': 1.3, 'r': 1050000.0, 'hold': 2.93e-06, 'rest': 6.42, 'swing': 1.87, 'c': 112.0, 'two': 0.0, 'busy': 0.109, 'k': 3070.0, 'W': 79.9}
+/ 10 good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 0.000285, 'rest': 0.0203, 'swing': 1.8, 'c': 27.3, 'two': 0.0, 'busy': 0.00112, 'k': 4100.0, 'W': 17.0}
+/ 10 poor {'a': 0.1, 'b': 1.3, 'r': 1050000.0, 'hold': 9.76e-06, 'rest': 1.92, 'swing': 1.87, 'c': 132.0, 'two': 0.0, 'busy': 0.0328, 'k': 1540.0, 'W': 49.4}
+/ 40, like the area good {'a': 0.1, 'b': 0.8, 'r': 6310000.0, 'hold': 0.00114, 'rest': 0.00508, 'swing': 1.8, 'c': 31.1, 'two': 0.0, 'busy': 0.000281, 'k': 2050.0, 'W': 10.4}
+/ 40, like the area poor {'a': 0.1, 'b': 1.3, 'r': 1050000.0, 'hold': 3.9e-05, 'rest': 0.481, 'swing': 1.87, 'c': 191.0, 'two': 0.0, 'busy': 0.0082, 'k': 1020.0, 'W': 39.3}
+/ 10 and heat 10 good {'a': 0.1, 'b': 0.8, 'r': 631000.0, 'hold': 2.85e-05, 'rest': 0.203, 'swing': 1.8, 'c': 27.3, 'two': 0.0, 'busy': 0.0112, 'k': 4100.0, 'W': 17.2}
+/ 10 and heat 10 poor {'a': 0.25, 'b': 1.0, 'r': 9800.0, 'hold': 1.42e-06, 'rest': 10.2, 'swing': 1.67, 'c': 133.0, 'two': 0.0, 'busy': 0.225, 'k': 2050.0, 'W': 62.5}
