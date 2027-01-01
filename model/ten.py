@@ -91,6 +91,7 @@ def page():
     lev=lambda g:'\n'.join(row(a,*[d([cost(e,k,**pick(b,e)) for e in e2]) for k,_ in KIND]) for a,b in g)
     return f'''<h3 id="main">The main goal: a new memory at 250 words, $10 good and $40 poor</h3>
 <p><b>Not reached. The closest of three cells costs {d(o)} on paper, good / poor. The goal is under $10 / under $40.</b> So it is {o[0]/10:.1f} / {o[1]/40:.1f} times too dear. DeepSeek V3.2 as a whole, one person, 250 words a second, no DRAM, with package and test and with the multipliers under the cells. The small chip that runs the program is not in it ($1.3 / $3.8). Calculated, not built.</p>
+<p>The $139 also has a limit of use. Its conversation is in resistance cells, and with poor ones, which stand 10,000 writes, they last 5 years up to about 700,000 words a day. One person stays far below that; a machine that never stops does not.</p>
 '''+head('Cell','Today, on paper','Goal','If every saving below worked','Poor case: what blocks $40, largest at the top, with the savings').replace('<table>','<table style="min-width:60em">')+'\n'.join(row(f'<b>{n}</b>' if k=='once' else n,('<b>%s</b>' if k=='once' else '%s')%d(now[k]),'under $10 / $40',d([x[0] for x in al[k]]),three(k)) for k,n in KIND)+END+f'''
 <ul>
 <li><b>We choose the cell that is written once.</b> It is the closest with good assumptions and with poor ones. It does not need the cell that leaks little to be rewritable. Its faults: a new model needs a new memory, and the layers are drawn one by one. <a href="#printed">Printing the contents instead</a> is below.</li>

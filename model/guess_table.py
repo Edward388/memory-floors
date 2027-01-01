@@ -16,7 +16,7 @@ def rows():
     for r in csv.DictReader(open(F)): w,k=int(r['written']),int(r['kept']); d.setdefault(r['text'],{})[int(r['characters'])]=(int(r['words_in']),w/(w-k),k/int(r['guessed']))
     return d
 def table():
-    d=rows(); cell=lambda x:'not finished' if x is None else f'{x[1]:.1f}'; n=(2000,12000,45000); a=lambda c:sorted(d[k][c][0] for k in d if c in d[k])
+    d=rows(); cell=lambda x:'not measured' if x is None else f'{x[1]:.1f}'; n=(2000,12000,45000,100000); a=lambda c:sorted(d[k][c][0] for k in d if c in d[k])
     return '<div class="wide"><table>\n<tr><th>Text</th>'+''.join(f'<th>{min(a(c)):,} to {max(a(c)):,} words in</th>' for c in n)+'</tr>\n'+'\n'.join(f'<tr><td>{s}</td>'+''.join(f'<td>{cell(d[k].get(c))}</td>' for c in n)+'</tr>' for k,s in SAY.items())+'\n</table></div>'
 if __name__=='__main__':
     if sys.argv[1:2]==['collect']: collect(sys.argv[2])

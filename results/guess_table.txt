@@ -4,11 +4,14 @@ memorized   12282 words in: 2.68 words for each read, 11% of the guesses kept
 wiki          446 words in: 5.57 words for each read, 29% of the guesses kept
 wiki         2714 words in: 3.70 words for each read, 17% of the guesses kept
 wiki        11614 words in: 3.95 words for each read, 19% of the guesses kept
+wiki        24556 words in: 4.48 words for each read, 23% of the guesses kept
 code          565 words in: 4.51 words for each read, 23% of the guesses kept
 code         3079 words in: 6.77 words for each read, 38% of the guesses kept
 code        11114 words in: 7.22 words for each read, 40% of the guesses kept
+code        24131 words in: 7.58 words for each read, 41% of the guesses kept
 chat          428 words in: 3.77 words for each read, 17% of the guesses kept
 chat         2496 words in: 3.69 words for each read, 17% of the guesses kept
 chat         9727 words in: 5.06 words for each read, 25% of the guesses kept
 new           572 words in: 5.25 words for each read, 28% of the guesses kept
 new          3371 words in: 3.63 words for each read, 17% of the guesses kept
+new         13740 words in: 4.30 words for each read, 21% of the guesses kept
