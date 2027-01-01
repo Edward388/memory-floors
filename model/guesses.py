@@ -8,7 +8,7 @@ G,P,M,C='guess','public, partly','measured elsewhere','our choice'
 ROWS=(
  ('Switch at the end of each line, um2 at 28 nm',T,'SWITCH',2,G,'it must hold the writing voltage'),
  ('Circuit that tells 0 from 1, um2',E,'SA',2,P,'three layouts at 28 nm, from search extracts; made for other memories'),
- ('Time to tell 0 from 1, ns',E,'TAU',2,G,'5 ns was measured on a 22 nm chip, resistance cells'),
+ ('Time to tell 0 from 1, ns',E,'TAU',2,P,'26 ns measured on a written-once memory at 90 nm, cells under 0.2 uA; 5 ns on a 22 nm chip with resistance cells'),
  ('Drawing one layer, $ a wafer',E,'DRAW',2,P,'average step of a 28 nm process, times 3 for double patterning; the step that cuts line ends is a guess'),
  ('Chosen against half-chosen cell',T,'DIODE',.5,M,'larger cells, not hot'),
  ('Current of a cell, uA',E,'ION',.5,M,'larger cells; see the two cases above'),

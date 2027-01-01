@@ -29,7 +29,7 @@ def _flash():
         g=[(X.flash(e,WORDS[e],pl,L,t),pl,L) for pl in ((1,1,1),(1,1.5,2,.3),(1,2,3,.3)) for L in (96,160,332,500) for t in ((),('good','layers','volt'))]; b=min(g,key=lambda x:x[0]['cost']); o.append(b)
     return o
 # --- cells that are not flash, stacked over circuits of 28 nm
-TAU=(10e-9,50e-9)                        # good: 5 ns sensing was measured on a 22 nm chip (ISSCC 2019, 3.6 Mb), twice that; poor E
+TAU=(10e-9,26e-9)                        # good: 5 ns sensing was measured on a 22 nm chip (ISSCC 2019, 3.6 Mb), twice that; poor S2 (abstract): 26 ns measured on a written-once memory of 512 Kb at 90 nm with cells under 0.2 uA (JSSC 2013); the time to fill its lines is in it, and we add ours again. 50 was our guess until Jan 1, 2027
 CC=(5e-17,1e-16); VR=(1.,1.5); ION=(5e-6,1e-6); DV=(.05,.1)     # E: F a cell on a line; V; A; V a circuit can tell
 NLIN=(1e4,1e3)                           # poor: over 1,000 measured, four layers stacked (Nanoscale 2017, search extract); good E. Half-chosen cells on a line: a third of it at most
 SA=(5.71,24.15); DRV=(.3,1.)             # um2 at 28 nm of a sensing circuit, S2: smallest and largest of three layouts told in search extracts (5.71: 2026 paper; 14 and 24.15: TCAS-I 2023, post-layout, 28 nm); 5 and 15 were our guess until Jan 1, 2027. Of a line end: E
@@ -87,7 +87,7 @@ def _build(e,kind='hole',inside=True,short=True,each=False,join='grown',L=None,n
     return best
 SHORT=(512,128)
 def levers(e,kind='hole'): return {k:build(e,kind,k[0],SHORT[e] if k[1] else False,k[2]) for k in itertools.product((False,True),repeat=3)}
-GOOD=dict(TAU='reading time of a cell, 10 ns and not 50',NLIN='current of a chosen cell against a half-chosen one, 10,000 and not 1,000',DRV='circuit at the end of a line, 0.3 um2 and not 1',SA='sensing circuit, 5 um2 and not 15',CELL='cell, 0.012 um2 and not 0.02',LMAX='layers, up to 128 and not 32',STEP='one more layer, $5 a wafer and not $8',YL='chips lost for each layer',USE='multipliers busy more of the time',SHE='package, test and power chip',LOSS='faults on each square mm, half as many',FIX='holes and stairs, $800 a wafer and not $1,200')
+GOOD=dict(TAU='reading time of a cell, 10 ns and not 26',NLIN='current of a chosen cell against a half-chosen one, 10,000 and not 1,000',DRV='circuit at the end of a line, 0.3 um2 and not 1',SA='sensing circuit, 5 um2 and not 15',CELL='cell, 0.012 um2 and not 0.02',LMAX='layers, up to 128 and not 32',STEP='one more layer, $5 a wafer and not $8',YL='chips lost for each layer',USE='multipliers busy more of the time',SHE='package, test and power chip',LOSS='faults on each square mm, half as many',FIX='holes and stairs, $800 a wafer and not $1,200')
 def one(names,**kw):
     """everything poor but the named"""
     g=globals(); o={k:g[k] for k in names}

@@ -1,5 +1,5 @@
 good fields 153150 circuits at work together in a field 64.0 needed 0.106
-poor fields 231249 circuits at work together in a field 52.1 needed 0.536
+poor fields 231249 circuits at work together in a field 52.1 needed 0.479
 good laid out dead pieces 0.0 even: [0.975, 0.975, 0.974] worst step 0.79
 good laid out dead pieces 0.01 even: [0.947, 0.946, 0.946] worst step 0.4
 good by chance dead pieces 0.0 even: [0.668, 0.67, 0.672] worst step 0.13

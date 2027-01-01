@@ -1,17 +1,17 @@
 # 데이터센터: 여러 명이 같이 쓸 때 (2026-12-31)
 
 ## 관점을 바꿈 (2026-12-31): 데이터센터를 이기는 것은 목표에서 뺀다
-사람들이 AI를 나눠 쓰는 것은 혼자 갖기에 메모리가 비싸서다. 혼자 갖는 값이 $26 / 97면 나눠 써서 아끼는 만드는 값도 그만큼을 못 넘는다. 진 표는 아래에 그대로 둔다. `model/own.py`, `results/own.txt`.
+사람들이 AI를 나눠 쓰는 것은 혼자 갖기에 메모리가 비싸서다. 혼자 갖는 값이 $26 / 89면 나눠 써서 아끼는 만드는 값도 그만큼을 못 넘는다. 진 표는 아래에 그대로 둔다. `model/own.py`, `results/own.txt`.
 
 5년 동안 한 사람 몫, 기계 전체와 전기. 계산값, 만든 적 없음. 좋은 / 나쁜 가정.
 | Memory | People | Served at the same moment | Making, for each person | Electricity of working, 5 years | Electricity of waiting, 5 years | All | All, if HBM is switched off when nobody asks |
 |---|---|---|---|---|---|---|---|
-| Ours | alone | 1 | $26 / $97 | $1.7 / $12 | $2.6 / $26 | $30 / $135 | $30 / $135 |
-| Ours | 8 share | 2 | $3.9 / $16 | $0.86 / $4.0 | $0.19 / $1.5 | $4.9 / $22 | $4.9 / $22 |
-| Ours | 64 share | 6 | $1.6 / $6.5 | $0.44 / $2.1 | $0.02 / $0.18 | $2.1 / $8.8 | $2.1 / $8.8 |
-| Ours | 384 share | 18 | $0.92 / $3.8 | $0.41 / $1.9 | $0.00 / $0.03 | $1.3 / $5.7 | $1.3 / $5.7 |
-| Ours | 1,024 share | 37 | $0.80 / $3.4 | $0.37 / $1.8 | $0.00 / $0.01 | $1.2 / $5.2 | $1.2 / $5.2 |
-| Ours | 4,096 share | 115 | $0.73 / $3.1 | $0.33 / $1.7 | $0.00 / $0.00 | $1.1 / $4.8 | $1.1 / $4.8 |
+| Ours | alone | 1 | $26 / $89 | $1.7 / $12 | $2.6 / $26 | $30 / $126 | $30 / $126 |
+| Ours | 8 share | 2 | $3.9 / $15 | $0.86 / $4.5 | $0.19 / $1.5 | $4.9 / $21 | $4.9 / $21 |
+| Ours | 64 share | 6 | $1.6 / $5.7 | $0.44 / $2.4 | $0.02 / $0.18 | $2.1 / $8.2 | $2.1 / $8.2 |
+| Ours | 384 share | 18 | $0.92 / $3.7 | $0.41 / $1.8 | $0.00 / $0.03 | $1.3 / $5.5 | $1.3 / $5.5 |
+| Ours | 1,024 share | 37 | $0.80 / $3.2 | $0.37 / $1.7 | $0.00 / $0.01 | $1.2 / $5.0 | $1.2 / $5.0 |
+| Ours | 4,096 share | 115 | $0.73 / $2.9 | $0.33 / $1.6 | $0.00 / $0.00 | $1.1 / $4.6 | $1.1 / $4.6 |
 | HBM | alone | 1 | $1,136 / $1,609 | $11 / $30 | $471 / $1,196 | $1,617 / $2,836 | **$1,149 / $1,665** |
 | HBM | 8 share | 2 | $143 / $204 | $4.6 / $10 | $35 / $68 | $182 / $283 | **$148 / $216** |
 | HBM | 64 share | 6 | $23 / $32 | $3.2 / $7.7 | $5.0 / $9.9 | $31 / $50 | **$26 / $40** |
@@ -19,19 +19,19 @@
 | HBM | 1,024 share | 37 | $3.4 / $5.5 | $1.5 / $3.5 | $0.47 / $0.93 | $5.3 / $9.9 | **$4.9 / $9.0** |
 | HBM | 4,096 share | 115 | $2.0 / $3.1 | $0.88 / $2.2 | $0.24 / $0.47 | $3.1 / $5.7 | **$2.9 / $5.3** |
 
-**빌리는 값과:** MI300X 1개 1시간 $2.99(2026-12에 실제로 낸 값)이면 10 / 45시간. V3.2는 303 GB라 192 GB짜리 2개가 필요하고, 그러면 5 / 23시간. 우리 것은 만드는 값(전기 포함, 만든 적 없음)이고 빌리는 값에는 이익, 건물, 사람 일이 들어 있어 같은 범위가 아니다.
+**빌리는 값과:** MI300X 1개 1시간 $2.99(2026-12에 실제로 낸 값)이면 10 / 42시간. V3.2는 303 GB라 192 GB짜리 2개가 필요하고, 그러면 5 / 23시간. 우리 것은 만드는 값(전기 포함, 만든 적 없음)이고 빌리는 값에는 이익, 건물, 사람 일이 들어 있어 같은 범위가 아니다.
 
 같은 사람 수끼리 우리가 몇 배 싼지(HBM은 놀 때 끔):
 | How many times cheaper ours is, for each person | alone | 8 share | 64 share | 384 share | 1,024 share | 4,096 share | HBM is cheaper from |
 |---|---|---|---|---|---|---|---|
-| Ordinary use | 38 / 12 | 30 / 10 | 13 / 4.6 | 5.9 / 2.4 | 4.1 / 1.7 | 2.7 / 1.1 | not up to 32,768 / about 8,200 |
-| Ten times the use | 29 / 8.7 | 14 / 4.3 | 7.0 / 2.2 | 4.0 / 1.1 | 3.3 / 1.0 | 2.9 / 0.9 | not up to 32,768 / about 860 |
+| Ordinary use | 38 / 13 | 30 / 10 | 13 / 4.9 | 5.9 / 2.5 | 4.1 / 1.8 | 2.7 / 1.1 | not up to 32,768 / about 14,000 |
+| Ten times the use | 29 / 8.9 | 14 / 4.6 | 7.0 / 2.3 | 4.0 / 1.2 | 3.3 / 1.0 | 2.9 / 1.0 | not up to 32,768 / about 1,200 |
 
 64명이 나눠 쓰는 우리 것과 큰 HBM 기계:
 | Ours | Ours, for each person | HBM, 384 share | HBM, 1,024 share | HBM, 4,096 share | HBM is cheaper when this many share it |
 |---|---|---|---|---|---|
-| alone | $30 / $135 | $7.8 / $14 | $4.9 / $9.0 | $2.9 / $5.3 | 49 / 15 |
-| 64 share ours | $2.1 / $8.8 | $7.8 / $14 | $4.9 / $9.0 | $2.9 / $5.3 | not up to 32,768 / about 1,200 |
+| alone | $30 / $126 | $7.8 / $14 | $4.9 / $9.0 | $2.9 / $5.3 | 49 / 16 |
+| 64 share ours | $2.1 / $8.2 | $7.8 / $14 | $4.9 / $9.0 | $2.9 / $5.3 | not up to 32,768 / about 1,400 |
 
 
 - **아직 안 이긴 것:** HBM을 41명(11명: 나쁜 가정) 넘게 나눠 쓰면 한 사람 몫이 우리 것을 혼자 갖는 값보다 싸다.
@@ -43,12 +43,12 @@
 10배 쓸 때:
 | Memory | People | Served at the same moment | Making, for each person | Electricity of working, 5 years | Electricity of waiting, 5 years | All | All, if HBM is switched off when nobody asks |
 |---|---|---|---|---|---|---|---|
-| Ours | alone | 1 | $26 / $112 | $14 / $87 | $2.4 / $24 | $42 / $224 | $42 / $224 |
-| Ours | 8 share | 7 | $10 / $55 | $4.3 / $21 | $0.18 / $1.4 | $15 / $77 | $15 / $77 |
-| Ours | 64 share | 26 | $4.0 / $31 | $3.9 / $18 | $0.02 / $0.16 | $8.0 / $49 | $8.0 / $49 |
-| Ours | 384 share | 109 | $2.9 / $25 | $3.3 / $17 | $0.00 / $0.02 | $6.2 / $42 | $6.2 / $42 |
-| Ours | 1,024 share | 260 | $2.6 / $24 | $3.3 / $16 | $0.00 / $0.01 | $5.8 / $40 | $5.8 / $40 |
-| Ours | 4,096 share | 945 | $2.4 / $23 | $3.2 / $16 | $0.00 / $0.00 | $5.6 / $39 | $5.6 / $39 |
+| Ours | alone | 1 | $26 / $112 | $14 / $80 | $2.4 / $24 | $42 / $217 | $42 / $217 |
+| Ours | 8 share | 7 | $10 / $51 | $4.3 / $20 | $0.18 / $1.4 | $15 / $73 | $15 / $73 |
+| Ours | 64 share | 26 | $4.0 / $29 | $3.9 / $18 | $0.02 / $0.16 | $8.0 / $47 | $8.0 / $47 |
+| Ours | 384 share | 109 | $2.9 / $24 | $3.3 / $16 | $0.00 / $0.02 | $6.2 / $40 | $6.2 / $40 |
+| Ours | 1,024 share | 260 | $2.6 / $23 | $3.3 / $15 | $0.00 / $0.01 | $5.8 / $38 | $5.8 / $38 |
+| Ours | 4,096 share | 945 | $2.4 / $22 | $3.2 / $15 | $0.00 / $0.00 | $5.6 / $37 | $5.6 / $37 |
 | HBM | alone | 1 | $1,136 / $1,609 | $107 / $304 | $441 / $1,121 | $1,684 / $3,034 | **$1,245 / $1,937** |
 | HBM | 8 share | 7 | $178 / $257 | $31 / $74 | $40 / $79 | $249 / $410 | **$209 / $333** |
 | HBM | 64 share | 26 | $38 / $66 | $18 / $41 | $6.5 / $13 | $63 / $120 | **$56 / $107** |
@@ -81,9 +81,9 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ## 384명에서 지는 이유 (28 nm 설계)
 | Use | Machine | Multipliers, W | Reading weights, W | Conversations, W | Wires between chips, W | All, W | Cost of making | Of it: conversations |
 |---|---|---|---|---|---|---|---|---|
-| Short talks, 8K | Ours, all at 28 nm | 1,179 / 1,986 | 16 / 226 | 12 / 49 | 26 / 477 | 1,233 / 2,738 | $270 / $2,984 | $19 / $1,836 |
+| Short talks, 8K | Ours, all at 28 nm | 1,179 / 1,986 | 16 / 216 | 12 / 49 | 26 / 450 | 1,233 / 2,702 | $270 / $2,920 | $19 / $1,836 |
 | Short talks, 8K | HBM with 5 nm | 541 / 911 | 624 / 705 | with the weights | 2 / 45 | 1,166 / 1,662 | $2,302 / $3,570 | - |
-| Long talks, 128K | Ours, all at 28 nm | 2,261 / 3,633 | 52 / 634 | 65 / 249 | 12 / 176 | 2,389 / 4,692 | $703 / $19,138 | $279 / $17,460 |
+| Long talks, 128K | Ours, all at 28 nm | 2,261 / 3,633 | 52 / 603 | 65 / 237 | 12 / 163 | 2,389 / 4,636 | $703 / $18,963 | $279 / $17,441 |
 | Long talks, 128K | HBM with 5 nm | 1,037 / 1,667 | 2,088 / 2,181 | with the weights | 11 / 202 | 3,135 / 4,050 | $15,493 / $22,657 | - |
 
 **계산기가 1등**(95~96 / 74~78%). 나쁜 가정에서는 값에 두 번째 이유가 있다: 대화 자리.
@@ -91,30 +91,30 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ## 세 구조, 1달러당 초당 토큰 (굵은 것: HBM보다 많음)
 | Use | People | All at 28 nm, as it was | **a.** Processor glued on the memory | **b.** Processor beside it | **c.** Processor cards on cables | Flash | HBM, the better of 28 and 5 nm |
 |---|---|---|---|---|---|---|---|
-| Short talks, 8K | 1 | 2.0 / 0.82 | 1.9 / 0.70 | 1.0 / 0.50 | 0.40 / 0.13 | 0.57 / 0.20 | 0.04 / 0.03 |
-| Short talks, 8K | 8 | 16 / 2.7 | 11 / 2.4 | 6.2 / 1.3 | 1.1 / 0.27 | 2.5 / 0.73 | 0.35 / 0.25 |
-| Short talks, 8K | 64 | 48 / 4.8 | 39 / 4.6 | 27 / 3.0 | 3.3 / 0.83 | 6.2 / 1.6 | 2.5 / 1.7 |
-| Short talks, 8K | 256 | 70 / 6.5 | 54 / 6.0 | 47 / 5.4 | 11 / 2.3 | 7.5 / 2.0 | 7.4 / 5.1 |
-| Short talks, 8K | 384 | 71 / 6.4 | 57 / 6.5 | 51 / 5.9 | 14 / 2.8 | 7.4 / 2.0 | 8.9 / 6.0 |
-| Short talks, 8K | 1,024 | 80 / 6.9 | 61 / 6.5 | 57 / 6.9 | 25 / 4.0 | 6.6 / 1.8 | 14 / 9.0 |
-| Short talks, 8K | 4,096 | 80 / 7.1 | 62 / 6.8 | 59 / 7.3 | 36 / 5.0 | 6.2 / 1.7 | 17 / 11 |
-| Long talks, 128K | 1 | 1.9 / 0.49 | 1.8 / 0.44 | 1.0 / 0.35 | 0.40 / 0.12 | 0.52 / 0.17 | 0.04 / 0.03 |
-| Long talks, 128K | 8 | 13 / 0.82 | 8.4 / 0.79 | 6.1 / 0.61 | 1.1 / 0.22 | 1.9 / 0.51 | 0.29 / 0.20 |
-| Long talks, 128K | 64 | 22 / 0.93 | 19 / 0.94 | 16 / 0.85 | 3.1 / 0.50 | 3.6 / 0.87 | 0.94 / 0.66 |
+| Short talks, 8K | 1 | 2.0 / 0.82 | 1.9 / 0.70 | 1.0 / 0.51 | 0.40 / 0.13 | 0.57 / 0.20 | 0.04 / 0.03 |
+| Short talks, 8K | 8 | 16 / 2.7 | 11 / 2.4 | 6.2 / 1.3 | 1.1 / 0.28 | 2.5 / 0.73 | 0.35 / 0.25 |
+| Short talks, 8K | 64 | 48 / 4.9 | 39 / 4.7 | 27 / 3.0 | 3.3 / 0.83 | 6.2 / 1.6 | 2.5 / 1.7 |
+| Short talks, 8K | 256 | 70 / 6.7 | 54 / 6.1 | 47 / 5.4 | 11 / 2.3 | 7.5 / 2.0 | 7.4 / 5.1 |
+| Short talks, 8K | 384 | 71 / 6.6 | 57 / 6.6 | 51 / 6.0 | 14 / 2.8 | 7.4 / 2.0 | 8.9 / 6.0 |
+| Short talks, 8K | 1,024 | 80 / 7.1 | 61 / 6.8 | 57 / 6.9 | 25 / 4.1 | 6.6 / 1.8 | 14 / 9.0 |
+| Short talks, 8K | 4,096 | 80 / 7.3 | 62 / 7.0 | 59 / 7.3 | 36 / 5.0 | 6.2 / 1.7 | 17 / 11 |
+| Long talks, 128K | 1 | 1.9 / 0.49 | 1.8 / 0.44 | 1.0 / 0.36 | 0.40 / 0.12 | 0.52 / 0.17 | 0.04 / 0.03 |
+| Long talks, 128K | 8 | 13 / 0.83 | 8.4 / 0.79 | 6.1 / 0.62 | 1.1 / 0.22 | 1.9 / 0.51 | 0.29 / 0.20 |
+| Long talks, 128K | 64 | 22 / 0.94 | 19 / 0.94 | 16 / 0.85 | 3.1 / 0.50 | 3.6 / 0.87 | 0.94 / 0.66 |
 | Long talks, 128K | 256 | 27 / 1.0 | 22 / 1.0 | 23 / 1.0 | 8.6 / 0.79 | 4.3 / 1.0 | 1.2 / 0.86 |
 | Long talks, 128K | 384 | 27 / 1.0 | 22 / 1.0 | 23 / 1.0 | 11 / 0.84 | 4.4 / 1.1 | 1.3 / 0.90 |
 | Long talks, 128K | 1,024 | 27 / 1.0 | 22 / 1.0 | 25 / 1.0 | 16 / 0.92 | 4.2 / 1.0 | 1.3 / 0.94 |
 | Long talks, 128K | 4,096 | 28 / 1.0 | 23 / 1.0 | 25 / 1.0 | 20 / 1.0 | 4.1 / 1.0 | 1.4 / 1.0 |
-| Short talks, and 14 new words read for each word written | 1 | 2.0 / 0.67 | 1.4 / 0.56 | 0.85 / 0.43 | 0.38 / 0.12 | 0.49 / 0.17 | 0.04 / 0.03 |
-| Short talks, and 14 new words read for each word written | 8 | 5.9 / 1.7 | 3.9 / 1.3 | 3.1 / 0.89 | 1.0 / 0.25 | 1.4 / 0.46 | 0.34 / 0.24 |
+| Short talks, and 14 new words read for each word written | 1 | 2.0 / 0.67 | 1.4 / 0.56 | 0.85 / 0.44 | 0.38 / 0.12 | 0.49 / 0.17 | 0.04 / 0.03 |
+| Short talks, and 14 new words read for each word written | 8 | 5.9 / 1.7 | 3.9 / 1.3 | 3.1 / 0.90 | 1.0 / 0.25 | 1.4 / 0.46 | 0.34 / 0.24 |
 | Short talks, and 14 new words read for each word written | 64 | 7.9 / 2.3 | 5.2 / 1.8 | 4.6 / 1.5 | 2.1 / 0.65 | 2.1 / 0.63 | 2.0 / 1.3 |
-| Short talks, and 14 new words read for each word written | 256 | 8.1 / 2.4 | 5.4 / 1.9 | 4.9 / 1.9 | 3.9 / 1.3 | 2.2 / 0.66 | 4.2 / 2.6 |
-| Short talks, and 14 new words read for each word written | 384 | 8.1 / 2.4 | 5.4 / 2.0 | 5.0 / 2.0 | 4.2 / 1.5 | 2.2 / 0.66 | 4.7 / 2.8 |
-| Short talks, and 14 new words read for each word written | 1,024 | 8.2 / 2.5 | 5.5 / 2.0 | 5.1 / 2.0 | 4.6 / 1.6 | 2.1 / 0.66 | 5.7 / 3.4 |
+| Short talks, and 14 new words read for each word written | 256 | 8.1 / 2.5 | 5.4 / 2.0 | 4.9 / 1.9 | 3.9 / 1.3 | 2.2 / 0.66 | 4.2 / 2.6 |
+| Short talks, and 14 new words read for each word written | 384 | 8.1 / 2.5 | 5.4 / 2.0 | 5.0 / 2.0 | 4.2 / 1.5 | 2.2 / 0.66 | 4.7 / 2.8 |
+| Short talks, and 14 new words read for each word written | 1,024 | 8.2 / 2.6 | 5.5 / 2.0 | 5.1 / 2.0 | 4.6 / 1.6 | 2.1 / 0.66 | 5.7 / 3.4 |
 | Short talks, and 14 new words read for each word written | 4,096 | 8.3 / 2.2 | 5.5 / 2.0 | 5.1 / 2.1 | 4.7 / 1.7 | 2.1 / 0.66 | 6.3 / 3.6 |
 | Long talks, and 14 new words read for each word written | 1 | 1.9 / 0.33 | 1.2 / 0.29 | 0.75 / 0.25 | 0.35 / 0.10 | 0.42 / 0.15 | 0.04 / 0.03 |
 | Long talks, and 14 new words read for each word written | 8 | 3.3 / 0.45 | 2.3 / 0.40 | 2.1 / 0.35 | 0.82 / 0.18 | 1.0 / 0.34 | 0.27 / 0.19 |
-| Long talks, and 14 new words read for each word written | 64 | 4.0 / 0.48 | 2.7 / 0.43 | 2.5 / 0.42 | 1.6 / 0.31 | 1.4 / 0.43 | 0.79 / 0.54 |
+| Long talks, and 14 new words read for each word written | 64 | 4.0 / 0.49 | 2.7 / 0.43 | 2.5 / 0.42 | 1.6 / 0.31 | 1.4 / 0.43 | 0.79 / 0.54 |
 | Long talks, and 14 new words read for each word written | 256 | 4.1 / 0.49 | 2.7 / 0.44 | 2.6 / 0.44 | 2.2 / 0.40 | 1.5 / 0.45 | 1.0 / 0.67 |
 | Long talks, and 14 new words read for each word written | 384 | 4.2 / 0.49 | 2.7 / 0.45 | 2.6 / 0.45 | 2.3 / 0.41 | 1.5 / 0.45 | 1.0 / 0.69 |
 | Long talks, and 14 new words read for each word written | 1,024 | 4.1 / 0.49 | 2.8 / 0.45 | 2.6 / 0.45 | 2.4 / 0.41 | 1.4 / 0.45 | 1.1 / 0.71 |
@@ -123,28 +123,28 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ## 1 W당 초당 토큰
 | Use | People | All at 28 nm, as it was | **a.** Processor glued on the memory | **b.** Processor beside it | **c.** Processor cards on cables | Flash | HBM, the better of 28 and 5 nm |
 |---|---|---|---|---|---|---|---|
-| Short talks, 8K | 1 | 11 / 2.0 | 13 / 2.2 | 7.9 / 1.7 | 1.6 / 0.57 | 1.0 / 0.25 | 0.40 / 0.38 |
-| Short talks, 8K | 8 | 13 / 4.8 | 24 / 6.6 | 13 / 4.4 | 2.9 / 1.2 | 3.0 / 0.89 | 1.7 / 1.5 |
-| Short talks, 8K | 64 | 15 / 6.4 | 30 / 11 | 22 / 10 | 7.4 / 3.3 | 5.5 / 1.7 | 5.7 / 4.9 |
+| Short talks, 8K | 1 | 11 / 2.0 | 13 / 2.3 | 7.9 / 1.7 | 1.6 / 0.57 | 1.0 / 0.25 | 0.40 / 0.38 |
+| Short talks, 8K | 8 | 13 / 4.9 | 24 / 6.7 | 13 / 4.5 | 2.9 / 1.2 | 3.0 / 0.89 | 1.7 / 1.5 |
+| Short talks, 8K | 64 | 15 / 6.5 | 30 / 11 | 22 / 10 | 7.4 / 3.3 | 5.5 / 1.7 | 5.7 / 4.9 |
 | Short talks, 8K | 256 | 16 / 7.2 | 33 / 14 | 29 / 14 | 17 / 6.9 | 6.0 / 1.8 | 14 / 10 |
-| Short talks, 8K | 384 | 16 / 7.0 | 34 / 14 | 30 / 15 | 19 / 7.8 | 6.0 / 1.8 | 16 / 12 |
-| Short talks, 8K | 1,024 | 16 / 7.4 | 34 / 14 | 31 / 15 | 24 / 8.6 | 6.1 / 1.8 | 22 / 14 |
-| Short talks, 8K | 4,096 | 16 / 7.5 | 34 / 15 | 32 / 13 | 27 / 6.2 | 6.0 / 1.5 | 25 / 12 |
-| Long talks, 128K | 1 | 6.5 / 1.6 | 9.5 / 2.0 | 5.4 / 1.4 | 1.4 / 0.54 | 0.93 / 0.24 | 0.39 / 0.38 |
-| Long talks, 128K | 8 | 7.1 / 3.3 | 14 / 5.0 | 7.2 / 3.1 | 2.4 / 1.1 | 2.4 / 0.72 | 1.4 / 1.3 |
-| Long talks, 128K | 64 | 7.9 / 4.0 | 16 / 7.1 | 9.5 / 5.2 | 5.1 / 2.5 | 3.7 / 1.2 | 3.6 / 3.1 |
-| Long talks, 128K | 256 | 8.1 / 4.1 | 17 / 8.1 | 11 / 5.9 | 8.4 / 4.1 | 3.9 / 1.2 | 5.7 / 4.5 |
-| Long talks, 128K | 384 | 8.0 / 4.1 | 17 / 8.2 | 11 / 6.1 | 9.0 / 4.4 | 4.0 / 1.2 | 6.1 / 4.7 |
-| Long talks, 128K | 1,024 | 8.1 / 4.2 | 17 / 8.3 | 11 / 6.1 | 10 / 4.7 | 4.0 / 1.2 | 6.7 / 4.7 |
-| Long talks, 128K | 4,096 | 8.1 / 4.2 | 17 / 8.5 | 11 / 5.7 | 10 / 3.9 | 3.9 / 1.0 | 6.8 / 3.6 |
-| Short talks, and 14 new words read for each word written | 1 | 1.1 / 0.55 | 2.2 / 0.94 | 2.0 / 0.83 | 1.0 / 0.42 | 0.72 / 0.22 | 0.35 / 0.31 |
+| Short talks, 8K | 384 | 16 / 7.1 | 34 / 14 | 30 / 15 | 19 / 7.8 | 6.0 / 1.8 | 16 / 12 |
+| Short talks, 8K | 1,024 | 16 / 7.5 | 34 / 15 | 31 / 15 | 24 / 8.6 | 6.1 / 1.8 | 22 / 14 |
+| Short talks, 8K | 4,096 | 16 / 7.6 | 34 / 15 | 32 / 13 | 27 / 6.2 | 6.0 / 1.5 | 25 / 12 |
+| Long talks, 128K | 1 | 6.5 / 1.7 | 9.5 / 2.1 | 5.4 / 1.5 | 1.4 / 0.54 | 0.93 / 0.24 | 0.39 / 0.38 |
+| Long talks, 128K | 8 | 7.1 / 3.3 | 14 / 5.1 | 7.2 / 3.1 | 2.4 / 1.1 | 2.4 / 0.72 | 1.4 / 1.3 |
+| Long talks, 128K | 64 | 7.9 / 4.0 | 16 / 7.2 | 9.5 / 5.2 | 5.1 / 2.5 | 3.7 / 1.2 | 3.6 / 3.1 |
+| Long talks, 128K | 256 | 8.1 / 4.1 | 17 / 8.2 | 11 / 6.0 | 8.4 / 4.2 | 3.9 / 1.2 | 5.7 / 4.5 |
+| Long talks, 128K | 384 | 8.0 / 4.1 | 17 / 8.4 | 11 / 6.1 | 9.0 / 4.5 | 4.0 / 1.2 | 6.1 / 4.7 |
+| Long talks, 128K | 1,024 | 8.1 / 4.2 | 17 / 8.5 | 11 / 6.1 | 10 / 4.7 | 4.0 / 1.2 | 6.7 / 4.7 |
+| Long talks, 128K | 4,096 | 8.1 / 4.2 | 17 / 8.7 | 11 / 5.7 | 10 / 3.9 | 3.9 / 1.0 | 6.8 / 3.6 |
+| Short talks, and 14 new words read for each word written | 1 | 1.1 / 0.55 | 2.2 / 1.0 | 2.0 / 0.83 | 1.0 / 0.42 | 0.72 / 0.22 | 0.35 / 0.31 |
 | Short talks, and 14 new words read for each word written | 8 | 1.1 / 0.64 | 2.4 / 1.3 | 2.2 / 1.2 | 1.4 / 0.68 | 1.4 / 0.57 | 1.0 / 0.77 |
 | Short talks, and 14 new words read for each word written | 64 | 1.1 / 0.66 | **2.5** / **1.4** | **2.4** / **1.4** | **2.0** / 1.1 | 1.8 / 0.82 | 1.8 / 1.2 |
 | Short talks, and 14 new words read for each word written | 256 | 1.1 / 0.66 | **2.5** / **1.5** | **2.4** / **1.4** | **2.3** / 1.3 | 1.8 / 0.85 | 2.2 / 1.4 |
 | Short talks, and 14 new words read for each word written | 384 | 1.1 / 0.66 | **2.5** / **1.5** | **2.4** / **1.4** | **2.3** / 1.3 | 1.8 / 0.85 | 2.3 / 1.4 |
-| Short talks, and 14 new words read for each word written | 1,024 | 1.1 / 0.66 | 2.5 / 1.5 | 2.5 / 1.4 | 2.4 / 1.3 | 1.9 / 0.82 | 2.4 / 1.4 |
+| Short talks, and 14 new words read for each word written | 1,024 | 1.1 / 0.67 | 2.5 / 1.5 | 2.5 / 1.4 | 2.4 / 1.3 | 1.9 / 0.82 | 2.4 / 1.4 |
 | Short talks, and 14 new words read for each word written | 4,096 | 1.1 / 0.64 | **2.5** / **1.5** | **2.4** / **1.2** | **2.4** / 1.1 | 1.8 / 0.67 | 2.4 / 1.2 |
-| Long talks, and 14 new words read for each word written | 1 | 0.58 / 0.33 | 1.2 / 0.62 | 1.1 / 0.55 | 0.70 / 0.34 | 0.56 / 0.19 | 0.31 / 0.26 |
+| Long talks, and 14 new words read for each word written | 1 | 0.58 / 0.33 | 1.2 / 0.63 | 1.1 / 0.55 | 0.70 / 0.34 | 0.56 / 0.19 | 0.31 / 0.26 |
 | Long talks, and 14 new words read for each word written | 8 | 0.59 / 0.36 | 1.3 / 0.76 | 1.2 / 0.69 | 0.89 / 0.48 | 0.88 / 0.40 | 0.71 / 0.52 |
 | Long talks, and 14 new words read for each word written | 64 | 0.59 / 0.37 | 1.3 / 0.79 | 1.2 / 0.76 | 1.1 / 0.66 | 1.0 / 0.50 | 1.0 / 0.69 |
 | Long talks, and 14 new words read for each word written | 256 | 0.59 / 0.37 | **1.3** / **0.80** | **1.2** / **0.77** | **1.2** / 0.73 | 1.0 / 0.51 | 1.1 / 0.74 |
@@ -160,18 +160,18 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 |---|---|---|---|---|
 | 20 | Short talks, 8K | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | 20 | Long talks, 128K | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
-| 50 | Short talks, 8K | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
+| 50 | Short talks, 8K | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | 50 | Long talks, 128K | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
-| 100 | Short talks, 8K | not up to 4,096 / by 384 | not up to 4,096 / by 384 | not up to 4,096 / by 384 |
+| 100 | Short talks, 8K | not up to 4,096 / by 384 | not up to 4,096 / by 384 | not up to 4,096 / by 512 |
 | 100 | Long talks, 128K | not up to 4,096 / by 64 | not up to 4,096 / by 4,096 | not up to 4,096 / by 4,096 |
-| 250 | Short talks, 8K | not up to 4,096 / by 256 | not up to 4,096 / by 256 | not up to 4,096 / by 256 |
+| 250 | Short talks, 8K | not up to 4,096 / by 256 | not up to 4,096 / by 384 | not up to 4,096 / by 384 |
 | 250 | Long talks, 128K | not up to 4,096 / by 32 | not up to 4,096 / by 2,048 | not up to 4,096 / by 128 |
 
 ## 공정별 (a, 50토큰)
 | Processor of ours | Use | Loses on words for $1 | Loses on words for 1 W | On words for 1 W, if HBM has 3 nm |
 |---|---|---|---|---|
 | 7 nm | Short talks, 8K | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | by 1,024 / by 128 |
-| 7 nm | Long talks, 128K | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 256 |
+| 7 nm | Long talks, 128K | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 384 |
 | 7 nm | Short talks, and 14 new words read for each word written | by 1,024 / by 256 | not up to 4,096 / not up to 4,096 | by 32 / by 8 |
 | 7 nm | Long talks, and 14 new words read for each word written | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | by 32 / by 8 |
 | 5 nm | Short talks, 8K | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | by 2,048 / by 384 |
@@ -180,7 +180,7 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 | 5 nm | Long talks, and 14 new words read for each word written | not up to 4,096 / by 32 | not up to 4,096 / not up to 4,096 | by 32 / by 32 |
 | 3 nm | Short talks, 8K | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | 3 nm | Long talks, 128K | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
-| 3 nm | Short talks, and 14 new words read for each word written | not up to 4,096 / by 256 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| 3 nm | Short talks, and 14 new words read for each word written | not up to 4,096 / by 384 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | 3 nm | Long talks, and 14 new words read for each word written | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 
 만들 수 있는 곳: TSMC, 삼성, 인텔, 그리고 7 nm는 SMIC까지 아는 대로 적은 것이고 원문 확인은 남았다. "세 곳 이상" 조건을 깨거나 겨우 맞춘다. 메모리 판은 이 공장이 필요 없다.
@@ -189,7 +189,7 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 | Use | Writes to each place in 5 years | Life in resistance cells, years | Life where it lives now, years | Lives in | Cost of that, 384 people |
 |---|---|---|---|---|---|
 | Short talks, 8K | 0.99 million | 5 / 0.05 | 5 / 11 | resistance / ferroelectric | $19 / $1,836 |
-| Long talks, 128K | 0.06 million | 81 / 0.81 | 81 / 5 | resistance / resistance | $279 / $17,460 |
+| Long talks, 128K | 0.06 million | 81 / 0.81 | 81 / 5 | resistance / resistance | $279 / $17,441 |
 | Short talks, and 14 new words read for each word written | 15 million | 0.34 / 0.0034 | 12 / 11 | ferroelectric / ferroelectric | $29 / $1,836 |
 | Long talks, and 14 new words read for each word written | 0.93 million | 5.4 / 0.054 | 5 / 11 | resistance / ferroelectric | $279 / $29,105 |
 
@@ -220,13 +220,13 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ### 하나씩 더하기 (답 받는 사람 384명)
 | 384 people being answered, 50 words a second | Short talks, ours | Short talks, HBM | Long talks, ours | Long talks, HBM | Ours loses on cost, short | Ours loses on cost, long |
 |---|---|---|---|---|---|---|
-| As before: just the people being answered | $335 / $2,949 | $2,157 / $3,174 | $874 / $19,241 | $14,972 / $21,327 | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 |
-| All open conversations in the fast memory | $433 / $56,090 | $7,123 / $37,959 | $2,401 / $261,018 | $94,778 / $579,881 | not up to 4,096 / by 32 | not up to 4,096 / not up to 4,096 |
-| Those at rest in ordinary flash | $593 / $4,413 | $2,524 / $4,414 | $3,686 / $47,718 | $19,592 / $36,010 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
-| and one copy of the part that is the same | $554 / $3,955 | $2,366 / $4,092 | $3,252 / $41,298 | $16,987 / $31,216 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
-| and 8 bits a number, not 16 | $459 / $2,843 | $1,913 / $3,200 | $2,231 / $25,518 | $10,747 / $19,570 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
-| and just keys and lately used words in the fast memory | $459 / $2,843 | $1,913 / $3,200 | $2,231 / $25,518 | $5,590 / $19,570 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
-| Not shown on this model: 4 bits | $395 / $2,178 | $1,616 / $2,636 | $1,551 / $15,685 | $6,954 / $12,427 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
+| As before: just the people being answered | $335 / $2,888 | $2,157 / $3,174 | $874 / $19,161 | $14,972 / $21,327 | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 |
+| All open conversations in the fast memory | $433 / $56,029 | $7,123 / $37,959 | $2,401 / $260,943 | $94,778 / $579,881 | not up to 4,096 / by 32 | not up to 4,096 / not up to 4,096 |
+| Those at rest in ordinary flash | $593 / $4,352 | $2,524 / $4,414 | $3,686 / $47,656 | $19,592 / $36,010 | not up to 4,096 / by 1,024 | not up to 4,096 / by 64 |
+| and one copy of the part that is the same | $554 / $3,894 | $2,366 / $4,092 | $3,252 / $41,237 | $16,987 / $31,216 | not up to 4,096 / by 1,024 | not up to 4,096 / by 64 |
+| and 8 bits a number, not 16 | $459 / $2,782 | $1,913 / $3,200 | $2,231 / $25,457 | $10,747 / $19,570 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
+| and just keys and lately used words in the fast memory | $459 / $2,782 | $1,913 / $3,200 | $2,231 / $25,457 | $5,590 / $19,570 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
+| Not shown on this model: 4 bits | $395 / $2,117 | $1,616 / $2,636 | $1,551 / $15,624 | $6,954 / $12,427 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
 
 - 쉬는 대화: 보통 낸드(1비트와 3비트 중 싼 쪽). 128K를 불러오는 데 14~21 ms(기다리는 사람이 없을 때). 낸드 칩 수는 쓰기 수명이 정한다. 불러올 때마다 빠른 칸을 다시 쓰므로 저항 칸은 못 견딘다.
 - 도구가 도는 동안 붙들고 있는 몫 1.15 / 1.22배를 넣었다.
@@ -237,7 +237,7 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ### 몇 명부터 지나 (8비트까지 넣고)
 | Use | Loses on cost, before | Now | Loses on electricity, before | Now |
 |---|---|---|---|---|
-| Short talks, 8K | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
+| Short talks, 8K | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | Long talks, 128K | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | Short talks, and 14 new words read for each word written | not up to 4,096 / by 512 | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | Long talks, and 14 new words read for each word written | not up to 4,096 / by 64 | not up to 4,096 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
@@ -245,12 +245,12 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ### 비기려면 (조건이지 우리 값이 아니다)
 | Layers, poor case | $ for 1 GB | Our machine, long talks, 384 people | Loses on cost, short | Loses on cost, long |
 |---|---|---|---|---|
-| 8 | $7.42 | $25,518 | by 1,024 | by 128 |
-| 12 | $6.20 | $22,500 | by 1,024 | by 256 |
-| 16 | $4.74 | $18,891 | by 2,048 | not up to 4,096 |
-| 24 | $3.28 | $15,289 | not up to 4,096 | not up to 4,096 |
-| 32 | $3.28 | $15,289 | not up to 4,096 | not up to 4,096 |
-| 64 | $3.28 | $15,289 | not up to 4,096 | not up to 4,096 |
+| 8 | $7.42 | $25,457 | by 1,024 | by 128 |
+| 12 | $6.20 | $22,438 | by 1,024 | by 256 |
+| 16 | $4.74 | $18,830 | by 4,096 | not up to 4,096 |
+| 24 | $3.28 | $15,228 | not up to 4,096 | not up to 4,096 |
+| 32 | $3.28 | $15,228 | not up to 4,096 | not up to 4,096 |
+| 64 | $3.28 | $15,228 | not up to 4,096 | not up to 4,096 |
 
 ### 24층을 무엇이 막나 (`model/ferlayers.py`, `results/ferlayers.txt`)
 **우리 계산에서는 막는 것이 없다. 없는 것은 시험이다.** 나쁜 가정의 기본값은 8층 그대로 둔다.
@@ -278,15 +278,15 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 **128명에서 진 이유는 비교가 불공평해서였다.** 칩이 더 많이 들어서도, 쉬는 시간이 많아서도, 붙이는 값($6~114) 때문도 아니다. HBM은 싼 28 nm를 골랐고 우리는 5 nm로 묶여 있었다.
 | 128 people, short talks, 14 words read for each written | Memory | Processors | Gluing | Flash for conversations at rest | Cost of making | Watts | Making and 5 years of electricity |
 |---|---|---|---|---|---|---|---|
-| Ours, 5 nm (as it was counted) | $37 / 773 | $1,152 / 2,443 | $5 / 27 | $624 / 2,750 | $1,818 / 5,993 | 2,597 / 4,469 | $10,015 / 33,414 |
-| Ours, 28 nm | $37 / 773 | $705 / 1,331 | $17 / 83 | $624 / 2,750 | $1,381 / 4,938 | 5,638 / 9,466 | $19,174 / 63,024 |
+| Ours, 5 nm (as it was counted) | $37 / 727 | $1,152 / 2,443 | $5 / 27 | $624 / 2,750 | $1,818 / 5,946 | 2,597 / 4,456 | $10,015 / 33,287 |
+| Ours, 28 nm | $37 / 727 | $705 / 1,331 | $17 / 83 | $624 / 2,750 | $1,381 / 4,891 | 5,638 / 9,453 | $19,174 / 62,898 |
 | HBM, 5 nm | $1,246 / 1,754 | $1,211 / 2,589 | - | $624 / 2,750 | **$3,081 / 7,094** | 3,081 / 4,797 | $12,804 / 36,532 |
 | HBM, 28 nm (the one that beat us) | $1,246 / 1,754 | $714 / 1,346 | - | $624 / 2,750 | **$2,584 / 5,850** | 6,124 / 9,869 | $21,910 / 66,408 |
 
 | Use | What is allowed | Loses on cost of making | Loses on electricity | Loses on making and 5 years of electricity |
 |---|---|---|---|---|
-| Short talks, 8K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 |
-| Short talks, 8K | Both free to choose 28 or 5 nm | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 |
+| Short talks, 8K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Short talks, 8K | Both free to choose 28 or 5 nm | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | Long talks, 128K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | Long talks, 128K | Both free to choose 28 or 5 nm | not up to 4,096 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | Short talks, and 14 new words read for each word written | Before: ours held to 5 nm, HBM free to choose | by 512 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
@@ -299,13 +299,13 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 **나누기는 도움이 안 된다.** 가중치 한 벌과 선이 더해지기만 한다. HBM의 읽는 기계에는 더 싼 DDR5를 쓰게 해줬다. 넘기는 대화는 128명에 4 GB/s로 적다. 넣은 가정: 질문을 0.37초씩 모아 읽는다 [E]. 안 넣은 것: 긴 질문이 답을 막는 것을 없애는 이득(양쪽 다).
 | Use | People | Memory of the machine | One machine | Two machines | Of it: second copy of the weights | Words sent over, GB a second |
 |---|---|---|---|---|---|---|
-| Short talks, and 14 new words read for each word written | 128 | Ours | $1,818 / $5,993 | $1,902 / $6,202 | $24 / $49 | 4 / 4 |
+| Short talks, and 14 new words read for each word written | 128 | Ours | $1,818 / $5,946 | $1,902 / $6,155 | $24 / $49 | 4 / 4 |
 | Short talks, and 14 new words read for each word written | 128 | HBM | $3,081 / $7,094 | $3,348 / $7,461 | $206 / $206 | 4 / 4 |
-| Short talks, and 14 new words read for each word written | 1,024 | Ours | $14,301 / $45,936 | $14,389 / $46,154 | $24 / $49 | 29 / 29 |
+| Short talks, and 14 new words read for each word written | 1,024 | Ours | $14,301 / $45,659 | $14,389 / $45,877 | $24 / $49 | 29 / 29 |
 | Short talks, and 14 new words read for each word written | 1,024 | HBM | $16,687 / $45,061 | $16,953 / $45,428 | $206 / $206 | 29 / 29 |
-| Long talks, and 14 new words read for each word written | 128 | Ours | $2,973 / $13,801 | $3,060 / $14,019 | $24 / $49 | 4 / 4 |
+| Long talks, and 14 new words read for each word written | 128 | Ours | $2,973 / $13,754 | $3,060 / $13,972 | $24 / $49 | 4 / 4 |
 | Long talks, and 14 new words read for each word written | 128 | HBM | $6,644 / $13,047 | $6,914 / $13,424 | $206 / $206 | 4 / 4 |
-| Long talks, and 14 new words read for each word written | 1,024 | Ours | $23,561 / $108,424 | $23,648 / $108,634 | $24 / $49 | 29 / 29 |
+| Long talks, and 14 new words read for each word written | 1,024 | Ours | $23,561 / $108,147 | $23,648 / $108,356 | $24 / $49 | 29 / 29 |
 | Long talks, and 14 new words read for each word written | 1,024 | HBM | $45,544 / $92,588 | $45,814 / $92,956 | $206 / $206 | 29 / 29 |
 
 **데이터센터는 여기서 마무리.** 좋은 가정은 4,096명까지 이기고, 나쁜 가정은 쓰임에 따라 128~1,024명부터 값에서 진다. 다시 여는 조건: 층이 많은 강유전체 메모리를 잰 값.

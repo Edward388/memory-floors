@@ -1,9 +1,9 @@
-8 layers, cells not chosen cut off, no cost for it | $7.42 a GB, machine $25518 | loses on cost, electricity by (short, long, short + reading, long + reading) [[1024, 128, 1024, 128], [1024, None, None, None]]
-24 layers, cells not chosen cut off, no cost for it | $2.68 a GB, machine $13803 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, 4096, None], [1024, None, None, None]]
-64 layers, cells not chosen cut off, no cost for it | $1.22 a GB, machine $10199 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, None, None], [1024, None, None, None]]
-8 layers, cells not chosen cut off, with a switch in every cell | $7.48 a GB, machine $25647 | loses on cost, electricity by (short, long, short + reading, long + reading) [[1024, 128, 1024, 128], [1024, None, None, None]]
-24 layers, cells not chosen cut off, with a switch in every cell | $2.73 a GB, machine $13939 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, 4096, None], [1024, None, None, None]]
-64 layers, cells not chosen cut off, with a switch in every cell | $1.28 a GB, machine $10354 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, None, None], [1024, None, None, None]]
+8 layers, cells not chosen cut off, no cost for it | $7.42 a GB, machine $25457 | loses on cost, electricity by (short, long, short + reading, long + reading) [[1024, 128, 1024, 128], [None, None, None, None]]
+24 layers, cells not chosen cut off, no cost for it | $2.68 a GB, machine $13742 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, 4096, None], [None, None, None, None]]
+64 layers, cells not chosen cut off, no cost for it | $1.22 a GB, machine $10138 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, None, None], [None, None, None, None]]
+8 layers, cells not chosen cut off, with a switch in every cell | $7.48 a GB, machine $25586 | loses on cost, electricity by (short, long, short + reading, long + reading) [[1024, 128, 1024, 128], [None, None, None, None]]
+24 layers, cells not chosen cut off, with a switch in every cell | $2.73 a GB, machine $13878 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, 4096, None], [None, None, None, None]]
+64 layers, cells not chosen cut off, with a switch in every cell | $1.28 a GB, machine $10293 | loses on cost, electricity by (short, long, short + reading, long + reading) [[None, None, None, None], [None, None, None, None]]
 layers 8 | V 0.179 (need 0.10), cut off 0.24 | pulses in 5 y 3.0e+10 | rewrite every 88 min, 3.0e-06 of its life | 320 nm deep, 6 times its width
 layers 12 | V 0.156 (need 0.10), cut off 0.24 | pulses in 5 y 4.7e+10 | rewrite every 56 min, 4.7e-06 of its life | 480 nm deep, 9 times its width
 layers 16 | V 0.139 (need 0.10), cut off 0.24 | pulses in 5 y 6.4e+10 | rewrite every 41 min, 6.4e-06 of its life | 640 nm deep, 12 times its width
