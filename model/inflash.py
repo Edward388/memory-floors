@@ -42,18 +42,18 @@ def small(r=20):
     return [LAY*X*2*HID*b*r/1e9 for b in (1,2)]
 FAB=3000.                          # E: $ for a bought wafer of 28 nm circuits; the processor outside may use it at both ends
 PHY=(.05,.1); PKG=(3.,8.)          # E: mm2 of a data pin on the processor side; package with about 1,000 data pins
-def machine(e,r,ctx=CTX,sparse=False,inside=True,spec=True,chips=8,copies=False,pins=8):
+def machine(e,r,ctx=CTX,sparse=False,inside=True,spec=True,chips=8,copies=False,pins=8,away=0.,cool=False,wide=80):
     p,n=n_pass(r,e,spec); fl=R.traffic(D,e,r,spec)[0]+kv(ctx,sparse)*p; x=(chips-1)*TWO*R.ALW/8 if inside and copies else 0.; fl+=x*p
     gb=D['gb']+x+D['kv']*z[e]*(1+(IDX[1]/(2*(KR+KP)) if sparse else 0)); q=sum(macs(ctx,sparse,e))*p*n; arr=CI.array(gb*Q.RES); W=CI.CW[e]/(R.S.A*CI.YC)
     nd=SC[e] if inside else 1.; en=SE[e] if inside else 1.; lm=q/UT[e]/MMT*nd; em=fl*Q.CODE*EA[e]/(1 if inside else SC[e]); sram=R.SRAM[e]*(3 if inside else 1)       # E: 12 MB of buffers inside
-    if inside: b=out(e,chips,copies,sparse=sparse); bus=sum(b[:2])*n*p/1e9; u=bus/PIN8[e]/(pins/8)
-    else: u=bus=0.; chips=max(8,math.ceil(fl*Q.CODE/R.PINS/4)*4)
+    if inside: b=out(e,chips,copies,sparse=sparse); bus=sum(b[:2])*n*p/1e9+away*fl*Q.CODE/chips; u=bus/PIN8[e]/(pins/8)
+    else: u=bus=0.; chips=max(8,math.ceil(fl*Q.CODE/(R.PINS*wide/80)/4)*4)
     if u>=.95: return None
-    sense=CI.kb(e,fl/(1-u))*CI.MM[e]; over=max(0.,sense+sram+(lm+em if inside else 0.)-arr); base=max(0.,sense-arr)       # reading waits while the pins talk, so it must be faster
+    sense=CI.kb(e,fl/(1-u))*CI.MM[e]; over=max(0.,sense+sram+((lm+em)*(1-away) if inside else 0.)-arr); base=max(0.,sense-arr)       # reading waits while the pins talk, so it must be faster
     w=dict(read=fl*8e-3*MA.CELL[e],mult=q*PJ*en*1e-12,mend=fl*Q.CODE*8e-3*EP[e]/(1 if inside else (1,3)[e]),pins=(bus*chips if inside else fl)*8e-3*MA.WAY[e])
-    hot=sum(w.values())-(0 if inside else w['mult']+w['mend']+w['pins']/2); packs=max(1,math.ceil(chips/16),math.ceil(hot/30)); k=math.ceil(chips/packs)*packs; c=R.P.cost(1,e)*gb*Q.RES/R.P.WIDE[e]
+    hot=sum(w.values())-(0 if inside else w['mult']+w['mend']+w['pins']/2); packs=max(1,math.ceil(chips/16),1 if cool else math.ceil(hot/30)); k=math.ceil(chips/packs)*packs; c=R.P.cost(1,e)*gb*Q.RES/R.P.WIDE[e]
     o={'cells':c,'reading circuits':base*W+CI.STAIR[e]*c,'multipliers, mending, buffers':(over-base)*W,'packages':packs*H.BIG[e]+k*Q.WIRE[e],'test':k*M.TEST[e]*H.QUICK}
-    o['thrown away']=((1/(1-H.BAD[e]))**(k/packs)-1)*sum(o.values()); o['controller']=H.CMOS[e]+(M.PACK[e] if inside else 0); o['board, power']=H.POWER[e]; o['processor']=0. if inside else (lm+em+chips*80*PHY[e])*FAB/(R.S.A*CI.YC)+PKG[e]+M.TEST[e]
+    o['thrown away']=((1/(1-H.BAD[e]))**(k/packs)-1)*sum(o.values()); o['controller']=H.CMOS[e]+(M.PACK[e] if inside else 0); o['board, power']=H.POWER[e]; o['processor']=(away*(lm+em)/nd*FAB/(R.S.A*CI.YC)) if inside else (lm+em+chips*wide*PHY[e])*FAB/(R.S.A*CI.YC)+PKG[e]+M.TEST[e]
     return dict(cost=sum(o.values()),o=o,W=sum(w.values()),w=w,mac=sum(macs(ctx,sparse))*p*n/1e12,wm=37e-3*p*n,lm=lm,em=em,arr=arr,sense=sense,bus=bus,u=u,chips=k,packs=packs,fl=fl,eff=q,copies=copies,pins=pins)
 def best(e,r,ctx=CTX,sparse=False,pins=8):
     v=[m for k in (8,12,16) for c in (0,1) for m in [machine(e,r,ctx,sparse,chips=k,copies=c,pins=pins)] if m]; return min(v,key=lambda m:m['cost']) if v else None
@@ -70,6 +70,17 @@ def node(nm,r=20,sparse=True):
     """poor end, if the circuits under the cells are drawn at `nm`"""
     global SC,SE,EA; o=SC,SE,EA; SC=(1.,(nm/28)**2); SE=(1.,1+2*(nm-28)/37); EA=(EA[0],.1478*8/14.6*(nm/20)**2); m=best(1,r,CTX,sparse)
     SC,SE,EA=o; return m
+def why(r=20,sparse=True):
+    """poor end: what each cause adds to the inside machine, each one taken away alone"""
+    global SC,SE,EA,PIN8; o=(SC,SE,EA,PIN8); a=best(1,r,CTX,sparse); f=lambda **k:machine(1,r,CTX,sparse,chips=a['chips'],copies=a['copies'],**k)['cost']; v={}
+    SC=(1.,1.); v['multipliers drawn at 65 nm, not 28']=a['cost']-f(); SC=o[0]
+    EA=(o[2][0],o[2][1]*(28/65)**2); v['mending drawn at 65 nm, not 28']=a['cost']-f(); EA=o[2]
+    PIN8=(1e9,1e9); v['reading waits while the pins talk']=a['cost']-f(); PIN8=o[3]
+    v['heat: more packages']=a['cost']-f(cool=True)
+    b=H.BAD; H.BAD=(0.,0.); v['bad chips that spoil a package']=a['cost']-f(); w0=machine(1,r,CTX,sparse,False)['cost']; H.BAD=b; w=machine(1,r,CTX,sparse,False); return a,w,v,w['cost']-w0
+def shared(k,r=20,sparse=True,rate=(4.8,3.6)):
+    """one multiplier chip for k flash chips: the flash chips without multipliers must send their weights out. pins each of them needs; share of its reading that 8 pins can carry"""
+    v=[best(e,r,CTX,sparse) for e in e2]; per=[x['fl']*Q.CODE/x['chips'] for x in v]; return [math.ceil(p*8/rate[e]) for e,p in enumerate(per)],[(PIN8[e]-v[e]['bus'])/per[e] for e in e2]
 F=Q.F; two=lambda v,k,f='.0f',s='',a='':' / '.join(a+format(x[k],f)+s for x in v)
 def table():
     """inside against outside, same model, same bits"""
@@ -104,3 +115,11 @@ if __name__=='__main__':
     print('the wide machine without its processor, V3.2:',[round(x['cost']-x['o']['processor'],1) for x in (machine(e,20,CTX,1,False) for e in e2)])
     import re
     for t in (flow(),table()): print(re.sub('<[^>]+>','|',t).replace('||','|'),'\n')
+    a,w,v,wb=why(); print(f'poor end, V3.2, 20 words: inside ${a["cost"]:.1f}, outside ${w["cost"]:.1f}, difference {a["cost"]-w["cost"]:.1f}')
+    print('  piece by piece, inside less outside:',{k:round(a['o'][k]-w['o'][k],1) for k in a['o']})
+    for k,x in v.items(): print(f'  {k}: ${x:.1f}')
+    print(f'  bad chips cost the outside machine ${wb:.1f}; processor outside $'+' / '.join(f'{machine(e,20,CTX,1,False)["o"]["processor"]:.1f}' for e in e2))
+    q,c=shared(2); print('one multiplier chip for 2 or more flash chips: a flash chip without multipliers needs',q,'data pins; 8 pins can carry',[f'{x:.0%}' for x in c],'of what it reads')
+    for y in (0,.01,.02,.03,.04,.05): m=[machine(e,20,CTX,1,chips=8,copies=best(e,20,CTX,1)['copies'],away=y) for e in e2]; print(f'  {y:.0%} of the multiplying moved outside: $',[round(x['cost'],1) if x else None for x in m],'pins busy',[round(x['u'],2) if x else None for x in m])
+    for sp in (0,1): print('outside with chips of 8 pins, as sold:',[(round(x['cost'],1),x['chips']) for x in (machine(e,20,CTX,sp,False,wide=8) for e in e2)],'V3.2' if sp else 'V3')
+    o=EA; EA=(EA[0],EA[0]*SC[1]); m=best(1,20,CTX,1); print(f'poor end with the mending circuit of NVLLM, drawn at 65 nm: ${m["cost"]:.1f}, mending {m["em"]:.0f} mm2; the two papers differ {o[1]/EA[1]:.0f} times in area for the same speed'); EA=o

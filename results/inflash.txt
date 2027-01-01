@@ -73,3 +73,21 @@ the wide machine without its processor, V3.2: [38.1, 75.9]
 |V3.2: picks 2,048 earlier words|100|12.6 / 13.0|0.9 / 1.8|24% / 75%||$71 / $733||130 / 562|$76 / $274|138 / 517|
 | 
 
+poor end, V3.2, 20 words: inside $103.1, outside $93.3, difference 9.8
+  piece by piece, inside less outside: {'cells': 0.5, 'reading circuits': 8.4, 'multipliers, mending, buffers': 16.2, 'packages': 1.7, 'test': -0.2, 'thrown away': -0.2, 'controller': 0.8, 'board, power': 0.0, 'processor': -17.4}
+  multipliers drawn at 65 nm, not 28: $3.3
+  mending drawn at 65 nm, not 28: $8.6
+  reading waits while the pins talk: $5.1
+  heat: more packages: $0.5
+  bad chips that spoil a package: $1.9
+  bad chips cost the outside machine $2.1; processor outside $5.6 / 17.4
+one multiplier chip for 2 or more flash chips: a flash chip without multipliers needs [71, 121] data pins; 8 pins can carry ['7%', '4%'] of what it reads
+  0% of the multiplying moved outside: $ [39.4, 103.1] pins busy [0.13, 0.15]
+  1% of the multiplying moved outside: $ [40.1, 115.3] pins busy [0.25, 0.38]
+  2% of the multiplying moved outside: $ [41.2, 141.4] pins busy [0.37, 0.6]
+  3% of the multiplying moved outside: $ [42.7, 236.4] pins busy [0.49, 0.83]
+  4% of the multiplying moved outside: $ [45.1, None] pins busy [0.61, None]
+  5% of the multiplying moved outside: $ [49.5, None] pins busy [0.72, None]
+outside with chips of 8 pins, as sold: [(70.9, 90), (196.1, 96)] V3
+outside with chips of 8 pins, as sold: [(59.7, 75), (153.6, 80)] V3.2
+poor end with the mending circuit of NVLLM, drawn at 65 nm: $92.9, mending 9 mm2; the two papers differ 39 times in area for the same speed
