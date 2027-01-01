@@ -18,10 +18,11 @@ PT=(0.,.06)              # um2 of base for the transistor of a pillar; good: a f
 FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide); over 1e12 in single capacitors (the review)
 HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the poor end does not let them shrink with the base
 NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
-def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=1,node='28',nl=None,good=()):
-    """the cheapest. good: names of things taken from the good end"""
+def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False):
+    """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory"""
+    BITS=bits_ or E.N*E.CODE
     x=lambda n,t:t[0] if n in good else t[e]
-    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=E.PERWORD[e]*w*8*E.CODE; mult=(V.work(E.USE[0] if 'USE' in good else e,w)*mm if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
+    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; mult=(V.work(E.USE[0] if 'USE' in good else e,w)*mm if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
     drv=x('DRV',E.DRV); drv=drv/share+(x('SW',SWITCH) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
     c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/lv
     for l in [z for z in (1,2,4,8,12,16,24,32,48,64,96,128,192,256,384) if z<=cap]:
@@ -38,18 +39,24 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
             top_=l*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP); n=max(1,math.ceil(area/100)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**l
             s=lambda a,u:a*u/E.WAF/y; she=0 if 'SHE' in good else e
             sh=n*(H.BIG[she]*0+ (.05,.2)[she]+M.TEST[she]*H.QUICK)+(1.,3.)[she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
+            if guest: sh-=(1.,3.)[she]+H.POWER[she] if bare else H.BIG[she]+H.POWER[she]
             used=lines+sense+mult+mend; o=dict(circ=s(used,base),store=s(area-used,base)+s(area,top_),shell=sh,L=l,k=k,area=area,cells=cells,lines=lines,sense=sense,mult=mult,mend=mend,n=n,W=(pj+E.LOC[e])*1e-12*rb,t=t); o['cost']=o['circ']+o['store']+sh
             if o['W']<=HOT and (best is None or o['cost']<best['cost']): best=o
     return best or NO
+CTX=131072; STEP=(1.9,1.85); BYTE=(1,2)      # words of conversation; words won for each pass, two looked at (ruler.py); bytes a number: 8 bits good E, 16 bits poor, as the model keeps it
+def chat(e,w=W0,ctx=None):
+    """GB of index keys, GB of the rest, GB/s of each. keys: 128 bytes a word and layer, all read in each pass; rest: 576 numbers, read for the 2,048 words picked (config.json of V3.2)"""
+    c=ctx or CTX; p=w/STEP[e]; return 128*c*61/1e9,576*BYTE[e]*c*61/1e9,128*c*61*p/1e9,2*576*BYTE[e]*min(c,2048)*61*p/1e9
+def part(e,gb,gbs,kind='res',**k):
+    """a memory of its own circuits, in the package of the weights"""
+    return mach(e,kind,mul=False,guest=True,bits_=gb*8e9*E.CODE,rb_=gbs*8e9*E.CODE,**k)
 def homes(e,w=W0,**k):
-    """where the conversation can live when the weights are written once: $ for its 10 GB at its tenth of the speed. No DRAM"""
-    f,d=R.traffic(D,e,1.)[:2]; sh=d/(f+d); import fast as X
-    return dict(resistance=mach(e,'res',w,False,**k)['cost']*sh,ferroelectric=mach(e,'fer',w,False,**k)['cost']*sh,flash=X.flash(e,w)['cost']*sh)
-def extra(e,w=W0,**k): return homes(e,w,**k)['resistance']      # flash would be cheaper in the poor case, but would wear out without spare room that we have not counted
+    a=chat(e,w); return {n:part(e,a[0]+a[1],a[2]+a[3],x,**k)['cost'] for n,x in (('resistance','res'),('ferroelectric','fer'))}
+def extra(e,w=W0,**k): return homes(e,w,**k)['resistance']      # until Dec 31, 2026 we charged it the whole memory's cost by its share of the reads; most of the cost goes with the bits kept
 def cost(e,kind,w=W0,**k): return mach(e,kind,w,**k)['cost']+(extra(e,w,**{a:b for a,b in k.items() if a!='mul'}) if kind=='once' else 0.)
 KIND=(('res','Resistance'),('once','Written once'),('fer','Ferroelectric'))
 STORE=(('More layers, up to 384 / 128',dict(lmax=(384,128))),('2 bits in a cell',dict(bits=2)),('3 bits in a cell',dict(bits=3)),('Cells half as large',dict(cell=.5)),('No package',dict(bare=True)))
-CIRC=(('Multipliers for weights of 4 bits, exact',dict(mm=(.5,.6))),('64 lines share one circuit, two switches for each line',dict(share=64)),('Base of 14 nm class',dict(node='14')),('Base of 7 nm',dict(node='7')))
+CIRC=(('Multipliers for weights of 4 bits, exact',dict(mm=(.5,.6))),('A circuit for each line, as before (a loss)',dict(share=1)),('Base of 14 nm class',dict(node='14')),('Base of 7 nm',dict(node='7')))
 def pick(k,e): return {a:(v[e] if isinstance(v,tuple) else v) for a,v in k.items()}
 ALL=dict(lmax=(384,128),cell=.5,bare=True,mm=(.5,.6),share=64)
 def together(kind='res'):
@@ -97,7 +104,7 @@ def page():
 <li><b>A newer base helps the good case at most.</b> Circuits at line ends must stand the writing voltage. In the poor case we do not let them shrink, and then a newer base just costs more.</li>
 <li><b>The package is no longer the problem.</b> Without it we save less than $1 in the good case.</li>
 </ul>
-<p><b>Written once: where does the conversation go?</b> It changes with each word, so it needs cells that can be rewritten: 10 GB, and a tenth of all reads. No DRAM. {d([h[e]['resistance'] for e in e2])} in resistance cells, {d([h[e]['flash'] for e in e2])} in our flash, {d([h[e]['ferroelectric'] for e in e2])} in ferroelectric cells. We take resistance cells; their cost is in every sum here. Flash looks cheaper in the poor case, but at 250 words without a pause it would wear out without spare room, and that room is not in its cost.</p>
+<p><b>Written once: where does the conversation go?</b> It changes with each word, so it needs cells that can be rewritten. We give it resistance cells with circuits of their own, {d([h[e]['resistance'] for e in e2])}, and they are in every sum here. No DRAM. <a href="#talk">Flash with a small SRAM is compared below.</a></p>
 <p><b>A new model:</b></p>
 <ul>
 <li><b>Change the whole board:</b> {d([x[0] for x in sw])} each time, and the conversation part stays. <b>Or leave the multipliers in the machine</b> and change cells alone: {d([x[1] for x in sw])}, but then all bits cross the plug, for {sw[0][2]:.0f} / {sw[1][2]:.0f} W more. So we change the whole board. One new model a year for 5 years costs five boards.</li>
@@ -105,7 +112,7 @@ def page():
 <li><b>Cells written wrong</b> cannot be taken back. Each line is read after writing. A film that did not break is hit again. A film that broke by mistake, or a dead cell, is mended by the 6% of extra bits; a line with too many goes to a spare line, and a list keeps its place.</li>
 </ul>
 <p><b>Does it stay as written for 5 years of reading?</b> Not known. One seller says of its flat kind that <a href="https://www.synopsys.com/articles/reliable-secure-otp-ip.html">current did not shift</a> in tests with heat and that data stays 10 years. It also says that reading stresses the cells that were not written. We found no count of reads. <b>So that is the experiment:</b> unwritten and written cells, read voltage held on for 210 seconds, which equals 21 billion reads of 10 ns. Then at two higher voltages, to see how the time to failure falls. It fails if more than 1 in 1,000 changes.</p>
-<p><b>The three cells against the three goals.</b> $30 and $1 are for the memory alone:</p>
+<p><b>The three cells against the three goals.</b> $30 and $1 are for the memory alone. One number is under its line: resistance cells, $30, and that with good assumptions alone. With poor ones it is 14 times over.</p>
 '''+head('Cell','$30: all of HBM4, 18 TB a second','$10 / $40: 250 words','The same, starting cost shared by 10 million','$1: 20 words')+'\n'.join(row(n,d(full[k]),d(now[k]),d([now[k][e]+ft[e]/SHARE for e in e2]),d(slow[k])) for k,n in KIND)+END+f'''
 <ul>
 <li><b>No number of machines brings any of them under $10 today.</b> With every saving, and $307 million of starting cost at 7 nm, the good case gets under $10 after {g7/1e6:.0f} million machines. The poor case never does, and never gets under $40.</li>

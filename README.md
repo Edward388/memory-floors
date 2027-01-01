@@ -45,7 +45,7 @@ Apache License 2.0, see `LICENSE`. No files of others are included.
 
 ## Goals that are not reached (December 31, 2026)
 Good / poor assumptions, DeepSeek V3.2, memory alone. Calculated, never built.
-- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $30 / $239 on paper, cells written once (`model/ten.py`); $25 / $148 if 64 lines share a circuit, $31 / $202 if the contents are printed in the plant, at a million machines (`model/printed.py`). Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
+- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $28 / $123 on paper, cells written once, 64 lines to a circuit (`model/ten.py`); $33 / $156 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
 - Flash at $30 / $50: the best point is $45 / $62; $28 / $47 if four further steps are confirmed (`model/goal50.py`).
 - Not flash, at the speed of HBM4 (18 TB/s), $30: $60 / $910 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
 - Not flash, 20 words a second, $1: the closest is a pressed film at $8.9 / $671, a range from a theory and not a design (`model/dollar.py`).
