@@ -1,0 +1,23 @@
+new [69.6, 265.5]
+flash [20.1, 256.0]
+new, saved [7.4, 81.3]
+each, no starting cost: new [24.8, 774.2] film [(8.9, 0.55), (670.1, 2.3)]
+first 1 M: left [0.0, 9.0, 9.9]
+first 3 M: left [-20.0, 7.0, 9.7]
+first 8 M: left [-70.0, 2.0, 9.2]
+first 30 M: left [-290.0, -20.0, 7.0]
+first 70 M: left [-690.0, -60.0, 3.0]
+first 300 M: left [-2990.0, -290.0, -20.0]
+100,000 each: new [720, 3430] saved [99, 1588] film [5509, 23670]
+1 million each: new [94, 1040] saved [32, 856] film [559, 2970]
+10 million each: new [32, 801] saved [26, 782] film [64, 900]
+our design today [24.8, 774.2]
+lines of 100,000 to 1 [22.9, 159.2]
+and cells half as large [12.9, 81.6]
+and a quarter as large, or 2 bits in those [7.9, 43.0]
+and 256 layers, with a quarter of the circuit at a line end [7.9, 17.9]
+Flash, starting cost as we guessed in one sum $50 / $300 | HBM 47,000 / 199,000 | DDR5 139,000 / 547,000
+Flash, starting cost by pieces $20 / $256 | HBM 19,000 / 170,000 | DDR5 56,000 / 467,000
+New memory $70 / $266 | HBM 63,000 / 329,000 | DDR5 180,000 / never
+New memory, every saving made $7.4 / $81 | HBM 7,000 / 101,000 | DDR5 19,000 / never
+Pressed film, with its plant (from a theory) $550 / $2,300 | HBM 494,000 / 2.5 million | DDR5 1.4 million / never

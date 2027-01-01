@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""The main goal: a new memory, V3.2 as a whole, one person, 250 words a second, package and test included, under $10. Three cells on the same base: resistance, written once, ferroelectric. CALCULATED, NEVER BUILT. (good end, poor end)
+Floor terms: area for a bit, circuits for speed. Multipliers are under the cells and in this cost; the small chip that runs the program is not ($1.3 / 3.8)."""
+import math,itertools
+import endgame as E,firstcost as FC
+R,Q,S,F,M,H,V,I,D=E.R,E.Q,E.S,E.F,E.M,E.H,E.V,E.I,E.D; e2=(0,1); AIM=(10.,40.); W0=250.; BITS=E.N*E.CODE
+NODE={'28':(1.,3000.),'14':(.35,5000.),'7':(.12,10000.)}          # size of circuits against 28 nm, $ a bought wafer; as in endgame.py
+DIODE=(1e5,1e4)          # chosen against half-chosen current of a diode cell: 1,000,000 in a field of 8 x 8 (search extract); E for long lines, as for the film
+# ferroelectric capacitor in the wall of a hole; one transistor for the cells of a pillar. Reading empties it, so each read writes it back
+PR=(50e-2,20e-2)         # C/m2, both ways. good S: "typically 50 uC/cm2" (arXiv 2504.09713); poor E
+AR=(6.6e-15,2e-15)       # E: m2 of film for a cell: 70 nm hole x 30 nm; 32 x 20
+CLIN=(1.7e-16,8e-17)     # E: F of that film when nothing switches, 10 nm thick
+VF=(1.2,2.0)             # S2: 1.2 V, 22 nm array (CEA, slide in a search extract); 2.0 V in a 2021 array (extract)
+TF=(20e-9,100e-9)        # read and write back. S2: each under 10 ns and 16 ns in small arrays; twice that; poor E
+DVF=(.05,.1); LF=(64,8)  # E: V to tell; layers tried. Made: two (32 Gb, one capacitor for each transistor)
+PT=(0.,.06)              # um2 of base for the transistor of a pillar; good: a film transistor in the pillar itself. E
+FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide); over 1e12 in single capacitors (the review)
+HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the poor end does not let them shrink with the base
+NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
+def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=1,node='28',nl=None,good=()):
+    """the cheapest. good: names of things taken from the good end"""
+    x=lambda n,t:t[0] if n in good else t[e]
+    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=E.PERWORD[e]*w*8*E.CODE; mult=(V.work(E.USE[0] if 'USE' in good else e,w)*mm if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
+    drv=x('DRV',E.DRV); drv=drv/share+(x('SW',(.08,.25)) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
+    c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/lv
+    for l in [z for z in (1,2,4,8,12,16,24,32,48,64,96,128,192,256,384) if z<=cap]:
+        for k in [2**i for i in range(4,15)]+([top] if kind!='fer' else []):
+            if kind=='fer':
+                q=x('PR',PR)*x('AR',AR)/lv; c=k*x('CC',E.CC)+l*x('CLIN',CLIN)
+                if q/c<x('DVF',DVF): continue
+                t=x('TF',TF); ends=BITS/bits/(l*k)*(1+1/8)+BITS/bits/8192*1.; pj=(c+q/x('VF',VF))*x('VF',VF)**2*2*1e12/bits          # read and write back
+                pt=BITS/bits/l*x('PT',PT)
+            else:
+                if k>top: continue
+                t=x('TAU',E.TAU)+k*x('CC',E.CC)*x('DV',E.DV)/x('ION',E.ION); ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+k/64/4)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
+            cells=BITS/bits*c0*cell*1e-6/l; m=rb*t/bits; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*lv*1e-6*sz; area=max(cells,lines+sense+mult+mend)
+            top_=l*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP); n=max(1,math.ceil(area/100)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**l
+            s=lambda a,u:a*u/E.WAF/y; she=0 if 'SHE' in good else e
+            sh=n*(H.BIG[she]*0+ (.05,.2)[she]+M.TEST[she]*H.QUICK)+(1.,3.)[she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
+            used=lines+sense+mult+mend; o=dict(circ=s(used,base),store=s(area-used,base)+s(area,top_),shell=sh,L=l,k=k,area=area,cells=cells,lines=lines,sense=sense,mult=mult,mend=mend,n=n,W=(pj+E.LOC[e])*1e-12*rb,t=t); o['cost']=o['circ']+o['store']+sh
+            if o['W']<=HOT and (best is None or o['cost']<best['cost']): best=o
+    return best or NO
+def homes(e,w=W0,**k):
+    """where the conversation can live when the weights are written once: $ for its 10 GB at its tenth of the speed. No DRAM"""
+    f,d=R.traffic(D,e,1.)[:2]; sh=d/(f+d); import fast as X
+    return dict(resistance=mach(e,'res',w,False,**k)['cost']*sh,ferroelectric=mach(e,'fer',w,False,**k)['cost']*sh,flash=X.flash(e,w)['cost']*sh)
+def extra(e,w=W0,**k): return homes(e,w,**k)['resistance']      # flash would be cheaper in the poor case, but would wear out without spare room that we have not counted
+def cost(e,kind,w=W0,**k): return mach(e,kind,w,**k)['cost']+(extra(e,w,**{a:b for a,b in k.items() if a!='mul'}) if kind=='once' else 0.)
+KIND=(('res','Resistance'),('once','Written once'),('fer','Ferroelectric'))
+STORE=(('More layers, up to 384 / 128',dict(lmax=(384,128))),('2 bits in a cell',dict(bits=2)),('3 bits in a cell',dict(bits=3)),('Cells half as large',dict(cell=.5)),('No package',dict(bare=True)))
+CIRC=(('Multipliers for weights of 4 bits, exact',dict(mm=(.5,.6))),('4 lines share one circuit',dict(share=4)),('Base of 14 nm class',dict(node='14')),('Base of 7 nm',dict(node='7')))
+def pick(k,e): return {a:(v[e] if isinstance(v,tuple) else v) for a,v in k.items()}
+ALL=dict(lmax=(384,128),cell=.5,bare=True,mm=(.5,.6),share=4)
+def together(kind='res'):
+    """best of bits and base with every saving"""
+    return [min(((cost(e,kind,**pick(dict(ALL,bits=b,node=n),e)),b,n) for b in (1,2,3) for n in NODE)) for e in e2]
+def same(kind='res'):
+    """one design for both ends: bits and base chosen by the poor end"""
+    c=min(((cost(1,kind,**pick(dict(ALL,bits=b,node=n),1)),b,n) for b in (1,2,3) for n in NODE)); return [cost(0,kind,**pick(dict(ALL,bits=c[1],node=c[2]),0)),c[0],c[1],c[2]]
+GROUP={ # what is poor, taken together by cause
+ 'A chosen cell against half-chosen ones':('NLIN',),'Circuits at the ends of lines: size, and that they do not shrink':('DRV','SW','HV'),'Drawing each layer':('DRAW',),'Reading voltage and current, which make heat':('VR','SENSE'),'Faults on each mm2 and for each layer':('LOSS','YL'),'Multipliers idle more of the time':('USE',),
+ 'Package, test, power chip':('SHE',),'Size of a cell':('CELL',),'Charge of a cell':('PR','AR','CLIN'),'A transistor in the base for each pillar':('PT',),'Smallest voltage a circuit can tell':('DVF',),'Holes, stairs, layers':('FIX','STEP','LMAX','LF'),'Time of a read':('TAU','TF','CC','SA')}
+def block(kind='res',n=5,savings=True):
+    b,node=(together(kind)[1][1:] if savings else (1,'28')); a=pick(dict(ALL,bits=b,node=node),1) if savings else {}; got=[]; g=(); o=[(None,cost(1,kind,**a))]
+    alone=sorted((cost(1,kind,good=v,**a),x) for x,v in GROUP.items())
+    while len(got)<n: v,x=min((cost(1,kind,good=g+GROUP[x],**a),x) for x in GROUP if x not in got); got.append(x); g+=GROUP[x]; o.append((x,v))
+    return alone,o
+# --- a new model for the machine
+PJW=(6*5e-5*5e-6,8*1e-3*5e-5)            # E: J to break one film through: 6 V, 50 uA, 5 us; 8 V, 1 mA, 50 us
+def writing(e,watt=100.): j=BITS/2*PJW[e]; return j/watt,watt/(PJW[e]/(5e-6,5e-5)[e])        # s, films at once. half of the bits are written
+def swap(e,**k):
+    """$ of a board to change: all with multipliers; or cells alone with pins to a processor that stays (its W)"""
+    a=mach(e,'once',W0,**k)['cost']; b=mach(e,'once',W0,False,**k)['cost']+2*E.PERWORD[e]*W0/1e9*V.HPHY[e]*E.BASE/E.WAF/.8+(1.,3.)[e]; return a,b,E.PERWORD[e]*W0*8e-12*E.B.MA.WAY[e]
+SHARE=1e7; HIGH={'28':FC.total(1),'14':None,'7':[222e6+2*10e6+1.1e6+2*FC.WEEBIT+2e6,249e6+4*15e6+6e6+6*FC.WEEBIT+20e6]}        # S2: design $222-249 M, masks $10-15 M a set at 7 nm (press)
+d=lambda v:' / '.join('none' if math.isinf(x) else f'${x:,.0f}' if x>=19.95 else f'${x:.1f}' for x in v)
+def best28(kind,e,bits=(1,2,3)): return min((cost(e,kind,**pick(dict(ALL,bits=b),e)),b) for b in bits)
+def page():
+    row,head,END=F.row,F.head,F.END; now={k:[cost(e,k) for e in e2] for k,_ in KIND}; al={k:together(k) for k,_ in KIND}; r=[mach(e,'res') for e in e2]; o=now['once']; oa=[x[0] for x in al['once']]; h=[homes(e) for e in e2]; sw=[swap(e) for e in e2]; wr=[writing(e) for e in e2]
+    full={k:[cost(e,k,E.WORDS[e],mul=False) for e in e2] for k,_ in KIND}; slow={k:[cost(e,k,20,mul=False) for e in e2] for k,_ in KIND}; ft=FC.total(1); g7=HIGH['7'][0]/(AIM[0]-oa[0])
+    def three(k): a,b=block(k); return '<br>'.join(f'{i+1}. {x}: then {d([v])}' for i,(x,v) in enumerate(b[1:4]))
+    lev=lambda g:'\n'.join(row(a,*[d([cost(e,k,**pick(b,e)) for e in e2]) for k,_ in KIND]) for a,b in g)
+    return f'''<h3 id="main">The main goal: a new memory at 250 words, $10 good and $40 poor</h3>
+<p><b>Not reached. The closest of three cells costs {d(o)} on paper, good / poor. The goal is under $10 / under $40.</b> So it is {o[0]/10:.1f} / {o[1]/40:.1f} times too dear. DeepSeek V3.2 as a whole, one person, 250 words a second, no DRAM, with package and test and with the multipliers under the cells. The small chip that runs the program is not in it ($1.3 / $3.8). Calculated, not built.</p>
+'''+head('Cell','Today, on paper','Goal','If every saving below worked','Poor case: what blocks $40, largest at the top, with the savings').replace('<table>','<table style="min-width:60em">')+'\n'.join(row(f'<b>{n}</b>' if k=='once' else n,('<b>%s</b>' if k=='once' else '%s')%d(now[k]),'under $10 / $40',d([x[0] for x in al[k]]),three(k)) for k,n in KIND)+END+f'''
+<ul>
+<li><b>We choose the cell that is written once.</b> It is the closest with good assumptions and with poor ones. It does not need the cell that leaks little to be rewritable. Its faults: a new model needs a new memory, and the layers are drawn one by one.</li>
+<li><b>Even with every saving the poor case is {oa[1]:,.0f} dollars, {oa[1]/40:.1f} times the goal.</b> Three of its causes at our good estimates still leave it at {d([block('once')[1][3][1]])}. We did not make the poor assumptions milder to get there.</li>
+<li><b>The $8 in the good case needs a base of 7 nm and 3 bits in a cell.</b> On our 28 nm base it is {d([best28('once',0)[0]])}, over $10. A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> describes three or four states in such a cell; we found no memory that has them.</li>
+</ul>
+<p><b>Where the money is,</b> resistance cells at 250 words: {d([x['circ'] for x in r])} for circuits and multipliers with the base they fill, {d([x['store'] for x in r])} for keeping the bits, {d([x['shell'] for x in r])} for package, test and power.</p>
+<p><b>Savings on keeping, and then on circuits,</b> each one alone:</p>
+'''+head('Saving',*[n for _,n in KIND])+row('None',*[d(now[k]) for k,_ in KIND])+lev(STORE)+lev(CIRC)+END+f'''
+<ul>
+<li><b>More bits in a resistance cell make it dearer.</b> The states lie closer, so leaks allow fewer cells on a line, and more circuits are needed.</li>
+<li><b>Of the savings on circuits, four lines to one circuit does most</b> for two of the three. Smaller multipliers, 4 bits by 8, give exactly the same answer, because the weights have at most 4 bits for the most part.</li>
+<li><b>A newer base helps the good case at most.</b> Circuits at line ends must stand the writing voltage. In the poor case we do not let them shrink, and then a newer base just costs more.</li>
+<li><b>The package is no longer the problem.</b> Without it we save less than $1 in the good case.</li>
+</ul>
+<p><b>Written once: where does the conversation go?</b> It changes with each word, so it needs cells that can be rewritten: 10 GB, and a tenth of all reads. No DRAM. {d([h[e]['resistance'] for e in e2])} in resistance cells, {d([h[e]['flash'] for e in e2])} in our flash, {d([h[e]['ferroelectric'] for e in e2])} in ferroelectric cells. We take resistance cells; their cost is in every sum here. Flash looks cheaper in the poor case, but at 250 words without a pause it would wear out without spare room, and that room is not in its cost.</p>
+<p><b>A new model:</b></p>
+<ul>
+<li><b>Change the whole board:</b> {d([x[0] for x in sw])} each time, and the conversation part stays. <b>Or leave the multipliers in the machine</b> and change cells alone: {d([x[1] for x in sw])}, but then all bits cross the plug, for {sw[0][2]:.0f} / {sw[1][2]:.0f} W more. So we change the whole board. One new model a year for 5 years costs five boards.</li>
+<li><b>Writing takes {wr[0][0]:.0f} seconds / {wr[1][0]/3600:.1f} hours</b> at 100 W, if half of the bits need a film broken through. The voltages, currents and times are our guess; we found no published writing time.</li>
+<li><b>Cells written wrong</b> cannot be taken back. Each line is read after writing. A film that did not break is hit again. A film that broke by mistake, or a dead cell, is mended by the 6% of extra bits; a line with too many goes to a spare line, and a list keeps its place.</li>
+</ul>
+<p><b>Does it stay as written for 5 years of reading?</b> Not known. One seller says of its flat kind that <a href="https://www.synopsys.com/articles/reliable-secure-otp-ip.html">current did not shift</a> in tests with heat and that data stays 10 years. It also says that reading stresses the cells that were not written. We found no count of reads. <b>So that is the experiment:</b> unwritten and written cells, read voltage held on for 210 seconds, which equals 21 billion reads of 10 ns. Then at two higher voltages, to see how the time to failure falls. It fails if more than 1 in 1,000 changes.</p>
+<p><b>The three cells against the three goals.</b> $30 and $1 are for the memory alone:</p>
+'''+head('Cell','$30: all of HBM4, 18 TB a second','$10 / $40: 250 words','The same, starting cost shared by 10 million','$1: 20 words')+'\n'.join(row(n,d(full[k]),d(now[k]),d([now[k][e]+ft[e]/SHARE for e in e2]),d(slow[k])) for k,n in KIND)+END+f'''
+<ul>
+<li><b>No number of machines brings any of them under $10 today.</b> With every saving, and $307 million of starting cost at 7 nm, the good case gets under $10 after {g7/1e6:.0f} million machines. The poor case never does, and never gets under $40.</li>
+<li><b>Ferroelectric cells lose their bit when read,</b> in the kind that can be packed most densely: <a href="https://arxiv.org/html/2504.09713v1">the charge is read by emptying it</a>, and each read must write it back. In 5 years that is {E.PERWORD[0]*W0/303e9*E.Y/1e9:.1f} / {E.PERWORD[1]*W0/303e9*E.Y/1e9:.1f} billion times on average, and 21 billion in the part that each word needs. Over 10 billion was shown in a 22 nm array, by a slide we read in an extract. So at 250 words it holds if data change places, and at the full speed of HBM4 it is at the edge.</li>
+<li><b>Others work on that kind.</b> <a href="https://www.keplercompute.com/">Kepler</a> says it stacks ferroelectric memory on 28 nm logic and that a line was made ready in eight months. It announces samples for the end of 2026. Cost, layers, number of writes and way of reading are not published, so we do not compare.</li>
+<li><b>What would narrow the poor case of the cell we chose?</b> A line-end circuit of 28 nm that stands the writing voltage, takes less than 1 um<sup>2</sup> and serves four lines. A price from a maker for drawing one more layer. How busy the multipliers are, which a program can show without any chip. And the leak of 3,000 half-chosen cells on one line.</li>
+</ul>
+'''
+if __name__=='__main__':
+    f=lambda o:f'${o["cost"]:.1f} = circuits and multipliers {o["circ"]:.1f} + storing {o["store"]:.1f} + package, test, power {o["shell"]:.1f}; L{o["L"]} k{o["k"]:.0f} {o["area"]:.0f} mm2 [cells {o["cells"]:.0f} lines {o["lines"]:.0f} sense {o["sense"]:.1f} mult {o["mult"]:.0f} mend {o["mend"]:.0f}] {o["n"]} chips {o["W"]:.0f} W'
+    print('check with endgame.py:',[round(E.new(e,W0,True)['cost'],1) for e in e2])
+    for k,n in KIND:
+        print(n,*['\n  '+f(mach(e,k)) for e in e2]); print('   with conversation:',[round(cost(e,k),1) for e in e2])
+        for g,nm in ((STORE,'store'),(CIRC,'circuits')):
+            for a,b in g: print('    ',nm,a,[round(cost(e,k,**pick(b,e)),1) for e in e2])
+        for g,nm in ((dict(lmax=(384,128),cell=.5,bare=True,bits=2),'storing together, 2 bits'),(dict(mm=(.5,.6),share=4),'circuits together, 28 nm')): print('    ',nm,[round(cost(e,k,**pick(g,e)),1) for e in e2],[{q:round(mach(e,k,**pick(g,e))[q],1) for q in ('circ','store','shell')} for e in e2])
+        print('     all:',together(k),'one design:',same(k)); print('     28 nm only:',[min((round(cost(e,k,**pick(dict(ALL,bits=b),e)),1),b) for b in (1,2,3)) for e in e2])
+        for e in e2: b=together(k)[e]; print('      ',f(mach(e,k,**pick(dict(ALL,bits=b[1],node=b[2]),e))))
+        print('     blocks:',block(k))
+        for w,mu,nm in ((None,False,'18 TB/s, memory alone, goal 30'),(20,False,'20 words, goal 1')): print('    ',nm,[round(cost(e,k,w or E.WORDS[e],mul=mu),1) for e in e2],'all savings',[min(round(cost(e,k,w or E.WORDS[e],mul=mu,**pick(dict(ALL,bits=b,node=n),e)),1) for b in (1,2,3) for n in NODE) for e in e2])
+    print('ferroelectric write-backs in 5 years, average and always-read part:',[(w,[f'{E.PERWORD[e]*w/303e9*E.Y:.1e}' for e in e2],[f'{w/D["s"][e]*E.Y:.1e}' for e in e2]) for w in (20,250,1000)],'shown',FERE)
