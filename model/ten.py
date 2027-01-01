@@ -8,7 +8,9 @@ NODE={'28':(1.,3000.),'14':(.35,5000.),'7':(.12,10000.)}          # size of circ
 DIODE=(1e5,1e4)          # chosen against half-chosen current of a diode cell: 1,000,000 in a field of 8 x 8 (search extract); E for long lines, as for the film
 # ferroelectric capacitor in the wall of a hole; one transistor for the cells of a pillar. Reading empties it, so each read writes it back
 PR=(50e-2,20e-2)         # C/m2, both ways. good S: "typically 50 uC/cm2" (arXiv 2504.09713); poor E
-SWITCH=(.16,.5)        # um2 at 28 nm, E: two switches for each line when lines share a circuit: one joins it, one holds it at rest. We had counted one until Dec 31, 2026
+SWITCH=(.08,.25)       # um2 at 28 nm, E: one switch for each line; `share` lines use one circuit. Jan 1, 2027: the second one, which held a line at rest, is gone. A line not chosen is set to its rest voltage through the same switch and left floating (S, patents US6667900, US6462984); ends.py checks how long it stays there
+RL=(3.,6.)             # E: ohm of a line for each cell: 20 x 40 nm, 40 nm long, 6e-8 / 12e-8 ohm m. SAG: share of the reading voltage that may be lost along a line. Lines are fed at their middle, so half the length counts
+SAG=.1; FREE=.8         # FREE, E: share of the circuits at line ends that may be at work at the same moment
 AR=(6.6e-15,2e-15)       # E: m2 of film for a cell: 70 nm hole x 30 nm; 32 x 20
 CLIN=(1.7e-16,8e-17)     # E: F of that film when nothing switches, 10 nm thick
 VF=(1.2,2.0)             # S2: 1.2 V, 22 nm array (CEA, slide in a search extract); 2.0 V in a 2021 array (extract)
@@ -17,17 +19,17 @@ DVF=(.05,.1); LF=(64,8)  # E: V to tell; layers tried. Made: two (32 Gb, one cap
 PT=(0.,.06)              # um2 of base for the transistor of a pillar; good: a film transistor in the pillar itself. E
 FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide); over 1e12 in single capacitors (the review)
 HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the poor end does not let them shrink with the base
-TABLE=dict(busy=(1.21,.785),link=(14.6,58.9),peak=(1.934,3.372)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
+TABLE=dict(busy=(0.9036,0.7214),link=(10.27,63.78),peak=(2.695,2.833),die=(100.,100.)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
 NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
-def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=100.,sx=None):
+def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=None,sx=None):
     """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory; die: mm2 of a chip at most; sx: how much faster than the average bits must be read"""
     BITS=bits_ or E.N*E.CODE
     x=lambda n,t:t[0] if n in good else t[e]
-    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; u_=0 if 'USE' in good else e; tab=mul and sx is None; sx=sx or (TABLE['peak'][u_] if tab else 1.); mult=((V.work(u_,w)*mm*(TABLE['busy'][u_] if tab else 1.)+(TABLE['link'][u_]*w/W0 if tab else 0.)) if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
-    drv=x('DRV',E.DRV); drv=drv/share+(x('SW',SWITCH) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
-    c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/lv
+    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; u_=0 if 'USE' in good else e; tab=mul and sx is None; sx=sx or (TABLE['peak'][u_] if tab else 1.); die=die or (TABLE['die'][u_] if tab else 100.); mult=((V.work(u_,w)*mm*(TABLE['busy'][u_] if tab else 1.)+(TABLE['link'][u_]*w/W0 if tab else 0.)) if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
+    DR=x('DRV',E.DRV); drv=DR/share+(x('SW',SWITCH) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
+    c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/lv; top=top if kind=='fer' else min(top,SAG*x('VR',E.VR)/(x('ION',E.ION)*x('RL',RL)/2))
     for l in [z for z in (1,2,4,8,12,16,24,32,48,64,96,128,192,256,384) if z<=cap]:
-        for k in [2**i for i in range(4,15)]+([top] if kind!='fer' else []):
+        for k in [2**i for i in range(4,15)]+([1536,2560,3072,3333]+[top] if kind!='fer' else []):
             if kind=='fer':
                 q=x('PR',PR)*x('AR',AR)/lv; c=k*x('CC',E.CC)+l*x('CLIN',CLIN)
                 if q/c<x('DVF',DVF): continue
@@ -35,8 +37,12 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
                 pt=BITS/bits/l*x('PT',PT)
             else:
                 if k>top: continue
-                t=x('TAU',E.TAU)+k*x('CC',E.CC)*x('DV',E.DV)/x('ION',E.ION); ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+k/64/4)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
-            cells=BITS/bits*c0*cell*1e-6/l; m=rb*t/bits; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*sx*lv*1e-6*sz; area=max(cells,lines+sense+mult+mend)
+                t=x('TAU',E.TAU)+k*x('CC',E.CC)*x('DV',E.DV)/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k*k; ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k))+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
+            sh_=share; m=rb*t/bits; one=m*sx*k*k*bits/BITS                       # one: cells read at once in a field of k x k on one layer, if the data lie evenly over all fields
+            while kind!='fer' and sh_>1 and one>FREE*k/sh_: sh_/=2       # fewer lines to a circuit where much is read at once
+            drv=DR/sh_+(x('SW',SWITCH)*(2 if kind=='fer' else 1) if sh_>1 else 0.)        # ferroelectric: still two, a floating line may disturb a cell that reading empties; not studied
+            if kind!='fer' and (one*x('ION',E.ION)*x('RL',RL)*k/8>SAG*x('VR',E.VR)): continue      # each circuit reads one line of its group; the current of a word line, which up to 8 layers share as one switch, must not pull it down
+            cells=BITS/bits*c0*cell*1e-6/l; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*sx*lv*1e-6*sz; area=max(cells,lines+sense+mult+mend)
             top_=l*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP); n=max(1,math.ceil(area/die)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**l
             s=lambda a,u:a*u/E.WAF/y; she=0 if 'SHE' in good else e
             sh=n*(H.BIG[she]*0+ (.05,.2)[she]+M.TEST[she]*H.QUICK)+(1.,3.)[she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
@@ -91,7 +97,7 @@ def page():
     lev=lambda g:'\n'.join(row(a,*[d([cost(e,k,**pick(b,e)) for e in e2]) for k,_ in KIND]) for a,b in g)
     return f'''<h3 id="main">The main goal: a new memory at 250 words, $10 good and $40 poor</h3>
 <p><b>Not reached. The closest of three cells costs {d(o)} on paper, good / poor. The goal is under $10 / under $40.</b> So it is {o[0]/10:.1f} / {o[1]/40:.1f} times too dear. DeepSeek V3.2 as a whole, one person, 250 words a second, no DRAM, with package and test and with the multipliers under the cells. The small chip that runs the program is not in it ($1.3 / $3.8). Calculated, not built.</p>
-<p>The $134 also has a limit of use. Its conversation is in resistance cells, and with poor ones, which stand 10,000 writes, they last 5 years up to about 700,000 words a day. One person stays far below that; a machine that never stops does not.</p>
+<p>The {d([o[1]])} also has a limit of use. Its conversation is in resistance cells, and with poor ones, which stand 10,000 writes, they last 5 years up to about 700,000 words a day. One person stays far below that; a machine that never stops does not.</p>
 '''+head('Cell','Today, on paper','Goal','If every saving below worked','Poor case: what blocks $40, largest at the top, with the savings').replace('<table>','<table style="min-width:60em">')+'\n'.join(row(f'<b>{n}</b>' if k=='once' else n,('<b>%s</b>' if k=='once' else '%s')%d(now[k]),'under $10 / $40',d([x[0] for x in al[k]]),three(k)) for k,n in KIND)+END+f'''
 <ul>
 <li><b>We choose the cell that is written once.</b> It is the closest with good assumptions and with poor ones. It does not need the cell that leaks little to be rewritable. Its faults: a new model needs a new memory, and the layers are drawn one by one. <a href="#printed">Printing the contents instead</a> is below.</li>
@@ -104,7 +110,7 @@ def page():
 <ul>
 <li><b>More bits in a resistance cell make it dearer.</b> The states lie closer, so leaks allow fewer cells on a line, and more circuits are needed.</li>
 <li><b>Of the savings on circuits, 64 lines to one circuit does most</b> for two of the three. Smaller multipliers, 4 bits by 8, give exactly the same answer, because the weights have at most 4 bits for the most part.</li>
-<li><b>A newer base helps the good case at most.</b> Circuits at line ends must stand the writing voltage. In the poor case we do not let them shrink, and then a newer base just costs more.</li>
+<li><b>A newer base brings little.</b> Circuits at line ends must stand the writing voltage. In the poor case we do not let them shrink. Then 14 nm saves a few dollars, and 7 nm costs more.</li>
 <li><b>The package is no longer the problem.</b> Without it we save less than $1 in the good case.</li>
 </ul>
 <p><b>Written once: where does the conversation go?</b> It changes with each word, so it needs cells that can be rewritten. We give it resistance cells with circuits of their own, {d([h[e]['resistance'] for e in e2])}, and they are in every sum here. No DRAM. <a href="#talk">Flash with a small SRAM is compared below.</a></p>
@@ -115,13 +121,13 @@ def page():
 <li><b>Cells written wrong</b> cannot be taken back. Each line is read after writing. A film that did not break is hit again. A film that broke by mistake, or a dead cell, is mended by the 6% of extra bits; a line with too many goes to a spare line, and a list keeps its place.</li>
 </ul>
 <p><b>Does it stay as written for 5 years of reading?</b> Not known. One seller says of its flat kind that <a href="https://www.synopsys.com/articles/reliable-secure-otp-ip.html">current did not shift</a> in tests with heat and that data stays 10 years. It also says that reading stresses the cells that were not written. We found no count of reads. <b>So that is the experiment:</b> unwritten and written cells, read voltage held on for 210 seconds, which equals 21 billion reads of 10 ns. Then at two higher voltages, to see how the time to failure falls. It fails if more than 1 in 1,000 changes.</p>
-<p><b>The three cells against the three goals.</b> $30 and $1 are for the memory alone. One number is under its line: resistance cells, $30, and that with good assumptions alone. With poor ones it is 14 times over.</p>
+<p><b>The three cells against the three goals.</b> $30 and $1 are for the memory alone. Two numbers are under their line: resistance cells and cells written once, $30, and that with good assumptions alone. With poor ones they are {full['res'][1]/30:.0f} and {full['once'][1]/30:.1f} times over.</p>
 '''+head('Cell','$30: all of HBM4, 18 TB a second','$10 / $40: 250 words','The same, starting cost shared by 10 million','$1: 20 words')+'\n'.join(row(n,d(full[k]),d(now[k]),d([now[k][e]+ft[e]/SHARE for e in e2]),d(slow[k])) for k,n in KIND)+END+f'''
 <ul>
 <li><b>No number of machines brings any of them under $10 today.</b> With every saving, and $307 million of starting cost at 7 nm, the good case gets under $10 after {g7/1e6:.0f} million machines. The poor case never does, and never gets under $40.</li>
 <li><b>Ferroelectric cells lose their bit when read,</b> in the kind that can be packed most densely: <a href="https://arxiv.org/html/2504.09713v1">the charge is read by emptying it</a>, and each read must write it back. In 5 years that is {E.PERWORD[0]*W0/303e9*E.Y/1e9:.1f} / {E.PERWORD[1]*W0/303e9*E.Y/1e9:.1f} billion times on average, and 21 billion in the part that each word needs. Over 10 billion was shown in a 22 nm array, by a slide we read in an extract. So at 250 words it holds if data change places, and at the full speed of HBM4 it is at the edge.</li>
 <li><b>Others work on that kind.</b> <a href="https://www.keplercompute.com/">Kepler</a> says it stacks ferroelectric memory on 28 nm logic and that a line was made ready in eight months. It announces samples for the end of 2026. Cost, layers, number of writes and way of reading are not published, so we do not compare.</li>
-<li><b>What would narrow the poor case of the cell we chose?</b> A line-end circuit of 28 nm that stands the writing voltage, takes less than 1 um<sup>2</sup> and serves 64 lines, with two switches for each. A price from a maker for drawing one more layer. Whether keys and attention can do with 8 bits, which a program can show without any chip. And the leak of 3,000 half-chosen cells on one line.</li>
+<li><b>What would narrow the poor case of the cell we chose?</b> A line-end circuit of 28 nm that stands the writing voltage, serves 64 lines, with one small switch for each. <a href="#lineend">What drawing solved, and what must be measured</a>. A price from a maker for drawing one more layer. Whether keys and attention can do with 8 bits, which a program can show without any chip. And the leak of 3,000 half-chosen cells on one line.</li>
 </ul>
 '''
 if __name__=='__main__':

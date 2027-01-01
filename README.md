@@ -36,16 +36,16 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 | `Tiers`, `Layout` | what was written is read back across layers; often used data on short lines |
 
 ## An experiment anyone with a flash chip can do
-`docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it. `docs/test_chip.md`: one page for a small test chip of a memory written once. `model/own.py`: one person owning the whole machine against sharing one, electricity included. `docs/center.md` (Korean) and `model/dc.py`: many users at once against HBM. With a 5 nm processor glued on the memory at the good end it loses nowhere up to 4,096 users on paper, but at the poor end it loses on cost from 64 to 1,024 users, depending on the use, because of the place for the conversations. `docs/rram_pc.md` (Korean) and `model/rram_pc.py`: resistance memory for ordinary computers, calculated from counts of nine programs. Closed: $0.140 / 1.43 a gigabyte against a line of $0.068, with what would have to be measured to open it again.
+`docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it. `docs/test_chip.md`: one page for a small test chip of a memory written once. `model/own.py`: one person owning the whole machine against sharing one, electricity included. `docs/center.md` (Korean) and `model/dc.py`: many users at once against HBM. With a 5 nm processor glued on the memory at the good end it loses nowhere up to 4,096 users on paper, but at the poor end it loses on cost from 128 to 1,024 users, depending on the use, because of the place for the conversations. `docs/rram_pc.md` (Korean) and `model/rram_pc.py`: resistance memory for ordinary computers, calculated from counts of nine programs. Closed: $0.140 / 0.82 a gigabyte against a line of $0.068, with what would have to be measured to open it again.
 
 ## Not ours
 The height and thickness of the wall: Zhirnov, Cavin and Gammaitoni (2014). Heat of clearing: Landauer (1961). Two kinds of failure, series and parallel: Moore and Shannon (1956). That the cost of a bit flattens out with more layers is known from the makers of flash.
 
 Apache License 2.0, see `LICENSE`. No files of others are included.
 
-## Goals that are not reached (December 31, 2026)
+## Goals that are not reached (January 1, 2027)
 Good / poor assumptions, DeepSeek V3.2, memory alone. Calculated, never built.
-- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $29 / $134 on paper, cells written once, 64 lines to a circuit (`model/ten.py`); $34 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
-- Flash at $30 / $50: the best point is $45 / $62; $28 / $47 if four further steps are confirmed (`model/goal50.py`).
-- Not flash, at the speed of HBM4 (18 TB/s), $30: $60 / $910 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
+- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $24 / $95 on paper, cells written once, 64 lines to a circuit, one switch for each line (`model/ten.py`, `model/ends.py`, `docs/ends.md`); $33 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
+- Flash at $30 / $50: the best point is $46 / $64; $28 / $48 if four further steps are confirmed (`model/goal50.py`).
+- Not flash, at the speed of HBM4 (18 TB/s), $30: $43 / $878 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
 - Not flash, 20 words a second, $1: the closest is a pressed film at $8.9 / $671, a range from a theory and not a design (`model/dollar.py`).

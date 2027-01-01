@@ -43,6 +43,7 @@ YL=(.0005,.002)                          # E: share of chips lost for each layer
 BASE=PROC['28 nm'][0]; MEND=I.EA[0]       # mm2 a GB/s at 28 nm
 USE=(0,1); SHE=(0,1); LOSS=(.001,.002)   # which end for multipliers, for the shell; E: share of a chip's area lost to faults, for each mm2
 FULL=500.                                # words a second asked at 18 TB/s: weights, keys and picked words follow one another, so the memory works part of the time. Chosen by us, the same for every memory
+REST=lambda k:64./k                       # lines rest at half the reading voltage and just the chosen ones move; what is left is the word line, shared by k/64 bits. Until Jan 1, 2027: k/64/4, every line of the field lifted for each read. S: a standby of this kind, patent US7177181
 LINK=(2.5,1.25); NET=(1,2)               # GB/s of a wire between chips, as in busy.py; which end for the bytes sent
 import functools
 @functools.lru_cache(None)
@@ -80,7 +81,7 @@ def _build(e,kind='hole',inside=True,short=True,each=False,join='grown',L=None,n
             mem=FIX[e]+l*STEP[e] if kind=='hole' else l*DRAW[e]
             w=base+mem+extra*l+(JOIN[e]+BLANK if join=='glued' else 0); dies=max(1,math.ceil(area/100)); a=area/dies; y=.9*math.exp(-a*LOSS[e])*(1-YL[e])**l*(.98 if join=='glued' else 1)
             sil=area*w/WAF/y; q=SHE[e]; sh=dies*(Q.WIRE[q]+M.TEST[q]*H.QUICK)+H.BIG[q]*(1 if inside else 2)+H.POWER[q]+(0 if inside else (20.,60.)[e])   # E: plate of fine wires beside the processor
-            pj=(k*CC[e]*VR[e]**2*(1+k/64/4)+ION[e]*VR[e]*t+SENSE[e])*1e12+(LOC[e] if inside else B.MA.WAY[e]); o=dict(cost=sil+sh,sil=sil,shell=sh,L=l,n=k,tau=t,M=m,area=area,cells=cells,cir=cir,mult=mult,mend=mend,pj=pj,W=pj*1e-12*rb*CODE,wafer=w,gb=N/1e9/area,wait=words/D['s'][e]*183*t)
+            pj=(k*CC[e]*VR[e]**2*(1+REST(k))+ION[e]*VR[e]*t+SENSE[e])*1e12+(LOC[e] if inside else B.MA.WAY[e]); o=dict(cost=sil+sh,sil=sil,shell=sh,L=l,n=k,tau=t,M=m,area=area,cells=cells,cir=cir,mult=mult,mend=mend,pj=pj,W=pj*1e-12*rb*CODE,wafer=w,gb=N/1e9/area,wait=words/D['s'][e]*183*t)
             if best is None or o['cost']<best['cost']: best=o
     return best
 SHORT=(512,128)

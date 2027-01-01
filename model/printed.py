@@ -65,11 +65,11 @@ def page():
 <li><b>A gain that is not money:</b> there is no thin film that reading could break. The doubt about 5 years of reading then falls on the diode alone.</li>
 </ul>
 <p><b>2. A writing machine outside.</b> It saves almost nothing: {d([x[0] for x in out])}. Each line still needs a switch that lets the high voltage in, and it must stand that voltage. Needles cannot touch hundreds of millions of lines.</p>
-<p><b>3. Shared circuits.</b> Two switches stay at each line: one joins it to the circuit, one holds it at rest. Before today we had counted one, which was too good. Fewer than 2 in 1,000 lines are read at once, so lines seldom wait for each other.</p>
+<p><b>3. Shared circuits.</b> One switch stays at each line. The line is set to its resting voltage through it and then left alone. Until January 1, 2027 we counted two. <a href="#lineend">Why one is enough</a>. Fewer than 2 in 1,000 lines are read at once, so lines seldom wait for each other.</p>
 <p><b>A new model, when the contents are printed:</b> new plates for ${n*m[0]/1e6:.1f} / {n*m[1]/1e6:.0f} million, months in the plant, and a new board for {d([p[e][0]-p[e][2]-p[e][3] for e in e2])} plus its share of the plates. With cells written once it is a board and hours.</p>
 <p><b>Cells printed wrong:</b> a fault on a plate is the same in each chip, so one list mends all; those bits are kept in cells that can be written. Single dead cells are mended by the 6% of extra bits. For dead lines we keep {SPARE[0]*100:.1f}% / {SPARE[1]*100:.1f}% of the data again in resistance cells, for less than $0.1 / {d([p[1][3]])}.</p>
 <p><b>Weakest here:</b> the size of a switch, {HV[0]} / {HV[1]} um<sup>2</sup> for two, and the cost of a pressed plate. We found no public number for either.</p>
-<p><b>The voltage for reading.</b> Good 1 V, poor 1.5 V. <a href="#readvolt">All voltages side by side are below.</a> A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> on such cells gives their current at 2 V; if ours need 2 V, the poor case is ${volt((1.,2.),1):.0f} and not ${sh[1][0]:.0f}.</p>
+<p><b>The voltage for reading.</b> Good 1 V, poor 1.5 V. <a href="#readvolt">All voltages side by side are below.</a> A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> on such cells gives their current at 2 V; if ours need 2 V, the poor case is ${volt((1.,2.),1):.0f}, against ${sh[1][0]:.0f}. So with lines that rest the voltage hardly matters.</p>
 """
 def volt(v,e):
     with use(VR=v): return today(e,64)[0]

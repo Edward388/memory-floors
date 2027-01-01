@@ -30,6 +30,7 @@ QUALITY=(
 ('V3','3.6','more bits where it hurts',(('AIME 2024','+0.8'),('GPQA','+0.2'),('MMLU','-0.2'),('code (LiveCodeBench)','+0.6')),'A'),
 ('V3-0324','3.6','more bits where it hurts',(('AIME 2024','-0.8'),('GPQA','-0.3'),('MMLU','-0.2'),('code (LiveCodeBench)','-1.8')),'A'),
 ('V3.1','3.6','more bits where it hurts',(('code (Aider), thinking','-0.5'),('not thinking','-3.2')),'B'),
+('R1','3.6','more bits where it hurts',(('AIME 2024','-2.1'),('GPQA','-0.6'),('MMLU','0.0'),('code (LiveCodeBench)','-1.0')),'A'),
 ('V3.1','3.0','more bits where it hurts',(('code (Aider), thinking','-9.4'),('not thinking','-5.8')),'B'),
 ('V3-0324','2.9','nearly the same everywhere',(('AIME 2024','-26.7'),('GPQA','-13.7'),('MMLU','-3.5'),('code (LiveCodeBench)','-12.8')),'A'),
 ('R1','2.7','more bits where it hurts',(('AIME 2024','-1.7'),('GPQA','-0.7'),('MMLU','-1.3'),('code (LiveCodeBench)','-2.8')),'A'),
@@ -41,7 +42,8 @@ def run():
     with ProcessPoolExecutor(6) as X:
         J=[(b,e,None) for b in BITS for e in e2]; r=dict(zip(J,X.map(main,J))); S={(b,w):X.submit(side,(b,w)) for b in BITS for w in (20,250)}; c=list(X.map(main,[(2.,e,1.12) for e in e2])); return r,{k:v.result() for k,v in S.items()},c
 def page(z=None):
-    r,S,c=z or run(); d=lambda v,n=0:' / '.join('&ndash;' if x is None else f'${x:,.{n}f}' for x in v); o=[]; row=R.F.row; M=lambda b:[r[b,e,None] for e in e2]
+    r,S,c=z or run(); [r[3.6,e,None].__setitem__(0,T.cost(e,'once')) for e in e2]        # the settled timetable, as in every other table; a fresh one differs by 30 cents
+    d=lambda v,n=0:' / '.join('&ndash;' if x is None else f'${x:,.{n}f}' for x in v); o=[]; row=R.F.row; M=lambda b:[r[b,e,None] for e in e2]
     for b in BITS:
         f=(lambda t:f'<b>{t}</b>') if b==3.6 else (lambda t:t); s=S[b,20]; l=S[b,250]
         o.append(row(f(f'{b:g}'),f"{form(b)['gb']:.0f} GB",f(d([x[0] for x in M(b)])),d(l['hbm']),d(l['ddr']),d([x[0] for x in s['flash']]),d(s['ddr'])))
@@ -52,7 +54,7 @@ def page(z=None):
 <li><b>Why the poor case falls so little.</b> The bits fall by {100*(1-form(2.)['gb']/form(3.6)['gb']):.0f}%, the cost by {100*(1-x[1]/b[1][0]):.0f}%. A part of 16 billion weights is read for each word, and the files that stay good keep it near 5 bits. So the reading falls by just {100*(1-a[1][2]/b[1][2]):.0f}%. Multipliers, wires between chips and the place for the conversation hardly fall with the bits.</li>
 <li><b>Spare bits against errors are in it:</b> {100*(E.CODE-1):.0f}% more. With 12% it would be {d([y[0] for y in c])} at 2 bits.</li>
 <li><b>HBM and DDR5 get the same bits.</b> At 250 words HBM then costs {ten(k['hbm'],x)} times ours, against {ten(k3['hbm'],[y[0] for y in b])} times at 3.6 bits. Fewer bits help them about as much as us.</li>
-<li><b>From 3.6 to 8 bits</b> the cost more than doubles. Part of that is our own limit of 200 W.</li>
+<li><b>From 3.6 to 8 bits</b> the cost nearly doubles.</li>
 </ul>''')
 if __name__=='__main__' and len(sys.argv)>1: print(json.dumps(page())); sys.exit()
 if __name__=='__main__':

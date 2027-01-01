@@ -10,6 +10,7 @@ HOME=(.12,.30); CENTER=X.POWER    # $ a kWh, E: at home; in a data center with c
 STAND=(.5,2.)                 # W, E: the small chip that waits for a person. Processors are off when nobody asks, on both sides
 import subprocess,pathlib
 MAIN=[dict(zip(('cost','W','n'),x)) for x in json.loads(subprocess.run([sys.executable,'-B','-c',"import ten as T,json; print(json.dumps([[T.cost(e,'once'),T.mach(e,'once',T.W0)['W']+T.part(e,sum(T.chat(e)[:2]),sum(T.chat(e)[2:]),'res')['W'],T.mach(e,'once',T.W0)['n']] for e in (0,1)]))"],cwd=pathlib.Path(__file__).parent,capture_output=True,text=True,check=True).stdout)]
+for e,o in enumerate(MAIN): o['mem']=o['W']; o['mul']=X.ops(e,131072)*250.*X.I.PJ*1e-12; o['W']+=o['mul']+X.net(e,o['n'],1,250.)[0]        # multipliers and wires between chips; left out until January 1, 2027, though HBM's row had them
 def slots(n,use=1):
     """people served at the same moment, so that fewer than 1 in 1,000 moments have more; each slot reads or writes R words a second"""
     m=n*use*sum(WORDS)/R/DAY
@@ -25,7 +26,7 @@ def person(side,e,n,use=1):
         if not o: continue
         if side=='ours' and n==1 and use==1:
             if kind!='base': continue
-            o=MAIN[e]      # the machine of our main goal, $29 / 134, so that the page has one number for it
+            o=MAIN[e]      # the machine of our main goal so that the page has one number for it
         idle=STAND[e]+(o['n']*36*MA.HI/141 if side=='hbm' else 0.); fl=0. if n==1 else n*X.D['kv']*(.032,.04)[e]*1.5; five=5*8766/1000*kwh
         z=dict(make=o['cost']+fl,run=o['W']*busy*five,rest=idle*(1-busy)*five,W=o['W'],idle=idle,k=k,busy=busy,name=kind+nd,n=o['n']); z['all']=z['make']+z['run']+z['rest']; z['off']=z['make']+z['run']+(z['rest'] if side=='ours' else STAND[e]*(1-busy)*five)      # HBM may be switched off and filled again from an SSD; the SSD is not counted
         if best is None or z['off']<best['off']: best=z

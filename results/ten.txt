@@ -1,68 +1,68 @@
 check with endgame.py: [31.4, 823.2]
 Resistance 
-  $27.3 = circuits and multipliers 15.6 + storing 7.5 + package, test, power 4.2; L128 k3333 283 mm2 [cells 241 lines 143 sense 3.8 mult 120 mend 16] 3 chips 85 W 
-  $476.9 = circuits and multipliers 285.1 + storing 123.1 + package, test, power 68.7; L12 k333 4843 mm2 [cells 4282 lines 4471 sense 102.3 mult 251 mend 18] 49 chips 30 W
-   with conversation: [27.3, 476.9]
-     store More layers, up to 384 / 128 [27.3, 476.9]
-     store 2 bits in a cell [29.9, 680.8]
-     store 3 bits in a cell [37.7, 1035.0]
-     store Cells half as large [25.0, 470.6]
-     store No package [27.2, 473.0]
-     circuits Multipliers for weights of 4 bits, exact [23.6, 469.5]
-     circuits A circuit for each line, as before (a loss) [35.6, 874.6]
-     circuits Base of 14 nm class [32.4, 633.5]
-     circuits Base of 7 nm [54.2, 1064.4]
-     storing together, 2 bits [28.6, 670.1] [{'circ': 18.5, 'store': 5.7, 'shell': 4.4}, {'circ': 411.1, 'store': 166.6, 'shell': 92.4}]
-     circuits together, 28 nm [23.6, 469.5] [{'circ': 12.5, 'store': 6.9, 'shell': 4.2}, {'circ': 280.8, 'store': 121.3, 'shell': 67.4}]
-     all: [(11.486185582302767, 2, '7'), (459.50940945947934, 1, '28')] one design: [21.504388863177535, 459.50940945947934, 1, '28']
-     28 nm only: [(21.5, 1), (459.5, 1)]
-       $11.5 = circuits and multipliers 6.7 + storing 1.4 + package, test, power 3.4; L256 k1111 36 mm2 [cells 30 lines 26 sense 0.6 mult 8 mend 2] 1 chips 16 W
-       $459.5 = circuits and multipliers 278.5 + storing 117.4 + package, test, power 63.6; L8 k333 4766 mm2 [cells 3212 lines 4471 sense 102.3 mult 174 mend 18] 48 chips 30 W
-     blocks: ([(113.41478780363913, 'A chosen cell against half-chosen ones'), (174.14410731432932, 'Circuits at the ends of lines: size, and that they do not shrink'), (415.70940945947933, 'Package, test, power chip'), (417.8060125264652, 'Faults on each mm2 and for each layer'), (420.1413068303003, 'Holes, stairs, layers'), (446.01483885265327, 'Multipliers: 16-bit numbers, dear attention, and wires between chips'), (450.5055685777801, 'Time of a read'), (453.4041439971689, 'Size of a cell'), (459.50940945947934, 'A transistor in the base for each pillar'), (459.50940945947934, 'Charge of a cell'), (459.50940945947934, 'Drawing each layer'), (459.50940945947934, 'Reading voltage and current, which make heat'), (459.50940945947934, 'Smallest voltage a circuit can tell')], [(None, 459.50940945947934), ('A chosen cell against half-chosen ones', 113.41478780363913), ('Circuits at the ends of lines: size, and that they do not shrink', 66.72701906843737), ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 52.196356440397665), ('Package, test, power chip', 44.946356440397665), ('Faults on each mm2 and for each layer', 38.41569708900435)])
-     18 TB/s, memory alone, goal 30 [28.3, 424.5] all savings [11.2, 414.8]
-     20 words, goal 1 [22.9, 407.4] all savings [9.6, 398.1]
+  $23.6 = circuits and multipliers 10.4 + storing 9.1 + package, test, power 4.2; L128 k3072 241 mm2 [cells 241 lines 80 sense 5.4 mult 89 mend 16] 3 chips 11 W 
+  $273.5 = circuits and multipliers 159.4 + storing 74.0 + package, test, power 40.1; L24 k333 2648 mm2 [cells 2141 lines 2303 sense 86.0 mult 240 mend 18] 27 chips 27 W
+   with conversation: [23.6, 273.5]
+     store More layers, up to 384 / 128 [20.4, 273.5]
+     store 2 bits in a cell [21.1, 373.9]
+     store 3 bits in a cell [24.8, 557.4]
+     store Cells half as large [18.0, 262.9]
+     store No package [23.5, 271.8]
+     circuits Multipliers for weights of 4 bits, exact [23.6, 266.4]
+     circuits A circuit for each line, as before (a loss) [33.3, 872.0]
+     circuits Base of 14 nm class [32.4, 347.7]
+     circuits Base of 7 nm [54.2, 571.8]
+     storing together, 2 bits [19.6, 366.1] [{'circ': 11.6, 'store': 4.0, 'shell': 4.0}, {'circ': 222.1, 'store': 91.2, 'shell': 52.8}]
+     circuits together, 28 nm [23.6, 266.4] [{'circ': 9.1, 'store': 10.3, 'shell': 4.2}, {'circ': 155.5, 'store': 72.1, 'shell': 38.8}]
+     all: [(8.797487286875608, 2, '7'), (254.55937184914762, 1, '28')] one design: [15.281655913266277, 254.55937184914762, 1, '28']
+     28 nm only: [(15.3, 1), (254.6, 1)]
+       $8.8 = circuits and multipliers 4.3 + storing 1.2 + package, test, power 3.4; L384 k1111 22 mm2 [cells 20 lines 13 sense 0.9 mult 6 mend 2] 1 chips 8 W
+       $254.6 = circuits and multipliers 151.8 + storing 65.6 + package, test, power 37.2; L12 k333 2577 mm2 [cells 2141 lines 2303 sense 86.0 mult 170 mend 18] 26 chips 27 W
+     blocks: ([(66.11424014926172, 'A chosen cell against half-chosen ones'), (109.63623318695001, 'Circuits at the ends of lines: size, and that they do not shrink'), (229.4593718491476, 'Package, test, power chip'), (230.53115188677242, 'Faults on each mm2 and for each layer'), (232.49962181976485, 'Holes, stairs, layers'), (243.25279146258356, 'Multipliers: 16-bit numbers, dear attention, and wires between chips'), (246.9663418323556, 'Time of a read'), (251.21955603293821, 'Size of a cell'), (254.55937184914762, 'A transistor in the base for each pillar'), (254.55937184914762, 'Charge of a cell'), (254.55937184914762, 'Drawing each layer'), (254.55937184914762, 'Reading voltage and current, which make heat'), (254.55937184914762, 'Smallest voltage a circuit can tell')], [(None, 254.55937184914762), ('A chosen cell against half-chosen ones', 66.11424014926172), ('Circuits at the ends of lines: size, and that they do not shrink', 51.689679942043135), ('Time of a read', 40.98821914380261), ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 33.94820521005183), ('Size of a cell', 26.5540246718912)])
+     18 TB/s, memory alone, goal 30 [22.9, 239.8] all savings [8.9, 228.3]
+     20 words, goal 1 [22.9, 220.8] all savings [7.7, 210.2]
 Written once 
-  $28.2 = circuits and multipliers 13.3 + storing 10.7 + package, test, power 4.2; L16 k4096 257 mm2 [cells 257 lines 116 sense 4.0 mult 120 mend 16] 3 chips 124 W 
-  $120.2 = circuits and multipliers 65.0 + storing 34.7 + package, test, power 20.6; L4 k2048 1132 mm2 [cells 1028 lines 728 sense 135.2 mult 251 mend 18] 12 chips 182 W
-   with conversation: [28.7, 133.7]
-     store More layers, up to 384 / 128 [28.6, 133.7]
-     store 2 bits in a cell [20.9, 120.7]
-     store 3 bits in a cell [17.4, 157.6]
-     store Cells half as large [23.2, 115.8]
-     store No package [28.5, 133.3]
-     circuits Multipliers for weights of 4 bits, exact [27.6, 125.9]
-     circuits A circuit for each line, as before (a loss) [34.3, 208.3]
-     circuits Base of 14 nm class [23.3, 167.9]
-     circuits Base of 7 nm [20.7, 247.2]
-     storing together, 2 bits [18.7, 111.5] [{'circ': 10.1, 'store': 4.1, 'shell': 4.0}, {'circ': 63.5, 'store': 8.5, 'shell': 20.4}]
-     circuits together, 28 nm [27.6, 125.9] [{'circ': 10.4, 'store': 12.5, 'shell': 4.2}, {'circ': 60.8, 'store': 32.4, 'shell': 19.3}]
-     all: [(7.897990332649794, 3, '7'), (105.49383833113706, 2, '28')] one design: [14.65434552430332, 105.49383833113706, 2, '28']
-     28 nm only: [(13.2, 3), (105.5, 2)]
-       $7.6 = circuits and multipliers 2.5 + storing 1.8 + package, test, power 3.4; L48 k4762 15 mm2 [cells 14 lines 4 sense 1.1 mult 8 mend 2] 1 chips 165 W
-       $86.4 = circuits and multipliers 59.3 + storing 7.9 + package, test, power 19.2; L1 k1111 1039 mm2 [cells 1028 lines 671 sense 175.8 mult 174 mend 18] 11 chips 75 W
-     blocks: ([(61.97065822357443, 'Circuits at the ends of lines: size, and that they do not shrink'), (73.01276162346537, 'A chosen cell against half-chosen ones'), (92.16883833113704, 'Package, test, power chip'), (97.99314544824804, 'Faults on each mm2 and for each layer'), (98.98228795319002, 'Multipliers: 16-bit numbers, dear attention, and wires between chips'), (99.74777198702459, 'Time of a read'), (100.55304217671106, 'Drawing each layer'), (103.7846119753109, 'Holes, stairs, layers'), (105.49383833113706, 'A transistor in the base for each pillar'), (105.49383833113706, 'Charge of a cell'), (105.49383833113706, 'Reading voltage and current, which make heat'), (105.49383833113706, 'Size of a cell'), (105.49383833113706, 'Smallest voltage a circuit can tell')], [(None, 105.49383833113706), ('Circuits at the ends of lines: size, and that they do not shrink', 61.97065822357443), ('A chosen cell against half-chosen ones', 51.03806325892516), ('Time of a read', 40.1056136182127), ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 32.973295494370866), ('Package, test, power chip', 27.098295494370863)])
-     18 TB/s, memory alone, goal 30 [32.6, 263.1] all savings [8.6, 134.7]
-     20 words, goal 1 [16.0, 82.0] all savings [6.0, 66.0]
+  $23.4 = circuits and multipliers 8.9 + storing 10.7 + package, test, power 3.8; L24 k4096 171 mm2 [cells 171 lines 60 sense 5.7 mult 89 mend 16] 2 chips 13 W 
+  $88.1 = circuits and multipliers 35.8 + storing 38.2 + package, test, power 14.1; L8 k3333 625 mm2 [cells 514 lines 230 sense 136.3 mult 240 mend 18] 7 chips 55 W
+   with conversation: [23.9, 95.4]
+     store More layers, up to 384 / 128 [23.8, 95.4]
+     store 2 bits in a cell [17.4, 91.8]
+     store 3 bits in a cell [15.3, 107.4]
+     store Cells half as large [18.3, 75.6]
+     store No package [23.8, 95.6]
+     circuits Multipliers for weights of 4 bits, exact [21.8, 86.2]
+     circuits A circuit for each line, as before (a loss) [33.5, 159.7]
+     circuits Base of 14 nm class [20.3, 90.3]
+     circuits Base of 7 nm [20.7, 115.5]
+     storing together, 2 bits [14.2, 79.9] [{'circ': 7.3, 'store': 2.9, 'shell': 3.7}, {'circ': 43.0, 'store': 11.5, 'shell': 15.6}]
+     circuits together, 28 nm [21.8, 86.2] [{'circ': 6.7, 'store': 10.8, 'shell': 3.8}, {'circ': 32.0, 'store': 34.1, 'shell': 12.8}]
+     all: [(7.319236873616246, 3, '7'), (68.73940336067561, 1, '28')] one design: [15.994496161579018, 68.73940336067561, 1, '28']
+     28 nm only: [(10.8, 3), (68.7, 1)]
+       $7.1 = circuits and multipliers 1.9 + storing 1.8 + package, test, power 3.4; L64 k4762 12 mm2 [cells 11 lines 2 sense 1.7 mult 6 mend 2] 1 chips 14 W
+       $61.8 = circuits and multipliers 31.7 + storing 16.9 + package, test, power 13.2; L4 k3333 554 mm2 [cells 514 lines 230 sense 136.3 mult 170 mend 18] 6 chips 55 W
+     blocks: ([(58.169481622757935, 'Drawing each layer'), (60.24334092103286, 'Circuits at the ends of lines: size, and that they do not shrink'), (60.314403360675605, 'Package, test, power chip'), (63.278988395627714, 'A chosen cell against half-chosen ones'), (63.57958167244926, 'Faults on each mm2 and for each layer'), (64.46828776727796, 'Time of a read'), (64.5729205630474, 'Multipliers: 16-bit numbers, dear attention, and wires between chips'), (68.08299162238723, 'Holes, stairs, layers'), (68.64002352624588, 'Size of a cell'), (68.73940336067561, 'A transistor in the base for each pillar'), (68.73940336067561, 'Charge of a cell'), (68.73940336067561, 'Reading voltage and current, which make heat'), (68.73940336067561, 'Smallest voltage a circuit can tell')], [(None, 68.73940336067561), ('Drawing each layer', 58.169481622757935), ('Circuits at the ends of lines: size, and that they do not shrink', 45.92678821727598), ('Time of a read', 34.43777372810624), ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 26.70049126072112), ('Package, test, power chip', 21.675491260721113)])
+     18 TB/s, memory alone, goal 30 [22.9, 81.3] all savings [7.4, 64.1]
+     20 words, goal 1 [16.0, 60.3] all savings [5.7, 44.3]
 Ferroelectric 
-  $40.5 = circuits and multipliers 22.9 + storing 12.6 + package, test, power 5.0; L64 k32 482 mm2 [cells 482 lines 284 sense 6.6 mult 120 mend 16] 5 chips 5 W 
-  $2478.2 = circuits and multipliers 1504.1 + storing 633.7 + package, test, power 340.4; L8 k32 25716 mm2 [cells 6424 lines 25255 sense 191.8 mult 251 mend 18] 258 chips 20 W
-   with conversation: [40.5, 2478.2]
-     store More layers, up to 384 / 128 [21.9, 1113.5]
+  $40.5 = circuits and multipliers 21.4 + storing 14.1 + package, test, power 5.0; L64 k32 482 mm2 [cells 482 lines 284 sense 9.2 mult 89 mend 16] 5 chips 5 W 
+  $2474.4 = circuits and multipliers 1502.4 + storing 633.0 + package, test, power 339.1; L8 k32 25674 mm2 [cells 6424 lines 25255 sense 161.1 mult 240 mend 18] 257 chips 20 W
+   with conversation: [40.5, 2474.4]
+     store More layers, up to 384 / 128 [19.1, 1109.6]
      store 2 bits in a cell [21.7, inf]
      store 3 bits in a cell [26.6, inf]
-     store Cells half as large [21.7, 2478.2]
-     store No package [40.2, 2453.4]
-     circuits Multipliers for weights of 4 bits, exact [40.5, 2470.9]
-     circuits A circuit for each line, as before (a loss) [40.5, 3019.0]
-     circuits Base of 14 nm class [57.7, 3440.4]
-     circuits Base of 7 nm [100.7, 5893.2]
-     storing together, 2 bits [17.4, inf] [{'circ': 10.2, 'store': 3.5, 'shell': 3.7}, {'circ': inf, 'store': inf, 'shell': inf}]
-     circuits together, 28 nm [40.5, 2470.9] [{'circ': 20.1, 'store': 15.4, 'shell': 5.0}, {'circ': 1499.9, 'store': 631.9, 'shell': 339.1}]
-     all: [(11.440315823306271, 1, '14'), (1095.94772249559, 1, '28')] one design: [15.644589849931837, 1095.94772249559, 1, '28']
-     28 nm only: [(14.4, 2), (1095.9, 1)]
-       $11.4 = circuits and multipliers 5.7 + storing 2.4 + package, test, power 3.4; L256 k64 60 mm2 [cells 60 lines 28 sense 2.3 mult 24 mend 6] 1 chips 8 W
-       $1095.9 = circuits and multipliers 655.2 + storing 304.0 + package, test, power 136.8; L24 k16 10851 mm2 [cells 1071 lines 10467 sense 191.8 mult 174 mend 18] 109 chips 20 W
-     blocks: ([(278.70114721329384, 'Charge of a cell'), (450.43012873820396, 'A transistor in the base for each pillar'), (511.70946644447025, 'Smallest voltage a circuit can tell'), (819.7338681268764, 'Circuits at the ends of lines: size, and that they do not shrink'), (841.533664521293, 'Time of a read'), (974.3248567404057, 'Faults on each mm2 and for each layer'), (992.8699162528944, 'Holes, stairs, layers'), (1000.2977224955899, 'Package, test, power chip'), (1078.1681240836958, 'Multipliers: 16-bit numbers, dear attention, and wires between chips'), (1095.94772249559, 'A chosen cell against half-chosen ones'), (1095.94772249559, 'Drawing each layer'), (1095.94772249559, 'Reading voltage and current, which make heat'), (1095.94772249559, 'Size of a cell')], [(None, 1095.94772249559), ('Charge of a cell', 278.70114721329384), ('A transistor in the base for each pillar', 88.47605189252799), ('Time of a read', 58.28552103603941), ('Circuits at the ends of lines: size, and that they do not shrink', 41.01036035557701), ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 33.94820521005183)])
+     store Cells half as large [21.7, 2474.4]
+     store No package [40.2, 2449.7]
+     circuits Multipliers for weights of 4 bits, exact [40.5, 2467.4]
+     circuits A circuit for each line, as before (a loss) [40.5, 3015.2]
+     circuits Base of 14 nm class [57.7, 3438.3]
+     circuits Base of 7 nm [100.7, 5891.9]
+     storing together, 2 bits [15.3, inf] [{'circ': 8.6, 'store': 3.0, 'shell': 3.7}, {'circ': inf, 'store': inf, 'shell': inf}]
+     circuits together, 28 nm [40.5, 2467.4] [{'circ': 9.9, 'store': 25.6, 'shell': 5.0}, {'circ': 1497.4, 'store': 630.9, 'shell': 339.1}]
+     all: [(11.440315823306271, 1, '14'), (1092.2281588184517, 1, '28')] one design: [14.355981067531772, 1092.2281588184517, 1, '28']
+     28 nm only: [(13.3, 2), (1092.2, 1)]
+       $11.4 = circuits and multipliers 5.2 + storing 2.9 + package, test, power 3.4; L256 k64 60 mm2 [cells 60 lines 28 sense 3.2 mult 17 mend 6] 1 chips 8 W
+       $1092.2 = circuits and multipliers 652.6 + storing 302.8 + package, test, power 136.8; L24 k16 10816 mm2 [cells 1071 lines 10467 sense 161.1 mult 170 mend 18] 109 chips 20 W
+     blocks: ([(274.5672611939283, 'Charge of a cell'), (447.2490958625474, 'A transistor in the base for each pillar'), (508.1958675748374, 'Smallest voltage a circuit can tell'), (816.0090699928016, 'Circuits at the ends of lines: size, and that they do not shrink'), (840.8224537933588, 'Time of a read'), (971.3457429963089, 'Faults on each mm2 and for each layer'), (989.550087105722, 'Holes, stairs, layers'), (996.5781588184517, 'Package, test, power chip'), (1080.6044935458558, 'Multipliers: 16-bit numbers, dear attention, and wires between chips'), (1092.2281588184517, 'A chosen cell against half-chosen ones'), (1092.2281588184517, 'Drawing each layer'), (1092.2281588184517, 'Reading voltage and current, which make heat'), (1092.2281588184517, 'Size of a cell')], [(None, 1092.2281588184517), ('Charge of a cell', 274.5672611939283), ('A transistor in the base for each pillar', 85.4761316969439), ('Time of a read', 57.50981546213022), ('Circuits at the ends of lines: size, and that they do not shrink', 40.13825624780641), ('Faults on each mm2 and for each layer', 33.76570815267355)])
      18 TB/s, memory alone, goal 30 [39.3, 2271.1] all savings [11.2, 1006.8]
      20 words, goal 1 [39.3, 2244.9] all savings [9.0, 979.3]
 ferroelectric write-backs in 5 years, average and always-read part: [(20, ['1.7e+08', '1.9e+08'], ['1.7e+09', '1.7e+09']), (250, ['2.1e+09', '2.3e+09'], ['2.1e+10', '2.1e+10']), (1000, ['8.3e+09', '9.3e+09'], ['8.3e+10', '8.5e+10'])] shown 10000000000.0

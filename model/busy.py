@@ -70,15 +70,15 @@ def volts():
     return o
 CELL28=.066              # S (search extract): um2 of a whole resistance cell with its own transistor, 28 nm, 16 kbit array (2021)
 def swap_switch():
-    o=T.SWITCH; T.SWITCH=(min(o[0],2*CELL28),2*CELL28)
+    o=T.SWITCH; T.SWITCH=(min(o[0],CELL28),CELL28)
     try: return [T.cost(e,'once') for e in e2]
     finally: T.SWITCH=o
 def expo(how,l): return l+1 if how=='drawn' else 2+math.ceil(math.log2(l))      # drawings. drawn: lines shared by the cells above and below; holes: one for holes, one for cuts, the rest for stairs, each halving what is left
 OLD=(28.0,123.4)         # before the timetable, same day
 def page():
-    row,head,END=T.F.row,T.F.head,T.F.END; d=T.d; p=[plan(e) for e in e2]; q=[plan(e,'two') for e in e2]; us=lambda k:' / '.join(f'{x[k]*1e6:,.0f}' for x in p); w=[whole(e,x['n'],0) for e,x in zip(e2,p)]; w2=[whole(e,x['n'],256) for e,x in zip(e2,p)]; old=[T.V.work(e,W) for e in e2]; now=[T.cost(e,'once') for e in e2]; c=lambda how,l:[layer(e,how,lmax=l)['cost']+T.extra(e) for e in e2]; best=lambda how:[layer(e,how,lmax=128) for e in e2]; v=volts(); sw=swap_switch(); K_=__import__('breakfilm'); E8=__import__('inputs8').rows(); H__=lambda x:'under 1' if x<1 else f'{x:.1f}' if x<10 else (f'{x:,.0f}' if x<1e4 else 'over 10,000'); g=lambda f:' / '.join(f(x) for x in p); H_=[[b['L'] for b in best(h)] for h in ('drawn','hole','half')]
+    row,head,END=T.F.row,T.F.head,T.F.END; d=T.d; p=[plan(e) for e in e2]; q=[plan(e,'two') for e in e2]; us=lambda k:' / '.join(f'{x[k]*1e6:,.0f}' for x in p); w=[whole(e,x['n'],0) for e,x in zip(e2,p)]; w2=[whole(e,x['n'],256) for e,x in zip(e2,p)]; old=[T.V.work(e,W) for e in e2]; now=[T.cost(e,'once') for e in e2]; c=lambda how,l:[layer(e,how,lmax=l)['cost']+T.extra(e) for e in e2]; best=lambda how:[layer(e,how,lmax=128) for e in e2]; v=volts(); sw=swap_switch(); K_=__import__('breakfilm'); E8=__import__('inputs8').rows(); H__=lambda x:'under 1' if x<1 else f'{x:.1f}' if x<10 else (f'{x:,.0f}' if x<1e4 else 'over 10,000'); g=lambda f:' / '.join(f(x) for x in p); H_=[[b['L'] for b in best(h)] for h in ('drawn','hole','half')]; HL=' / '.join(map(str,H_[2]))
     return f"""<h3 id="busy">Are the multipliers idle? A timetable</h3>
-<p><b>Less than we had guessed, but the timetable found two costs we had missed. The memory now stands at {d(now)}, not {d(OLD)}.</b> Good / poor assumptions, 250 words a second, DeepSeek V3.2. Calculated, not built.</p>
+<p><b>Less than we had guessed, but the timetable found two costs we had missed. With them {d(OLD)} became $29 / $139. Wider multipliers and <a href="#lineend">better line ends</a> then brought it to {d(now)}.</b> Good / poor assumptions, 250 words a second, DeepSeek V3.2. Calculated, not built.</p>
 <p><b>The arrangement.</b> Each matrix is cut by rows over all chips. So each multiplier holds a strip of every layer and of every expert, and works in every step. Many arrays share one multiplier, and so do all {LAY} layers.</p>
 <ul>
 <li><b>Then it does not matter which expert is called.</b> If each expert stayed whole on one chip, the busiest chip would have {w[0]:.1f} / {w[1]:.1f} times the average work in a pass. With a second copy of every expert it would still be {w2[0]:.1f} / {w2[1]:.1f}. The spread of calls is fitted to what <a href="https://arxiv.org/abs/2611.40668">others measured on DeepSeek R1</a>, one layer; for V3.2 we found no such measurement.</li>
@@ -99,21 +99,18 @@ def page():
 <li><b>The last two rows are not measured by anyone we found:</b> 8 bits for the keys too, and attention that costs half as much.</li>
 </ul>
 <h3 id="atonce">Can many layers be drawn at once?</h3>
-<p><b>Yes, as flash does it, but with poor assumptions it saves nothing.</b> Holes through all layers need few drawings. But a cell around a hole takes 8 / 13 times the area of a crossing of two 20 nm lines, so many more layers are needed.</p>
+<p><b>Yes, as flash does it, and since our lines became longer it would save something: {d(c('half',128))} with {HL} layers, not {d(now)}.</b> We do not count it yet, for the reasons below. Holes through all layers need few drawings. But a cell around a hole takes 8 / 13 times the area of a crossing of two 20 nm lines, so many more layers are needed.</p>
 """+head('How the layers are made','Drawings at 4, 24, 128 layers','Layers at most: 8','16','32','128','Cheapest number of layers')+''.join(row(n,', '.join(str(expo(h,l)) for l in (4,24,128)),*[d(c(h,l)) for l in (8,16,32,128)],' / '.join(map(str,H_[i]))) for i,(n,h) in enumerate((('<b>Each layer drawn: our design</b>','drawn'),('Holes through all layers, as in flash','hole'),('Holes cut in two, two cells in each','half'))))+END+f"""
 <ul>
 <li><b>Flash does the same</b> with 96 to 332 layers, and by our count its cells are about as large as our holes. That is why it needs so many.</li>
-<li><b>With good assumptions holes do help:</b> {d([c('half',128)[0]])} and not {d([now[0]])}. That needs 64 layers; <a href="https://pubs.acs.org/doi/10.1021/acs.nanolett.3c04577">eight were shown</a>, in rewritable cells.</li>
+<li><b>It needs many layers:</b> {HL}, with two cells in each hole and layer; <a href="https://pubs.acs.org/doi/10.1021/acs.nanolett.3c04577">eight were shown</a>, in rewritable cells.</li>
 <li><b>Written-once cells in holes are not new.</b> <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10490562">Patents</a> describe them. They also say that the diode which forms by itself in the hole leaks. The table gives it the same diode as in flat layers, which is too kind.</li>
 </ul>
-<p><b>So our base keeps drawn layers.</b> Their cost, $150 / $400 a wafer for each, stays a guess until a maker names a price.</p>
+<p><b>So our base keeps drawn layers for now.</b> Their cost, $150 / $400 a wafer for each, stays a guess until a maker names a price.</p>
 <h3 id="readvolt">The reading voltage, side by side</h3>
 """+head('Reading voltage',*[f'{x:g} V' for x in VOLT])+row('All else good',*[f'<b>{d([x[0]])}</b>' if VOLT[i]==1 else d([x[0]]) for i,x in enumerate(v)])+row('All else poor',*[f'<b>{d([x[1]])}</b>' if VOLT[i]==1.5 else d([x[1]]) for i,x in enumerate(v)])+END+f"""
 <p>Bold is our base. We found currents for such cells at 2 V, and none at 0.5 V.</p>
-<h3 id="lineend">How small can a line end be?</h3>
-<p><b>We found no measured size for a 28 nm transistor that stands the 6 to 8 V of writing.</b> But at a lower voltage small ones are known: a whole <a href="https://www.researchgate.net/publication/352010305_16kbit_1T1R_OxRAM_arrays_embedded_in_28nm_FDSOI_technology_demonstrating_low_BER_high_endurance_and_compatibility_with_core_logic_transistors">resistance cell with its transistor</a> takes {CELL28} um<sup>2</sup> at 28 nm. We read that in an extract.</p>
-<p><b>That points to a design change:</b> a thinner film that breaks through at about 3 V. Two switches of that size then take {2*CELL28:.2f} um<sup>2</sup> and not 0.5, and the poor case falls to {d([sw[1]])}, if the film also stands the reading.</p>
-<h3 id="film3">A film that breaks at 3 V and stands five years of reading at 1 V</h3>
+"""+__import__("ends").page()+f"""<h3 id="film3">A film that breaks at 3 V and stands five years of reading at 1 V</h3>
 <p><b>On paper: about {K_.thick(3.,1e-5):.1f} nm of silicon oxide. With poor assumptions it just holds, and then the reading voltage must be off whenever the cell is not read.</b> Calculated from published breakdown times of oxide. Nobody measured our cell.</p>
 """+head('Reading voltage','While it is read: 21 billion times 10 ns','Voltage on all the time for 5 years','Lowest writing voltage that is safe, just while read')+''.join(row(f'{v_:g} V',*[' / '.join(H__(K_.spare(3.,v_,e,t_)) for e in e2) for t_ in (K_.CHOSEN,K_.YEARS)],' / '.join(f'{K_.least(v_,e,K_.CHOSEN):.1f}' for e in e2)+' V') for v_ in VOLT)+END+f"""
 <p class="note">Times longer than needed until 1 cell in 1,000 is wrong, good / poor, with writing at 3 V. Under 1 fails.</p>
@@ -125,19 +122,19 @@ def page():
 <li><b>So thin a film leaks even unbroken,</b> by our estimate 5 billionths of an ampere at 1 V, against 1 to 5 millionths through a broken one.</li>
 </ul>
 <h3 id="solved">Solved by drawing, or still to be measured?</h3>
-"""+head('Cause, poor case','State','What it did or could do to the whole memory')+row('Multipliers that wait','<b>solved by the timetable</b>',f'{old[1]:.0f} to {p[1]["m"]:.0f} mm<sup>2</sup>; the costs it uncovered are larger: {d([OLD[1]])} to {d([now[1]])}')+row('Cost of drawing each layer','<b>not solved</b>; holes just match it',f'{d([T.cost(1,"once",good=("DRAW",))])} if a maker draws a layer for $150')+''.join(row(n,t,d([x])) for n,t,x in (('Size of a line end','to be measured, on a chip',T.cost(1,'once',good=('DRV','SW','HV'))),('Cells half as large','to be measured, on a chip',T.cost(1,'once',cell=.5)),('Reading voltage and current','to be measured, on a chip',T.cost(1,'once',good=('VR','SENSE'))),('Numbers of 8 bits as inputs','to be measured, by a program',E8[3][1][1]['cost']),('The same for the keys too','to be measured, by a program',E8[4][1][1]['cost'])))+END+"""
+"""+head('Cause, poor case','State','What it did or could do to the whole memory')+row('Multipliers that wait','<b>solved by the timetable</b>',f'{old[1]:.0f} to {p[1]["m"]:.0f} mm<sup>2</sup>; the costs it uncovered were larger: {d([OLD[1]])} to $139')+row('Lines that all move for each read, and a second switch for each line','<b>solved by drawing</b>',f'{d([133.97])} to {d([now[1]])}')+row('Cost of drawing each layer',f'<b>not solved</b>; holes would give {d([c("half",128)[1]])}, if {H_[2][1]} layers can be made and their diodes do not leak',f'{d([T.cost(1,"once",good=("DRAW",))])} if a maker draws a layer for $150')+''.join(row(n,t,d([x])) for n,t,x in (('Size of the switch at a line end','to be measured, on a chip',T.cost(1,'once',good=('DRV','SW','HV'))),('Cells half as large','to be measured, on a chip',T.cost(1,'once',cell=.5)),('Reading voltage and current','to be measured, on a chip',T.cost(1,'once',good=('VR','SENSE'))),('Numbers of 8 bits as inputs','to be measured, by a program',E8[3][1][1]['cost']),('The same for the keys too','to be measured, by a program',E8[4][1][1]['cost'])))+END+"""
 <p>Each row is alone, all else poor. None is under $40.</p>
 <h3 id="testchip">One test chip, on one page</h3>
-<p><b>Why.</b> Three unknowns hold most of the poor case: how small a switch can be, how small a cell can be, and whether a film that breaks at 3 V stands years of reading at 1 V. One plain 28 nm chip of 1 mm<sup>2</sup> can show all three. The thin oxide of its smallest transistors is itself a film that can be broken through, so no special layer is needed. Nobody has drawn or ordered it.</p>
+<p><b>Why.</b> Four unknowns hold most of the poor case: how much a half-chosen cell leaks, how small a switch and a cell can be, and whether a film that breaks at 3 V stands years of reading at 1 V. One plain 28 nm chip of 1 mm<sup>2</sup> can show all four. The thin oxide of its smallest transistors is itself a film that can be broken through, so no special layer is needed. Nobody has drawn or ordered it.</p>
 <div class="wide"><table style="min-width:44em">
 <tr><th>Draw</th><th>Measure</th><th>Pass</th><th>Fail</th></tr>
 <tr><td><b>1. Cells</b> of 6 sizes, 65,536 of each, with a circuit that picks one</td><td>voltage that breaks them in 1 and 10 millionths of a second; then current at 0.5, 1, 1.5 and 2 V</td><td>breaks at 3 to 4 V; at least 5 millionths of an ampere at 1 V, also in the small ones</td><td>under 1 millionth at 1.5 V</td></tr>
-<tr><td><b>2. Switches</b> of 12 sizes, 0.05 to 1 um<sup>2</sup>: one, two in a row, thick oxide</td><td>leak while holding 3 to 8 V; current when on</td><td>two take at most 0.16 um<sup>2</sup>, hold the voltage found in 1, and pass 50 millionths of an ampere</td><td>over 0.5 um<sup>2</sup> for two</td></tr>
+<tr><td><b>2. Switches</b> of 12 sizes, 0.05 to 1 um<sup>2</sup>: one, two in a row, thick oxide</td><td>leak while holding 3 to 8 V; current when on</td><td>one takes at most 0.16 um<sup>2</sup>, holds the voltage found in 1, and passes 50 millionths of an ampere; 0.08 is the best we can use</td><td>over 0.25 um<sup>2</sup></td></tr>
 <tr><td><b>3. Unwritten cells</b>, the same kind</td><td>1 V held for 210 and 2,100 seconds at 25 and 85 degrees; 210 seconds equal 21 billion reads, five years</td><td>fewer than 1 in 1,000 changed after 210 seconds</td><td>more</td></tr>
-<tr><td><b>4. 64 lines</b> on one shared circuit</td><td>write one line, read the 63 others</td><td>no cell changes</td><td>a whole line changes</td></tr>
+<tr><td><b>4. 64 lines</b> on one shared circuit</td><td>write one line, read the 63 others. Then set a line, open its switch, and watch its voltage at 85 degrees</td><td>no cell changes; the line moves by less than 5% in 0.1 thousandths of a second</td><td>a whole line changes, or the line moves faster</td></tr>
 <tr><td><b>5. 3,000 cells</b> with diodes on one line</td><td>one chosen cell against the sum of the leaks</td><td>at least 3 times the sum</td><td>less</td></tr>
 </table></div>
-<p><b>Order:</b> 1, 2, 3. If 3 fails at the voltage of 1, the small switch is of no use, and the rest matters less.</p>
+<p><b>Order:</b> 1, 5, 2, 3. If 3 fails at the voltage of 1, the small switch is of no use, and the rest matters less.</p>
 <div class="wide"><table style="min-width:40em">
 <tr><th>What it costs</th><th>Public price</th><th>Note</th></tr>
 <tr><td>The chip, 1 mm<sup>2</sup></td><td>&euro;9,169</td><td><a href="https://europractice-ic.com/schedules-prices-2027">2027 list</a>, buyer outside the EU; &euro;7,969 inside. Number of chips not stated</td></tr>
