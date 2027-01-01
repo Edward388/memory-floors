@@ -44,7 +44,11 @@ def both(e,u,c,ask=0.,r=50):
     o=X.at('a','5',e,r,u,c,ask); hs=[X.at('hbm',n,e,r,u,c,ask) for n in ('28','5')]
     if X.CFG['hot']: hs.append(hbm_hot(e,r,u,c,ask))
     return o,hs
-def first(e,c,ask,m): return next((u for u in X.UU if (lambda z:X.METER[m](z[0],u*50,e)<max(X.METER[m](h,u*50,e) for h in z[1]))(both(e,u,c,ask))),None)
+def first(e,c,ask,m,r=50):
+    """from how many people ours is behind; both sides may take processors of 28 or 5 nm, whichever is better (until Dec 31, 2026 ours was held to 5 nm here)"""
+    def behind(u):
+        o,hs=both(e,u,c,ask); q=[o,X.at('a','28',e,r,u,c,ask)]; return max(X.METER[m](z,u*r,e) for z in q if z)<max(X.METER[m](h,u*r,e) for h in hs)
+    return next((u for u in X.UU if behind(u)),None)
 LAYERS=(8,12,16,24,32,64)
 def layers():
     """poor end, 8 bits, conversations at rest in flash: what more layers of ferroelectric cells would do. Returns (layers, $ for a GB, cost of ours long, loses by ...)"""

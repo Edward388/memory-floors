@@ -23,13 +23,13 @@ def cost(l,clin=None,switch=False):
     """$ for a GB, the machine with 384 people and long talks, and from how many people it loses on cost in the four uses, poor end"""
     a,b,c,d=T.LF,T.CLIN,E.CELL,E.STEP; T.LF=(a[0],l); T.CLIN=b if clin is None else (b[0],clin)
     if switch: E.CELL=(c[0],c[1]*SWITCHED[0]); E.STEP=(d[0],d[1]*SWITCHED[1])
-    X.setup(**P.STEPS[4][1]); z=P.both(1,384,131072)[0]; g=z['conv']/X.model(384,1,131072,0)['kv']; w=[P.first(1,n,k,'money') for n,k,_ in X.SIT]; T.LF,T.CLIN,E.CELL,E.STEP=a,b,c,d; X.setup(); return g,z['cost'],w
+    X.setup(**P.STEPS[4][1]); z=P.both(1,384,131072)[0]; g=z['conv']/X.model(384,1,131072,0)['kv']; w=[[P.first(1,n,k,m) for n,k,_ in X.SIT] for m in ('money','watt')]; T.LF,T.CLIN,E.CELL,E.STEP=a,b,c,d; X.setup(); return g,z['cost'],w
 def table():
     o=[[l,f'${cost(l)[0]:.2f}',f'{v:.2f}'+(' (too little)' if v<T.DVF[1] else ''),f'{a:,.0f} billion',f'{m:,.0f} minutes',f'{w:,.0f} times'] for l,v,_,n,m,_,d,w in rows() for a in (n/1e9,)]
     return X.T_(o,('Layers','$ for 1 GB, poor case','Volts between 0 and 1 (0.10 needed)','Pulses on a cell that was not chosen, 5 years','Write it again every','Depth of the hole against its width'))
 if __name__=='__main__':
     if sys.argv[1:]==['page']: print(json.dumps(dict(fer=table()))); sys.exit()
     for sw in (False,True):
-        for l in (8,24,64): print(l,'layers, cells not chosen cut off,','with a switch in every cell' if sw else 'no cost for it','| $%.2f a GB, machine $%.0f | loses on cost by (short, long, short + reading, long + reading)'%cost(l,8e-17/l,sw)[:2],cost(l,8e-17/l,sw)[2])
+        for l in (8,24,64): print(l,'layers, cells not chosen cut off,','with a switch in every cell' if sw else 'no cost for it','| $%.2f a GB, machine $%.0f | loses on cost, electricity by (short, long, short + reading, long + reading)'%cost(l,8e-17/l,sw)[:2],cost(l,8e-17/l,sw)[2])
     for x in rows(): print('layers %d | V %.3f (need %.2f), cut off %.2f | pulses in 5 y %.1e | rewrite every %.0f min, %.1e of its life | %.0f nm deep, %.0f times its width'%(x[0],x[1],T.DVF[1],*x[2:]))
     print('CC',E.CC,'CLIN',T.CLIN)

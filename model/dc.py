@@ -157,7 +157,7 @@ def nodes():
 def fast():
     o=[]
     for r in (20,50,100,250):
-        for c,ask,n in SIT[:2]: o.append([r,n]+[two(lambda e:ppl(loses('a','5',m,e,r,c,ask))) for m in METER])
+        for c,ask,n in SIT[:2]: o.append([r,n]+[two(lambda e:ppl(next((u for u in UU if max(ratio('a',nd,m,e,r,u,c,ask,('28','5')) for nd in ('28','5'))<1),None))) for m in METER])      # both sides may take 28 or 5 nm
     return T_(o,('Words a second for each person','Use','Loses on words for $1','Loses on words for 1 W','Loses on making and 5 years of electricity'))
 def split():
     """where the electricity and the cost of the 28 nm design go, 384 people"""

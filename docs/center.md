@@ -1,4 +1,60 @@
 # 데이터센터: 여러 명이 같이 쓸 때 (2026-12-31)
+
+## 관점을 바꿈 (2026-12-31): 데이터센터를 이기는 것은 목표에서 뺀다
+사람들이 AI를 나눠 쓰는 것은 혼자 갖기에 메모리가 비싸서다. 혼자 갖는 값이 $29 / 139면 나눠 써서 아끼는 만드는 값도 그만큼을 못 넘는다. 진 표는 아래에 그대로 둔다. `model/own.py`, `results/own.txt`.
+
+5년 동안 한 사람 몫, 기계 전체와 전기. 계산값, 만든 적 없음. 좋은 / 나쁜 가정.
+| Memory | People | Served at the same moment | Making, for each person | Electricity of working, 5 years | Electricity of waiting, 5 years | All | All, if HBM is switched off when nobody asks |
+|---|---|---|---|---|---|---|---|
+| Ours | alone | 1 | $29 / $139 | $4.7 / $17 | $2.6 / $26 | $36 / $181 | **$36 / $181** |
+| Ours | 8 share | 2 | $4.8 / $22 | $1.8 / $8.5 | $0.19 / $1.5 | $6.7 / $32 | **$6.7 / $32** |
+| Ours | 64 share | 6 | $2.0 / $8.8 | $0.49 / $3.0 | $0.02 / $0.18 | $2.6 / $12 | **$2.6 / $12** |
+| Ours | 384 share | 18 | $1.0 / $5.8 | $0.44 / $2.3 | $0.00 / $0.03 | $1.5 / $8.1 | **$1.5 / $8.1** |
+| Ours | 1,024 share | 37 | $0.87 / $4.8 | $0.40 / $2.1 | $0.00 / $0.01 | $1.3 / $6.9 | **$1.3 / $6.9** |
+| Ours | 4,096 share | 115 | $0.74 / $3.7 | $0.37 / $2.0 | $0.00 / $0.00 | $1.1 / $5.7 | **$1.1 / $5.7** |
+| HBM | alone | 1 | $1,136 / $1,611 | $11 / $32 | $471 / $1,196 | $1,618 / $2,839 | **$1,150 / $1,669** |
+| HBM | 8 share | 2 | $143 / $204 | $4.6 / $11 | $35 / $68 | $183 / $284 | **$148 / $217** |
+| HBM | 64 share | 6 | $23 / $33 | $3.3 / $8.5 | $5.0 / $9.9 | $31 / $51 | **$26 / $41** |
+| HBM | 384 share | 18 | $5.4 / $9.8 | $2.4 / $5.1 | $1.0 / $1.9 | $8.8 / $17 | **$7.9 / $15** |
+| HBM | 1,024 share | 37 | $3.4 / $5.8 | $1.5 / $3.9 | $0.47 / $0.93 | $5.4 / $11 | **$4.9 / $9.6** |
+| HBM | 4,096 share | 115 | $2.0 / $3.2 | $0.90 / $2.6 | $0.24 / $0.47 | $3.2 / $6.2 | **$2.9 / $5.7** |
+
+**빌리는 값과:** MI300X 1개 1시간 $2.99(2026-12에 실제로 낸 값)이면 12 / 61시간. V3.2는 303 GB라 192 GB짜리 2개가 필요하고, 그러면 6 / 30시간. 우리 것은 만드는 값(전기 포함, 만든 적 없음)이고 빌리는 값에는 이익, 건물, 사람 일이 들어 있어 같은 범위가 아니다.
+
+같은 사람 수끼리 우리가 몇 배 싼지(HBM은 놀 때 끔):
+| How many times cheaper ours is, for each person | alone | 8 share | 64 share | 384 share | 1,024 share | 4,096 share | HBM is cheaper from |
+|---|---|---|---|---|---|---|---|
+| Ordinary use | 32 / 9.2 | 22 / 6.8 | 10 / 3.4 | 5.4 / 1.8 | 3.9 / 1.4 | 2.6 / 1.0 | not up to 32,768 / about 4,900 |
+| Ten times the use | 19 / 5.6 | 11 / 3.2 | 6.3 / 1.6 | 3.8 / 1.0 | 3.1 / 0.9 | 2.8 / 0.9 | not up to 32,768 / about 430 |
+
+64명이 나눠 쓰는 우리 것과 큰 HBM 기계:
+| Ours | Ours, for each person | HBM, 384 share | HBM, 1,024 share | HBM, 4,096 share | HBM is cheaper when this many share it |
+|---|---|---|---|---|---|
+| alone | $36 / $181 | $7.9 / $15 | $4.9 / $9.6 | $2.9 / $5.7 | 41 / 11 |
+| 64 share ours | $2.6 / $12 | $7.9 / $15 | $4.9 / $9.6 | $2.9 / $5.7 | about 8,200 / about 720 |
+
+
+- **아직 안 이긴 것:** HBM을 41명(11명: 나쁜 가정) 넘게 나눠 쓰면 한 사람 몫이 우리 것을 혼자 갖는 값보다 싸다.
+- **노는 시간:** 혼자면 99 % 넘게 논다. 우리는 꺼도 안 지워져서 0.5 / 2 W [E]. HBM은 켜 두면 약 90 W(실측 0.28 W/GB에서), 마지막 칸은 끄고 SSD에서 다시 채우는 경우(SSD 값은 뺌).
+- **쓰는 양 [E]:** 하루 1만 토큰 쓰고 14만 토큰 읽음, 8시간 안에. 10배 쓰면 혼자 $65 / $349.
+- **풀리는 양:** 384명이 나눠 쓰면 한 사람이 쓰는 HBM은 1.3 GB뿐이다. 한 사람이 옮겨 오면 그만큼만 풀린다.
+- **데이터센터에 남는 일:** 학습, 수백 개를 한꺼번에 돌리는 일.
+
+10배 쓸 때:
+| Memory | People | Served at the same moment | Making, for each person | Electricity of working, 5 years | Electricity of waiting, 5 years | All | All, if HBM is switched off when nobody asks |
+|---|---|---|---|---|---|---|---|
+| Ours | alone | 1 | $27 / $236 | $35 / $88 | $2.4 / $24 | $65 / $349 | **$65 / $349** |
+| Ours | 8 share | 7 | $14 / $76 | $4.8 / $30 | $0.18 / $1.4 | $19 / $108 | **$19 / $108** |
+| Ours | 64 share | 26 | $4.7 / $47 | $4.3 / $22 | $0.02 / $0.16 | $9.0 / $70 | **$9.0 / $70** |
+| Ours | 384 share | 109 | $3.0 / $32 | $3.7 / $20 | $0.00 / $0.02 | $6.7 / $52 | **$6.7 / $52** |
+| Ours | 1,024 share | 260 | $2.8 / $28 | $3.6 / $19 | $0.00 / $0.01 | $6.4 / $47 | **$6.4 / $47** |
+| Ours | 4,096 share | 945 | $2.4 / $25 | $3.5 / $19 | $0.00 / $0.00 | $5.9 / $44 | **$5.9 / $44** |
+| HBM | alone | 1 | $1,136 / $1,611 | $108 / $320 | $441 / $1,121 | $1,685 / $3,052 | **$1,246 / $1,956** |
+| HBM | 8 share | 7 | $178 / $259 | $31 / $82 | $40 / $79 | $250 / $420 | **$210 / $343** |
+| HBM | 64 share | 26 | $39 / $69 | $18 / $44 | $6.5 / $13 | $63 / $126 | **$57 / $114** |
+| HBM | 384 share | 109 | $16 / $27 | $9.2 / $26 | $2.5 / $4.8 | $28 / $58 | **$25 / $53** |
+| HBM | 1,024 share | 260 | $13 / $21 | $7.0 / $22 | $1.9 / $3.6 | $22 / $47 | **$20 / $44** |
+| HBM | 4,096 share | 945 | $11 / $18 | $5.9 / $24 | $1.5 / $2.9 | $18 / $44 | **$17 / $41** |
 **하한의 어느 항: 계산 회로의 전기와 넓이(공정을 바꾼다). 대화 자리는 사람 수만큼 늘고 나눠 낼 수 없다.** 전부 계산값, 만든 것 없음, 좋은 / 나쁜 가정. `model/dc.py`, 모든 숫자 `results/dc.txt`. 혼자 쓰는 28 nm 기계와는 다른 설계다.
 
 **목적:** AI에서 D램을 빼면 그 웨이퍼가 보통 램으로 돌아갈 수 있다. D램을 제일 많이 쓰는 곳은 데이터센터다.
@@ -7,8 +63,9 @@
 처음 올린 표는 **대화 칸의 쓰기 수명을 안 셌다.** 나쁜 가정의 저항 칸(1만 번)은 쉬지 않고 쓰면 1년을 못 버틴다. 넣고 나니 "어느 크기든 1달러당 이긴다"는 나쁜 가정에서 틀렸다.
 
 ## 답
-- **전기:** 5 nm 계산 칩을 메모리 위에 붙이면 50토큰에서 4,096명까지 HBM에 안 진다.
-- **값:** 좋은 가정은 4,096명까지 안 진다. 단 짧은 대화에 새 글 14배를 읽으면 1,024명부터 진다. **나쁜 가정은 긴 대화 64명, 짧은 대화 384명부터 진다.** 대화 자리 값 때문이다.
+- **고친 것 (같은 날):** HBM은 28 nm와 5 nm 중 고르고 우리는 5 nm로만 세고 있었다. 양쪽이 똑같이 고르게 했다.
+- **전기:** 5 nm 계산 칩을 메모리 위에 붙이면 50토큰에서 안 진다. 도움을 다 준 뒤에는 나쁜 가정의 짧은 대화만 1,024명부터 진다. 차이는 몇 %뿐이다.
+- **값:** 좋은 가정은 4,096명까지 안 진다. **나쁜 가정은 짧은 대화 1,024명, 긴 대화 128명, 긴 질문까지 읽으면 짧은 대화 512명, 긴 대화 64명부터 진다**(양쪽에 같은 도움). 대화 자리 값 때문이다.
 - 최신 공정은 **7 nm면 충분**하다. HBM 쪽만 3 nm를 쓰면 7 nm는 나쁜 가정 128명부터 전기에서 진다.
 
 ## 조건
@@ -103,7 +160,7 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 |---|---|---|---|---|
 | 20 | Short talks, 8K | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | 20 | Long talks, 128K | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
-| 50 | Short talks, 8K | not up to 4,096 / by 384 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
+| 50 | Short talks, 8K | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
 | 50 | Long talks, 128K | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 | 100 | Short talks, 8K | not up to 4,096 / by 256 | not up to 4,096 / by 256 | not up to 4,096 / by 256 |
 | 100 | Long talks, 128K | not up to 4,096 / by 64 | not up to 4,096 / by 4,096 | not up to 4,096 / by 4,096 |
@@ -146,7 +203,7 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 - 모델을 바꾸면 한 번 쓰는 칸은 새로 사야 한다. 그 값은 안 넣었다.
 
 ## 대화 자리, 도움을 다 넣고 (2026-12-31)
-`model/people.py`, `results/people.txt`. 하한의 항: 사람마다 꼭 담아야 하는 비트. **결론: 나쁜 가정은 안 고쳐진다.** 짧은 대화가 384명에서 512명으로 밀리고 긴 대화는 64명 그대로다. HBM도 똑같이 도움을 받기 때문이다. 짧은 대화는 1,024명부터 전기도 진다.
+`model/people.py`, `results/people.txt`. 하한의 항: 사람마다 꼭 담아야 하는 비트. **결론: 나쁜 가정은 안 고쳐진다.** 짧은 대화가 512명에서 1,024명으로, 긴 대화가 64명에서 128명으로 밀릴 뿐이다. HBM도 똑같이 도움을 받기 때문이다. 짧은 대화는 1,024명부터 전기도 진다.
 
 **빠졌던 것:** 위 표의 "사람"은 같은 순간에 답을 받는 사람이다. 쉬는 사람의 대화는 양쪽 다 안 셌다. 모델이 쓰는 시간은 열린 대화 시간의 14.5%(쉼을 1시간에서 자름) / 3.3%(전부, [TraceLab](https://arxiv.org/abs/2606.30560)), 사용자 320만 명 기록에서는 중앙값 13.7%([원문](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/08/ghcp_traces-6.pdf)).
 
@@ -163,13 +220,13 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ### 하나씩 더하기 (답 받는 사람 384명)
 | 384 people being answered, 50 words a second | Short talks, ours | Short talks, HBM | Long talks, ours | Long talks, HBM | Ours loses on cost, short | Ours loses on cost, long |
 |---|---|---|---|---|---|---|
-| As before: just the people being answered | $391 / $3,310 | $2,176 / $3,277 | $1,100 / $31,393 | $14,975 / $21,477 | not up to 4,096 / by 384 | not up to 4,096 / by 64 |
+| As before: just the people being answered | $391 / $3,310 | $2,176 / $3,277 | $1,100 / $31,393 | $14,975 / $21,477 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
 | All open conversations in the fast memory | $565 / $56,451 | $7,138 / $38,063 | $2,435 / $296,815 | $94,781 / $580,031 | not up to 4,096 / by 32 | not up to 4,096 / not up to 4,096 |
-| Those at rest in ordinary flash | $638 / $4,772 | $2,543 / $4,518 | $3,804 / $48,225 | $19,598 / $36,160 | not up to 4,096 / by 384 | not up to 4,096 / by 64 |
-| and one copy of the part that is the same | $600 / $4,315 | $2,385 / $4,196 | $3,357 / $41,805 | $16,990 / $31,365 | not up to 4,096 / by 384 | not up to 4,096 / by 64 |
-| **and 8 bits a number, not 16** | $504 / $3,222 | $1,939 / $3,318 | $2,266 / $26,028 | $10,750 / $19,719 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
-| and just keys and lately used words in the fast memory | $504 / $3,222 | $1,939 / $3,318 | $2,266 / $26,028 | $5,609 / $19,719 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
-| Not shown on this model: 4 bits | $440 / $2,572 | $1,635 / $2,740 | $1,586 / $16,197 | $6,957 / $12,577 | not up to 4,096 / by 512 | not up to 4,096 / by 128 |
+| Those at rest in ordinary flash | $638 / $4,772 | $2,543 / $4,518 | $3,804 / $48,225 | $19,598 / $36,160 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
+| and one copy of the part that is the same | $600 / $4,315 | $2,385 / $4,196 | $3,357 / $41,805 | $16,990 / $31,365 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
+| **and 8 bits a number, not 16** | $504 / $3,222 | $1,939 / $3,318 | $2,266 / $26,028 | $10,750 / $19,719 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
+| and just keys and lately used words in the fast memory | $504 / $3,222 | $1,939 / $3,318 | $2,266 / $26,028 | $5,609 / $19,719 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
+| Not shown on this model: 4 bits | $440 / $2,572 | $1,635 / $2,740 | $1,586 / $16,197 | $6,957 / $12,577 | not up to 4,096 / by 1,024 | not up to 4,096 / by 128 |
 
 - 쉬는 대화: 보통 낸드(1비트와 3비트 중 싼 쪽). 128K를 불러오는 데 14~21 ms(기다리는 사람이 없을 때). 낸드 칩 수는 쓰기 수명이 정한다. 불러올 때마다 빠른 칸을 다시 쓰므로 저항 칸은 못 견딘다.
 - 도구가 도는 동안 붙들고 있는 몫 1.15 / 1.22배를 넣었다.
@@ -180,20 +237,20 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 ### 몇 명부터 지나 (8비트까지 넣고)
 | Use | Loses on cost, before | Now | Loses on electricity, before | Now |
 |---|---|---|---|---|
-| Short talks, 8K | not up to 4,096 / by 384 | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
-| Long talks, 128K | not up to 4,096 / by 64 | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
-| Short talks, and 14 new words read for each word written | by 1,024 / by 128 | by 512 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
-| Long talks, and 14 new words read for each word written | not up to 4,096 / by 32 | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Short talks, 8K | not up to 4,096 / by 512 | not up to 4,096 / by 1,024 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
+| Long talks, 128K | not up to 4,096 / by 64 | not up to 4,096 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Short talks, and 14 new words read for each word written | not up to 4,096 / by 512 | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Long talks, and 14 new words read for each word written | not up to 4,096 / by 64 | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
 
 ### 비기려면 (조건이지 우리 값이 아니다)
 | Layers, poor case | $ for 1 GB | Our machine, long talks, 384 people | Loses on cost, short | Loses on cost, long |
 |---|---|---|---|---|
-| 8 | $7.41 | $26,028 | by 512 | by 64 |
-| 12 | $6.19 | $23,009 | by 512 | by 128 |
-| 16 | $4.73 | $19,400 | by 1,024 | by 512 |
-| 24 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
-| 32 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
-| 64 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
+| 8 | $7.41 | $26,028 | by 1,024 | by 128 |
+| 12 | $6.19 | $23,009 | by 1,024 | by 256 |
+| 16 | $4.73 | $19,400 | by 2,048 | not up to 4,096 |
+| 24 | $3.27 | $15,797 | not up to 4,096 | not up to 4,096 |
+| 32 | $3.27 | $15,797 | not up to 4,096 | not up to 4,096 |
+| 64 | $3.27 | $15,797 | not up to 4,096 | not up to 4,096 |
 
 ### 24층을 무엇이 막나 (`model/ferlayers.py`, `results/ferlayers.txt`)
 **우리 계산에서는 막는 것이 없다. 없는 것은 시험이다.** 나쁜 가정의 기본값은 8층 그대로 둔다.
@@ -208,12 +265,50 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 
 - **신호:** 층마다 같은 기둥에 전하가 붙어 0과 1의 차이가 준다. 24층은 겨우 되고 32층은 안 된다.
 - **안 고른 칸을 끊으면** 층이 늘어도 신호가 안 준다. 나쁜 가정 $/GB: 스위치 값 없이 24층 2.67, 64층 1.21. **칸마다 막 스위치를 다는 값을 넣으면** 24층 2.72, 64층 **1.27**(칸 넓이 2배, 층값 1.5배, 둘 다 [E]). 조금만 느는 까닭은 밑의 기둥 트랜지스터가 이미 칸보다 넓어서다. 스위치를 밑의 실리콘에 칸마다 만들어야 하면 층을 쌓는 이득이 거의 없다.
-- **64층, 스위치 포함, 나쁜 가정에서 HBM에 지기 시작하는 사람 수(값):** 짧은 대화 4,096명, 긴 대화 안 짐, 짧은 대화 + 긴 질문 읽기 128명, 긴 대화 + 긴 질문 읽기 안 짐(4,096명까지). **셋 다 이기는 것은 아니다.** 조건이지 우리 값이 아니다.
+- **64층, 스위치 포함, 나쁜 가정:** 값은 네 쓰임 모두 4,096명까지 안 진다. 전기는 짧은 대화가 1,024명부터 진다. 24층이면 짧은 대화 + 긴 질문 읽기가 값에서 2,048명부터 진다. 조건이지 우리 값이 아니다.
 - [축전기 64개를 한 트랜지스터에 단 것](https://www.osti.gov/pages/biblio/3029551-towards-scalable-integration-nc-feram-hundreds-layer-stacking)은 만들어졌고 64개 모두 0과 1이 갈렸다(원문 읽음). 그런데 쌓은 것이 아니라 옆으로 놓은 것이고, 끊는 저항이 1조 옴 이상이어야 한다.
 - **옆 칸 흔들림:** 쓰는 전압의 1/3로 100만 번에 전하 6.5% 손해([원문](https://arxiv.org/abs/2604.15131), 읽음). 우리는 5년에 980억 번. 27분마다 다시 쓰면 잰 범위 안이고 수명은 거의 안 쓴다. 그 약한 펄스 자체로 닳는지는 모른다.
 - **구멍:** 폭의 18배. 오늘 낸드보다 얕다.
 - **만들어진 것:** 세로 기둥 하나에 축전기 [3층](https://pure.psu.edu/en/publications/first-demonstration-of-vertical-2t-nc-feram-hybrid-cell-and-its-s/), 다른 강유전체 소자 [4층](https://advanced.onlinelibrary.wiley.com/doi/10.1002/aelm.202400438) (둘 다 검색 요약). 차례로 쌓은 32 Gb 칩은 2층. 8층 강유전체 다이오드는 그림 설명만 보였고 원문이 사람 확인 화면에 막혀 못 읽었다.
 - **가르는 실험:** 24층 기둥 하나. 한 층을 100억 번 읽고, 100만 번마다 전부 다시 쓴다. 맨 위와 맨 아래 층이 0.1 V 이상이면 합격.
+
+## 긴 질문: 왜 졌나, 그리고 기계 둘로 나누기 (2026-12-31)
+`model/twojobs.py`, `results/twojobs.txt`. 하한의 항: 낱말마다의 곱셈. 나눠도 이 항은 안 바뀌고 가중치 한 벌이 더 든다.
+
+**128명에서 진 이유는 비교가 불공평해서였다.** 칩이 더 많이 들어서도, 쉬는 시간이 많아서도, 붙이는 값($6~114) 때문도 아니다. HBM은 싼 28 nm를 골랐고 우리는 5 nm로 묶여 있었다.
+| 128 people, short talks, 14 words read for each written | Memory | Processors | Gluing | Flash for conversations at rest | Cost of making | Watts | Making and 5 years of electricity |
+|---|---|---|---|---|---|---|---|
+| Ours, 5 nm (as it was counted) | $53 / 804 | $1,303 / 3,354 | $6 / 37 | $624 / 2,750 | **$1,986 / 6,946** | 2,957 / 6,141 | $11,318 / 44,628 |
+| Ours, 28 nm | $53 / 804 | $798 / 1,819 | $19 / 114 | $624 / 2,750 | **$1,493 / 5,488** | 6,408 / 13,054 | $21,714 / 85,593 |
+| HBM, 5 nm | $1,246 / 1,754 | $1,367 / 3,498 | - | $624 / 2,750 | **$3,237 / 8,003** | 3,428 / 6,435 | $14,056 / 47,487 |
+| HBM, 28 nm (the one that beat us) | $1,246 / 1,754 | $806 / 1,841 | - | $624 / 2,750 | **$2,676 / 6,346** | 6,881 / 13,453 | $24,391 / 88,894 |
+
+| Use | What is allowed | Loses on cost of making | Loses on electricity | Loses on making and 5 years of electricity |
+|---|---|---|---|---|
+| Short talks, 8K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 512 | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 |
+| Short talks, 8K | Both free to choose 28 or 5 nm | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 | not up to 4,096 / by 1,024 |
+| Long talks, 128K | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Long talks, 128K | Both free to choose 28 or 5 nm | not up to 4,096 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Short talks, and 14 new words read for each word written | Before: ours held to 5 nm, HBM free to choose | by 512 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Short talks, and 14 new words read for each word written | Both free to choose 28 or 5 nm | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Short talks, and 14 new words read for each word written | Both may also split reading from writing | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
+| Long talks, and 14 new words read for each word written | Before: ours held to 5 nm, HBM free to choose | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Long talks, and 14 new words read for each word written | Both free to choose 28 or 5 nm | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Long talks, and 14 new words read for each word written | Both may also split reading from writing | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+
+**나누기는 도움이 안 된다.** 가중치 한 벌과 선이 더해지기만 한다. HBM의 읽는 기계에는 더 싼 DDR5를 쓰게 해줬다. 넘기는 대화는 128명에 4 GB/s로 적다. 넣은 가정: 질문을 0.37초씩 모아 읽는다 [E]. 안 넣은 것: 긴 질문이 답을 막는 것을 없애는 이득(양쪽 다).
+| Use | People | Memory of the machine | One machine | Two machines | Of it: second copy of the weights | Words sent over, GB a second |
+|---|---|---|---|---|---|---|
+| Short talks, and 14 new words read for each word written | 128 | Ours | $1,986 / $6,946 | $2,072 / $7,273 | $24 / $158 | 4 / 4 |
+| Short talks, and 14 new words read for each word written | 128 | HBM | $3,237 / $8,003 | $3,504 / $8,370 | $206 / $206 | 4 / 4 |
+| Short talks, and 14 new words read for each word written | 1,024 | Ours | $15,553 / $53,308 | $15,637 / $53,635 | $24 / $158 | 29 / 29 |
+| Short talks, and 14 new words read for each word written | 1,024 | HBM | $17,905 / $52,350 | $18,171 / $52,727 | $206 / $206 | 29 / 29 |
+| Long talks, and 14 new words read for each word written | 128 | Ours | $3,140 / $15,451 | $3,224 / $15,769 | $24 / $158 | 4 / 4 |
+| Long talks, and 14 new words read for each word written | 128 | HBM | $6,786 / $14,621 | $7,056 / $14,997 | $206 / $206 | 4 / 4 |
+| Long talks, and 14 new words read for each word written | 1,024 | Ours | $24,780 / $121,322 | $24,867 / $121,648 | $24 / $158 | 29 / 29 |
+| Long talks, and 14 new words read for each word written | 1,024 | HBM | $46,702 / $105,212 | $46,969 / $105,588 | $206 / $206 | 29 / 29 |
+
+**데이터센터는 여기서 마무리.** 좋은 가정은 4,096명까지 이기고, 나쁜 가정은 쓰임에 따라 64~1,024명부터 값에서 진다. 다시 여는 조건: 층이 많은 강유전체 메모리를 잰 값.
 
 ## 웨이퍼가 얼마나 풀리나 (물량만, 값 예측 아님)
 AI 추론이 HBM을 하나도 안 쓸 때. HBM 몫은 TrendForce(2026년 22%, 2027년 30%는 전망). HBM을 추론과 학습으로 나눈 자료는 **못 찾아서** AI 계산의 추론 몫(38~67%)과 같다고 가정했다.
