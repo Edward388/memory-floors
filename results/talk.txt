@@ -69,4 +69,4 @@ down:
   ('Faults on each mm2 and for each layer', 21.45129157283969)
   ('Holes, stairs, layers', 21.178032464296532)
   ('A chosen cell against half-chosen ones', 19.923778437844174)
-  ('2 bits in a cell', 14.403934603012353)
+  ('Size of a cell', 19.719787537098046)

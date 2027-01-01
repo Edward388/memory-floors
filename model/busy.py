@@ -111,7 +111,7 @@ def page():
 <h3 id="readvolt">The reading voltage, side by side</h3>
 """+head('Reading voltage',*[f'{x:g} V' for x in VOLT])+row('All else good',*[f'<b>{d([x[0]])}</b>' if VOLT[i]==1 else d([x[0]]) for i,x in enumerate(v)])+row('All else plain',*[f'<b>{d([x[1]])}</b>' if VOLT[i]==1.5 else d([x[1]]) for i,x in enumerate(v)])+END+f"""
 <p>Bold is our base. We found currents for such cells at 2 V, and none at 0.5 V.</p>
-"""+__import__("ends").page()+__import__("rescore").page()+f"""<h3 id="film3">A film that breaks at 3 V and stands five years of reading at 1 V</h3>
+"""+__import__("ends").page()+__import__("rescore").page()+__import__("dense").page()+f"""<h3 id="film3">A film that breaks at 3 V and stands five years of reading at 1 V</h3>
 <p><b>On paper: about {K_.thick(3.,1e-5):.1f} nm of silicon oxide. With plain assumptions it just holds, and then the reading voltage must be off whenever the cell is not read.</b> Calculated from published breakdown times of oxide. Nobody measured our cell.</p>
 """+head('Reading voltage','While it is read: 21 billion times 10 ns','Voltage on all the time for 5 years','Lowest writing voltage that is safe, just while read')+''.join(row(f'{v_:g} V',*[' / '.join(H__(K_.spare(3.,v_,e,t_)) for e in e2) for t_ in (K_.CHOSEN,K_.YEARS)],' / '.join(f'{K_.least(v_,e,K_.CHOSEN):.1f}' for e in e2)+' V') for v_ in VOLT)+END+f"""
 <p class="note">Times longer than needed until 1 cell in 1,000 is wrong, good / plain, with writing at 3 V. Under 1 fails.</p>
@@ -135,8 +135,9 @@ def page():
 <tr><td><b>4. 64 lines</b> on one shared circuit</td><td>write one line, read the 63 others. Then set a line, open its switch, and watch its voltage at 85 degrees</td><td>no cell changes; the line moves by less than 5% in 0.1 thousandths of a second</td><td>a whole line changes, or the line moves faster</td></tr>
 <tr><td><b>5. 3,000 cells</b> with diodes on one line</td><td>one chosen cell against the sum of the leaks</td><td>at least 3 times the sum</td><td>less</td></tr>
 <tr><td><b>6. Circuits that tell 0 from 1,</b> in 4 sizes from 6 to 48 um<sup>2</sup>, each on a line with 3,000 cells</td><td>the smallest current and the smallest step each can tell, and the time it needs</td><td>1 millionth of an ampere and 0.1 V in 26 ns with at most 24 um<sup>2</sup></td><td>slower, or larger</td></tr>
+<tr><td><b>7. Film switches,</b> laid on top of the finished chip, or on a bare wafer: gate 0.05 to 0.2 um long, set 0, 0.05 or 0.1 um away from the drain</td><td>leak while holding 3 to 8 V, a million times; current when on; the same after an hour at 85 degrees</td><td>at most 0.5 um<sup>2</sup> for a line, holds the voltage found in 1, and passes 50 millionths of an ampere; 0.05 is the best we can use</td><td>over 1 um<sup>2</sup>, or breaks</td></tr>
 </table></div>
-<p><b>Order,</b> by <a href="#measure">how much each moves the cost</a>: 6, 2, 1, then 5, 3, 4. If 3 fails at the voltage of 1, the small switch is of no use, and the rest matters less.</p>
+<p><b>Order,</b> by <a href="#measure">how much each moves the cost</a>: 6, 2, 1, then 5, 3, 4. If 3 fails at the voltage of 1, the small switch is of no use, and the rest matters less. <b>7 decides about the cheaper designs as a whole:</b> <a href="#rescore">all of them</a> move the switches into a film. The plant that makes the plain chip does not lay such a film, so 7 needs a laboratory that does. We found no public price, and it is not in the sums below.</p>
 <div class="wide"><table style="min-width:40em">
 <tr><th>What it costs</th><th>Public price</th><th>Note</th></tr>
 <tr><td>The chip, 1 mm<sup>2</sup></td><td>&euro;9,169</td><td><a href="https://europractice-ic.com/schedules-prices-2027">2027 list</a>, buyer outside the EU; &euro;7,969 inside. Number of chips not stated</td></tr>

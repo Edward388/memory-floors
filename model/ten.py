@@ -13,6 +13,8 @@ SWITCH=(.08,.25)       # um2 at 28 nm, E: one switch for each line; `share` line
 RL=(3.,6.)             # E: ohm of a line for each cell: 20 x 40 nm, 40 nm long, 6e-8 / 12e-8 ohm m. SAG: share of the reading voltage that may be lost along a line. Lines are fed at their middle, so half the length counts
 FILM=(.05,.5)          # um2 of film for the switch of one line, made in a layer over the base and not in silicon. S: 15 uA in one upright transistor of indium gallium zinc oxide for DRAM cells (Kioxia, IEDM 2024; its page gives neither size nor volts). E: 80 nm apart, 8 or 78 of them side by side, for the writing current of 50 uA with room to spare, or of 1 mA
 FILMC=(3*3000/52,5*3500/52)      # $ a wafer for one such layer: 3 / 5 average drawing steps, E
+MLS=(1.,2.); MLC=(1.,1.06)   # more than two states in a cell. MLS, E: how much closer than evenly the two nearest states lie; the smallest step then limits leaks and fills the line more slowly. PREM (US7180123) sets even steps by checking after each pulse; SanDisk (US9472301) tells of four states a factor of ten apart. MLC, E: spare bits more than for one bit
+SLOWI=2e-7               # S2: the 26 ns were measured with cells under 0.2 uA; a smaller step takes longer in proportion, E
 BARE=((.05,.2),(1.,3.))           # $, E: placing a bare chip; the film or board under all of them
 SAG=.1; FREE=.8         # FREE, E: share of the circuits at line ends that may be at work at the same moment
 AR=(6.6e-15,2e-15)       # E: m2 of film for a cell: 70 nm hole x 30 nm; 32 x 20
@@ -25,14 +27,14 @@ FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide);
 HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the plain end does not let them shrink with the base
 TABLE=dict(busy=(0.9232,0.7197),link=(7.14,63.75),peak=(2.754,2.826),die=(100.0,100.0)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
 NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
-def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=None,sx=None,dio=False,film=False):
+def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=None,sx=None,dio=False,film=False,lv=None):
     """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory; die: mm2 of a chip at most; sx: how much faster than the average bits must be read"""
-    BITS=bits_ or E.N*E.CODE
+    BITS=(bits_ or E.N*E.CODE)*(MLC[e] if bits>1 else 1.)
     dio=dio or kind=='once'        # cells with a diode, drawn or in a hole: lines rest at two voltages
     x=lambda n,t:t[0] if n in good else t[e]
-    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; u_=0 if 'USE' in good else e; tab=mul and sx is None; sx=sx or (TABLE['peak'][u_] if tab else 1.); die=die or (TABLE['die'][u_] if tab else 100.); mult=((V.work(u_,w)*mm*(TABLE['busy'][u_] if tab else 1.)+(TABLE['link'][u_]*w/W0 if tab else 0.)) if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
+    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; u_=0 if 'USE' in good else e; tab=mul and sx is None; sx=sx or (TABLE['peak'][u_] if tab else 1.); die=die or (TABLE['die'][u_] if tab else 100.); mult=((V.work(u_,w)*mm*(TABLE['busy'][u_] if tab else 1.)+(TABLE['link'][u_]*w/W0 if tab else 0.)) if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=lv or 2**bits-1; rb*=MLC[e] if bits>1 else 1.; ML=lv*MLS[e] if bits>1 else 1.; best=None
     DR=x('DRV',E.DRV); drv=DR/share+(x('SW',SWITCH) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
-    c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/lv; top=top if kind=='fer' else min(top,SAG*x('VR',E.VR)/(x('ION',E.ION)*x('RL',RL)/2))
+    c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/(lv if kind=='fer' else ML); top=top if kind=='fer' else min(top,SAG*x('VR',E.VR)/(x('ION',E.ION)*x('RL',RL)/2))
     for l in [z for z in (1,2,4,8,12,16,24,32,48,64,96,128,192,256,384) if z<=cap]:
         for k in [2**i for i in range(4,15)]+([1536,2560,3072,3333]+[top] if kind!='fer' else []):
             if kind=='fer':
@@ -42,7 +44,7 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
                 pt=BITS/bits/l*x('PT',PT)
             else:
                 if k>top: continue
-                t=x('TAU',E.TAU)+k*x('CC',E.CC)*x('DV',E.DV)/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k*k; ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k))*(SWING[e] if dio else 1.)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
+                t=x('TAU',E.TAU)*(max(1.,SLOWI*ML/x('ION',E.ION)) if ML>1 else 1.)+k*x('CC',E.CC)*x('DV',E.DV)*ML/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k*k; ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k))*(SWING[e] if dio else 1.)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
             sh_=share; m=rb*t/bits; one=m*sx*k*k*bits/BITS                       # one: cells read at once in a field of k x k on one layer, if the data lie evenly over all fields
             while kind!='fer' and sh_>1 and one>(FREE-(AGAIN[e] if dio and sh_>1 else 0))*k/sh_: sh_/=2       # fewer lines to a circuit where much is read at once
             drv=DR/sh_+(x('SW',SWITCH)*(2 if kind=='fer' else 1) if sh_>1 and not film else 0.)        # ferroelectric: still two, a floating line may disturb a cell that reading empties; not studied
@@ -107,13 +109,13 @@ def page():
 <ul>
 <li><b>We choose the cell that is written once.</b> It is the closest with good assumptions and with plain ones. It does not need the cell that leaks little to be rewritable. Its faults: a new model needs a new memory, and the layers are drawn one by one. <a href="#printed">Printing the contents instead</a> is below.</li>
 <li><b>Even with every saving the plain case is {oa[1]:,.0f} dollars, {oa[1]/40:.1f} times the goal.</b> Three of its causes at our good estimates still leave it at {d([block('once')[1][3][1]])}. We did not make the plain assumptions milder to get there.</li>
-<li><b>The $8 in the good case needs a base of 7 nm and 3 bits in a cell.</b> On our 28 nm base it is {d([best28('once',0)[0]])}, over $10. A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> describes three or four states in such a cell; we found no memory that has them.</li>
+<li><b>The $8 in the good case needs a base of 7 nm and 3 bits in a cell.</b> On our 28 nm base it is {d([best28('once',0)[0]])}, over $10. A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> describes three or four states in such a cell. <a href="#dense">What others measured, and why more states do not help our plain case</a>.</li>
 </ul>
 <p><b>Where the money is,</b> resistance cells at 250 words: {d([x['circ'] for x in r])} for circuits and multipliers with the base they fill, {d([x['store'] for x in r])} for keeping the bits, {d([x['shell'] for x in r])} for package, test and power.</p>
 <p><b>Savings on keeping, and then on circuits,</b> each one alone:</p>
 '''+head('Saving',*[n for _,n in KIND])+row('None',*[d(now[k]) for k,_ in KIND])+lev(STORE)+lev(CIRC)+END+f'''
 <ul>
-<li><b>More bits in a resistance cell make it dearer.</b> The states lie closer, so leaks allow fewer cells on a line, and more circuits are needed.</li>
+<li><b>More bits in a cell make the plain case dearer.</b> The states lie closer, so leaks allow fewer cells on a line, each read takes longer, and more circuits are needed. Until January 1, 2027 we had not counted the longer read.</li>
 <li><b>Of the savings on circuits, 64 lines to one circuit does most</b> for two of the three. Smaller multipliers, 4 bits by 8, give exactly the same answer, because the weights have at most 4 bits for the most part.</li>
 <li><b>A newer base brings little.</b> Circuits at line ends must stand the writing voltage. In the plain case we do not let them shrink. Then 14 nm saves a few dollars, and 7 nm costs more.</li>
 <li><b>The package is no longer the problem.</b> Without it we save less than $1 in the good case.</li>
