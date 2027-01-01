@@ -28,11 +28,11 @@ import argparse
 RULER={'good':dict(W=2000.,s=.0025,A=63617.25,d=.0291,b=3.),   # W: fits what Sandisk paid for wafers in fiscal 2025
        'poor':dict(W=2000.,s=.004,A=63617.25,d=.0291,b=3.)}    # s: our estimate; d: from the published size of a 332-layer chip
 EXAMPLES=(('HBM3E, chips alone',2.04,2.04),('DDR5',.68,.68),('Flash, 3 bits in a cell',.032,.032),
-          ('Our flash, 1 bit, calculated, not built',.0647,.1584))      # $ for a GB, good / poor; all are estimates
+          ('Our flash, 1 bit, calculated, not built',.1056,.1584))      # $ for a GB, good / poor; all are estimates
 RIVALS=(('DeepSeek 671B',.671,(('HBM3E','built',1123,1581),('DDR5','built',426,626),('Ordinary SSDs','built',903,1140),
-          ('HBF at $0.64 a GB, one analyst','announced',220,228),('Ours, no DRAM','on paper, calculated',27,85))),
+          ('HBF at $0.64 a GB, one analyst','announced',220,228),('Ours, no DRAM','on paper, calculated',39.7,85))),
         ('Kimi K3, 2.8 trillion',2.78,(('HBM3E','built',4332,6090),('DDR5','built',1495,2252),('Ordinary SSDs','built',3542,3949),
-          ('HBF at $0.64 a GB, one analyst','announced',834,853),('Ours, no DRAM','on paper, calculated',92,290))))      # $ for the whole memory, good / poor; our calculation, 20 words a second
+          ('HBF at $0.64 a GB, one analyst','announced',834,853),('Ours, no DRAM','on paper, calculated',143.4,290))))      # $ for the whole memory, good / poor; our calculation, 20 words a second
 def floor(W,s,A,d,b): return 8*W*s/(A*d*b)
 def distance(cost,**r): return cost/floor(**r)
 if __name__=='__main__':

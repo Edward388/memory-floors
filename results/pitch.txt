@@ -5,12 +5,12 @@ pitch | layers | cost of a bit, wafer costs the same | every layer costs the sam
 20 nm | 664 | 0.55 / 0.70 | 0.83 / 1.09 | 8.0, 12.0 | 0.48 | 4.0 | 6 | 263 / 3.02 | 0.2 | 0.04; cut film 0.19
 hole 80 -> 70 nm with the same wall between holes: density x1.12; wall of films 2 x 20 nm leaves 40 -> 30 nm for channel and core; hole is 375 -> 429 times as deep as wide (30 um in one go)
 machine with 302 GB, 1 bit a cell, $ good / poor
-  16 GB, 16/20 chips, as the main form, 40 nm: kind 53 / 125; harsh 53 / 125
-  16 GB, 16/20 chips, as the main form, 30 nm: kind 49 / 117; harsh 51 / 125
-  16 GB, 16/20 chips, as the main form, 25 nm: kind 47 / 113; harsh 51 / 126
-  16 GB, 16/20 chips, as the main form, 20 nm: kind 44 / 110; harsh 50 / 129
-  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 40 nm: kind 36 / 79; harsh 36 / 79
-  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 30 nm: kind 32 / 71; harsh 35 / 79
-  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 25 nm: kind 30 / 68; harsh 34 / 80
-  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 20 nm: kind 28 / 64; harsh 33 / 84
+  16 GB, 16/20 chips, as the main form, 40 nm: kind 65 / 125; harsh 65 / 125
+  16 GB, 16/20 chips, as the main form, 30 nm: kind 58 / 117; harsh 62 / 125
+  16 GB, 16/20 chips, as the main form, 25 nm: kind 54 / 113; harsh 61 / 126
+  16 GB, 16/20 chips, as the main form, 20 nm: kind 51 / 110; harsh 60 / 129
+  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 40 nm: kind 48 / 79; harsh 48 / 79
+  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 30 nm: kind 41 / 71; harsh 45 / 79
+  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 25 nm: kind 38 / 68; harsh 44 / 80
+  A4: 8 chips, 8 GB, own test, same packages, controller in the processor, 20 nm: kind 34 / 64; harsh 43 / 84
 floor per layer: thinner layers change "bits for each layer that is paid for" only if a layer gets cheaper; harsh case: floor for any number of layers stays 6.5 / 10.4 $

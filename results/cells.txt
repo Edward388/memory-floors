@@ -1,18 +1,18 @@
 |
 |Bits in a cell|Cells, good / poor|Reading circuits|Life, years|Machine, 16 GB of DRAM|8 GB|
-|1 bit everywhere|$18 / $32|$1 / $19|over 100 / 6.0||$37 / $92||$31 / $80||
-|1 bit everywhere, 8 layers read on one charge|$18 / $32|$1 / $11|over 100 / 9.3||$37 / $84||$31 / $72||
-|1.5 bits everywhere|$12 / $22|$3 / $25|over 100 / 2.1||$33 / $87||$27 / $75||
-|2 bits everywhere|$9 / $16|$4 / $32|over 100 / 0.57||$31 / $89||$25 / $77||
-|1 bit for the part always read, 1.5 for the experts|$12 / $22|$2 / $23|over 100 / 2.6||$33 / $86||$26 / $74||
-|1 bit for the part always read, 2 for the experts|$9 / $17|$3 / $28|over 100 / 0.85||$31 / $85||$24 / $73||
-|The same with 1.5, and 8 layers read on one charge|$12 / $22|$1 / $14|over 100 / 4.1||$32 / $77||$25 / $65||
-|The same with 2, and 8 layers read on one charge|$9 / $17|$2 / $17|over 100 / 1.3||$29 / $74||$23 / $62||
+|1 bit everywhere|$30 / $32|$1 / $19|over 100 / 6.0||$49 / $92||$43 / $80||
+|1 bit everywhere, 8 layers read on one charge|$30 / $32|$1 / $11|over 100 / 9.3||$49 / $84||$43 / $72||
+|1.5 bits everywhere|$20 / $22|$3 / $25|over 100 / 2.1||$41 / $87||$35 / $75||
+|2 bits everywhere|$15 / $16|$4 / $32|over 100 / 0.57||$38 / $89||$31 / $77||
+|1 bit for the part always read, 1.5 for the experts|$20 / $22|$3 / $23|over 100 / 2.6||$41 / $86||$35 / $74||
+|1 bit for the part always read, 2 for the experts|$15 / $17|$4 / $28|over 100 / 0.85||$37 / $85||$31 / $73||
+|The same with 1.5, and 8 layers read on one charge|$20 / $22|$1 / $14|over 100 / 4.1||$40 / $77||$33 / $65||
+|The same with 2, and 8 layers read on one charge|$15 / $17|$2 / $17|over 100 / 1.3||$36 / $74||$29 / $62||
 |
 1 bits: poor end, harm must be 1.9 times less = 0.23 V lower; can go 2.24 V lower | life at today's voltage 218.18 / 2.69
 1.5 bits: poor end, harm must be 4.0 times less = 0.53 V lower; can go 0.21 V lower | life at today's voltage 99.99 / 1.23
 2 bits: poor end, harm must be 8.8 times less = 0.82 V lower; can go 0.00 V lower | life at today's voltage 45.82 / 0.57
-good {'cells': 18.1, 'circ': 0.9, 'life': 993.2, 'kb': 935.6, 'arr': 285.4, 'cir': 280.7} machine 0.9 rest 16/8 GB 18.2 11.9
+good {'cells': 29.5, 'circ': 1.5, 'life': 993.2, 'kb': 935.6, 'arr': 285.4, 'cir': 280.7} machine 1.5 rest 16/8 GB 18.4 12.0
 poor {'cells': 32.5, 'circ': 19.3, 'life': 6.0, 'kb': 1577.2, 'arr': 285.4, 'cir': 804.4} machine 19.3 rest 16/8 GB 40.5 28.5
 poor end, one assumption at a time set to its good value:
   circuit area: $10.1

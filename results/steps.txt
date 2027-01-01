@@ -1,4 +1,4 @@
-floor [7.479969379861727, 8.78377056290931] good now 4.977492507858514
+floor [7.479969379861727, 8.78377056290931] good now 6.609391577131649
 |
 |Step|Cost, poor assumptions|Times above the floor of $8.8|What must be solved|
 ||Now: 1 bit in a cell, thin shell||$92|10.5|Flash chips with about 80 data pins; a pass voltage 0.3 V lower|

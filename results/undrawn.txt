@@ -18,6 +18,6 @@
    layers needed and usable share, pitch 7 nm: 1: 131% / 183% 2: 69% / 100% 4: 39% / 58% 8: 23% / 37% 16: 15% / 27%
 4. map: 4.93e+06 arrays, 16 s to find all names at 1 us a try and 16384 arrays at once; reading every cell once at 300 GB/s 1 s; names 33 GB
    map of each cell if 90% work: 0.52 bits for a good bit; with coding known to the writer alone: none needed, 90% of the bits stay
-5. cells free, now: $35 / $92; circuits free too: $34 / $73
-5. cells free, thin shell: $19 / $60; circuits free too: $18 / $40
+5. cells free, now: $36 / $92; circuits free too: $34 / $73
+5. cells free, thin shell: $20 / $60; circuits free too: $18 / $40
 5. cells free, thin shell, 8 GB: $13 / $48; circuits free too: $12 / $28

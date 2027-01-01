@@ -1,0 +1,24 @@
+|
+|Words a second|Needed from flash, with its code|Chips|Pins busy at 4.8 Gb/s|at 3.6 Gb/s|Read at once in a chip, against today|Heat|Packages at 30 W each|Machine with that many packages|
+|20|412 / 455 GB/s|12|72% / 79%|95% / 105%|1.1 / 1.8 times|29 / 116 W|1 / 4|$40 / $84|
+|50|1030 / 1136 GB/s|24|89% / 99%|119% / 132%|1.4 / 2.3 times|74 / 290 W|3 / 10|$51 / $153|
+| 
+
+|
+|What exists|Data pins|GB/s|State|How it is connected|
+|Ordinary flash chip, newest (Kioxia)|8|4.8|speed shown in the maker's own test set-up; chip announced|wires|
+|Phone DRAM, one package (LPDDR5X)|64|76.8|sold|flat, soldered|
+|zNAND-O, 4 flash chips high (Samsung)|not given|200, about 50 a chip|announced, aimed at 2028; the speed is from a study|vertical wires through the chips|
+|HBS, flash and DRAM up to 16 high (SK hynix)|not given|not given|reported, not confirmed|vertical wires beside the chips, none through them|
+||Ours, one chip||80||48| at most; 34 / 38 needed|on paper|flat, in an ordinary package|
+| 
+
+data pins of 12 chips: 960 ; Mac Studio M5 Ultra 1,228 GB/s at 9.6 Gb/s a pin = 1023 data pins (D)
+cool(): [(1, 12, 39.740298003579404, 39.740298003579404), (4, 12, 84.4264246630117, 85.08199210167103)] [(3, 24, 51.184853477877034, 49.913798544653226), (10, 30, 152.68693037872825, 160.04549977068388)]
+fewest pins at 20 words, 4.8 Gb/s: [58, 64]
+80 data pins a chip, 20 words: [(12, 39.7), (12, 84.4)]
+64 data pins a chip, 20 words: [(12, 39.7), (12, 84.4)]
+32 data pins a chip, 20 words: [(22, 42.5), (24, 93.8)]
+16 data pins a chip, 20 words: [(45, 47.7), (48, 114.2)]
+8 data pins a chip, 20 words: [(90, 58.8), (96, 154.3)]
+packages, $ each: (1.0, 2.0) wires, $ a chip: (0.1, 0.3) chips of DRAM: [0.0, 0.0]

@@ -4,7 +4,7 @@
 import pathlib,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 R=pathlib.Path(__file__).resolve().parent
-NAMES='floor3 fifty shell circ cells steps distance onewall wallrange tower undrawn wiring careless onetable machine passv pitch volts ruler ruler_web nodram hbfsplit'.split()
+NAMES='floor3 fifty shell circ cells steps distance onewall wallrange tower undrawn wiring careless onetable machine passv pitch volts ruler ruler_web nodram hbfsplit package'.split()
 def run(n):
     r=subprocess.run([sys.executable,'-B',str(R/'model'/f'{n}.py')],capture_output=True,text=True,cwd=R); return n,r.returncode,r.stdout,r.stderr
 def main():
