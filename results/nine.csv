@@ -1,0 +1,10 @@
+program,says,threads,instructions,reads_from_memory,lines_written_back,bytes_touched,misses_of_16_MB
+webcache,Web cache (memcached),1,13002096275,13519219,7813808,8208162816,6665956
+redis,"Key store (redis), few keys very popular",1,104187200618,80584699,9019202,9375739904,19152280
+redis_flat,"Key store (redis), popularity flatter",1,105533375192,120633632,12505444,9375703040,28865491
+redis_write,"Key store (redis), many writes",1,492216969820,88805492,46793895,9375739904,19274014
+sqlite,"Database (SQLite), many small requests",1,235414265638,258528553,80676676,5358075904,14577321
+tpch,"Database, large questions (TPC-H)",4,169256806792,692114657,159802677,14212702208,42640950
+compile,"Compiling SQLite (gcc), all of it work",1,44431244300,35933959,19886921,353275904,1447644
+qwen,Qwen 7B writing,4,120856871985,1178994689,2319244,8180600832,18488974
+qwenlong,"Qwen 7B, long text",4,472986076273,2407179295,2589961,9978105856,102055301
