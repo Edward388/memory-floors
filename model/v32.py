@@ -12,7 +12,7 @@ def proc(e,r,kind,m,n,sparse=True,B=None):
     """processor of 28 nm at both ends, as in inflash.py: the same multipliers for every memory; data pins as that memory needs"""
     fl=0; pins={'hbm':n*1024*HPHY[e],'ddr':n*64*I.PHY[e]}[kind]
     import timing as T
-    mm=T.need(e,r,B or n*BW[kind],T.DRAMT,d=T.data(e,m)) if sparse and T.ON else work(e,r,sparse)
+    mm=min((x for x in (T.need(e,r,B or n*BW[kind],T.DRAMT,d=T.data(e,m,g),K=T.k3(m),S=g) for g in ((True,False) if T.k3(m) else (None,))) if x is not None)) if sparse and T.ON else work(e,r,sparse)
     return (mm+fl*Q.CODE*I.EA[e]/I.SC[e]+pins)*I.FAB/(S.A*R.CI.YC)+I.PKG[e]+R.M.TEST[e]
 def whole(m,e,r,sparse=True):
     """ours with its processor"""

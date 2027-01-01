@@ -14,27 +14,27 @@ K3: expert 33.03 M, experts 2723 B, 48.6 B of them for a word, always 55.6 B; fi
 floor without speed 7.5 / 8.8 flash alone 2.2 / 3.5
 
 == Kimi K3, 2.8 trillion 1242 GB
-20 words: $212 / 313 life 964 / 16.9 (3.8 V 2.22e+03 / 72.4) W 74 / 260 chips 32 / 32 DRAM 16 / 32 GB, flash 1118 / 1083 dram 77 / 203 GB/s guess False / True | floor 22.0 / 27.0 = 8.9 + 2.2 + 10.8 / 14.3 + 2.2 + 10.5 | times 9.7 / 11.6
-    cells 176/165, reading circuits 9/25, DRAM 11/22, packages 6/18, test 3/12, controller 1/3, board, power 2/3, thrown away 4/66
+20 words: $229 / 458 life 964 / 16.9 (3.8 V 2.22e+03 / 72.4) W 75 / 263 chips 64 / 60 DRAM 28 / 76 GB, flash 1118 / 1083 dram 77 / 203 GB/s guess False / True | floor 22.0 / 27.0 = 8.9 + 2.2 + 10.8 / 14.3 + 2.2 + 10.5 | times 10.4 / 17.0
+    cells 176/165, reading circuits 9/91, DRAM 19/52, packages 12/39, test 6/24, controller 1/3, board, power 2/3, thrown away 4/81
     HBM $4332 / 6090 414 / 408 W; DDR5 $1495 / 2252 26 / 26 x 48 / 48 GB 126 / 179 W; SSD $3542 / 3949 76 / 74 680 / 658 W; HBF $834 / 853
-50 words: $234 / 486 life 447 / 6.89 (3.8 V 2.22e+03 / 53.2) W 185 / 650 chips 68 / 64 DRAM 32 / 80 GB, flash 2795 / 2707 dram 192 / 508 GB/s guess False / True | floor 38.2 / 42.7 = 8.9 + 2.2 + 27.0 / 14.3 + 2.2 + 26.2 | times 6.1 / 11.4
-    cells 176/165, reading circuits 9/103, DRAM 22/54, packages 12/41, test 6/26, controller 1/3, board, power 2/3, thrown away 5/90
-    HBM $4332 / 6090 512 / 497 W; DDR5 $1990 / 2772 59 / 78 x 24 / 16 GB 190 / 311 W; SSD $8784 / 9737 189 / 183 1700 / 1646 W; HBF $845 / 885
-100 words: $304 / 815 life 226 / 3.45 (3.8 V 2.22e+03 / 33.8) W 370 / 1300 chips 132 / 128 DRAM 60 / 160 GB, flash 5590 / 5414 dram 384 / 1016 GB/s guess False / True | floor 65.2 / 68.9 = 8.9 + 2.2 + 54.1 / 14.3 + 2.2 + 52.4 | times 4.7 / 11.8
-    cells 176/165, reading circuits 41/249, DRAM 41/109, packages 24/82, test 12/52, controller 1/3, board, power 2/3, thrown away 6/153
-    HBM $4332 / 6090 675 / 646 W; DDR5 $3017 / 4148 117 / 117 x 16 / 16 GB 309 / 577 W; SSD $17554 / 19454 378 / 366 3399 / 3292 W; HBF $864 / 940
+50 words: $328 / 909 life 447 / 6.89 (3.8 V 2.22e+03 / 53.2) W 188 / 657 chips 152 / 148 DRAM 72 / 184 GB, flash 2795 / 2707 dram 192 / 508 GB/s guess False / True | floor 38.2 / 42.7 = 8.9 + 2.2 + 27.0 / 14.3 + 2.2 + 26.2 | times 8.6 / 21.3
+    cells 176/165, reading circuits 51/293, DRAM 49/125, packages 28/96, test 14/60, controller 1/3, board, power 2/3, thrown away 7/164
+    HBM $4332 / 6090 512 / 497 W; DDR5 $2015 / 2772 78 / 78 x 16 / 16 GB 177 / 311 W; SSD $8784 / 9737 189 / 183 1700 / 1646 W; HBF $845 / 885
+100 words: $493 / 1657 life 226 / 3.45 (3.8 V 2.22e+03 / 33.8) W 376 / 1315 chips 304 / 292 DRAM 140 / 368 GB, flash 5590 / 5414 dram 384 / 1016 GB/s guess False / True | floor 65.2 / 68.9 = 8.9 + 2.2 + 54.1 / 14.3 + 2.2 + 52.4 | times 7.6 / 24.1
+    cells 176/165, reading circuits 124/628, DRAM 95/250, packages 56/191, test 28/119, controller 1/3, board, power 2/3, thrown away 10/298
+    HBM $4332 / 6090 675 / 646 W; DDR5 $3171 / 4571 123 / 129 x 16 / 16 GB 316 / 591 W; SSD $17554 / 19454 378 / 366 3399 / 3292 W; HBF $864 / 940
 floor without speed 11.2 / 16.5 flash alone 8.9 / 14.3
 
 == Kimi K3, files as released 1561 GB
-20 words: $269 / 404 life 1.11e+03 / 11.9 (3.8 V 2.22e+03 / 63.6) W 139 / 454 chips 52 / 48 DRAM 20 / 32 GB, flash 2113 / 1949 dram 109 / 203 GB/s guess True / True | floor 33.9 / 39.1 = 11.2 + 2.2 + 20.4 / 18.0 + 2.2 + 18.8 | times 7.9 / 10.3
-    cells 222/207, reading circuits 11/51, DRAM 14/22, packages 9/25, test 5/16, controller 1/3, board, power 2/3, thrown away 5/77
+20 words: $301 / 673 life 1.11e+03 / 11.9 (3.8 V 2.22e+03 / 63.6) W 140 / 457 chips 100 / 108 DRAM 36 / 76 GB, flash 2113 / 1949 dram 109 / 203 GB/s guess True / True | floor 33.9 / 39.1 = 11.2 + 2.2 + 20.4 / 18.0 + 2.2 + 18.8 | times 8.9 / 17.2
+    cells 222/207, reading circuits 20/188, DRAM 24/52, packages 18/58, test 9/36, controller 1/3, board, power 2/3, thrown away 6/126
     HBM $5443 / 7651 541 / 538 W; DDR5 $2080 / 3048 50 / 50 x 32 / 32 GB 181 / 275 W; SSD $6646 / 7011 143 / 132 1285 / 1185 W; HBF $1045 / 1061
-50 words: $326 / 702 life 486 / 4.8 (3.8 V 2.22e+03 / 41.2) W 346 / 1135 chips 124 / 116 DRAM 44 / 80 GB, flash 5282 / 4873 dram 273 / 508 GB/s guess True / True | floor 64.5 / 67.3 = 11.2 + 2.2 + 51.1 / 18.0 + 2.2 + 47.1 | times 5.0 / 10.4
-    cells 222/207, reading circuits 32/209, DRAM 30/54, packages 22/63, test 11/39, controller 1/3, board, power 2/3, thrown away 7/124
-    HBM $5443 / 7651 695 / 687 W; DDR5 $2811 / 3760 109 / 106 x 16 / 16 GB 288 / 520 W; SSD $16571 / 17498 357 / 330 3212 / 2963 W; HBF $1061 / 1093
-100 words: $451 / 1219 life 244 / 2.4 (3.8 V 2.22e+03 / 24.4) W 692 / 2270 chips 248 / 228 DRAM 88 / 160 GB, flash 10564 / 9746 dram 547 / 1016 GB/s guess True / True | floor 115.6 / 114.4 = 11.2 + 2.2 + 102.2 / 18.0 + 2.2 + 94.2 | times 3.9 / 10.6
-    cells 222/207, reading circuits 92/471, DRAM 60/109, packages 44/122, test 22/77, controller 1/3, board, power 2/3, thrown away 9/226
-    HBM $5443 / 7651 952 / 936 W; DDR5 $5610 / 7464 218 / 211 x 16 / 16 GB 575 / 1039 W; SSD $33130 / 34924 714 / 659 6424 / 5926 W; HBF $1091 / 1148
+50 words: $488 / 1365 life 486 / 4.8 (3.8 V 2.22e+03 / 41.2) W 350 / 1143 chips 284 / 264 DRAM 100 / 184 GB, flash 5282 / 4873 dram 273 / 508 GB/s guess True / True | floor 64.5 / 67.3 = 11.2 + 2.2 + 51.1 / 18.0 + 2.2 + 47.1 | times 7.6 / 20.3
+    cells 222/207, reading circuits 110/550, DRAM 68/125, packages 50/143, test 25/89, controller 1/3, board, power 2/3, thrown away 9/245
+    HBM $5443 / 7651 695 / 687 W; DDR5 $2940 / 3936 114 / 111 x 16 / 16 GB 293 / 526 W; SSD $16571 / 17498 357 / 330 3212 / 2963 W; HBF $1061 / 1093
+100 words: $775 / 2544 life 244 / 2.4 (3.8 V 2.22e+03 / 24.4) W 700 / 2285 chips 568 / 524 DRAM 200 / 368 GB, flash 10564 / 9746 dram 547 / 1016 GB/s guess True / True | floor 115.6 / 114.4 = 11.2 + 2.2 + 102.2 / 18.0 + 2.2 + 94.2 | times 6.7 / 22.2
+    cells 222/207, reading circuits 249/1154, DRAM 136/250, packages 100/282, test 50/177, controller 1/3, board, power 2/3, thrown away 15/467
+    HBM $5443 / 7651 952 / 936 W; DDR5 $5867 / 7817 228 / 221 x 16 / 16 GB 587 / 1051 W; SSD $33130 / 34924 714 / 659 6424 / 5926 W; HBF $1091 / 1148
 floor without speed 13.5 / 20.2 flash alone 11.2 / 18.0
 
 == less cost of speed, 50 words
@@ -46,11 +46,11 @@ DeepSeek 671B | guesses that share experts | 85 / 153 | 451 / 5.24 | 53 / 177 | 
 DeepSeek 671B | pass voltage 3.8 V | 85 / 158 | 2.22e+03 / 42 | 53 / 193 | 677 / 766 | 40 / 40
 DeepSeek 671B | 8 layers + 3.8 V | 85 / 139 | 2.22e+03 / 54.2 | 44 / 155 | 677 / 766 | 40 / 40
 DeepSeek 671B | 8 layers + 3.8 V + shared | 85 / 137 | 2.22e+03 / 55.9 | 44 / 142 | 677 / 696 | 40 / 40
-Kimi K3, 2.8 trillion | as it is | 234 / 486 | 447 / 6.89 | 185 / 650 | 2795 / 2707 | 32 / 80
-Kimi K3, 2.8 trillion | 8 layers on one charge | 234 / 421 | 614 / 10.7 | 148 / 514 | 2795 / 2707 | 32 / 80
-Kimi K3, 2.8 trillion | always-read part in DRAM | 442 / 570 | 1.1e+03 / 9.49 | 145 / 539 | 1078 / 1908 | 300 / 208
-Kimi K3, 2.8 trillion | 5% most read experts in DRAM | 262 / 538 | 453 / 8.1 | 182 / 578 | 2622 / 2186 | 68 / 164
-Kimi K3, 2.8 trillion | guesses that share experts | 234 / 445 | 447 / 8.17 | 185 / 554 | 2795 / 2278 | 32 / 80
-Kimi K3, 2.8 trillion | pass voltage 3.8 V | 234 / 486 | 2.22e+03 / 53.2 | 185 / 650 | 2795 / 2707 | 32 / 80
-Kimi K3, 2.8 trillion | 8 layers + 3.8 V | 234 / 421 | 2.22e+03 / 64.2 | 148 / 514 | 2795 / 2707 | 32 / 80
-Kimi K3, 2.8 trillion | 8 layers + 3.8 V + shared | 234 / 391 | 2.22e+03 / 66.5 | 148 / 440 | 2795 / 2278 | 32 / 80
+Kimi K3, 2.8 trillion | as it is | 328 / 909 | 447 / 6.89 | 188 / 657 | 2795 / 2707 | 72 / 184
+Kimi K3, 2.8 trillion | 8 layers on one charge | 306 / 761 | 614 / 10.7 | 151 / 522 | 2795 / 2707 | 72 / 184
+Kimi K3, 2.8 trillion | always-read part in DRAM | 992 / 985 | 1.1e+03 / 9.49 | 193 / 554 | 1078 / 1908 | 956 / 412
+Kimi K3, 2.8 trillion | 5% most read experts in DRAM | 317 / 927 | 453 / 8.1 | 184 / 589 | 2622 / 2186 | 100 / 324
+Kimi K3, 2.8 trillion | guesses that share experts | 328 / 822 | 447 / 8.17 | 188 / 561 | 2795 / 2278 | 72 / 184
+Kimi K3, 2.8 trillion | pass voltage 3.8 V | 328 / 909 | 2.22e+03 / 53.2 | 188 / 657 | 2795 / 2707 | 72 / 184
+Kimi K3, 2.8 trillion | 8 layers + 3.8 V | 306 / 761 | 2.22e+03 / 64.2 | 151 / 522 | 2795 / 2707 | 72 / 184
+Kimi K3, 2.8 trillion | 8 layers + 3.8 V + shared | 306 / 698 | 2.22e+03 / 66.5 | 151 / 447 | 2795 / 2278 | 72 / 184

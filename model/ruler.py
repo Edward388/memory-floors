@@ -50,8 +50,8 @@ def life(m,e,pas,ex,cell,harm=1.,skip=0.,a=True):
     E=F.cyc(cell,e); return E*sum(g for g,_ in c)/sum(g/gap(cell,e,f/harm) for g,f in c)/F.Y
 SRAM=(8.5,35.)         # mm2 for 4 MB in the circuit wafer: cells of 0.127 um2 (28 nm class) or 0.525 (65 nm class), times two for the rest. E; model/nodram.py
 def ours(m,e,r,*a,**k):
-    """the cheapest speed of reading above the average, from the timetable (timing.py); models other than V3.2: at the average"""
-    if m.get('name')!='DeepSeek V3.2': return _ours(m,e,r,*a,**k)
+    """the cheapest speed of reading above the average, from the timetable (timing.py); DeepSeek V3: at the average"""
+    if m.get('name')!='DeepSeek V3.2' and 'Kimi' not in m['name']: return _ours(m,e,r,*a,**k)
     import timing as T
     o=_ours(m,e,r,*a,**k); own=k.get('zero') is None; return T.choose(lambda up:_ours(m,e,r,*a,**dict(k,up=up)),e,r,m,o['fl'],CI.TR[e]*slow(e),o['dr'] if own else None)
 def _ours(m,e,r,cell=P.BASE,spec=None,layers=1,warm=False,hot=0.,share=None,zero=None,up=1.):
@@ -72,12 +72,12 @@ def _ours(m,e,r,cell=P.BASE,spec=None,layers=1,warm=False,hot=0.,share=None,zero
 SHELL=lambda e:MA.CTRL[e]+M.BOARD[e]
 def ddr(m,e,r,full=False):
     """cheapest mix of equal modules of 16 to 64 GB"""
-    fl,dr,_,need,_=min((traffic(m,e,r,s) for s in (True,False)),key=lambda t:t[0]+t[1]); 
+    sp=min((True,False),key=lambda s:sum(traffic(m,e,r,s)[:2])); fl,dr,_,need,_=traffic(m,e,r,sp)
     def f(up): c,n,g=MA.modules(e,m['gb']+need,(fl+dr)*up); return dict(cost=c+SHELL(e),n=n,g=g,W=(fl+dr)*8e-3*MA.DR[e]+n*g*MA.DI)
-    if m.get('name')!='DeepSeek V3.2': o=f(1.)
+    if m.get('name')!='DeepSeek V3.2' and 'Kimi' not in m['name']: o=f(1.)
     else:
         import timing as T
-        o=T.choose(f,e,r,m,fl+dr,T.DRAMT)
+        o=T.choose(f,e,r,m,fl+dr,T.DRAMT,S=sp); o['S']=sp
     return o if full else (o['cost'],o['n'],o['g'],o['W'])
 def hbm(m,e,r):
     fl,dr,_,need,_=traffic(m,e,r); n=max(math.ceil((m['gb']+need)/36),math.ceil((fl+dr)/1200)); return n*(36*F.HBM+MA.STK[e]+H.LAY[e])+SHELL(e),n,(fl+dr)*8e-3*MA.HRD+n*36*MA.HI/141
