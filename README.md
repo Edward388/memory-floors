@@ -31,12 +31,16 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 | `Tower` | a definition of memory; counting, errors, clearing, threshold, one wall |
 | `OneWall` | height and thickness of a wall, volume, cost of material |
 | `Wiring` | cells in a row, side by side, and short rows side by side, when some are dead |
+| `Wave` | lines that carry their own names give back what was written in any order, and two read together are noticed; the same for a wave; how many models k bits can make |
 | `Dead`, `RandomNames` | how much is left when the dead cells are known; names for wires connected at random |
 | `SumCheck`, `SelfTest`, `Readback` | wrong answers that are always noticed |
 | `Tiers`, `Layout` | what was written is read back across layers; often used data on short lines |
 
 ## Design 1.0
 `docs/design_1_0.md` (Korean, with pictures) and `model/design1.py`: what we have, the design we aim at ($14 / $61, middle $62, 9 of 10: $40 to $99, worst $182), and what must be true for it. It rests on four things nobody has confirmed, and it does not reach the goal.
+
+## A third chip, from a new principle (January 1, 2027)
+`docs/third_chip.md` (Korean, with a picture), `model/third.py`, `model/lots1.py` and `docs/wave_sim.md`: 31 ideas that each remove a piece of the cost, with the reason for each one that is closed. The one drawn in full lets lines draw lots and say their own name afterwards. On paper, with five years of electricity: middle $67.5 against $72.8 for the design we aimed at, 0.89% of the draws under $40 against 0.57%. The saving is gone if self-sorted lines cost as much as drawn ones. We found nobody who has shown it running. An earlier drawing, a wave through 64 lines, does not run as drawn in our own simulation; a wave of 2 lines does, at a middle of $70.5. The record is kept. Circuit simulation: `cc -O3 -o lots_t measure/wave/lots_t.c -lm`, then `python3 measure/wave/lots_scan.py ./lots_t`. `docs/rule.md` and `measure/pages/rule.py`: a test of how few bits of a model must be kept if the rest comes from a rule.
 
 ## Three experiments, one page each
 `docs/exp_flash.md`, `docs/test_chip.md`, `docs/exp_film.md`: what to make, what to measure, when it passes, money and time.

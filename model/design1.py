@@ -76,6 +76,7 @@ def told():
         else: v['plain']=float(q[1])
         o[p[0].replace('flash, ','')]=v
     return o
+EL='0.57%'      # results/lots1.txt; checked in web/check.py
 _D=lambda v:f'${v:,.0f}'; _pc=lambda v:'none' if v==0 else f'{v/N:.2%}' if v<N/100 else f'{v/N:.1%}'
 NAME={'aim':'The design we aim at','film switch fails':'The film switch breaks at 3 to 4 V: switches go back into silicon','small cells pass little current':'Small cells pass just 0.16 uA','printing is no cheaper':'A printed layer costs as much as a drawn one','circuit that tells 0 from 1 at its worst':'The circuit that tells 0 from 1 is large, slow and coarse','all four':'All four are false'}
 BEST_OF={'film switch fails':'film switch at its best','small cells pass little current':'current at its best','printing is no cheaper':'printing at its best','circuit that tells 0 from 1 at its worst':'circuit at its best','all four':'all four at their best'}
@@ -114,7 +115,7 @@ PIECE=(('store','Layers and the wafer area for them'),('mult','Multipliers, and 
 def page():
     u=told(); H_,R_,END=T.F.head,T.F.row,T.F.END; a=u['aim']; n=split(NOW); g=split(AIM); w=u['circuit that tells 0 from 1 at its worst']; ab=u['all four at their best']; now=RS.told()['now']; c2=lambda x,k:_D(x[0][k])+' / '+_D(x[1][k])
     return f"""<h2 id="design1">Design 1.0: what we have, and what must be true</h2>
-<p><b>The design we aim at rests on things nobody has confirmed, and it does not reach the goal. Its middle is {_D(a['mid'])}, 9 of 10 draws land between {_D(a['lo'])} and {_D(a['hi'])}, the worst is {_D(a['worst'])}, and {_pc(a['u40'])} come under $40.</b> Our design today, $26 / $89, stays our number. Both are for DeepSeek V3.2, one person, 250 words a second, no DRAM, with package and test. Calculated, never built; good / plain assumptions. {RS.WARN}</p>
+<p><b>The design we aim at rests on things nobody has confirmed, and it does not reach the goal. Its middle is {_D(a['mid'])}, 9 of 10 draws land between {_D(a['lo'])} and {_D(a['hi'])}, the worst is {_D(a['worst'])}, and {_pc(a['u40'])} come under $40.</b> Electricity is not in these sums; with five years of it {EL} come under $40 (<a href="#third">counted below</a>). Our design today, $26 / $89, stays our number. Both are for DeepSeek V3.2, one person, 250 words a second, no DRAM, with package and test. Calculated, never built; good / plain assumptions. {RS.WARN}</p>
 <h3 id="design1pic">What it looks like</h3>
 <div class="wide">{cut()}</div>
 <p><b>How to make it:</b></p>

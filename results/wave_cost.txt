@@ -1,0 +1,1 @@
+short wave | mid 52.32 lo 32.92 hi 101.9 worst 344.8 best 22.49 u11 0 u40 1780 u62 6928 u1123 1e+04 | first 200 draws together 11267.912
