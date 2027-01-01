@@ -1,0 +1,233 @@
+conversation 131072
+    1   20 new                          $26 5 W (mem 3 net 0) n 4 life nan -> 0.763 w/s/$ 3.76 w/J, 5 years $43 0.465 conv 1 L 128 k 2048 G 1 link 0mm2 res 0.02 W/mm2 | $177 10 W (mem 5 net 0) n 18 life nan -> 0.113 w/s/$ 1.91 w/J, 5 years $241 0.083 conv 13 L 4 k 1000 G 1 link 3mm2 once 0.01 W/mm2
+    1   20 flash                        $60 23 W (mem 20 net 0) n 8 life 979.6 -> 0.334 w/s/$ 0.875 w/J, 5 years $132 0.152 | $107 85 W (mem 80 net 0) n 12 life 11.2 -> 0.188 w/s/$ 0.234 w/J, 5 years $630 0.0317
+    1   20 HBM                          $1,132 106 W (mem 104 net 0) n 9 life inf -> 0.0177 w/s/$ 0.189 w/J, 5 years $1,467 0.0136 | $1,601 110 W (mem 105 net 0) n 9 life inf -> 0.0125 w/s/$ 0.181 w/J, 5 years $2,279 0.00878
+    1   20 HBM, 4 nm                    $1,164 105 W (mem 104 net 0) n 9 life inf -> 0.0172 w/s/$ 0.191 w/J, 5 years $1,495 0.0134 | $1,660 108 W (mem 105 net 0) n 9 life inf -> 0.0121 w/s/$ 0.186 w/J, 5 years $2,320 0.00862
+    1   50 new                          $44 9 W (mem 3 net 0) n 6 life nan -> 1.13 w/s/$ 5.48 w/J, 5 years $73 0.685 conv 1 L 64 k 1000 G 1 link 0mm2 res 0.02 W/mm2 | $181 26 W (mem 13 net 1) n 18 life nan -> 0.277 w/s/$ 1.91 w/J, 5 years $342 0.146 conv 13 L 4 k 1000 G 1 link 7mm2 once 0.02 W/mm2
+    1   50 flash                        $72 57 W (mem 51 net 0) n 24 life 425.6 -> 0.698 w/s/$ 0.875 w/J, 5 years $252 0.198 | $197 213 W (mem 200 net 0) n 24 life 4.5 -> 0.254 w/s/$ 0.234 w/J, 5 years $1,506 0.0332
+    1   50 HBM                          $1,133 131 W (mem 124 net 0) n 9 life inf -> 0.0441 w/s/$ 0.383 w/J, 5 years $1,545 0.0324 | $1,602 142 W (mem 129 net 0) n 9 life inf -> 0.0312 w/s/$ 0.353 w/J, 5 years $2,472 0.0202
+    1   50 HBM, 4 nm                    $1,165 127 W (mem 124 net 0) n 9 life inf -> 0.0429 w/s/$ 0.393 w/J, 5 years $1,567 0.0319 | $1,662 135 W (mem 129 net 0) n 9 life inf -> 0.0301 w/s/$ 0.371 w/J, 5 years $2,489 0.0201
+    1  250 new                          $52 45 W (mem 13 net 0) n 7 life nan -> 4.84 w/s/$ 5.57 w/J, 5 years $193 1.29 conv 3 L 8 k 1000 G 1 link 2mm2 once 0.08 W/mm2 | $357 105 W (mem 33 net 7) n 45 life nan -> 0.701 w/s/$ 2.38 w/J, 5 years $1,000 0.25 conv 14 L 1 k 384 G 1 link 89mm2 once 0.02 W/mm2
+    1  250 flash                        $178 286 W (mem 254 net 0) n 116 life 85.4 -> 1.4 w/s/$ 0.875 w/J, 5 years $1,080 0.231 | $796 1,067 W (mem 1,002 net 1) n 128 life 0.9 -> 0.314 w/s/$ 0.234 w/J, 5 years $7,345 0.034
+    1  250 HBM                          $1,136 295 W (mem 263 net 0) n 9 life inf -> 0.22 w/s/$ 0.847 w/J, 5 years $2,067 0.121 | $1,611 351 W (mem 285 net 0) n 9 life inf -> 0.155 w/s/$ 0.713 w/J, 5 years $3,762 0.0665
+    1  250 HBM, 4 nm                    $1,173 278 W (mem 263 net 0) n 9 life inf -> 0.213 w/s/$ 0.899 w/J, 5 years $2,050 0.122 | $1,682 315 W (mem 285 net 0) n 9 life inf -> 0.149 w/s/$ 0.792 w/J, 5 years $3,618 0.0691
+    8   20 new                          $55 25 W (mem 5 net 0) n 8 life nan -> 2.91 w/s/$ 6.32 w/J, 5 years $135 1.19 conv 10 L 8 k 1000 G 1 link 1mm2 once 0.05 W/mm2 | $286 66 W (mem 23 net 2) n 30 life nan -> 0.559 w/s/$ 2.43 w/J, 5 years $690 0.232 conv 108 L 4 k 1000 G 1 link 23mm2 once 0.04 W/mm2
+    8   20 flash                        $88 79 W (mem 58 net 0) n 28 life 683.6 -> 1.82 w/s/$ 2.04 w/J, 5 years $336 0.476 | $277 248 W (mem 207 net 0) n 24 life 8.5 -> 0.578 w/s/$ 0.645 w/J, 5 years $1,798 0.089
+    8   20 HBM                          $1,382 189 W (mem 169 net 0) n 11 life inf -> 0.116 w/s/$ 0.847 w/J, 5 years $1,979 0.0809 | $1,955 220 W (mem 178 net 0) n 11 life inf -> 0.0818 w/s/$ 0.729 w/J, 5 years $3,303 0.0484
+    8   20 HBM, 4 nm                    $1,424 178 W (mem 169 net 0) n 11 life inf -> 0.112 w/s/$ 0.899 w/J, 5 years $1,986 0.0806 | $2,032 197 W (mem 178 net 0) n 11 life inf -> 0.0787 w/s/$ 0.811 w/J, 5 years $3,242 0.0493
+    8   50 new                          $62 63 W (mem 13 net 0) n 9 life nan -> 6.5 w/s/$ 6.32 w/J, 5 years $261 1.53 conv 10 L 8 k 1000 G 1 link 3mm2 once 0.10 W/mm2 | $462 146 W (mem 30 net 12) n 57 life nan -> 0.866 w/s/$ 2.74 w/J, 5 years $1,358 0.295 conv 109 L 1 k 384 G 1 link 145mm2 once 0.03 W/mm2
+    8   50 flash                        $136 197 W (mem 146 net 0) n 68 life 285.8 -> 2.95 w/s/$ 2.04 w/J, 5 years $756 0.529 | $549 621 W (mem 516 net 1) n 68 life 3.4 -> 0.728 w/s/$ 0.645 w/J, 5 years $4,357 0.0918
+    8   50 HBM                          $1,386 308 W (mem 258 net 0) n 11 life inf -> 0.289 w/s/$ 1.3 w/J, 5 years $2,359 0.17 | $1,963 385 W (mem 281 net 1) n 11 life inf -> 0.204 w/s/$ 1.04 w/J, 5 years $4,324 0.0925
+    8   50 HBM, 4 nm                    $1,432 281 W (mem 258 net 0) n 11 life inf -> 0.279 w/s/$ 1.42 w/J, 5 years $2,319 0.173 | $2,051 329 W (mem 281 net 1) n 11 life inf -> 0.195 w/s/$ 1.22 w/J, 5 years $4,068 0.0983
+    8  250 new                          $155 286 W (mem 33 net 2) n 25 life nan -> 12.9 w/s/$ 6.99 w/J, 5 years $1,059 1.89 conv 25 L 2 k 384 G 1 link 43mm2 once 0.14 W/mm2 | $611 749 W (mem 209 net 22) n 76 life nan -> 3.28 w/s/$ 2.67 w/J, 5 years $5,210 0.384 conv 112 L 1 k 384 G 4 link 265mm2 once 0.12 W/mm2
+    8  250 flash                        $496 983 W (mem 731 net 0) n 324 life 57.3 -> 4.03 w/s/$ 2.03 w/J, 5 years $3,599 0.556 | $2,556 3,116 W (mem 2,582 net 17) n 324 life 0.7 -> 0.783 w/s/$ 0.642 w/J, 5 years $21,678 0.0923
+    8  250 HBM                          $1,431 1,103 W (mem 850 net 0) n 11 life inf -> 1.4 w/s/$ 1.81 w/J, 5 years $4,911 0.407 | $2,103 1,487 W (mem 965 net 5) n 11 life inf -> 0.951 w/s/$ 1.34 w/J, 5 years $11,228 0.178
+    8  250 HBM, 4 nm                    $1,554 966 W (mem 850 net 0) n 11 life inf -> 1.29 w/s/$ 2.07 w/J, 5 years $4,603 0.434 | $2,361 1,205 W (mem 965 net 3) n 11 life inf -> 0.847 w/s/$ 1.66 w/J, 5 years $9,758 0.205
+   64   20 new                          $150 181 W (mem 19 net 0) n 20 life nan -> 8.52 w/s/$ 7.09 w/J, 5 years $720 1.78 conv 78 L 48 k 1000 G 1 link 12mm2 res 0.20 W/mm2 | $1,282 422 W (mem 79 net 12) n 149 life nan -> 0.999 w/s/$ 3.03 w/J, 5 years $3,873 0.331 conv 871 L 1 k 384 G 4 link 141mm2 once 0.08 W/mm2
+   64   20 flash                        $287 438 W (mem 277 net 0) n 124 life 683.6 -> 4.46 w/s/$ 2.92 w/J, 5 years $1,669 0.767 | $1,236 1,312 W (mem 977 net 4) n 124 life 8.5 -> 1.04 w/s/$ 0.975 w/J, 5 years $9,288 0.138
+   64   20 HBM                          $3,385 609 W (mem 447 net 0) n 27 life inf -> 0.378 w/s/$ 2.1 w/J, 5 years $5,306 0.241 | $4,796 794 W (mem 459 net 4) n 27 life inf -> 0.267 w/s/$ 1.61 w/J, 5 years $9,670 0.132
+   64   20 HBM, 4 nm                    $3,503 522 W (mem 447 net 0) n 27 life inf -> 0.365 w/s/$ 2.45 w/J, 5 years $5,149 0.249 | $5,023 615 W (mem 459 net 4) n 27 life inf -> 0.255 w/s/$ 2.08 w/J, 5 years $8,796 0.146
+   64   50 new                          $227 440 W (mem 34 net 3) n 35 life nan -> 14.1 w/s/$ 7.27 w/J, 5 years $1,615 1.98 conv 80 L 2 k 384 G 1 link 78mm2 once 0.19 W/mm2 | $1,442 1,066 W (mem 198 net 40) n 170 life nan -> 2.22 w/s/$ 3 w/J, 5 years $7,986 0.401 conv 875 L 1 k 384 G 4 link 483mm2 once 0.15 W/mm2
+   64   50 flash                        $529 1,095 W (mem 691 net 1) n 308 life 285.8 -> 6.05 w/s/$ 2.92 w/J, 5 years $3,985 0.803 | $2,650 3,291 W (mem 2,443 net 21) n 308 life 3.4 -> 1.21 w/s/$ 0.972 w/J, 5 years $22,847 0.14
+   64   50 HBM                          $3,417 1,119 W (mem 715 net 1) n 27 life inf -> 0.936 w/s/$ 2.86 w/J, 5 years $6,948 0.461 | $4,882 1,582 W (mem 744 net 10) n 27 life inf -> 0.655 w/s/$ 2.02 w/J, 5 years $14,592 0.219
+   64   50 HBM, 4 nm                    $3,567 901 W (mem 715 net 1) n 27 life inf -> 0.897 w/s/$ 3.55 w/J, 5 years $6,409 0.499 | $5,171 1,134 W (mem 744 net 10) n 27 life inf -> 0.619 w/s/$ 2.82 w/J, 5 years $12,129 0.264
+   64  250 new                          $649 2,180 W (mem 120 net 44) n 105 life nan -> 24.7 w/s/$ 7.34 w/J, 5 years $7,529 2.13 conv 198 L 1 k 384 G 1 link 1216mm2 once 0.29 W/mm2 | $2,923 5,550 W (mem 1,218 net 190) n 358 life nan -> 5.47 w/s/$ 2.88 w/J, 5 years $36,978 0.433 conv 901 L 1 k 192 G 16 link 2156mm2 once 0.22 W/mm2
+   64  250 flash                        $2,306 5,486 W (mem 3,457 net 13) n 1528 life 57.3 -> 6.94 w/s/$ 2.92 w/J, 5 years $19,620 0.816 | $13,328 16,817 W (mem 12,213 net 462) n 1908 life 0.7 -> 1.2 w/s/$ 0.951 w/J, 5 years $116,520 0.137
+   64  250 HBM                          $3,757 4,522 W (mem 2,501 net 5) n 27 life inf -> 4.26 w/s/$ 3.54 w/J, 5 years $18,028 0.888 | $5,841 7,021 W (mem 2,646 net 234) n 27 life inf -> 2.74 w/s/$ 2.28 w/J, 5 years $48,925 0.327
+   64  250 HBM, 4 nm                    $4,334 3,428 W (mem 2,501 net 3) n 27 life inf -> 3.69 w/s/$ 4.67 w/J, 5 years $15,152 1.06 | $7,084 4,627 W (mem 2,646 net 81) n 27 life inf -> 2.26 w/s/$ 3.46 w/J, 5 years $35,478 0.451
+   64   50 multipliers at 4 nm, joined  $246 233 W (mem 47 net 1) n 17 life nan -> 13 w/s/$ 13.7 w/J, 5 years $981 3.26 conv 80 L 8 k 1000 G 1 link 27mm2 once 0.43 W/mm2 | $1,536 605 W (mem 198 net 27) n 146 life nan -> 2.08 w/s/$ 5.29 w/J, 5 years $5,250 0.61 conv 875 L 1 k 384 G 4 link 326mm2 once 0.13 W/mm2
+   64   50 picked words in fast flash   $646 567 W (mem 161 net 3) n 203 life nan -> 4.95 w/s/$ 5.65 w/J, 5 years $2,435 1.31 conv 499 L 2 k 384 G 1 link 78mm2 once 0.24 W/mm2 | $1,640 1,563 W (mem 695 net 40) n 309 life nan -> 1.95 w/s/$ 2.05 w/J, 5 years $11,231 0.285 conv 1073 L 1 k 384 G 4 link 483mm2 once 0.22 W/mm2
+   64   50 both                         $666 360 W (mem 174 net 1) n 185 life nan -> 4.81 w/s/$ 8.9 w/J, 5 years $1,800 1.78 conv 499 L 8 k 1000 G 1 link 27mm2 once 0.66 W/mm2 | $1,734 1,102 W (mem 695 net 27) n 285 life nan -> 1.84 w/s/$ 2.9 w/J, 5 years $8,495 0.377 conv 1073 L 1 k 384 G 4 link 326mm2 once 0.23 W/mm2
+  256   20 new                          $451 693 W (mem 44 net 4) n 64 life nan -> 11.4 w/s/$ 7.39 w/J, 5 years $2,637 1.94 conv 315 L 2 k 1000 G 1 link 114mm2 once 0.32 W/mm2 | $4,175 1,570 W (mem 166 net 78) n 475 life nan -> 1.23 w/s/$ 3.26 w/J, 5 years $13,807 0.371 conv 3485 L 1 k 384 G 4 link 929mm2 once 0.18 W/mm2
+  256   20 flash                        $923 1,671 W (mem 1,024 net 1) n 396 life 683.6 -> 5.55 w/s/$ 3.06 w/J, 5 years $6,195 0.826 | $4,244 4,987 W (mem 3,619 net 43) n 396 life 8.5 -> 1.21 w/s/$ 1.03 w/J, 5 years $34,847 0.147
+  256   20 HBM                          $10,277 1,756 W (mem 1,109 net 2) n 82 life inf -> 0.498 w/s/$ 2.92 w/J, 5 years $15,819 0.324 | $14,578 2,500 W (mem 1,135 net 40) n 82 life inf -> 0.351 w/s/$ 2.05 w/J, 5 years $29,921 0.171
+  256   20 HBM, 4 nm                    $10,652 1,407 W (mem 1,109 net 2) n 82 life inf -> 0.481 w/s/$ 3.64 w/J, 5 years $15,092 0.339 | $15,290 1,783 W (mem 1,135 net 40) n 82 life inf -> 0.335 w/s/$ 2.87 w/J, 5 years $26,231 0.195
+  256   50 new                          $619 1,746 W (mem 109 net 24) n 94 life nan -> 20.7 w/s/$ 7.33 w/J, 5 years $6,128 2.09 conv 319 L 1 k 1000 G 1 link 655mm2 once 0.35 W/mm2 | $5,086 4,120 W (mem 689 net 117) n 592 life nan -> 2.52 w/s/$ 3.11 w/J, 5 years $30,366 0.422 conv 3501 L 1 k 192 G 16 link 1367mm2 once 0.20 W/mm2
+  256   50 flash                        $1,762 4,180 W (mem 2,561 net 7) n 992 life 285.8 -> 7.26 w/s/$ 3.06 w/J, 5 years $14,954 0.856 | $9,114 12,634 W (mem 9,047 net 274) n 992 life 3.4 -> 1.4 w/s/$ 1.01 w/J, 5 years $86,639 0.148
+  256   50 HBM                          $10,401 3,166 W (mem 1,547 net 5) n 82 life inf -> 1.23 w/s/$ 4.04 w/J, 5 years $20,391 0.628 | $14,913 5,026 W (mem 1,613 net 100) n 82 life inf -> 0.858 w/s/$ 2.55 w/J, 5 years $45,754 0.28
+  256   50 HBM, 4 nm                    $10,911 2,293 W (mem 1,547 net 5) n 82 life inf -> 1.17 w/s/$ 5.58 w/J, 5 years $18,146 0.705 | $15,898 3,233 W (mem 1,613 net 100) n 82 life inf -> 0.805 w/s/$ 3.96 w/J, 5 years $35,737 0.358
+  256  250 new                          $2,410 8,664 W (mem 440 net 159) n 388 life nan -> 26.6 w/s/$ 7.39 w/J, 5 years $29,751 2.15 conv 794 L 1 k 192 G 4 link 4404mm2 once 0.32 W/mm2 | $10,333 21,800 W (mem 4,562 net 674) n 1258 life nan -> 6.19 w/s/$ 2.94 w/J, 5 years $144,106 0.444 conv 3608 L 1 k 96 G 61 link 7570mm2 once 0.25 W/mm2
+  256  250 flash                        $7,841 21,027 W (mem 12,803 net 159) n 5656 life 57.3 -> 8.16 w/s/$ 3.04 w/J, 5 years $74,198 0.863 | $44,352 68,877 W (mem 45,234 net 7,077) n 5656 life 0.7 -> 1.44 w/s/$ 0.929 w/J, 5 years $466,998 0.137
+  256  250 HBM                          $11,318 12,592 W (mem 4,471 net 56) n 82 life inf -> 5.65 w/s/$ 5.08 w/J, 5 years $51,055 1.25 | $17,316 23,869 W (mem 4,800 net 2,503) n 82 life inf -> 3.7 w/s/$ 2.68 w/J, 5 years $163,780 0.391
+  256  250 HBM, 4 nm                    $13,012 8,197 W (mem 4,471 net 26) n 82 life inf -> 4.92 w/s/$ 7.81 w/J, 5 years $38,880 1.65 | $20,776 13,247 W (mem 4,800 net 848) n 82 life inf -> 3.08 w/s/$ 4.83 w/J, 5 years $102,065 0.627
+  256   50 multipliers at 4 nm, joined  $846 853 W (mem 109 net 4) n 50 life nan -> 15.1 w/s/$ 15 w/J, 5 years $3,538 3.62 conv 319 L 8 k 1000 G 1 link 108mm2 once 1.36 W/mm2 | $5,139 2,079 W (mem 415 net 143) n 454 life nan -> 2.49 w/s/$ 6.16 w/J, 5 years $17,895 0.715 conv 3501 L 1 k 384 G 4 link 1721mm2 once 0.32 W/mm2
+  256   50 picked words in fast flash   $2,291 2,252 W (mem 616 net 24) n 765 life nan -> 5.59 w/s/$ 5.68 w/J, 5 years $9,399 1.36 conv 1991 L 1 k 1000 G 1 link 655mm2 once 0.45 W/mm2 | $5,866 6,106 W (mem 2,676 net 117) n 1144 life nan -> 2.18 w/s/$ 2.1 w/J, 5 years $43,333 0.295 conv 4281 L 1 k 192 G 16 link 1367mm2 once 0.30 W/mm2
+  256   50 both                         $2,518 1,360 W (mem 616 net 4) n 721 life nan -> 5.08 w/s/$ 9.42 w/J, 5 years $6,809 1.88 conv 1991 L 8 k 1000 G 1 link 108mm2 once 2.17 W/mm2 | $5,919 4,065 W (mem 2,402 net 143) n 1006 life nan -> 2.16 w/s/$ 3.15 w/J, 5 years $30,862 0.415 conv 4281 L 1 k 384 G 4 link 1721mm2 once 0.64 W/mm2
+ 1024   20 new                          $1,727 2,749 W (mem 153 net 15) n 246 life nan -> 11.9 w/s/$ 7.45 w/J, 5 years $10,401 1.97 conv 1259 L 1 k 384 G 4 link 411mm2 once 0.35 W/mm2 | $15,989 6,147 W (mem 602 net 243) n 1810 life nan -> 1.28 w/s/$ 3.33 w/J, 5 years $53,707 0.381 conv 13942 L 1 k 192 G 16 link 2792mm2 once 0.24 W/mm2
+ 1024   20 flash                        $3,655 6,612 W (mem 4,015 net 16) n 1776 life 683.6 -> 5.6 w/s/$ 3.1 w/J, 5 years $24,519 0.835 | $17,285 20,134 W (mem 14,186 net 648) n 1776 life 8.5 -> 1.18 w/s/$ 1.02 w/J, 5 years $140,832 0.145
+ 1024   20 HBM                          $37,587 6,325 W (mem 3,716 net 28) n 300 life inf -> 0.545 w/s/$ 3.24 w/J, 5 years $57,546 0.356 | $53,345 9,646 W (mem 3,809 net 536) n 300 life inf -> 0.384 w/s/$ 2.12 w/J, 5 years $112,537 0.182
+ 1024   20 HBM, 4 nm                    $38,996 4,928 W (mem 3,716 net 28) n 300 life inf -> 0.525 w/s/$ 4.16 w/J, 5 years $54,548 0.375 | $56,012 6,777 W (mem 3,809 net 536) n 300 life inf -> 0.366 w/s/$ 3.02 w/J, 5 years $97,599 0.21
+ 1024   50 new                          $2,419 6,925 W (mem 383 net 91) n 363 life nan -> 21.2 w/s/$ 7.39 w/J, 5 years $24,273 2.11 conv 1276 L 1 k 384 G 4 link 2492mm2 once 0.36 W/mm2 | $18,985 16,168 W (mem 1,506 net 1,410) n 2191 life nan -> 2.7 w/s/$ 3.17 w/J, 5 years $118,199 0.433 conv 14006 L 1 k 192 G 16 link 16763mm2 once 0.26 W/mm2
+ 1024   50 flash                        $7,109 16,588 W (mem 10,038 net 98) n 4432 life 285.8 -> 7.2 w/s/$ 3.09 w/J, 5 years $59,456 0.861 | $37,291 52,775 W (mem 35,464 net 4,059) n 4432 life 3.4 -> 1.37 w/s/$ 0.97 w/J, 5 years $361,130 0.142
+ 1024   50 HBM                          $38,093 11,331 W (mem 4,809 net 70) n 300 life inf -> 1.34 w/s/$ 4.52 w/J, 5 years $73,852 0.693 | $54,666 19,844 W (mem 5,042 net 1,550) n 300 life inf -> 0.937 w/s/$ 2.58 w/J, 5 years $176,435 0.29
+ 1024   50 HBM, 4 nm                    $40,031 7,839 W (mem 4,809 net 70) n 300 life inf -> 1.28 w/s/$ 6.53 w/J, 5 years $64,770 0.79 | $58,456 12,462 W (mem 5,042 net 1,340) n 300 life inf -> 0.876 w/s/$ 4.11 w/J, 5 years $134,928 0.379
+ 1024  250 new                          $9,278 34,565 W (mem 1,706 net 600) n 1488 life nan -> 27.6 w/s/$ 7.41 w/J, 5 years $118,356 2.16 conv 3176 L 1 k 96 G 16 link 16628mm2 once 0.33 W/mm2 | $45,385 90,325 W (mem 12,656 net 11,407) n 5551 life nan -> 5.64 w/s/$ 2.83 w/J, 5 years $599,636 0.427 conv 14431 L 1 k 48 G 61 link 136262mm2 once 0.23 W/mm2
+ 1024  250 flash                        $31,383 85,082 W (mem 50,189 net 2,634) n 22160 life 57.3 -> 8.16 w/s/$ 3.01 w/J, 5 years $299,882 0.854 | $192,610 353,444 W (mem 177,320 net 109,862) n 27700 life 0.7 -> 1.33 w/s/$ 0.724 w/J, 5 years $2,361,412 0.108
+ 1024  250 HBM                          $41,532 45,239 W (mem 12,096 net 884) n 300 life inf -> 6.16 w/s/$ 5.66 w/J, 5 years $184,296 1.39 | $63,855 118,813 W (mem 13,263 net 39,288) n 300 life inf -> 4.01 w/s/$ 2.15 w/J, 5 years $792,915 0.323
+ 1024  250 HBM, 4 nm                    $47,045 27,248 W (mem 12,096 net 352) n 300 life inf -> 5.44 w/s/$ 9.4 w/J, 5 years $133,032 1.92 | $75,402 56,636 W (mem 13,263 net 12,975) n 300 life inf -> 3.4 w/s/$ 4.52 w/J, 5 years $422,934 0.605
+ 1024   50 multipliers at 4 nm, joined  $3,253 3,336 W (mem 354 net 23) n 181 life nan -> 15.7 w/s/$ 15.3 w/J, 5 years $13,782 3.71 conv 1276 L 4 k 1000 G 1 link 634mm2 once 2.89 W/mm2 | $19,697 7,950 W (mem 1,506 net 365) n 1707 life nan -> 2.6 w/s/$ 6.44 w/J, 5 years $68,481 0.748 conv 14006 L 1 k 192 G 16 link 4101mm2 once 0.53 W/mm2
+ 1024   50 picked words in fast flash   $9,101 8,952 W (mem 2,409 net 91) n 3047 life nan -> 5.63 w/s/$ 5.72 w/J, 5 years $37,350 1.37 conv 7959 L 1 k 384 G 4 link 2492mm2 once 0.46 W/mm2 | $22,094 24,113 W (mem 9,451 net 1,410) n 4400 life nan -> 2.32 w/s/$ 2.12 w/J, 5 years $170,057 0.301 conv 17114 L 1 k 192 G 16 link 16763mm2 once 0.38 W/mm2
+ 1024   50 both                         $9,936 5,363 W (mem 2,380 net 23) n 2865 life nan -> 5.15 w/s/$ 9.55 w/J, 5 years $26,860 1.91 conv 7959 L 4 k 1000 G 1 link 634mm2 once 4.65 W/mm2 | $22,806 15,895 W (mem 9,451 net 365) n 3916 life nan -> 2.25 w/s/$ 3.22 w/J, 5 years $120,339 0.425 conv 17114 L 1 k 192 G 16 link 4101mm2 once 1.06 W/mm2
+conversation 8192
+    1   20 new                          $25 4 W (mem 3 net 0) n 4 life nan -> 0.794 w/s/$ 4.9 w/J, 5 years $38 0.525 conv 0 L 128 k 2048 G 1 link 0mm2 res 0.02 W/mm2 | $164 8 W (mem 5 net 0) n 17 life nan -> 0.122 w/s/$ 2.51 w/J, 5 years $213 0.094 conv 1 L 4 k 1000 G 1 link 3mm2 once 0.01 W/mm2
+    1   20 flash                        $57 21 W (mem 20 net 0) n 8 life 979.6 -> 0.35 w/s/$ 0.948 w/J, 5 years $124 0.162 | $97 81 W (mem 78 net 0) n 12 life 11.2 -> 0.207 w/s/$ 0.248 w/J, 5 years $592 0.0338
+    1   20 HBM                          $1,132 104 W (mem 103 net 0) n 9 life inf -> 0.0177 w/s/$ 0.191 w/J, 5 years $1,462 0.0137 | $1,601 108 W (mem 105 net 0) n 9 life inf -> 0.0125 w/s/$ 0.186 w/J, 5 years $2,261 0.00884
+    1   20 HBM, 4 nm                    $1,164 104 W (mem 103 net 0) n 9 life inf -> 0.0172 w/s/$ 0.193 w/J, 5 years $1,491 0.0134 | $1,659 106 W (mem 105 net 0) n 9 life inf -> 0.0121 w/s/$ 0.188 w/J, 5 years $2,310 0.00866
+    1   50 new                          $43 6 W (mem 3 net 0) n 6 life nan -> 1.17 w/s/$ 8.27 w/J, 5 years $62 0.81 conv 0 L 64 k 1000 G 1 link 0mm2 res 0.01 W/mm2 | $167 20 W (mem 12 net 1) n 17 life nan -> 0.3 w/s/$ 2.51 w/J, 5 years $289 0.173 conv 1 L 4 k 1000 G 1 link 7mm2 once 0.01 W/mm2
+    1   50 flash                        $67 53 W (mem 49 net 0) n 20 life 425.6 -> 0.75 w/s/$ 0.948 w/J, 5 years $233 0.214 | $174 202 W (mem 195 net 0) n 24 life 4.5 -> 0.288 w/s/$ 0.248 w/J, 5 years $1,412 0.0354
+    1   50 HBM                          $1,132 127 W (mem 123 net 0) n 9 life inf -> 0.0442 w/s/$ 0.395 w/J, 5 years $1,532 0.0326 | $1,601 135 W (mem 128 net 0) n 9 life inf -> 0.0312 w/s/$ 0.371 w/J, 5 years $2,428 0.0206
+    1   50 HBM, 4 nm                    $1,165 125 W (mem 123 net 0) n 9 life inf -> 0.0429 w/s/$ 0.401 w/J, 5 years $1,559 0.0321 | $1,660 131 W (mem 128 net 0) n 9 life inf -> 0.0301 w/s/$ 0.382 w/J, 5 years $2,464 0.0203
+    1  250 new                          $46 30 W (mem 13 net 0) n 7 life nan -> 5.42 w/s/$ 8.3 w/J, 5 years $141 1.77 conv 0 L 8 k 1000 G 1 link 2mm2 once 0.06 W/mm2 | $337 73 W (mem 30 net 7) n 43 life nan -> 0.741 w/s/$ 3.43 w/J, 5 years $785 0.318 conv 2 L 1 k 384 G 1 link 87mm2 once 0.02 W/mm2
+    1  250 flash                        $161 264 W (mem 246 net 0) n 112 life 85.4 -> 1.55 w/s/$ 0.948 w/J, 5 years $994 0.252 | $693 1,009 W (mem 973 net 0) n 124 life 0.9 -> 0.361 w/s/$ 0.248 w/J, 5 years $6,885 0.0363
+    1  250 HBM                          $1,134 275 W (mem 258 net 0) n 9 life inf -> 0.22 w/s/$ 0.909 w/J, 5 years $2,002 0.125 | $1,605 316 W (mem 279 net 0) n 9 life inf -> 0.156 w/s/$ 0.792 w/J, 5 years $3,542 0.0706
+    1  250 HBM, 4 nm                    $1,168 266 W (mem 258 net 0) n 9 life inf -> 0.214 w/s/$ 0.941 w/J, 5 years $2,007 0.125 | $1,669 296 W (mem 279 net 0) n 9 life inf -> 0.15 w/s/$ 0.844 w/J, 5 years $3,487 0.0717
+    8   20 new                          $45 15 W (mem 4 net 0) n 7 life nan -> 3.59 w/s/$ 10.3 w/J, 5 years $93 1.71 conv 1 L 64 k 1000 G 1 link 1mm2 res 0.03 W/mm2 | $179 46 W (mem 21 net 2) n 18 life nan -> 0.893 w/s/$ 3.51 w/J, 5 years $459 0.348 conv 7 L 4 k 1000 G 1 link 23mm2 once 0.03 W/mm2
+    8   20 flash                        $69 60 W (mem 49 net 0) n 20 life 683.6 -> 2.31 w/s/$ 2.67 w/J, 5 years $258 0.62 | $170 195 W (mem 172 net 0) n 20 life 8.5 -> 0.942 w/s/$ 0.82 w/J, 5 years $1,367 0.117
+    8   20 HBM                          $1,133 156 W (mem 145 net 0) n 9 life inf -> 0.141 w/s/$ 1.02 w/J, 5 years $1,626 0.0984 | $1,603 177 W (mem 154 net 0) n 9 life inf -> 0.0998 w/s/$ 0.902 w/J, 5 years $2,692 0.0594
+    8   20 HBM, 4 nm                    $1,167 150 W (mem 145 net 0) n 9 life inf -> 0.137 w/s/$ 1.06 w/J, 5 years $1,641 0.0975 | $1,665 165 W (mem 154 net 0) n 9 life inf -> 0.0961 w/s/$ 0.97 w/J, 5 years $2,677 0.0598
+    8   50 new                          $48 39 W (mem 11 net 0) n 7 life nan -> 8.3 w/s/$ 10.3 w/J, 5 years $170 2.35 conv 1 L 8 k 1000 G 1 link 3mm2 once 0.07 W/mm2 | $349 95 W (mem 26 net 12) n 44 life nan -> 1.15 w/s/$ 4.2 w/J, 5 years $933 0.429 conv 7 L 1 k 384 G 1 link 142mm2 once 0.02 W/mm2
+    8   50 flash                        $105 150 W (mem 122 net 0) n 48 life 285.8 -> 3.8 w/s/$ 2.67 w/J, 5 years $578 0.693 | $365 488 W (mem 430 net 0) n 56 life 3.4 -> 1.1 w/s/$ 0.82 w/J, 5 years $3,357 0.119
+    8   50 HBM                          $1,135 256 W (mem 228 net 0) n 9 life inf -> 0.352 w/s/$ 1.56 w/J, 5 years $1,944 0.206 | $1,608 309 W (mem 251 net 1) n 9 life inf -> 0.249 w/s/$ 1.29 w/J, 5 years $3,504 0.114
+    8   50 HBM, 4 nm                    $1,171 241 W (mem 228 net 0) n 9 life inf -> 0.342 w/s/$ 1.66 w/J, 5 years $1,932 0.207 | $1,675 278 W (mem 251 net 1) n 9 life inf -> 0.239 w/s/$ 1.44 w/J, 5 years $3,381 0.118
+    8  250 new                          $118 168 W (mem 27 net 1) n 18 life nan -> 16.9 w/s/$ 11.9 w/J, 5 years $648 3.09 conv 2 L 4 k 384 G 1 link 35mm2 once 0.10 W/mm2 | $450 493 W (mem 187 net 20) n 57 life nan -> 4.44 w/s/$ 4.06 w/J, 5 years $3,476 0.575 conv 12 L 1 k 384 G 4 link 232mm2 once 0.09 W/mm2
+    8  250 flash                        $364 749 W (mem 609 net 0) n 272 life 57.3 -> 5.49 w/s/$ 2.67 w/J, 5 years $2,727 0.733 | $1,695 2,448 W (mem 2,152 net 10) n 272 life 0.7 -> 1.18 w/s/$ 0.817 w/J, 5 years $16,717 0.12
+    8  250 HBM                          $1,157 923 W (mem 784 net 0) n 9 life inf -> 1.73 w/s/$ 2.17 w/J, 5 years $4,070 0.491 | $1,679 1,186 W (mem 897 net 3) n 9 life inf -> 1.19 w/s/$ 1.69 w/J, 5 years $8,958 0.223
+    8  250 HBM, 4 nm                    $1,244 848 W (mem 784 net 0) n 9 life inf -> 1.61 w/s/$ 2.36 w/J, 5 years $3,919 0.51 | $1,855 1,031 W (mem 897 net 3) n 9 life inf -> 1.08 w/s/$ 1.94 w/J, 5 years $8,184 0.244
+   64   20 new                          $63 102 W (mem 12 net 0) n 9 life nan -> 20.4 w/s/$ 12.6 w/J, 5 years $384 3.34 conv 5 L 48 k 1000 G 1 link 11mm2 res 0.14 W/mm2 | $259 256 W (mem 52 net 20) n 30 life nan -> 4.94 w/s/$ 5 w/J, 5 years $1,830 0.7 conv 54 L 2 k 1000 G 1 link 245mm2 once 0.11 W/mm2
+   64   20 flash                        $145 288 W (mem 199 net 0) n 80 life 683.6 -> 8.85 w/s/$ 4.45 w/J, 5 years $1,053 1.22 | $539 887 W (mem 702 net 2) n 80 life 8.5 -> 2.38 w/s/$ 1.44 w/J, 5 years $5,982 0.214
+   64   20 HBM                          $1,267 337 W (mem 248 net 0) n 10 life inf -> 1.01 w/s/$ 3.79 w/J, 5 years $2,332 0.549 | $1,800 444 W (mem 259 net 2) n 10 life inf -> 0.711 w/s/$ 2.88 w/J, 5 years $4,526 0.283
+   64   20 HBM, 4 nm                    $1,315 289 W (mem 248 net 0) n 10 life inf -> 0.974 w/s/$ 4.43 w/J, 5 years $2,228 0.575 | $1,893 345 W (mem 259 net 2) n 10 life inf -> 0.676 w/s/$ 3.71 w/J, 5 years $4,011 0.319
+   64   50 new                          $81 254 W (mem 30 net 1) n 12 life nan -> 39.7 w/s/$ 12.6 w/J, 5 years $883 3.62 conv 5 L 4 k 1000 G 1 link 36mm2 once 0.24 W/mm2 | $530 656 W (mem 164 net 34) n 67 life nan -> 6.04 w/s/$ 4.88 w/J, 5 years $4,553 0.703 conv 55 L 1 k 384 G 4 link 404mm2 once 0.11 W/mm2
+   64   50 flash                        $290 720 W (mem 497 net 0) n 192 life 285.8 -> 11 w/s/$ 4.44 w/J, 5 years $2,562 1.25 | $1,250 2,224 W (mem 1,755 net 12) n 192 life 3.4 -> 2.56 w/s/$ 1.44 w/J, 5 years $14,899 0.215
+   64   50 HBM                          $1,289 694 W (mem 471 net 0) n 10 life inf -> 2.48 w/s/$ 4.61 w/J, 5 years $3,480 0.919 | $1,866 962 W (mem 498 net 5) n 10 life inf -> 1.71 w/s/$ 3.33 w/J, 5 years $7,767 0.412
+   64   50 HBM, 4 nm                    $1,376 574 W (mem 471 net 0) n 10 life inf -> 2.33 w/s/$ 5.58 w/J, 5 years $3,186 1 | $2,059 714 W (mem 498 net 5) n 10 life inf -> 1.55 w/s/$ 4.48 w/J, 5 years $6,439 0.497
+   64  250 new                          $302 1,220 W (mem 77 net 28) n 51 life nan -> 53 w/s/$ 13.1 w/J, 5 years $4,153 3.85 conv 13 L 1 k 384 G 1 link 787mm2 once 0.25 W/mm2 | $1,618 3,477 W (mem 1,041 net 147) n 205 life nan -> 9.89 w/s/$ 4.6 w/J, 5 years $22,953 0.697 conv 101 L 1 k 192 G 16 link 1632mm2 once 0.18 W/mm2
+   64  250 flash                        $1,366 3,604 W (mem 2,483 net 7) n 1100 life 57.3 -> 11.7 w/s/$ 4.44 w/J, 5 years $12,740 1.26 | $6,580 11,329 W (mem 8,773 net 266) n 1100 life 0.7 -> 2.43 w/s/$ 1.41 w/J, 5 years $76,096 0.21
+   64  250 HBM                          $2,396 3,137 W (mem 2,017 net 5) n 16 life inf -> 6.68 w/s/$ 5.1 w/J, 5 years $12,296 1.3 | $4,101 4,640 W (mem 2,183 net 168) n 19 life inf -> 3.9 w/s/$ 3.45 w/J, 5 years $32,576 0.491
+   64  250 HBM, 4 nm                    $2,907 2,531 W (mem 2,017 net 2) n 16 life inf -> 5.5 w/s/$ 6.32 w/J, 5 years $10,893 1.47 | $4,958 3,293 W (mem 2,183 net 59) n 19 life inf -> 3.23 w/s/$ 4.86 w/J, 5 years $25,162 0.636
+   64   50 multipliers at 4 nm, joined  $117 133 W (mem 30 net 1) n 7 life nan -> 27.4 w/s/$ 24 w/J, 5 years $538 5.95 conv 5 L 8 k 1000 G 1 link 27mm2 once 0.24 W/mm2 | $582 401 W (mem 164 net 27) n 55 life nan -> 5.5 w/s/$ 7.97 w/J, 5 years $3,045 1.05 conv 55 L 1 k 384 G 4 link 326mm2 once 0.08 W/mm2
+   64   50 picked words in fast flash   $555 389 W (mem 165 net 1) n 188 life nan -> 5.76 w/s/$ 8.22 w/J, 5 years $1,784 1.79 conv 480 L 4 k 1000 G 1 link 36mm2 once 0.36 W/mm2 | $1,462 1,152 W (mem 661 net 34) n 287 life nan -> 2.19 w/s/$ 2.78 w/J, 5 years $8,532 0.375 conv 987 L 1 k 384 G 4 link 404mm2 once 0.19 W/mm2
+   64   50 both                         $589 269 W (mem 165 net 1) n 183 life nan -> 5.43 w/s/$ 11.9 w/J, 5 years $1,437 2.23 conv 480 L 8 k 1000 G 1 link 27mm2 once 0.49 W/mm2 | $1,514 898 W (mem 661 net 27) n 275 life nan -> 2.11 w/s/$ 3.56 w/J, 5 years $7,023 0.456 conv 987 L 1 k 384 G 4 link 326mm2 once 0.19 W/mm2
+  256   20 new                          $117 376 W (mem 17 net 3) n 17 life nan -> 43.9 w/s/$ 13.6 w/J, 5 years $1,303 3.93 conv 20 L 4 k 1000 G 1 link 74mm2 once 0.27 W/mm2 | $756 905 W (mem 112 net 61) n 93 life nan -> 6.77 w/s/$ 5.66 w/J, 5 years $6,312 0.811 conv 219 L 1 k 384 G 4 link 730mm2 once 0.13 W/mm2
+  256   20 flash                        $405 1,070 W (mem 713 net 1) n 276 life 683.6 -> 12.7 w/s/$ 4.79 w/J, 5 years $3,781 1.35 | $1,720 3,277 W (mem 2,518 net 26) n 276 life 8.5 -> 2.98 w/s/$ 1.56 w/J, 5 years $21,825 0.235
+  256   20 HBM                          $1,675 659 W (mem 302 net 0) n 13 life inf -> 3.06 w/s/$ 7.77 w/J, 5 years $3,755 1.36 | $2,416 1,070 W (mem 325 net 12) n 13 life inf -> 2.12 w/s/$ 4.79 w/J, 5 years $8,981 0.57
+  256   20 HBM, 4 nm                    $1,768 466 W (mem 302 net 0) n 13 life inf -> 2.9 w/s/$ 11 w/J, 5 years $3,240 1.58 | $2,607 670 W (mem 325 net 9) n 13 life inf -> 1.96 w/s/$ 7.64 w/J, 5 years $6,718 0.762
+  256   50 new                          $207 948 W (mem 42 net 14) n 33 life nan -> 61.9 w/s/$ 13.5 w/J, 5 years $3,197 4 conv 21 L 2 k 1000 G 1 link 388mm2 once 0.32 W/mm2 | $1,217 2,394 W (mem 280 net 283) n 151 life nan -> 10.5 w/s/$ 5.35 w/J, 5 years $15,907 0.805 conv 224 L 1 k 384 G 4 link 3341mm2 once 0.19 W/mm2
+  256   50 flash                        $924 2,677 W (mem 1,782 net 4) n 692 life 285.8 -> 13.8 w/s/$ 4.78 w/J, 5 years $9,373 1.37 | $4,153 8,270 W (mem 6,295 net 143) n 692 life 3.4 -> 3.08 w/s/$ 1.55 w/J, 5 years $54,898 0.233
+  256   50 HBM                          $1,748 1,455 W (mem 562 net 2) n 13 life inf -> 7.32 w/s/$ 8.8 w/J, 5 years $6,339 2.02 | $2,617 2,507 W (mem 619 net 56) n 13 life inf -> 4.89 w/s/$ 5.11 w/J, 5 years $17,999 0.711
+  256   50 HBM, 4 nm                    $1,924 972 W (mem 562 net 1) n 13 life inf -> 6.65 w/s/$ 13.2 w/J, 5 years $4,990 2.57 | $3,041 1,481 W (mem 619 net 21) n 13 life inf -> 4.21 w/s/$ 8.64 w/J, 5 years $12,127 1.06
+  256  250 new                          $1,019 4,821 W (mem 268 net 95) n 172 life nan -> 62.8 w/s/$ 13.3 w/J, 5 years $16,234 3.94 conv 54 L 1 k 192 G 4 link 2638mm2 once 0.29 W/mm2 | $5,101 13,465 W (mem 3,853 net 456) n 644 life nan -> 12.5 w/s/$ 4.75 w/J, 5 years $87,727 0.73 conv 406 L 1 k 96 G 61 link 5361mm2 once 0.23 W/mm2
+  256  250 flash                        $4,790 13,457 W (mem 8,909 net 90) n 3936 life 57.3 -> 13.4 w/s/$ 4.76 w/J, 5 years $47,257 1.35 | $22,409 44,399 W (mem 31,476 net 3,767) n 3936 life 0.7 -> 2.86 w/s/$ 1.44 w/J, 5 years $294,848 0.217
+  256  250 HBM                          $3,412 6,866 W (mem 2,359 net 49) n 20 life inf -> 18.8 w/s/$ 9.32 w/J, 5 years $25,081 2.55 | $6,454 13,376 W (mem 2,718 net 1,501) n 27 life inf -> 9.92 w/s/$ 4.78 w/J, 5 years $88,529 0.723
+  256  250 HBM, 4 nm                    $4,493 4,422 W (mem 2,359 net 17) n 20 life inf -> 14.2 w/s/$ 14.5 w/J, 5 years $18,446 3.47 | $8,217 7,418 W (mem 2,718 net 499) n 27 life inf -> 7.79 w/s/$ 8.63 w/J, 5 years $53,733 1.19
+  256   50 multipliers at 4 nm, joined  $325 455 W (mem 42 net 4) n 10 life nan -> 39.3 w/s/$ 28.1 w/J, 5 years $1,761 7.27 conv 21 L 8 k 1000 G 1 link 108mm2 once 0.73 W/mm2 | $1,305 1,263 W (mem 280 net 143) n 89 life nan -> 9.81 w/s/$ 10.1 w/J, 5 years $9,058 1.41 conv 224 L 1 k 384 G 4 link 1721mm2 once 0.20 W/mm2
+  256   50 picked words in fast flash   $2,094 1,488 W (mem 583 net 13) n 732 life nan -> 6.11 w/s/$ 8.6 w/J, 5 years $6,790 1.89 conv 1914 L 2 k 1000 G 1 link 375mm2 once 0.52 W/mm2 | $4,927 4,380 W (mem 2,266 net 283) n 1030 life nan -> 2.6 w/s/$ 2.92 w/J, 5 years $31,805 0.402 conv 3935 L 1 k 384 G 4 link 3341mm2 once 0.35 W/mm2
+  256   50 both                         $2,208 996 W (mem 583 net 4) n 710 life nan -> 5.8 w/s/$ 12.9 w/J, 5 years $5,350 2.39 conv 1914 L 48 k 1000 G 1 link 108mm2 res 1.55 W/mm2 | $5,016 3,250 W (mem 2,266 net 143) n 968 life nan -> 2.55 w/s/$ 3.94 w/J, 5 years $24,956 0.513 conv 3935 L 1 k 384 G 4 link 1721mm2 once 0.51 W/mm2
+ 1024   20 new                          $369 1,482 W (mem 46 net 10) n 60 life nan -> 55.5 w/s/$ 13.8 w/J, 5 years $5,046 4.06 conv 80 L 1 k 384 G 4 link 258mm2 once 0.31 W/mm2 | $2,314 3,489 W (mem 386 net 174) n 280 life nan -> 8.85 w/s/$ 5.87 w/J, 5 years $23,726 0.863 conv 880 L 1 k 192 G 16 link 1976mm2 once 0.19 W/mm2
+ 1024   20 flash                        $1,703 4,207 W (mem 2,769 net 11) n 1224 life 683.6 -> 12 w/s/$ 4.87 w/J, 5 years $14,978 1.37 | $7,368 13,165 W (mem 9,783 net 453) n 1224 life 8.5 -> 2.78 w/s/$ 1.56 w/J, 5 years $88,154 0.232
+ 1024   20 HBM                          $3,551 1,950 W (mem 519 net 4) n 27 life inf -> 5.77 w/s/$ 10.5 w/J, 5 years $9,704 2.11 | $5,230 3,676 W (mem 600 net 146) n 27 life inf -> 3.92 w/s/$ 5.57 w/J, 5 years $27,785 0.737
+ 1024   20 HBM, 4 nm                    $3,839 1,177 W (mem 519 net 3) n 27 life inf -> 5.33 w/s/$ 17.4 w/J, 5 years $7,554 2.71 | $5,807 2,006 W (mem 600 net 62) n 27 life inf -> 3.53 w/s/$ 10.2 w/J, 5 years $18,117 1.13
+ 1024   50 new                          $737 3,733 W (mem 114 net 52) n 123 life nan -> 69.4 w/s/$ 13.7 w/J, 5 years $12,517 4.09 conv 83 L 1 k 384 G 4 link 1436mm2 once 0.34 W/mm2 | $4,000 9,176 W (mem 964 net 887) n 495 life nan -> 12.8 w/s/$ 5.58 w/J, 5 years $60,309 0.849 conv 897 L 1 k 192 G 16 link 10515mm2 once 0.23 W/mm2
+ 1024   50 flash                        $4,098 10,557 W (mem 6,922 net 69) n 3060 life 285.8 -> 12.5 w/s/$ 4.85 w/J, 5 years $37,414 1.37 | $18,089 34,621 W (mem 24,457 net 2,839) n 3060 life 3.4 -> 2.83 w/s/$ 1.48 w/J, 5 years $230,531 0.222
+ 1024   50 HBM                          $3,830 4,482 W (mem 895 net 21) n 27 life inf -> 13.4 w/s/$ 11.4 w/J, 5 years $17,976 2.85 | $5,996 9,274 W (mem 1,096 net 852) n 27 life inf -> 8.54 w/s/$ 5.52 w/J, 5 years $62,903 0.814
+ 1024   50 HBM, 4 nm                    $4,411 2,539 W (mem 895 net 8) n 27 life inf -> 11.6 w/s/$ 20.2 w/J, 5 years $12,424 4.12 | $7,160 4,752 W (mem 1,096 net 295) n 27 life inf -> 7.15 w/s/$ 10.8 w/J, 5 years $36,317 1.41
+ 1024  250 new                          $3,717 19,202 W (mem 1,019 net 352) n 627 life nan -> 68.9 w/s/$ 13.3 w/J, 5 years $64,316 3.98 conv 216 L 1 k 96 G 16 link 9595mm2 once 0.32 W/mm2 | $21,273 53,848 W (mem 9,822 net 7,399) n 2689 life nan -> 12 w/s/$ 4.75 w/J, 5 years $351,692 0.728 conv 1624 L 1 k 48 G 61 link 86813mm2 once 0.21 W/mm2
+ 1024  250 flash                        $21,350 54,408 W (mem 34,612 net 1,965) n 15284 life 57.3 -> 12 w/s/$ 4.71 w/J, 5 years $193,049 1.33 | $102,819 229,739 W (mem 122,285 net 70,828) n 19104 life 0.7 -> 2.49 w/s/$ 1.11 w/J, 5 years $1,512,544 0.169
+ 1024  250 HBM                          $6,083 21,795 W (mem 3,400 net 563) n 27 life inf -> 42.1 w/s/$ 11.7 w/J, 5 years $74,862 3.42 | $13,184 63,527 W (mem 4,515 net 22,385) n 38 life inf -> 19.4 w/s/$ 4.03 w/J, 5 years $402,998 0.635
+ 1024  250 HBM, 4 nm                    $9,081 11,768 W (mem 3,400 net 187) n 27 life inf -> 28.2 w/s/$ 21.8 w/J, 5 years $46,218 5.54 | $18,362 28,841 W (mem 4,466 net 7,573) n 33 life inf -> 13.9 w/s/$ 8.88 w/J, 5 years $195,339 1.31
+ 1024   50 multipliers at 4 nm, joined  $1,172 1,744 W (mem 86 net 23) n 24 life nan -> 43.7 w/s/$ 29.4 w/J, 5 years $6,677 7.67 conv 83 L 4 k 1000 G 1 link 634mm2 once 1.51 W/mm2 | $4,359 4,689 W (mem 964 net 365) n 250 life nan -> 11.7 w/s/$ 10.9 w/J, 5 years $33,131 1.55 conv 897 L 1 k 192 G 16 link 4101mm2 once 0.31 W/mm2
+ 1024   50 picked words in fast flash   $8,283 5,894 W (mem 2,278 net 50) n 2917 life nan -> 6.18 w/s/$ 8.69 w/J, 5 years $26,884 1.9 conv 7651 L 1 k 384 G 4 link 1385mm2 once 0.55 W/mm2 | $18,835 17,121 W (mem 8,908 net 887) n 4008 life nan -> 2.72 w/s/$ 2.99 w/J, 5 years $123,893 0.413 conv 15731 L 1 k 192 G 16 link 10515mm2 once 0.43 W/mm2
+ 1024   50 both                         $8,697 3,908 W (mem 2,249 net 23) n 2822 life nan -> 5.89 w/s/$ 13.1 w/J, 5 years $21,029 2.43 conv 7651 L 4 k 1000 G 1 link 634mm2 once 3.37 W/mm2 | $19,194 12,634 W (mem 8,908 net 365) n 3763 life nan -> 2.67 w/s/$ 4.05 w/J, 5 years $96,716 0.529 conv 15731 L 1 k 192 G 16 link 4101mm2 once 0.85 W/mm2
+what the new memory is made of, 50 words a second
+131072 1 good $ 44: conversations 3%; W 9: multipliers 69% memory 31% wires 0%; reads of a cell in 5 years 4.15e+09
+131072 1 poor $ 181: conversations 7%; W 26: multipliers 49% memory 49% wires 2%; reads of a cell in 5 years 4.26e+09
+131072 8 good $ 62: conversations 16%; W 63: multipliers 80% memory 20% wires 0%; reads of a cell in 5 years 4.15e+09
+131072 8 poor $ 462: conversations 23%; W 146: multipliers 71% memory 21% wires 8%; reads of a cell in 5 years 4.26e+09
+131072 64 good $ 227: conversations 35%; W 440: multipliers 92% memory 8% wires 1%; reads of a cell in 5 years 4.15e+09
+131072 64 poor $ 1,442: conversations 61%; W 1,066: multipliers 78% memory 19% wires 4%; reads of a cell in 5 years 4.26e+09
+131072 256 good $ 619: conversations 51%; W 1,746: multipliers 92% memory 6% wires 1%; reads of a cell in 5 years 4.15e+09
+131072 256 poor $ 5,086: conversations 69%; W 4,120: multipliers 80% memory 17% wires 3%; reads of a cell in 5 years 4.26e+09
+8192 1 good $ 43: conversations 1%; W 6: multipliers 58% memory 42% wires 0%; reads of a cell in 5 years 4.15e+09
+8192 1 poor $ 167: conversations 1%; W 20: multipliers 36% memory 61% wires 3%; reads of a cell in 5 years 4.26e+09
+8192 8 good $ 48: conversations 2%; W 39: multipliers 72% memory 28% wires 0%; reads of a cell in 5 years 4.15e+09
+8192 8 poor $ 349: conversations 2%; W 95: multipliers 60% memory 27% wires 12%; reads of a cell in 5 years 4.26e+09
+8192 64 good $ 81: conversations 6%; W 254: multipliers 88% memory 12% wires 1%; reads of a cell in 5 years 4.15e+09
+8192 64 poor $ 530: conversations 10%; W 656: multipliers 70% memory 25% wires 5%; reads of a cell in 5 years 4.26e+09
+8192 256 good $ 207: conversations 10%; W 948: multipliers 94% memory 4% wires 1%; reads of a cell in 5 years 4.15e+09
+8192 256 poor $ 1,217: conversations 18%; W 2,394: multipliers 76% memory 12% wires 12%; reads of a cell in 5 years 4.26e+09
+reading 14 new words for each word written: $ and W
+8192 1 new $51 52 W 1.0 w/s/$ 1.0 w/J | $186 113 W 0.27 w/s/$ 0.44 w/J
+8192 1 joined $44 30 W 1.1 w/s/$ 1.7 w/J | $208 59 W 0.24 w/s/$ 0.85 w/J
+8192 1 flash $75 99 W 0.66 w/s/$ 0.50 w/J | $193 294 W 0.26 w/s/$ 0.17 w/J
+8192 1 HBM $1,141 173 W 0.04 w/s/$ 0.29 w/J | $1,621 227 W 0.03 w/s/$ 0.22 w/J
+8192 1 HBM4 $1,180 146 W 0.04 w/s/$ 0.34 w/J | $1,692 173 W 0.03 w/s/$ 0.29 w/J
+8192 8 new $97 409 W 4.1 w/s/$ 1.0 w/J | $461 836 W 0.87 w/s/$ 0.48 w/J
+8192 8 joined $151 194 W 2.7 w/s/$ 2.1 w/J | $559 404 W 0.72 w/s/$ 1.0 w/J
+8192 8 flash $154 520 W 2.6 w/s/$ 0.77 w/J | $477 1,229 W 0.84 w/s/$ 0.33 w/J
+8192 8 HBM $1,184 627 W 0.34 w/s/$ 0.64 w/J | $1,720 1,050 W 0.23 w/s/$ 0.38 w/J
+8192 8 HBM4 $1,267 411 W 0.32 w/s/$ 1.0 w/J | $1,869 618 W 0.21 w/s/$ 0.65 w/J
+8192 64 new $450 3,219 W 7.1 w/s/$ 1.0 w/J | $1,364 6,585 W 2.3 w/s/$ 0.49 w/J
+8192 64 joined $866 1,493 W 3.7 w/s/$ 2.1 w/J | $2,116 3,121 W 1.5 w/s/$ 1.0 w/J
+8192 64 flash $660 3,684 W 4.8 w/s/$ 0.87 w/J | $2,083 8,153 W 1.5 w/s/$ 0.39 w/J
+8192 64 HBM $1,659 3,659 W 1.9 w/s/$ 0.87 w/J | $2,700 6,890 W 1.2 w/s/$ 0.46 w/J
+8192 64 HBM4 $2,125 1,934 W 1.5 w/s/$ 1.7 w/J | $3,593 3,434 W 0.89 w/s/$ 0.93 w/J
+8192 256 new $1,677 12,805 W 7.6 w/s/$ 1.0 w/J | $4,533 26,110 W 2.8 w/s/$ 0.49 w/J
+8192 256 joined $3,320 5,895 W 3.9 w/s/$ 2.2 w/J | $7,421 12,143 W 1.7 w/s/$ 1.1 w/J
+8192 256 flash $2,394 14,535 W 5.3 w/s/$ 0.88 w/J | $7,468 31,985 W 1.7 w/s/$ 0.40 w/J
+8192 256 HBM $3,218 13,312 W 4.0 w/s/$ 1.0 w/J | $5,933 26,222 W 2.2 w/s/$ 0.49 w/J
+8192 256 HBM4 $4,919 6,411 W 2.6 w/s/$ 2.0 w/J | $9,156 12,360 W 1.4 w/s/$ 1.0 w/J
+ours over the better HBM (good, poor) at 1, 8, 64, 256, 1024 users
+new 131072 20 money 43.17 25.18 22.52 22.80 21.77 | 9.06 6.83 3.74 3.49 3.34 loses [None, None]
+new 131072 20 watt 19.71 7.03 2.89 2.03 1.79 | 10.27 3.00 1.46 1.14 1.10 loses [None, None]
+new 131072 20 five 34.12 14.68 7.15 5.72 5.24 | 9.46 4.70 2.27 1.90 1.82 loses [None, None]
+new 131072 50 money 25.61 22.53 15.08 16.80 15.75 | 8.87 4.25 3.39 2.93 2.88 loses [None, None]
+new 131072 50 watt 13.94 4.44 2.05 1.31 1.13 | 5.14 2.25 1.06 0.78 0.77 loses [None, 96]
+new 131072 50 five 21.16 8.87 3.97 2.96 2.67 | 7.24 3.00 1.52 1.18 1.14 loses [None, None]
+new 131072 250 money 21.97 9.22 5.79 4.70 4.48 | 4.52 3.44 2.00 1.68 1.41 loses [None, 2048]
+new 131072 250 watt 6.19 3.37 1.57 0.95 0.79 | 3.01 1.61 0.83 0.61 0.63 loses [256, 48]
+new 131072 250 five 10.61 4.35 2.01 1.31 1.12 | 3.62 1.87 0.96 0.71 0.71 loses [None, 64]
+new 8192 20 money 44.94 25.43 20.17 14.36 9.63 | 9.77 8.94 6.94 3.19 2.26 loses [None, None]
+new 8192 20 watt 25.41 9.72 2.85 1.24 0.79 | 13.33 3.62 1.35 0.74 0.57 loses [512, 128]
+new 8192 20 five 38.39 17.42 5.81 2.49 1.50 | 10.63 5.83 2.19 1.06 0.76 loses [None, 384]
+new 8192 50 money 26.58 23.54 16.00 8.45 5.20 | 9.60 4.60 3.52 2.15 1.50 loses [None, None]
+new 8192 50 watt 20.64 6.24 2.26 1.03 0.68 | 6.58 2.92 1.09 0.62 0.52 loses [384, 96]
+new 8192 50 five 24.84 11.35 3.61 1.56 0.99 | 8.41 3.62 1.41 0.76 0.60 loses [1024, 192]
+new 8192 250 money 24.58 9.80 7.93 3.35 1.64 | 4.76 3.73 2.54 1.27 0.62 loses [None, 512]
+new 8192 250 watt 8.82 5.05 2.07 0.92 0.61 | 4.06 2.09 0.95 0.55 0.54 loses [256, 64]
+new 8192 250 five 14.18 6.05 2.62 1.14 0.72 | 4.44 2.35 1.10 0.61 0.56 loses [384, 96]
+joined 131072 20 money 37.42 22.76 19.71 18.68 18.15 | 8.61 6.57 4.08 3.38 3.27 loses [None, None]
+joined 131072 20 watt 26.51 12.36 5.60 4.12 3.70 | 14.01 4.55 2.41 2.18 2.19 loses [None, None]
+joined 131072 20 five 34.34 18.63 11.06 9.28 8.70 | 9.78 5.76 3.21 2.81 2.76 loses [None, None]
+joined 131072 50 money 36.10 19.63 13.88 12.29 11.71 | 8.42 4.06 3.18 2.90 2.78 loses [None, None]
+joined 131072 50 watt 12.89 7.80 3.87 2.69 2.35 | 7.01 3.68 1.87 1.56 1.57 loses [None, None]
+joined 131072 50 five 24.71 12.58 6.53 5.13 4.70 | 8.02 3.94 2.31 2.00 1.97 loses [None, None]
+joined 131072 250 money 19.33 7.28 4.06 3.27 3.10 | 4.28 3.10 1.71 1.38 1.37 loses [None, 2048]
+joined 131072 250 watt 9.99 6.47 3.25 2.01 1.69 | 4.53 2.60 1.44 1.11 1.22 loses [None, 2048]
+joined 131072 250 five 13.99 6.89 3.56 2.38 2.07 | 4.50 2.77 1.53 1.19 1.28 loses [None, 2048]
+joined 8192 20 money 39.20 23.07 16.59 9.97 6.60 | 9.25 8.47 5.91 2.92 2.19 loses [None, None]
+joined 8192 20 watt 31.17 15.93 5.42 2.56 1.69 | 16.55 4.98 1.99 1.36 1.12 loses [None, None]
+joined 8192 20 five 37.12 20.62 9.10 4.36 2.77 | 10.65 6.82 2.93 1.75 1.36 loses [None, None]
+joined 8192 50 money 38.43 20.73 11.03 5.37 3.27 | 9.09 4.41 3.21 2.00 1.38 loses [None, None]
+joined 8192 50 watt 15.01 10.23 4.30 2.14 1.46 | 8.17 4.35 1.78 1.17 1.01 loses [None, None]
+joined 8192 50 five 27.50 14.96 5.92 2.83 1.86 | 8.85 4.47 2.11 1.34 1.10 loses [None, None]
+joined 8192 250 money 21.94 8.35 5.26 2.16 1.03 | 4.54 3.43 2.21 1.01 0.60 loses [2048, 384]
+joined 8192 250 watt 12.84 9.18 4.22 1.97 1.34 | 5.53 3.07 1.50 0.95 0.97 loses [None, 256]
+joined 8192 250 five 17.12 9.12 4.64 2.12 1.37 | 5.11 3.21 1.64 0.99 0.95 loses [None, 256]
+flash 131072 20 money 18.93 15.74 11.80 11.13 10.28 | 15.03 7.07 3.88 3.44 3.09 loses [None, None]
+flash 131072 20 watt 4.58 2.26 1.19 0.84 0.75 | 1.26 0.80 0.47 0.36 0.34 loses [128, 2]
+flash 131072 20 five 11.11 5.89 3.09 2.44 2.22 | 3.62 1.80 0.95 0.75 0.69 loses [None, 64]
+flash 131072 50 money 15.81 10.23 6.46 5.90 5.36 | 8.12 3.58 1.84 1.64 1.47 loses [None, None]
+flash 131072 50 watt 2.23 1.43 0.82 0.55 0.47 | 0.63 0.53 0.34 0.26 0.24 loses [48, 1]
+flash 131072 50 five 6.13 3.07 1.61 1.21 1.09 | 1.64 0.93 0.53 0.41 0.37 loses [None, 8]
+flash 131072 250 money 6.37 2.89 1.63 1.44 1.32 | 2.02 0.82 0.44 0.39 0.33 loses [None, 8]
+flash 131072 250 watt 0.97 0.98 0.62 0.39 0.32 | 0.30 0.39 0.28 0.19 0.16 loses [1, 1]
+flash 131072 250 five 1.90 1.28 0.77 0.52 0.44 | 0.49 0.45 0.30 0.22 0.18 loses [32, 1]
+flash 8192 20 money 19.80 16.35 8.76 4.14 2.09 | 16.56 9.44 3.34 1.40 0.71 loses [None, 512]
+flash 8192 20 watt 4.91 2.51 1.00 0.44 0.28 | 1.32 0.85 0.39 0.20 0.15 loses [96, 2]
+flash 8192 20 five 11.81 6.30 2.12 0.86 0.50 | 3.82 1.96 0.67 0.31 0.21 loses [256, 32]
+flash 8192 50 money 16.98 10.78 4.44 1.89 0.93 | 9.22 4.41 1.49 0.63 0.33 loses [1024, 128]
+flash 8192 50 watt 2.37 1.61 0.80 0.36 0.24 | 0.65 0.57 0.32 0.18 0.14 loses [48, 1]
+flash 8192 50 five 6.57 3.35 1.24 0.53 0.33 | 1.72 1.01 0.43 0.22 0.16 loses [96, 16]
+flash 8192 250 money 7.04 3.18 1.75 0.71 0.28 | 2.32 0.99 0.62 0.29 0.13 loses [192, 8]
+flash 8192 250 watt 1.01 1.13 0.70 0.33 0.22 | 0.29 0.42 0.29 0.17 0.13 loses [2, 1]
+flash 8192 250 five 2.02 1.44 0.86 0.39 0.24 | 0.51 0.49 0.33 0.18 0.13 loses [48, 1]

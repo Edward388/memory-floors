@@ -36,7 +36,7 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 | `Tiers`, `Layout` | what was written is read back across layers; often used data on short lines |
 
 ## An experiment anyone with a flash chip can do
-`docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it. `docs/test_chip.md`: one page for a small test chip of a memory written once. `docs/rram_pc.md` (Korean) and `model/rram_pc.py`: resistance memory for ordinary computers, calculated from counts of nine programs. Closed: $0.140 / 1.43 a gigabyte against a line of $0.068, with what would have to be measured to open it again.
+`docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it. `docs/test_chip.md`: one page for a small test chip of a memory written once. `docs/center.md` (Korean) and `model/dc.py`: many users at once against HBM; on paper more words for a dollar, but the new memory loses on electricity by 96 users at the poor end, and ordinary flash much sooner. `docs/rram_pc.md` (Korean) and `model/rram_pc.py`: resistance memory for ordinary computers, calculated from counts of nine programs. Closed: $0.140 / 1.43 a gigabyte against a line of $0.068, with what would have to be measured to open it again.
 
 ## Not ours
 The height and thickness of the wall: Zhirnov, Cavin and Gammaitoni (2014). Heat of clearing: Landauer (1961). Two kinds of failure, series and parallel: Moore and Shannon (1956). That the cost of a bit flattens out with more layers is known from the makers of flash.
