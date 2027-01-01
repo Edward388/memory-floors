@@ -6,6 +6,16 @@ import ten as T,timing as TI,nodram as N_
 E=T.E; R,I,H,M,Q,S,F,V=E.R,E.I,E.H,E.M,E.Q,E.S,E.F,E.V; CI=R.CI; MA=R.MA; e2=(0,1); D=R.D32; T.HOT=math.inf; Y=3.156e7
 POWER=(.06*1.2,.10*1.4)                 # E: $ for a kWh times what cooling adds
 FIVE=[x*5*8766/1000 for x in POWER]       # $ that one watt costs in five years
+# how conversations are kept; the defaults are the tables of this file, people.py changes them
+CFG0=dict(row=None,share=0.,hold=(1.,1.),turn=(math.inf,math.inf),hot=False,idle=None); CFG=dict(CFG0)      # row: bytes of a word beside its key; share: part that is one copy for all; hold: kept / being answered; turn: s of answering before a place gets another conversation; hot: only keys and lately used words in the fast memory; idle: function for the conversations at rest
+def setup(**k):
+    CFG.clear(); CFG.update(CFG0,**k)
+    for f in (homes,at): f.cache_clear()
+small=lambda e:(128+(CFG['row'] or 1152))/1280*CFG['hold'][e]*(1-CFG['share'])
+def rest(o,e,r,u,c,ask):
+    if CFG['idle']:
+        i=CFG['idle'](e,r,u,c,ask,o.get('where','').endswith('+flash')); o=dict(o,cost=o['cost']+i['cost'],W=o['W']+i['W'],idle=i)
+    return o
 def full(o,e): return o['cost']+FIVE[e]*o['W']      # every memory is built for the lowest sum of making and five years of electricity
 HOP=(.54,5.)          # pJ a bit between chips. good S: NVIDIA's wire at 28 nm, as in busy.py; poor E: a board
 GS=(1,4,16,61)        # groups of chips; 61: a layer each
@@ -18,7 +28,7 @@ CABLE=(5.,10.); CARD=(30.,80.); INTO=(1800.,900.); SERD=.05      # c, all E: pJ 
 def model(u,e,c,page):
     """u users, c words of conversation each. page: bytes that must be read for each picked word"""
     a,o=(1+(D['n'][e]-1)*(1-F.OV[e])),F.OV[e]; n=1+(u*a-1)/(1-o); nn=[1,1]; nn[e]=n
-    return dict(D,kv=D['kv']*u*c/131072,kvr=u*(128*c+(1 if page else 2)*min(c,2048)*(page or 576*T.BYTE[e]))*61/1e9,n=tuple(nn))
+    return dict(D,kv=D['kv']*u*c/131072*small(e),kvr=u*(128*c+(1 if page else 2)*min(c,2048)*(page or CFG['row'] or 576*T.BYTE[e]))*61/1e9,n=tuple(nn))
 def parts(m,e,r,u,c):
     """GB/s of weights, of conversations; GB a pass (weights, keys, picked)"""
     f,d,*_=R.traffic(m,e,r); s=D['s'][e]; k=u*128*c*61/1e9; return f,d,(f*s/r,k,max(0.,d*s/r-k))
@@ -61,6 +71,7 @@ def cheap(e,f): return min((x for x in (f(3*k) for k in LINES) if x['cost']<math
 def line(e,kind,r,mm,f,up): top=(E.NLIN if kind=='res' else T.DIODE)[e]; return cheap(e,lambda nl:T.mach(e,kind,r,True,mm=mm,bits_=D['gb']*8e9*E.CODE,rb_=f*8e9*E.CODE,sx=up,nl=min(nl,top)))
 # --- where the conversation lives: it must last 5 years of writing without a pause
 END=dict(res=(1e6,1e4),fer=(T.FERE,)*2); EVEN=.97       # writes a cell stands: resistance as in rram_pc.py; ferroelectric: array at 22 nm, and 1e10 in an array of 41 nm (S2); its reads count as writes. EVEN S: as in rram_pc.py
+hotrows=lambda e,c:min(c,2048*(1+9*(1-(.914,.849)[e])))      # words used in the last 10 steps, as in talk.py
 BLOCK=4e6; DIST=(1e6,1e5)                               # E: bytes of a block of fast flash, page reads of a block until it must be written again
 HOTS=(1,3,10,30,100,300,1e3,3e3,1e4,math.inf)
 def cells_(e,kind,gb,gbs):
@@ -73,12 +84,12 @@ def cells_(e,kind,gb,gbs):
 def homes(e,r,u,c,up,ask=0.,safe=True):
     """every way to keep the conversations: name, $, W, chips, spare, s to wait"""
     import talk as K
-    m=model(u,e,c,0); d=parts(m,e,r,u,c)[2]; p=r/D['s'][e]; kv=m['kv']; keys=u*128*c*61/1e9; wr=r*(1+ask)*5*Y/c/EVEN; rd=p*5*Y/EVEN; o=[]
+    m=model(u,e,c,0); d=parts(m,e,r,u,c)[2]; p=r/D['s'][e]; kv=m['kv']; keys=u*128*c*61/1e9*CFG['hold'][e]*(1-CFG['share']); wr=(r*(1+ask)*5*Y/c+5*Y/CFG['turn'][e]/CFG['hold'][e])/EVEN; rd=p*5*Y/EVEN; o=[]
     spare=lambda k:max(1.,(wr+(rd if k=='fer' else 0))/END[k][e]) if safe else 1.
     for k in ('res','fer'):
         a=cells_(e,k,kv*spare(k),(d[1]+d[2])*p*up)
         if a: o.append(dict(where=k,cost=a['cost'],W=a['W'],n=a['n'],spare=spare(k),t=0.,life=5*END[k][e]*spare(k)/(wr+(rd if k=='fer' else 0))))
-        b=cells_(e,k,keys*spare(k),d[1]*p*up); h=K.CHIP['fast flash, 128 Gb']; io=2*min(c,2048)*61*p*u; worn=io*5*Y/DIST[e]*BLOCK+u*r*(1+ask)*5*Y*(kv-keys)*1e9/(u*c)
+        hr=u*hotrows(e,c)*61*(CFG['row'] or 1152)/1e9 if CFG['hot'] else 0.; b=cells_(e,k,(keys+hr)*spare(k),(d[1]+(d[2] if CFG['hot'] else 0))*p*up); h=K.CHIP['fast flash, 128 Gb']; io=2*min(c,2048)*61*p*u*(1-K.HIT[e] if CFG['hot'] else 1); worn=io*5*Y/DIST[e]*BLOCK+u*r*(1+ask)*5*Y*(kv-keys)*1e9/(u*c)
         if b:
             n=math.ceil(max((kv-keys)/h['gb'],io*h['t'][e]/h['pl'][e]/.6,worn/(h['gb']*1e9*h['cyc'][e]) if safe else 0)); W=io*4096*8*(MA.CELL[e]+MA.WAY[e])*1e-12      # E: pages of 4 KB, planes busy 60% of the time
             o.append(dict(where=k+'+flash',cost=b['cost']+n*(h['c'][e]+Q.WIRE[e]+M.TEST[e]*H.QUICK),W=b['W']+W,n=b['n']+n,spare=spare(k),t=h['t'][e],life=5*n*h['gb']*1e9*h['cyc'][e]/worn))
@@ -114,6 +125,8 @@ def net(e,n,u,r,G=1):
 US=(1,8,64,256,384,1024,4096); WAYS=('base','a','b','c'); ASK=14.       # S2: words read for each word written in one report of six billion requests (35.8 and 2.5 trillion)
 @functools.lru_cache(None)
 def at(k,node,e,r,u,c,ask=0.):
+    o=at_(k,node,e,r,u,c,ask); return o and rest(o,e,r,u,c,ask)
+def at_(k,node,e,r,u,c,ask):
     return hbm(e,r,u,c,node,ask) if k=='hbm' else flash(e,r,u,c,node,ask) if k=='flash' else fresh(e,r,u,c,k,'28' if k=='base' else node,ask)
 METER=dict(money=lambda o,w,e:w/o['cost'],watt=lambda o,w,e:w/o['W'],five=lambda o,w,e:w/full(o,e))
 sg=lambda x:f'{x:,.0f}' if x>=9.95 else f'{x:.1f}' if x>=.95 else f'{x:.2f}'

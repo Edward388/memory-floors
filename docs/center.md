@@ -145,6 +145,58 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 - 이런 메모리에 계산 칩을 붙인 것을 못 찾았다. 붙이는 값과 0.6 W/mm²의 열이 칸에 주는 영향은 추정.
 - 모델을 바꾸면 한 번 쓰는 칸은 새로 사야 한다. 그 값은 안 넣었다.
 
+## 대화 자리, 도움을 다 넣고 (2026-12-31)
+`model/people.py`, `results/people.txt`. 하한의 항: 사람마다 꼭 담아야 하는 비트. **결론: 나쁜 가정은 안 고쳐진다.** 짧은 대화가 384명에서 512명으로 밀리고 긴 대화는 64명 그대로다. HBM도 똑같이 도움을 받기 때문이다. 짧은 대화는 1,024명부터 전기도 진다.
+
+**빠졌던 것:** 위 표의 "사람"은 같은 순간에 답을 받는 사람이다. 쉬는 사람의 대화는 양쪽 다 안 셌다. 모델이 쓰는 시간은 열린 대화 시간의 14.5%(쉼을 1시간에서 자름) / 3.3%(전부, [TraceLab](https://arxiv.org/abs/2606.30560)), 사용자 320만 명 기록에서는 중앙값 13.7%([원문](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/08/ghcp_traces-6.pdf)).
+
+### 무엇이 큰가
+| 384 people, the conversations alone | Held | Ferroelectric: holding | Ferroelectric: reading circuits | Resistance: holding | Resistance: more cells, so that writing lasts 5 years | The same in HBM |
+|---|---|---|---|---|---|---|
+| Short talks, good | 245 GB | $29 | $0 | $16 | $0 | $841 |
+| Short talks, poor | 245 GB | $1,813 | $5 | $325 | $32,023 | $1,182 |
+| Long talks, good | 3,925 GB | $472 | $0 | $262 | $0 | $13,460 |
+| Long talks, poor | 3,925 GB | $29,016 | $19 | $5,212 | $27,136 | $18,911 |
+
+거의 다 **담는 양**이다. 나쁜 가정에서 1 GB에 강유전체 $7.41, HBM $4.82, 저항 $1.33. 저항은 5년 쓰기 때문에 칸을 6~99배 둬야 한다.
+
+### 하나씩 더하기 (답 받는 사람 384명)
+| 384 people being answered, 50 words a second | Short talks, ours | Short talks, HBM | Long talks, ours | Long talks, HBM | Ours loses on cost, short | Ours loses on cost, long |
+|---|---|---|---|---|---|---|
+| As before: just the people being answered | $391 / $3,310 | $2,176 / $3,277 | $1,100 / $31,393 | $14,975 / $21,477 | not up to 4,096 / by 384 | not up to 4,096 / by 64 |
+| All open conversations in the fast memory | $565 / $56,451 | $7,138 / $38,063 | $2,435 / $296,815 | $94,781 / $580,031 | not up to 4,096 / by 32 | not up to 4,096 / not up to 4,096 |
+| Those at rest in ordinary flash | $638 / $4,772 | $2,543 / $4,518 | $3,804 / $48,225 | $19,598 / $36,160 | not up to 4,096 / by 384 | not up to 4,096 / by 64 |
+| and one copy of the part that is the same | $600 / $4,315 | $2,385 / $4,196 | $3,357 / $41,805 | $16,990 / $31,365 | not up to 4,096 / by 384 | not up to 4,096 / by 64 |
+| **and 8 bits a number, not 16** | $504 / $3,222 | $1,939 / $3,318 | $2,266 / $26,028 | $10,750 / $19,719 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
+| and just keys and lately used words in the fast memory | $504 / $3,222 | $1,939 / $3,318 | $2,266 / $26,028 | $5,609 / $19,719 | not up to 4,096 / by 512 | not up to 4,096 / by 64 |
+| Not shown on this model: 4 bits | $440 / $2,572 | $1,635 / $2,740 | $1,586 / $16,197 | $6,957 / $12,577 | not up to 4,096 / by 512 | not up to 4,096 / by 128 |
+
+- 쉬는 대화: 보통 낸드(1비트와 3비트 중 싼 쪽). 128K를 불러오는 데 14~21 ms(기다리는 사람이 없을 때). 낸드 칩 수는 쓰기 수명이 정한다. 불러올 때마다 빠른 칸을 다시 쓰므로 저항 칸은 못 견딘다.
+- 도구가 도는 동안 붙들고 있는 몫 1.15 / 1.22배를 넣었다.
+- 같은 앞부분 14%: 위 기록의 시스템 지시문 몫. 모두에게 같다는 것은 [E]. 같은 문서를 나눠 쓰는 측정은 못 찾았다.
+- 8비트: [V3.1에서 잼](https://arxiv.org/abs/2602.10718). 대부분 2점 안, 제일 큰 손해는 AIME-25의 87.92 -> 85.42. V3.2와 긴 글은 안 쟀다.
+- 4비트: [작은 모델 넷에서만 잼](https://arxiv.org/abs/2609.36760) 0.1~2.3점 손해. 결론에 안 넣었다.
+
+### 몇 명부터 지나 (8비트까지 넣고)
+| Use | Loses on cost, before | Now | Loses on electricity, before | Now |
+|---|---|---|---|---|
+| Short talks, 8K | not up to 4,096 / by 384 | not up to 4,096 / by 512 | not up to 4,096 / not up to 4,096 | not up to 4,096 / by 1,024 |
+| Long talks, 128K | not up to 4,096 / by 64 | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Short talks, and 14 new words read for each word written | by 1,024 / by 128 | by 512 / by 128 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+| Long talks, and 14 new words read for each word written | not up to 4,096 / by 32 | not up to 4,096 / by 64 | not up to 4,096 / not up to 4,096 | not up to 4,096 / not up to 4,096 |
+
+### 비기려면 (조건이지 우리 값이 아니다)
+| Layers, poor case | $ for 1 GB | Our machine, long talks, 384 people | Loses on cost, short | Loses on cost, long |
+|---|---|---|---|---|
+| 8 | $7.41 | $26,028 | by 512 | by 64 |
+| 12 | $6.19 | $23,009 | by 512 | by 128 |
+| 16 | $4.73 | $19,400 | by 1,024 | by 512 |
+| 24 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
+| 32 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
+| 64 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
+
+만들어진 강유전체 층은 2층까지만 찾았다.
+
 ## 웨이퍼가 얼마나 풀리나 (물량만, 값 예측 아님)
 AI 추론이 HBM을 하나도 안 쓸 때. HBM 몫은 TrendForce(2026년 22%, 2027년 30%는 전망). HBM을 추론과 학습으로 나눈 자료는 **못 찾아서** AI 계산의 추론 몫(38~67%)과 같다고 가정했다.
 | 추론의 몫 | 2026년: 풀리는 웨이퍼 | 보통 D램 증가 | 2027년 전망: 풀리는 웨이퍼 | 보통 D램 증가 |
