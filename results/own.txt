@@ -1,57 +1,57 @@
-hours of rent, one and two MI300X: [[12.01591741788559, 61.68572765068981], [6.007958708942795, 30.842863825344907]]
+hours of rent, one and two MI300X: [[12.01591741788559, 59.040573602155284], [6.007958708942795, 29.520286801077642]]
 use x1: same number of people, HBM cheaper from [None, 4871]
    against 64 who share ours [8192, 724]
 use x1: HBM is cheaper for each when this many share: [41, 11]
 HBM for each person when 384 share: 1.3 GB
 use x1 ours 1 0 make 28.7 run 4.66 rest 2.61 W 127 idle 0.5 k 1 busy 0.00694 name base28 n 3 all 35.9 off 35.9
-use x1 ours 1 1 make 142 run 16.7 rest 26.1 W 183 idle 2 k 1 busy 0.00694 name base28 n 13 all 184 off 184
-use x1 ours 8 0 make 4.81 run 1.77 rest 0.192 W 161 idle 0.5 k 2 busy 0.0278 name base28 n 5 all 6.77 off 6.77
-use x1 ours 8 1 make 22.4 run 8.49 rest 1.49 W 398 idle 2 k 2 busy 0.0278 name a28 n 15 all 32.4 off 32.4
-use x1 ours 64 0 make 2.05 run 0.491 rest 0.0228 W 134 idle 0.5 k 6 busy 0.0741 name a5 n 7 all 2.57 off 2.57
-use x1 ours 64 1 make 9.05 run 3.04 rest 0.178 W 429 idle 2 k 6 busy 0.0741 name a5 n 44 all 12.3 off 12.3
-use x1 ours 384 0 make 1.03 run 0.444 rest 0.0035 W 365 idle 0.5 k 18 busy 0.148 name a5 n 10 all 1.47 off 1.47
-use x1 ours 384 1 make 5.92 run 2.29 rest 0.0272 W 968 idle 2 k 18 busy 0.148 name a5 n 182 all 8.24 off 8.24
-use x1 ours 1024 0 make 0.877 run 0.401 rest 0.00124 W 678 idle 0.5 k 37 busy 0.192 name a5 n 15 all 1.28 off 1.28
-use x1 ours 1024 1 make 4.85 run 2.12 rest 0.00968 W 1.85e+03 idle 2 k 37 busy 0.192 name a5 n 391 all 6.99 off 6.99
-use x1 ours 4096 0 make 0.743 run 0.37 rest 0.00029 W 1.94e+03 idle 0.5 k 115 busy 0.247 name a5 n 30 all 1.11 off 1.11
-use x1 ours 4096 1 make 3.79 run 2.01 rest 0.00226 W 5.43e+03 idle 2 k 115 busy 0.247 name a5 n 1155 all 5.8 off 5.8
-use x1 hbm 1 0 make 1.14e+03 run 10.8 rest 471 W 295 idle 90.1 k 1 busy 0.00694 name hbm28 n 9 all 1.62e+03 off 1.15e+03
-use x1 hbm 1 1 make 1.61e+03 run 32 rest 1.2e+03 W 351 idle 91.6 k 1 busy 0.00694 name hbm28 n 9 all 2.84e+03 off 1.67e+03
-use x1 hbm 8 0 make 143 run 4.6 rest 34.6 W 420 idle 90.1 k 2 busy 0.0278 name hbm28 n 9 all 183 off 148
-use x1 hbm 8 1 make 204 run 11.2 rest 68.3 W 527 idle 91.6 k 2 busy 0.0278 name hbm28 n 9 all 284 off 217
-use x1 hbm 64 0 make 22.6 run 3.27 rest 5.02 W 896 idle 110 k 6 busy 0.0741 name hbm28 n 11 all 30.9 off 25.9
-use x1 hbm 64 1 make 32.8 run 8.48 rest 9.9 W 1.19e+03 idle 112 k 6 busy 0.0741 name hbm28 n 11 all 51.2 off 41.4
-use x1 hbm 384 0 make 5.44 run 2.43 rest 0.979 W 1.99e+03 idle 140 k 18 busy 0.148 name hbm28 n 14 all 8.85 off 7.87
-use x1 hbm 384 1 make 8.55 run 6.6 rest 1.92 W 2.79e+03 idle 141 k 18 busy 0.148 name hbm28 n 14 all 17.1 off 15.2
-use x1 hbm 1024 0 make 3.39 run 1.53 rest 0.472 W 2.58e+03 idle 190 k 37 busy 0.192 name hbm5 n 19 all 5.39 off 4.92
-use x1 hbm 1024 1 make 6.05 run 3.86 rest 0.925 W 3.35e+03 idle 191 k 37 busy 0.192 name hbm5 n 19 all 10.8 off 9.92
-use x1 hbm 4096 0 make 2.04 run 0.903 rest 0.243 W 4.74e+03 idle 419 k 115 busy 0.247 name hbm5 n 42 all 3.19 off 2.94
-use x1 hbm 4096 1 make 3.25 run 2.57 rest 0.474 W 6.92e+03 idle 420 k 115 busy 0.247 name hbm5 n 42 all 6.29 off 5.82
+use x1 ours 1 1 make 134 run 16.7 rest 26.1 W 183 idle 2 k 1 busy 0.00694 name base28 n 12 all 177 off 177
+use x1 ours 8 0 make 4.72 run 1.72 rest 0.192 W 157 idle 0.5 k 2 busy 0.0278 name base28 n 5 all 6.63 off 6.63
+use x1 ours 8 1 make 21.5 run 7.75 rest 1.49 W 364 idle 2 k 2 busy 0.0278 name a28 n 15 all 30.8 off 30.8
+use x1 ours 64 0 make 2.01 run 0.47 rest 0.0228 W 129 idle 0.5 k 6 busy 0.0741 name a5 n 7 all 2.5 off 2.5
+use x1 ours 64 1 make 8.39 run 2.7 rest 0.178 W 381 idle 2 k 6 busy 0.0741 name a5 n 44 all 11.3 off 11.3
+use x1 ours 384 0 make 1 run 0.424 rest 0.0035 W 348 idle 0.5 k 18 busy 0.148 name a5 n 10 all 1.43 off 1.43
+use x1 ours 384 1 make 5.59 run 1.95 rest 0.0272 W 824 idle 2 k 18 busy 0.148 name a5 n 182 all 7.56 off 7.56
+use x1 ours 1024 0 make 0.853 run 0.381 rest 0.00124 W 643 idle 0.5 k 37 busy 0.192 name a5 n 15 all 1.23 off 1.23
+use x1 ours 1024 1 make 4.59 run 1.78 rest 0.00968 W 1.55e+03 idle 2 k 37 busy 0.192 name a5 n 391 all 6.38 off 6.38
+use x1 ours 4096 0 make 0.73 run 0.349 rest 0.00029 W 1.83e+03 idle 0.5 k 115 busy 0.247 name a5 n 30 all 1.08 off 1.08
+use x1 ours 4096 1 make 3.58 run 1.67 rest 0.00226 W 4.51e+03 idle 2 k 115 busy 0.247 name a5 n 1155 all 5.26 off 5.26
+use x1 hbm 1 0 make 1.14e+03 run 10.7 rest 471 W 293 idle 90.1 k 1 busy 0.00694 name hbm28 n 9 all 1.62e+03 off 1.15e+03
+use x1 hbm 1 1 make 1.61e+03 run 30.4 rest 1.2e+03 W 333 idle 91.6 k 1 busy 0.00694 name hbm28 n 9 all 2.84e+03 off 1.67e+03
+use x1 hbm 8 0 make 143 run 4.55 rest 34.6 W 416 idle 90.1 k 2 busy 0.0278 name hbm28 n 9 all 182 off 148
+use x1 hbm 8 1 make 204 run 10.5 rest 68.3 W 492 idle 91.6 k 2 busy 0.0278 name hbm28 n 9 all 283 off 216
+use x1 hbm 64 0 make 22.6 run 3.23 rest 5.02 W 884 idle 110 k 6 busy 0.0741 name hbm28 n 11 all 30.8 off 25.8
+use x1 hbm 64 1 make 32.3 run 7.73 rest 9.9 W 1.09e+03 idle 112 k 6 busy 0.0741 name hbm28 n 11 all 49.9 off 40.2
+use x1 hbm 384 0 make 5.41 run 2.38 rest 0.979 W 1.96e+03 idle 140 k 18 busy 0.148 name hbm28 n 14 all 8.77 off 7.8
+use x1 hbm 384 1 make 8.13 run 5.84 rest 1.92 W 2.47e+03 idle 141 k 18 busy 0.148 name hbm28 n 14 all 15.9 off 14
+use x1 hbm 1024 0 make 3.35 run 1.51 rest 0.472 W 2.54e+03 idle 190 k 37 busy 0.192 name hbm5 n 19 all 5.33 off 4.86
+use x1 hbm 1024 1 make 5.5 run 3.5 rest 0.925 W 3.04e+03 idle 191 k 37 busy 0.192 name hbm5 n 19 all 9.93 off 9.01
+use x1 hbm 4096 0 make 2.02 run 0.882 rest 0.243 W 4.63e+03 idle 419 k 115 busy 0.247 name hbm5 n 42 all 3.15 off 2.9
+use x1 hbm 4096 1 make 3.05 run 2.2 rest 0.474 W 5.95e+03 idle 420 k 115 busy 0.247 name hbm5 n 42 all 5.73 off 5.26
 use x10: same number of people, HBM cheaper from [None, 431]
-   against 64 who share ours [None, 215]
-use x10: HBM is cheaper for each when this many share: [50, 8]
+   against 64 who share ours [None, 181]
+use x10: HBM is cheaper for each when this many share: [51, 8]
 HBM for each person when 384 share: 3.8 GB
-use x10 ours 1 0 make 27.5 run 35.1 rest 2.45 W 96 idle 0.5 k 1 busy 0.0694 name base28 n 4 all 65 off 65
-use x10 ours 1 1 make 238 run 87.9 rest 24.5 W 96.3 idle 2 k 1 busy 0.0694 name a5 n 21 all 351 off 351
-use x10 ours 8 0 make 14.1 run 4.84 rest 0.182 W 155 idle 0.5 k 7 busy 0.0794 name a5 n 8 all 19.1 off 19.1
-use x10 ours 8 1 make 78.3 run 29.9 rest 1.41 W 491 idle 2 k 7 busy 0.0794 name a5 n 50 all 110 off 110
-use x10 ours 64 0 make 4.77 run 4.27 rest 0.0204 W 506 idle 0.5 k 26 busy 0.171 name a5 n 13 all 9.06 off 9.06
-use x10 ours 64 1 make 48.2 run 22.3 rest 0.159 W 1.36e+03 idle 2 k 26 busy 0.171 name a5 n 272 all 70.7 off 70.7
-use x10 ours 384 0 make 3.05 run 3.67 rest 0.0031 W 1.83e+03 idle 0.5 k 109 busy 0.245 name a5 n 29 all 6.72 off 6.72
-use x10 ours 384 1 make 32.8 run 20.1 rest 0.0241 W 5.15e+03 idle 2 k 109 busy 0.245 name a5 n 1099 all 52.9 off 52.9
-use x10 ours 1024 0 make 2.84 run 3.56 rest 0.00112 W 4.23e+03 idle 0.5 k 260 busy 0.274 name a5 n 86 all 6.4 off 6.4
-use x10 ours 1024 1 make 28.6 run 19.2 rest 0.00871 W 1.17e+04 idle 2 k 260 busy 0.274 name a5 n 2512 all 47.8 off 47.8
-use x10 ours 4096 0 make 2.48 run 3.47 rest 0.000269 W 1.5e+04 idle 0.5 k 945 busy 0.301 name a5 n 211 all 5.95 off 5.95
-use x10 ours 4096 1 make 25.6 run 18.6 rest 0.00209 W 4.13e+04 idle 2 k 945 busy 0.301 name a5 n 8921 all 44.2 off 44.2
-use x10 hbm 1 0 make 1.14e+03 run 108 rest 441 W 295 idle 90.1 k 1 busy 0.0694 name hbm28 n 9 all 1.69e+03 off 1.25e+03
-use x10 hbm 1 1 make 1.61e+03 run 320 rest 1.12e+03 W 351 idle 91.6 k 1 busy 0.0694 name hbm28 n 9 all 3.05e+03 off 1.96e+03
-use x10 hbm 8 0 make 179 run 31.3 rest 40 W 1e+03 idle 110 k 7 busy 0.0794 name hbm28 n 11 all 250 off 210
-use x10 hbm 8 1 make 262 run 81.8 rest 78.8 W 1.34e+03 idle 112 k 7 busy 0.0794 name hbm28 n 11 all 422 off 345
-use x10 hbm 64 0 make 38.9 run 17.8 rest 6.53 W 2.11e+03 idle 160 k 26 busy 0.171 name hbm5 n 16 all 63.3 off 56.8
-use x10 hbm 64 1 make 73.5 run 44.4 rest 12.8 W 2.71e+03 idle 161 k 26 busy 0.171 name hbm5 n 16 all 131 off 118
-use x10 hbm 384 0 make 16.3 run 9.22 rest 2.48 W 4.58e+03 idle 399 k 109 busy 0.245 name hbm5 n 40 all 28 off 25.5
-use x10 hbm 384 1 make 27.5 run 26 rest 4.83 W 6.64e+03 idle 400 k 109 busy 0.245 name hbm5 n 40 all 58.3 off 53.5
-use x10 hbm 1024 0 make 12.8 run 6.99 rest 1.85 W 8.29e+03 idle 827 k 260 busy 0.274 name hbm5 n 83 all 21.7 off 19.8
-use x10 hbm 1024 1 make 21.6 run 22.4 rest 3.61 W 1.37e+04 idle 828 k 260 busy 0.274 name hbm5 n 83 all 47.6 off 44
-use x10 hbm 4096 0 make 10.7 run 5.86 rest 1.49 W 2.53e+04 idle 2.76e+03 k 945 busy 0.301 name hbm5 n 277 all 18 off 16.5
-use x10 hbm 4096 1 make 18 run 24.1 rest 2.89 W 5.35e+04 idle 2.76e+03 k 945 busy 0.301 name hbm5 n 277 all 45 off 42.1
+use x10 ours 1 0 make 27.1 run 34.3 rest 2.45 W 93.9 idle 0.5 k 1 busy 0.0694 name base28 n 4 all 63.9 off 63.9
+use x10 ours 1 1 make 231 run 80.6 rest 24.5 W 88.3 idle 2 k 1 busy 0.0694 name a5 n 21 all 336 off 336
+use x10 ours 8 0 make 13.7 run 4.64 rest 0.182 W 148 idle 0.5 k 7 busy 0.0794 name a5 n 8 all 18.5 off 18.5
+use x10 ours 8 1 make 72.1 run 26.5 rest 1.41 W 435 idle 2 k 7 busy 0.0794 name a5 n 50 all 100 off 100
+use x10 ours 64 0 make 4.59 run 4.06 rest 0.0204 W 482 idle 0.5 k 26 busy 0.171 name a5 n 13 all 8.67 off 8.67
+use x10 ours 64 1 make 45.2 run 18.9 rest 0.159 W 1.15e+03 idle 2 k 26 busy 0.171 name a5 n 272 all 64.3 off 64.3
+use x10 ours 384 0 make 2.92 run 3.46 rest 0.0031 W 1.72e+03 idle 0.5 k 109 busy 0.245 name a5 n 29 all 6.39 off 6.39
+use x10 ours 384 1 make 30.7 run 16.7 rest 0.0241 W 4.28e+03 idle 2 k 109 busy 0.245 name a5 n 1099 all 47.5 off 47.5
+use x10 ours 1024 0 make 2.73 run 3.36 rest 0.00112 W 3.98e+03 idle 0.5 k 260 busy 0.274 name a5 n 86 all 6.08 off 6.08
+use x10 ours 1024 1 make 26.7 run 15.8 rest 0.00871 W 9.63e+03 idle 2 k 260 busy 0.274 name a5 n 2512 all 42.5 off 42.5
+use x10 ours 4096 0 make 2.38 run 3.26 rest 0.000269 W 1.41e+04 idle 0.5 k 945 busy 0.301 name a5 n 211 all 5.64 off 5.64
+use x10 ours 4096 1 make 23.9 run 15.2 rest 0.00209 W 3.37e+04 idle 2 k 945 busy 0.301 name a5 n 8921 all 39.1 off 39.1
+use x10 hbm 1 0 make 1.14e+03 run 107 rest 441 W 293 idle 90.1 k 1 busy 0.0694 name hbm28 n 9 all 1.68e+03 off 1.25e+03
+use x10 hbm 1 1 make 1.61e+03 run 304 rest 1.12e+03 W 333 idle 91.6 k 1 busy 0.0694 name hbm28 n 9 all 3.03e+03 off 1.94e+03
+use x10 hbm 8 0 make 178 run 30.9 rest 40 W 987 idle 110 k 7 busy 0.0794 name hbm28 n 11 all 249 off 209
+use x10 hbm 8 1 make 257 run 74.3 rest 78.8 W 1.22e+03 idle 112 k 7 busy 0.0794 name hbm28 n 11 all 410 off 333
+use x10 hbm 64 0 make 38.4 run 17.6 rest 6.53 W 2.09e+03 idle 160 k 26 busy 0.171 name hbm5 n 16 all 62.5 off 56
+use x10 hbm 64 1 make 66.1 run 40.8 rest 12.8 W 2.49e+03 idle 161 k 26 busy 0.171 name hbm5 n 16 all 120 off 107
+use x10 hbm 384 0 make 16.1 run 9.01 rest 2.48 W 4.48e+03 idle 399 k 109 busy 0.245 name hbm5 n 40 all 27.6 off 25.1
+use x10 hbm 384 1 make 25.5 run 22.4 rest 4.83 W 5.74e+03 idle 400 k 109 busy 0.245 name hbm5 n 40 all 52.8 off 47.9
+use x10 hbm 1024 0 make 12.7 run 6.78 rest 1.85 W 8.05e+03 idle 827 k 260 busy 0.274 name hbm5 n 83 all 21.4 off 19.5
+use x10 hbm 1024 1 make 20.1 run 18.7 rest 3.61 W 1.14e+04 idle 828 k 260 busy 0.274 name hbm5 n 83 all 42.4 off 38.8
+use x10 hbm 4096 0 make 10.6 run 5.65 rest 1.49 W 2.44e+04 idle 2.76e+03 k 945 busy 0.301 name hbm5 n 277 all 17.7 off 16.2
+use x10 hbm 4096 1 make 16.7 run 19.4 rest 2.89 W 4.29e+04 idle 2.76e+03 k 945 busy 0.301 name hbm5 n 277 all 38.9 off 36

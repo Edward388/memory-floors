@@ -13,7 +13,7 @@
 3. $1 backwards, memory alone without package, controller, board. Cells may cost 50 cents, circuits 50 cents
    good: a cell at most $1.8e-13 (our flash today $1.1e-11); a flash circuit costs $4.7e-07, so at most 1.1e+06 of them and a read of 367 ns; at 4 us a circuit may cost $4.3e-08, at 100 us $1.7e-09
    poor: a cell at most $1.8e-13 (our flash today $1.2e-11); a flash circuit costs $1.7e-06, so at most 2.9e+05 of them and a read of 90 ns; at 4 us a circuit may cost $3.9e-08, at 100 us $1.6e-09
-   package, test, controller, board of our flash machine: $5.7 / $23.5
+   package, test, controller, board of our flash machine: $6.5 / $23.5
 4. film with crossing lines, cheapest number of layers and cells a line
    display plant, lines of 1.5 um, good: $987.30 = lines and film $983.47 + line ends $1.72 + sensing $2.11; 4 layers, 11585 cells a line, read 6.95 us, 2.2e+07 circuits, 5.4e+08 line ends, 7.025 m2, 955 at once on a line
    display plant, lines of 1.5 um, poor: $2959.96 = lines and film $2845.03 + line ends $93.55 + sensing $21.38; 4 layers, 2896 cells a line, read 17.38 us, 6.2e+07 circuits, 2.8e+09 line ends, 9.032 m2, 129 at once on a line

@@ -37,17 +37,17 @@
 |Ends of lines|$1.2 / $93.6|$1.2 / $93.6|
 |Sensing|$0.2 / $1.4|$0.2 / $1.4|
 |Chips that take the bits off the film|$3.5 / $491|$3.5 / $491|
-|Package, its board, and placing the chips|$1.8 / $5.6|&ndash; / &ndash;|
-|Test|$0.6 / $3.0|$0.2 / $1.0|
-|Thrown away|$0.3 / $8.9|$0.1 / $66.4|
+|Package, its board, and placing the chips|$2.2 / $5.6|&ndash; / &ndash;|
+|Test|$0.9 / $3.0|$0.2 / $1.0|
+|Thrown away|$0.4 / $8.9|$0.1 / $66.4|
 |Controller (in the circuit wafer)|$1.0 / $3.0|$1.0 / $3.0|
 |Power chip, on the board of the processor|$2.0 / $3.0|$2.0 / $3.0|
 |Cover against water|&ndash; / &ndash;|$0.2 / $3.2|
 |Processor put on the film|&ndash; / &ndash;|$0.1 / $0.2|
-||All||$11.1 / $617||$8.9 / $670||
+||All||$12.0 / $617||$8.9 / $670||
 |
 [{'wires': 287465.46405876166, 'mm': 258.7189176528855, 'area': 0.015610608473909732}, {'wires': 8012966.425723437, 'mm': 16226.257012089962, 'area': 0.02007078232359823}]
-sums {'160': [[53.59240945941008, 75.49153921860896], [53.20343541228777, 74.26102139395704]], 'best': [[45.82297652823868, 64.20259271877617], [45.240069827529666, 62.75893089198646]], 'film': [[11.136585713997116, 616.8228689246005], [8.917126568269756, 670.1360723594819]]}
+sums {'160': [[53.59240945941008, 75.49153921860896], [53.20343541228777, 74.26102139395704]], 'best': [[45.82297652823868, 64.20259271877617], [45.240069827529666, 62.75893089198646]], 'film': [[11.993463627457254, 616.8228689246005], [8.917126568269756, 670.1360723594819]]}
 signal: loss dB at 5, 10, 20 cm, 4.8 Gb/s: [1.4, 2.8, 5.7] at 3.6: [1.2, 2.4, 4.9] ; length of a bit at 4.8 Gb/s 208 ps; pad of 1 pF with two ends of 50 ohm: 55 ps to rise; chip edge for 80 data pins 4.1 mm in two rows, 8.1 in one
 good slip 0.001 $52.0 spare False, with a package $53.6
 good slip 0.003 $53.2 spare False, with a package $53.6

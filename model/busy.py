@@ -34,7 +34,8 @@ def plan(e,way='one',pins=None,copies=None,die=None,kind='once',**k):
                 pin=2*p*n*I.PHY[e] if n>1 else 0.; peak=max(a[2]*Tp/ts,a[3]*Tp/ta); own=2*peak/LINE[e]*T.V.HPHY[e] if way=='one' else 0.
                 od=TI_.odd(e,Tp,tw,ts,ta)[1]; od_=sum(od.values()); x=T.mach(e,kind,W,die=dz,sx=Tp/tw,**{**k,'mm':(m*k.get('mm',1.)+pin+own+od_)/old})
                 c=x['cost']+(n*((.05,.2)[e]+T.Q.WIRE[e]+T.M.TEST[e]*T.H.QUICK) if way=='one' else 0.)
-                if got is None or c<got[0]: got=(c,x,dict(copies=cp,MB=by/1e6,m=m*k.get('mm',1.),pin=pin,own=own,odd=od,oddmm=od_,late=late,sense=x['sense'],tw=tw,ts=ts,ta=ta,O=O,link=link,p=p,n=n,die=dz,Tp=Tp,peak=peak,busy=(ww+ws+wa)/(m*I.MMT*Tp)))
+                key=c*(1+1e-3*Tp/tw)          # between timetables of nearly equal cost take the one that reads less fast; the other cells use it too
+                if got is None or key<got[3]: got=(c,x,dict(copies=cp,MB=by/1e6,m=m*k.get('mm',1.),pin=pin,own=own,odd=od,oddmm=od_,late=late,sense=x['sense'],tw=tw,ts=ts,ta=ta,O=O,link=link,p=p,n=n,die=dz,Tp=Tp,peak=peak,busy=(ww+ws+wa)/(m*I.MMT*Tp)),key)
         if got is None: break
         if got[1]['n']==n: break
         n=got[1]['n']

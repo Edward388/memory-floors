@@ -3,48 +3,48 @@
 ||As on this page: no trick but the conversation in flash||$75.5; 8.3; 12|||$64.2; 9.7; 5.6|||||
 |Pass voltage 3.8 V|$75.4; 8.3; 66|$64.3; 9.7; 18|$64.2; 9.7; 8.0|$53.3; 11.7; 8.6||Our experiment|, down to 3.8 V|a board with raw commands; 1 to 2 weeks; perhaps the maker's command|
 |Conversation in flash, no DRAM|in all rows|$78.8; 7.9; 74|in all rows|$67.5; 9.3; 12|Write and erase 1-bit flash 50,000 times, keep each page for a day, count wrong bits|one chip and a test board; weeks|
-|Charge the lines once, read 8 layers|$71.0; 8.8; 18|$68.3; 9.2; 66|$58.8; 10.6; 8.6|$58.2; 10.7; 8.0|Keep the unread lines charged while 8 layers are read in turn; see if harm goes with time, and if the eighth read is as clean as one alone|the maker's test mode|
-|Find bad chips before packing: 1 in 1,000 slips through, not 1 in 100|$68.3; 9.2; 12|$71.0; 8.8; 74|$58.2; 10.7; 5.6|$58.8; 10.6; 12|Test thousands of chips before packing and see how many fail after it|a production line|
+|Charge the lines once, read 8 layers|$70.7; 8.8; 18|$68.3; 9.2; 66|$58.8; 10.6; 8.6|$58.2; 10.7; 8.0|Keep the unread lines charged while 8 layers are read in turn; see if harm goes with time, and if the eighth read is as clean as one alone|the maker's test mode|
+|Find bad chips before packing: 1 in 1,000 slips through, not 1 in 100|$68.3; 9.2; 12|$70.7; 8.8; 74|$58.2; 10.7; 5.6|$58.8; 10.6; 12|Test thousands of chips before packing and see how many fail after it|a production line|
 ||All four||$64.3; 9.7; 74|||$53.3; 11.7; 12|||||
 |
-DDR5 (625.6, 14.182150427107832, 10) a tenth 62.56
+DDR5 (625.6, 13.738010036822814, 10) a tenth 62.56
 experts shared by themselves in V3.1, D: (0.2195923839251932, [30.531005859375, 37.57691192626953])
 160 poor
-  layers+good        $64.27 + 19.5, 17.9 y, 62 W, 12 chips | memory 9.73, whole 7.64 times
-  volt+layers+good   $64.27 + 19.5, 73.9 y, 62 W, 12 chips | memory 9.73, whole 7.64 times
-  volt+good          $68.26 + 21.4, 65.9 y, 80 W, 12 chips | memory 9.17, whole 7.13 times
-  good               $68.34 + 21.4, 11.7 y, 80 W, 12 chips | memory 9.15, whole 7.13 times
-  layers             $70.95 + 19.5, 17.9 y, 62 W, 12 chips | memory 8.82, whole 7.07 times
-  volt+layers        $70.95 + 19.5, 73.9 y, 62 W, 12 chips | memory 8.82, whole 7.07 times
-  volt               $75.40 + 21.4, 65.9 y, 80 W, 12 chips | memory 8.30, whole 6.61 times
-  none               $75.49 + 21.4, 11.7 y, 80 W, 12 chips | memory 8.29, whole 6.60 times
+  layers+good        $64.27 + 19.1, 17.9 y, 62 W, 12 chips | memory 9.73, whole 7.67 times
+  volt+layers+good   $64.27 + 19.1, 73.9 y, 62 W, 12 chips | memory 9.73, whole 7.67 times
+  volt+good          $68.26 + 20.5, 65.9 y, 80 W, 12 chips | memory 9.17, whole 7.20 times
+  good               $68.34 + 20.5, 11.7 y, 80 W, 12 chips | memory 9.15, whole 7.19 times
+  layers             $70.74 + 19.3, 17.9 y, 62 W, 12 chips | memory 8.84, whole 7.10 times
+  volt+layers        $70.74 + 19.3, 73.9 y, 62 W, 12 chips | memory 8.84, whole 7.10 times
+  volt               $75.40 + 20.5, 65.9 y, 80 W, 12 chips | memory 8.30, whole 6.67 times
+  none               $75.49 + 20.5, 11.7 y, 80 W, 12 chips | memory 8.29, whole 6.66 times
 160 good
-  none               $53.59 + 6.7, 1017.7 y, 20 W, 12 chips | memory 7.67, whole 6.92 times
-  volt               $53.59 + 6.7, 2305.6 y, 20 W, 12 chips | memory 7.67, whole 6.92 times
-  layers             $53.59 + 6.7, 1293.8 y, 16 W, 12 chips | memory 7.67, whole 6.92 times
-  good               $53.59 + 6.7, 1017.7 y, 20 W, 12 chips | memory 7.67, whole 6.92 times
-  volt+layers        $53.59 + 6.7, 2305.6 y, 16 W, 12 chips | memory 7.67, whole 6.92 times
-  volt+good          $53.59 + 6.7, 2305.6 y, 20 W, 12 chips | memory 7.67, whole 6.92 times
-  layers+good        $53.59 + 6.7, 1293.8 y, 16 W, 12 chips | memory 7.67, whole 6.92 times
-  volt+layers+good   $53.59 + 6.7, 2305.6 y, 16 W, 12 chips | memory 7.67, whole 6.92 times
+  none               $53.59 + 6.6, 1017.7 y, 20 W, 12 chips | memory 7.67, whole 6.93 times
+  volt               $53.59 + 6.6, 2305.6 y, 20 W, 12 chips | memory 7.67, whole 6.93 times
+  layers             $53.59 + 6.6, 1293.8 y, 16 W, 12 chips | memory 7.67, whole 6.93 times
+  good               $53.59 + 6.6, 1017.7 y, 20 W, 12 chips | memory 7.67, whole 6.93 times
+  volt+layers        $53.59 + 6.6, 2305.6 y, 16 W, 12 chips | memory 7.67, whole 6.93 times
+  volt+good          $53.59 + 6.6, 2305.6 y, 20 W, 12 chips | memory 7.67, whole 6.93 times
+  layers+good        $53.59 + 6.6, 1293.8 y, 16 W, 12 chips | memory 7.67, whole 6.93 times
+  volt+layers+good   $53.59 + 6.6, 2305.6 y, 16 W, 12 chips | memory 7.67, whole 6.93 times
   no trick at all, conversation in DRAM: $98.2 = 6.4 times; if neighbours share as in V3.1: $74.3; the dropped trick, .332: $73.6
 best poor
-  layers+good        $53.35 + 19.8, 8.6 y, 70 W, 12 chips | memory 11.73, whole 8.75 times
-  volt+layers+good   $53.35 + 19.8, 12.4 y, 70 W, 12 chips | memory 11.73, whole 8.75 times
-  good               $58.21 + 21.5, 5.6 y, 83 W, 12 chips | memory 10.75, whole 8.03 times
-  volt+good          $58.21 + 21.5, 8.0 y, 83 W, 12 chips | memory 10.75, whole 8.03 times
-  layers             $58.78 + 19.8, 8.6 y, 70 W, 12 chips | memory 10.64, whole 8.14 times
-  volt+layers        $58.78 + 19.8, 12.4 y, 70 W, 12 chips | memory 10.64, whole 8.14 times
-  none               $64.20 + 21.5, 5.6 y, 83 W, 12 chips | memory 9.74, whole 7.47 times
-  volt               $64.20 + 21.5, 8.0 y, 83 W, 12 chips | memory 9.74, whole 7.47 times
+  layers+good        $53.35 + 19.3, 8.6 y, 70 W, 12 chips | memory 11.73, whole 8.80 times
+  volt+layers+good   $53.35 + 19.3, 12.4 y, 70 W, 12 chips | memory 11.73, whole 8.80 times
+  good               $58.21 + 20.6, 5.6 y, 83 W, 12 chips | memory 10.75, whole 8.11 times
+  volt+good          $58.21 + 20.6, 8.0 y, 83 W, 12 chips | memory 10.75, whole 8.11 times
+  layers             $58.78 + 19.3, 8.6 y, 70 W, 12 chips | memory 10.64, whole 8.19 times
+  volt+layers        $58.78 + 19.3, 12.4 y, 70 W, 12 chips | memory 10.64, whole 8.19 times
+  none               $64.20 + 20.6, 5.6 y, 83 W, 12 chips | memory 9.74, whole 7.54 times
+  volt               $64.20 + 20.6, 8.0 y, 83 W, 12 chips | memory 9.74, whole 7.54 times
 best good
-  none               $45.82 + 6.7, 583.7 y, 21 W, 12 chips | memory 8.98, whole 7.95 times
-  volt               $45.82 + 6.7, 887.5 y, 21 W, 12 chips | memory 8.98, whole 7.95 times
-  layers             $45.82 + 6.7, 681.0 y, 18 W, 12 chips | memory 8.98, whole 7.95 times
-  good               $45.82 + 6.7, 583.7 y, 21 W, 12 chips | memory 8.98, whole 7.95 times
-  volt+layers        $45.82 + 6.7, 887.5 y, 18 W, 12 chips | memory 8.98, whole 7.95 times
-  volt+good          $45.82 + 6.7, 887.5 y, 21 W, 12 chips | memory 8.98, whole 7.95 times
-  layers+good        $45.82 + 6.7, 681.0 y, 18 W, 12 chips | memory 8.98, whole 7.95 times
-  volt+layers+good   $45.82 + 6.7, 887.5 y, 18 W, 12 chips | memory 8.98, whole 7.95 times
+  none               $45.82 + 6.6, 583.7 y, 21 W, 12 chips | memory 8.98, whole 7.96 times
+  volt               $45.82 + 6.6, 887.5 y, 21 W, 12 chips | memory 8.98, whole 7.96 times
+  layers             $45.82 + 6.6, 681.0 y, 18 W, 12 chips | memory 8.98, whole 7.96 times
+  good               $45.82 + 6.6, 583.7 y, 21 W, 12 chips | memory 8.98, whole 7.96 times
+  volt+layers        $45.82 + 6.6, 887.5 y, 18 W, 12 chips | memory 8.98, whole 7.96 times
+  volt+good          $45.82 + 6.6, 887.5 y, 21 W, 12 chips | memory 8.98, whole 7.96 times
+  layers+good        $45.82 + 6.6, 681.0 y, 18 W, 12 chips | memory 8.98, whole 7.96 times
+  volt+layers+good   $45.82 + 6.6, 887.5 y, 18 W, 12 chips | memory 8.98, whole 7.96 times
   no trick at all, conversation in DRAM: $85.6 = 7.3 times; if neighbours share as in V3.1: $62.8; the dropped trick, .332: $62.0
-best point searched again with all tricks: 50.1 5.9 (1, 1.5, 2, 0.1) 128
+best point searched again with all tricks: 49.4 5.9 (1, 1.5, 2, 0.1) 128

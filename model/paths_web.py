@@ -62,7 +62,7 @@ def paths():
 <li><b>Factories:</b> a flash plant $11.3 billion (<a href="https://noah-news.com/kioxia-and-sandisks-31bn-plan-has-no-capacity-target/">press, 1.8 trillion yen</a>) for 65,000 to 115,000 wafers a month; a display plant <a href="https://www.caixinglobal.com/2017-12-21/boe-makes-big-bet-on-big-screens-101188014.html">$6.95 billion</a> for 14 million m<sup>2</sup> a year. For rolls that press 0.1 um lines we found no public price: $50 to $300 million is our guess. Flash needs the finest drawing machines and vacuum; a display plant needs drawing and vacuum; rolls need a master drawn once, and the metal may still need vacuum.</li>
 </ul>
 <h3 id="film">Pressed film: $1.9 or $103?</h3>
-<p><b>$1.9 with good assumptions, $103 with poor ones. This is a range from a theory, not a design.</b> It holds the cells, the line ends, the circuits that read, 10 / 30% dead cells and 12% mending bits. It does <b>not</b> hold package, test, controller and board; with those it is $7.6 / $126. <b>And we had left out one more part, found on December 31, 2026:</b> the wires and chips that take the bits off the film. Film transistors are slow, so it takes 0.3 / 8 million wires, and that costs $3.5 / $491. With everything the film is $11 / $616. It gives 20 words a second by construction. One assumption at a time made good, the rest poor:</p>
+<p><b>$1.9 with good assumptions, $103 with poor ones. This is a range from a theory, not a design.</b> It holds the cells, the line ends, the circuits that read, 10 / 30% dead cells and 12% mending bits. It does <b>not</b> hold package, test, controller and board; with those it is $7.6 / $126. <b>And we had left out one more part, found on December 31, 2026:</b> the wires and chips that take the bits off the film. Film transistors are slow, so it takes 0.3 / 8 million wires, and that costs $3.5 / $491. With everything the film is $12 / $617. It gives 20 words a second by construction. One assumption at a time made good, the rest poor:</p>
 '''+w+'''
 '''+pairs()+'''
 <ul>
@@ -89,7 +89,7 @@ def paths():
 <tr><td>Read just what is needed (8 experts of 256)</td><td>circuits $39 / $230 (332 layers)</td><td>circuits $0.5 / $18</td><td><b>Most of all.</b> Already in our machine</td></tr>
 <tr><td>Be as careless as the answer allows (3.6 bits, not 8)</td><td>memory $114 / $155</td><td>$54 / $75</td><td><b>Half.</b> Already in; quality at 3.6 bits is not confirmed</td></tr>
 <tr><td>Let some cells be dead</td><td>process 1</td><td>0.82 / 0.94</td><td>A little, if dead cells do not block others</td></tr>
-<tr><td>Compute where it is stored</td><td>machine $60 / $97</td><td>$53 / $106</td><td>Pins, not money, with poor assumptions</td></tr>
+<tr><td>Compute where it is stored</td><td>machine $60 / $96</td><td>$53 / $103</td><td>Pins, not money, with poor assumptions</td></tr>
 </table></div>
 '''
 def pairs():

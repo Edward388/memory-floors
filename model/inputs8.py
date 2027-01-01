@@ -10,7 +10,7 @@ def use(fw,fs=None,aw=None,fk=None):
     o=I.FW,I.FS,I.AW,I.FK; I.FW=(fw,)*2; I.FS=(fs,)*2 if fs else o[0]; I.AW=(aw,)*2 if aw else None; I.FK=(fk,)*2 if fk else o[3]; TI.need.cache_clear()
     try: yield
     finally: I.FW,I.FS,I.AW,I.FK=o; TI.need.cache_clear()
-CASES=(('16-bit whole numbers',2.,2.,2,None),('8-bit floating, sums in 16 bits',FP[0],2.,1,None),('8-bit floating, sums in 32 bits',FP[1],2.,1,None),('8-bit whole numbers',1.,2.,1,None),('8-bit whole numbers for the keys as well',1.,1.,1,None),('the same, and attention half as dear',1.,1.,1,2.))
+CASES=(('16-bit whole numbers',I.wide(16,8,40),I.wide(16,8,32),2,None),('8-bit floating, sums in 16 bits',FP[0],I.wide(16,8,32),1,None),('8-bit floating, sums in 32 bits',FP[1],I.wide(16,8,32),1,None),('8-bit whole numbers',1.,I.wide(16,8,32),1,None),('8-bit whole numbers for the keys as well',1.,1.,1,None),('the same, and attention with 8 bits on one side',1.,1.,1,I.wide(16,8,32)))
 def rows():
     o=[]
     for n,fw,fs,aw,fk in CASES:

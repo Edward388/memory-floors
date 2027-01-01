@@ -14,8 +14,11 @@ PIN8=(3.6,2.4)                    # GB/s of an ordinary chip with 8 data pins. S
 # multipliers. S: TPU, 28 nm: 65,536 of 8 bits at 700 MHz, a quarter of a die of at most 331 mm2 (half of 662), 40 W busy for the whole chip
 TM=65536*.7e9; MMT=TM/(331/4); PJ=40/TM*1e12
 SC,SE=(1.,(65/28)**2),(1.,3.)     # good: 28 nm, as in NVLLM; poor: 65 nm, as in Cambricon-LLM. Energy of 65 nm against 28: E
-FK=(2.,4.); FW=(1.,2.)            # E: attention with 16-bit floating numbers, and weights x 16-bit inputs, against 8 x 8 bits
-FS=None; AW=None                  # FS: the same for the keys, if other than FW; AW: bytes of a number sent in for the weights, if other than AB
+def wide(a,b,s):
+    """area of one multiplier of a x b bits with a sum of s bits, against 8 x 8 into 32. S: 28 nm, 48% multiplier, 46% sum (arXiv 2007.13242). Tables at 45 nm agree: a multiplier of 16 bits is 4.05 times one of 8 bits, and with sums of 40 and 32 bits 2.6 times (arXiv 2106.12810, table IV; the sum of 40 bits between their 32 and a straight line)"""
+    return (96*a*b/64+91*s/32+12)/199
+FK=(wide(16,8,32),wide(16,16,40)); FW=(1.,wide(16,8,40))            # attention, and weights x 16-bit inputs in the poor case. Until Dec 31, 2026 we priced them as several products of 8 bits: (2, 4) and (1, 2)
+FS=(1.,wide(16,8,32)); AW=None                  # FS: the same for the keys, if other than FW; AW: bytes of a number sent in for the weights, if other than AB
 UT=(.7,.4)                        # E: share of the time the multipliers find work
 # mending wrong bits. good: NVLLM, 28 nm: 0.406 mm2 and 0.267 W for 100 GB/s. poor: KVNAND, 20 nm: 0.1478 mm2 and 5.24 mW for 14.6 Gb/s, brought to 65 nm by area
 EA=(.4059/100,.1478*8/14.6*(65/20)**2); EP=(.26735/800*1e3,5.24/14.6*3)        # mm2 for a GB/s; pJ for a bit

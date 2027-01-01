@@ -1,47 +1,47 @@
-our design: products of 8 bits for an input, a key, an attention product (1.0, 2.0) None (2.0, 4.0) [28.7, 141.8]
-  mm2 soft [0.035, 0.998]
+our design: products of 8 bits for an input, a key, an attention product (1.0, 1.5967336683417086) (1.0, 1.4824120603015076) (1.4824120603015076, 2.5615577889447234) [28.7, 134.0]
+  mm2 soft [0.058, 1.311]
   mm2 norm [0.058, 0.402]
   mm2 silu [0.002, 0.022]
-  mm2 round [0.013, 0.07]
-  mm2 pick [0.003, 0.016]
-  mm2 memory [0.827, 2.975]
+  mm2 round [0.01, 0.07]
+  mm2 pick [0.004, 0.018]
+  mm2 memory [1.032, 3.382]
   um2 for one number each tick {'soft': (942.0, 10081.0), 'norm': (1199.0, 3684.0), 'silu': (600.0, 2400.0), 'round': (1200.0, 2400.0), 'pick': (300.0, 600.0)} waiting us [76, 324]
-softmax exact digit by digit [21.1, 81.0] mm2 [360, 1061]
-no limit of heat: stored 4 bits, more than at 3.6 [1.3, 11.2]
-no limit of heat: stored 8 bits, more than at 3.6 [17.6, 104.5]
-base                                                 $28.7 (+0.00) mult 101 mm2 / $128.7 (+0.00) mult 150 mm2
-in 4                                                 $28.7 (-0.01) mult 88 mm2 / $128.2 (-0.44) mult 148 mm2
-in 6                                                 $28.7 (-0.00) mult 99 mm2 / $128.4 (-0.22) mult 149 mm2
-in 9                                                 $28.7 (-0.01) mult 97 mm2 / $128.8 (+0.11) mult 151 mm2
-in 10                                                $28.7 (-0.01) mult 92 mm2 / $128.9 (+0.23) mult 151 mm2
-in 12                                                $28.7 (-0.01) mult 84 mm2 / $129.1 (+0.46) mult 152 mm2
-in 16                                                $28.7 (+0.01) mult 106 mm2 / $129.6 (+0.93) mult 155 mm2
-in 16 as two products of 8                           $28.7 (+0.00) mult 103 mm2 / $130.0 (+1.30) mult 168 mm2
-weight 4                                             $28.7 (-0.01) mult 97 mm2 / $128.7 (+0.00) mult 150 mm2
-weight 5                                             $28.7 (-0.01) mult 92 mm2 / $128.7 (+0.00) mult 150 mm2
-weight 6                                             $28.7 (-0.00) mult 99 mm2 / $128.7 (+0.00) mult 150 mm2
-sum 24                                               $28.7 (+0.00) mult 102 mm2 / $128.7 (+0.00) mult 150 mm2
-sum 28                                               $28.7 (-0.01) mult 95 mm2 / $128.7 (+0.00) mult 150 mm2
-sum 36                                               $28.7 (-0.01) mult 97 mm2 / $128.7 (+0.00) mult 150 mm2
-sum 40                                               $28.7 (+0.00) mult 102 mm2 / $128.7 (+0.00) mult 150 mm2
-sum 48                                               $28.7 (+0.00) mult 103 mm2 / $128.7 (+0.00) mult 150 mm2
-sum 64                                               $28.7 (+0.00) mult 104 mm2 / $128.7 (+0.00) mult 150 mm2
-keys 4                                               $28.7 (+0.02) mult 71 mm2 / $125.8 (-2.91) mult 123 mm2
-keys 6                                               $28.7 (+0.04) mult 101 mm2 / $126.9 (-1.76) mult 131 mm2
-keys 10                                              $28.7 (-0.01) mult 101 mm2 / $131.1 (+2.43) mult 168 mm2
-keys 12                                              $28.7 (-0.01) mult 102 mm2 / $133.9 (+5.26) mult 190 mm2
-keys 16                                              $31.6 (+2.94) mult 133 mm2 / $141.3 (+12.58) mult 252 mm2
-keys sum 23                                          $28.7 (+0.02) mult 101 mm2 / $127.6 (-1.09) mult 139 mm2
-keys sum 24                                          $28.7 (+0.02) mult 101 mm2 / $127.7 (-0.97) mult 140 mm2
-keys sum 28                                          $28.7 (+0.01) mult 101 mm2 / $128.2 (-0.49) mult 145 mm2
-attend 8                                             $28.7 (-0.01) mult 67 mm2 / $124.4 (-4.26) mult 114 mm2
-attend 10                                            $28.7 (-0.01) mult 86 mm2 / $124.8 (-3.84) mult 122 mm2
-attend 12                                            $28.7 (-0.01) mult 84 mm2 / $125.9 (-2.75) mult 132 mm2
-attend 14                                            $28.7 (+0.00) mult 101 mm2 / $127.2 (-1.52) mult 137 mm2
-same bits as our poor case, one wide product each    $29.1 (+0.40) mult 113 mm2 / $134.0 (+5.29) mult 192 mm2
-the same, 8-bit input to the weights                 $28.7 (-0.01) mult 105 mm2 / $132.9 (+4.25) mult 187 mm2
-store 4                                              $31.6 (+2.91) mult 82 mm2 / $215.7 (+87.07) mult 143 mm2
-store 8                                              $69.1 (+40.44) mult 83 mm2 / $413.0 (+284.35) mult 228 mm2
-window 7: weights of 8 bits kept, input 16 as two    $70.4 (+41.69) mult 157 mm2 / $414.3 (+285.59) mult 553 mm2
-odd circuits mm2 [{'soft': 0.033, 'norm': 0.058, 'silu': 0.004, 'round': 0.024, 'pick': 0.004, 'memory': 0.811}, {'soft': 1.028, 'norm': 0.402, 'silu': 0.019, 'round': 0.062, 'pick': 0.021, 'memory': 3.015}]
+softmax exact digit by digit [28.3, 97.6] mm2 [456, 1245]
+no limit of heat: stored 4 bits, more than at 3.6 [1.3, 11.7]
+no limit of heat: stored 8 bits, more than at 3.6 [17.3, 99.7]
+base                                                 $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+in 4                                                 $28.7 (-0.00) mult 108 mm2 / $128.2 (-0.44) mult 148 mm2
+in 6                                                 $28.7 (-0.00) mult 108 mm2 / $128.4 (-0.22) mult 149 mm2
+in 9                                                 $28.7 (+0.00) mult 109 mm2 / $128.8 (+0.11) mult 151 mm2
+in 10                                                $28.7 (+0.00) mult 109 mm2 / $128.9 (+0.23) mult 151 mm2
+in 12                                                $28.7 (+0.00) mult 109 mm2 / $129.1 (+0.46) mult 152 mm2
+in 16                                                $28.7 (-0.01) mult 103 mm2 / $129.6 (+0.93) mult 155 mm2
+in 16 as two products of 8                           $28.7 (-0.01) mult 103 mm2 / $130.0 (+1.30) mult 168 mm2
+weight 4                                             $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+weight 5                                             $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+weight 6                                             $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+sum 24                                               $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+sum 28                                               $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+sum 36                                               $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+sum 40                                               $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+sum 48                                               $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+sum 64                                               $28.7 (+0.00) mult 109 mm2 / $128.7 (+0.00) mult 150 mm2
+keys 4                                               $28.7 (+0.07) mult 107 mm2 / $125.8 (-2.91) mult 123 mm2
+keys 6                                               $28.7 (+0.04) mult 108 mm2 / $126.9 (-1.76) mult 131 mm2
+keys 10                                              $28.7 (-0.02) mult 109 mm2 / $131.1 (+2.43) mult 168 mm2
+keys 12                                              $28.7 (-0.02) mult 105 mm2 / $133.9 (+5.26) mult 190 mm2
+keys 16                                              $31.6 (+2.93) mult 133 mm2 / $141.3 (+12.58) mult 252 mm2
+keys sum 23                                          $28.7 (+0.02) mult 109 mm2 / $127.6 (-1.09) mult 139 mm2
+keys sum 24                                          $28.7 (+0.01) mult 103 mm2 / $127.7 (-0.97) mult 140 mm2
+keys sum 28                                          $28.7 (+0.01) mult 109 mm2 / $128.2 (-0.49) mult 145 mm2
+attend 8                                             $28.7 (-0.01) mult 103 mm2 / $124.4 (-4.26) mult 114 mm2
+attend 10                                            $28.7 (-0.01) mult 104 mm2 / $124.8 (-3.84) mult 122 mm2
+attend 12                                            $28.7 (+0.00) mult 109 mm2 / $125.9 (-2.75) mult 132 mm2
+attend 14                                            $28.7 (-0.00) mult 108 mm2 / $127.2 (-1.52) mult 137 mm2
+our poor design                                      $29.1 (+0.39) mult 113 mm2 / $134.0 (+5.29) mult 192 mm2
+our poor design, products of 8 bits instead          $33.2 (+4.50) mult 152 mm2 / $141.8 (+13.17) mult 227 mm2
+store 4                                              $31.6 (+2.94) mult 124 mm2 / $138.3 (+9.60) mult 151 mm2
+store 8                                              $69.2 (+40.47) mult 83 mm2 / $411.6 (+282.94) mult 184 mm2
+window 7: weights of 8 bits kept, input 16 as two    $71.7 (+42.98) mult 180 mm2 / $421.3 (+292.59) mult 481 mm2
+odd circuits mm2 [{'soft': 0.035, 'norm': 0.058, 'silu': 0.002, 'round': 0.011, 'pick': 0.004, 'memory': 0.827}, {'soft': 1.028, 'norm': 0.402, 'silu': 0.019, 'round': 0.062, 'pick': 0.021, 'memory': 3.015}]
 bits a sum needs: weights 8x8 30 16x8 38 keys 8x8 22 attend 16x16 38

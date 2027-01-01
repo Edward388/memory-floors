@@ -17,8 +17,8 @@ DeepSeek 671B 50 no DRAM 59 / 136 451 / 4.76 58 / 227 24 / 24 {'cells': 42, 'rea
 DeepSeek 671B 50 no DRAM, 8 layers, 3.8 V 56 / 110 2.22e+03 / 54.2 46 / 177 24 / 24 {'cells': 41, 'reading circuits': 25, 'DRAM': 0, 'packages': 9, 'test': 6, 'controller': 3, 'board, power': 3, 'thrown away': 22}
 Kimi K3, 2.8 trillion 20 16 GB or more 229 / 458 964 / 16.9 75 / 263 64 / 60 {'cells': 165, 'reading circuits': 91, 'DRAM': 52, 'packages': 39, 'test': 24, 'controller': 3, 'board, power': 3, 'thrown away': 81}
 Kimi K3, 2.8 trillion 20 no DRAM 204 / 266 964 / 16.9 76 / 288 40 / 32 {'cells': 167, 'reading circuits': 30, 'DRAM': 1, 'packages': 14, 'test': 8, 'controller': 3, 'board, power': 3, 'thrown away': 40}
-Kimi K3, 2.8 trillion 20 no DRAM, 8 layers, 3.8 V 204 / 268 2.22e+03 / 77.2 60 / 224 40 / 36 {'cells': 166, 'reading circuits': 26, 'DRAM': 1, 'packages': 15, 'test': 9, 'controller': 3, 'board, power': 3, 'thrown away': 44}
+Kimi K3, 2.8 trillion 20 no DRAM, 8 layers, 3.8 V 204 / 260 2.22e+03 / 77.2 60 / 224 40 / 32 {'cells': 166, 'reading circuits': 26, 'DRAM': 1, 'packages': 14, 'test': 8, 'controller': 3, 'board, power': 3, 'thrown away': 39}
 Kimi K3, 2.8 trillion 50 16 GB or more 328 / 909 447 / 6.89 188 / 657 152 / 148 {'cells': 165, 'reading circuits': 293, 'DRAM': 125, 'packages': 96, 'test': 60, 'controller': 3, 'board, power': 3, 'thrown away': 164}
-Kimi K3, 2.8 trillion 50 no DRAM 226 / 482 447 / 6.89 190 / 720 88 / 92 {'cells': 167, 'reading circuits': 165, 'DRAM': 1, 'packages': 38, 'test': 23, 'controller': 3, 'board, power': 3, 'thrown away': 81}
+Kimi K3, 2.8 trillion 50 no DRAM 223 / 465 447 / 6.89 190 / 720 84 / 84 {'cells': 167, 'reading circuits': 148, 'DRAM': 1, 'packages': 34, 'test': 21, 'controller': 3, 'board, power': 3, 'thrown away': 88}
 Kimi K3, 2.8 trillion 50 no DRAM, 8 layers, 3.8 V 216 / 391 2.22e+03 / 64.2 150 / 560 92 / 92 {'cells': 166, 'reading circuits': 91, 'DRAM': 1, 'packages': 38, 'test': 23, 'controller': 3, 'board, power': 3, 'thrown away': 66}
 K3: state of .217 GB (16 bits, D) rewritten for each word: 6.8e+08 GB in five years = 4,562 / 13,687 GB of flash to bear it
