@@ -27,6 +27,7 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 | File | What it says |
 |---|---|
 | `Floor` | floors for cost, electricity, time and life from named assumptions |
+| `Speed` | the cheapest memory for a wanted speed; line length, layers, cost against number made |
 | `Tower` | a definition of memory; counting, errors, clearing, threshold, one wall |
 | `OneWall` | height and thickness of a wall, volume, cost of material |
 | `Wiring` | cells in a row, side by side, and short rows side by side, when some are dead |

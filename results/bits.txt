@@ -1,0 +1,37 @@
+check, 1 bit, 332 layers:  [38.4, 81.3] [549.6, 6.0] page: [38.5, 81.5] lower volts possible {1: [0.3, 0.3], 1.5: [0.3, 0.3], 2: [0.3, 0.0], 2.5: [0.26, 0.0], 3: [0.0, 0.0]}
+1. the same bits everywhere, 332 layers
+   bits 1/1/1 hot 0%, 332 layers, cut 1: $38.4 (cells 30.6 circ 2.1) 5.5e+02 y 26 W 1.00 b/cell | $81.3 (cells 34.4 circ 23.8) 6 y 102 W 1.00 b/cell
+   bits 1.5/1.5/1.5 hot 0%, 332 layers, cut 1: $30.3 (cells 20.9 circ 3.8) 2.6e+02 y 32 W 1.47 b/cell | $76.7 (cells 23.7 circ 30.4) 2.8 y 128 W 1.46 b/cell
+   bits 2/2/2 hot 0%, 332 layers, cut 1: $26.9 (cells 16.0 circ 5.2) 1.2e+02 y 35 W 1.91 b/cell | $79.0 (cells 18.4 circ 37.7) 0.6 y 141 W 1.88 b/cell
+   bits 2.5/2.5/2.5 hot 0%, 332 layers, cut 1: $26.1 (cells 13.2 circ 7.3) 16 y 44 W 2.32 b/cell | $88.7 (cells 15.3 circ 49.3) 0.17 y 180 W 2.25 b/cell
+   bits 3/3/3 hot 0%, 332 layers, cut 1: $26.7 (cells 11.3 circ 9.8) 0.66 y 50 W 2.72 b/cell | $102.6 (cells 13.2 circ 63.9) 0.05 y 206 W 2.62 b/cell
+2. same bits: cheapest with 5 years, good end: bits 2.5/2.5/2.5 hot 0%, 430 layers, cut 1: $26.0 (cells 12.1 circ 8.3) 12 y 50 W 2.32 b/cell | $97.8 (cells 15.3 circ 57.6) 0.13 y 204 W 2.25 b/cell
+2. same bits: cheapest with 5 years, poor end: bits 1.5/1.5/1.5 hot 0%, 112 layers, cut 1: $46.2 (cells 38.4 circ 2.0) 6.3e+02 y 23 W 1.47 b/cell | $66.8 (cells 35.1 circ 10.2) 7.7 y 91 W 1.46 b/cell
+   cheapest at the poor end with 5 years at both: bits 1.5/1.5/1.5 hot 0%, 112 layers, cut 1: $46.2 (cells 38.4 circ 2.0) 6.3e+02 y 23 W 1.47 b/cell | $66.8 (cells 35.1 circ 10.2) 7.7 y 91 W 1.46 b/cell
+2. mixed: cheapest with 5 years, good end: bits 1/2.5/3 hot 70%, 430 layers, cut 1: $24.4 (cells 12.3 circ 6.6) 6.8 y 41 W 2.29 b/cell | $85.9 (cells 15.4 circ 46.8) 0.2 y 168 W 2.23 b/cell
+2. mixed: cheapest with 5 years, poor end: bits 1/1.5/2 hot 30%, 112 layers, cut 1: $40.6 (cells 33.2 circ 1.8) 5.3e+02 y 22 W 1.70 b/cell | $62.5 (cells 30.5 circ 11.0) 5 y 86 W 1.68 b/cell
+   cheapest at the poor end with 5 years at both: bits 1/1.5/2 hot 30%, 112 layers, cut 1: $40.6 (cells 33.2 circ 1.8) 5.3e+02 y 22 W 1.70 b/cell | $62.5 (cells 30.5 circ 11.0) 5 y 86 W 1.68 b/cell
+   1 bits, good: bits 1/1/1 hot 0%, 500 layers, cut 1: $36.3 (cells 26.8 circ 3.8) 3.7e+02 y 31 W 1.00 b/cell | $92.5 (cells 34.8 circ 33.3) 4 y 124 W 1.00 b/cell
+   1 bits, poor: bits 1/1/1 hot 0%, 160 layers, cut 1: $52.5 (cells 44.3 circ 2.3) 1e+03 y 20 W 1.00 b/cell | $73.8 (cells 42.3 circ 9.2) 12 y 80 W 1.00 b/cell
+   1.5 bits, good: bits 1.5/1.5/1.5 hot 0%, 500 layers, cut 1: $29.2 (cells 18.3 circ 5.3) 1.7e+02 y 39 W 1.47 b/cell | $88.3 (cells 24.0 circ 40.4) 1.9 y 157 W 1.46 b/cell
+   1.5 bits, poor: bits 1.5/1.5/1.5 hot 0%, 112 layers, cut 1: $46.2 (cells 38.4 circ 2.0) 6.3e+02 y 23 W 1.47 b/cell | $66.8 (cells 35.1 circ 10.2) 7.7 y 91 W 1.46 b/cell
+   2 bits, good: bits 2/2/2 hot 0%, 500 layers, cut 1: $26.4 (cells 14.1 circ 6.7) 81 y 42 W 1.91 b/cell | $92.1 (cells 18.6 circ 49.1) 0.4 y 173 W 1.88 b/cell
+   2 bits, poor: bits 2/2/2 hot 0%, 96 layers, cut 4: $51.8 (cells 42.9 circ 2.3) 5.6e+02 y 21 W 1.91 b/cell | $96.5 (cells 56.8 circ 9.5) 5.3 y 83 W 1.88 b/cell
+   2.5 bits, good: bits 2.5/2.5/2.5 hot 0%, 430 layers, cut 1: $26.0 (cells 12.1 circ 8.3) 12 y 50 W 2.32 b/cell | $97.8 (cells 15.3 circ 57.6) 0.13 y 204 W 2.25 b/cell
+   2.5 bits, poor: no layers or cut give 5 years; longest bits 2.5/2.5/2.5 hot 0%, 96 layers, cut 4: $43.0 (cells 35.4 circ 1.9) 97 y 26 W 2.32 b/cell | $80.5 (cells 47.3 circ 10.2) 1.6 y 104 W 2.25 b/cell
+   3 bits, good: bits 3/3/3 hot 0%, 112 layers, cut 4: $36.4 (cells 27.0 circ 3.8) 5.5 y 30 W 2.72 b/cell | $83.6 (cells 37.1 circ 23.1) 0.41 y 119 W 2.62 b/cell
+   3 bits, poor: no layers or cut give 5 years; longest bits 3/3/3 hot 0%, 96 layers, cut 4: $38.9 (cells 30.2 circ 3.0) 6 y 29 W 2.72 b/cell | $84.4 (cells 40.7 circ 20.3) 0.45 y 118 W 2.62 b/cell
+3. the cheapest poor point if one of our estimates is worse
+   as it is: same point $62.5, 5 y; cheapest that still lasts 5 years $62.5, bits (1, 1.5, 2, 0.3), 112 layers
+   1.5 and 2 bits stand half the writes: same point $62.5, 2.8 y; cheapest that still lasts 5 years $65.4, bits (1, 1, 1.5, 0.05), 128 layers
+   1.5 and 2 bits stand half the harm: same point $62.5, 2.8 y; cheapest that still lasts 5 years $65.4, bits (1, 1, 1.5, 0.05), 128 layers
+   1.5 and 2 bits read slower, 1.5 and 2 times: same point $66.2, 5 y; cheapest that still lasts 5 years $65.4, bits (1, 1, 2, 0.2), 112 layers
+   pass voltage cannot go lower: same point $62.5, 3.1 y; cheapest that still lasts 5 years $67.1, bits (1, 1, 1.5, 0.2), 112 layers
+   1 bit, bits 1/1/1 hot 0%, 96 layers, cut 1: $74.0 (cells 62.8 circ 3.3) 1.4e+03 y 18 W 1.00 b/cell | $95.2 (cells 55.8 circ 9.3) 18 y 72 W 1.00 b/cell
+   1 bit, bits 1/1/1 hot 0%, 112 layers, cut 1: $66.0 (cells 56.2 circ 2.9) 1.3e+03 y 19 W 1.00 b/cell | $82.8 (cells 50.9 circ 8.6) 16 y 74 W 1.00 b/cell
+   1 bit, bits 1/1/1 hot 0%, 128 layers, cut 1: $60.7 (cells 51.2 circ 2.7) 1.2e+03 y 19 W 1.00 b/cell | $78.1 (cells 47.2 circ 8.1) 14 y 76 W 1.00 b/cell
+   1 bit, bits 1/1/1 hot 0%, 160 layers, cut 1: $52.5 (cells 44.3 circ 2.3) 1e+03 y 20 W 1.00 b/cell | $73.8 (cells 42.3 circ 9.2) 12 y 80 W 1.00 b/cell
+   1 bit, bits 1/1/1 hot 0%, 200 layers, cut 1: $46.7 (cells 38.9 circ 2.1) 8.5e+02 y 22 W 1.00 b/cell | $74.8 (cells 38.7 circ 13.7) 9.7 y 85 W 1.00 b/cell
+   1 bit, bits 1/1/1 hot 0%, 332 layers, cut 1: $38.4 (cells 30.6 circ 2.1) 5.5e+02 y 26 W 1.00 b/cell | $81.3 (cells 34.4 circ 23.8) 6 y 102 W 1.00 b/cell
+   1 bit, bits 1/1/1 hot 0%, 430 layers, cut 1: $36.8 (cells 28.0 circ 3.2) 4.3e+02 y 29 W 1.00 b/cell | $87.6 (cells 34.2 circ 29.5) 4.7 y 115 W 1.00 b/cell
+   1 bit, bits 1/1/1 hot 0%, 500 layers, cut 1: $36.3 (cells 26.8 circ 3.8) 3.7e+02 y 31 W 1.00 b/cell | $92.5 (cells 34.8 circ 33.3) 4 y 124 W 1.00 b/cell

@@ -1,0 +1,31 @@
+1. what the job asks for, 20 words, V3.2, 3.6 bits:
+   good: kept 2.81e+12 bits, read 321 GB/s = 2.87e+12 bits/s; passes 10.5 a second; a cell is read 1.02 times a second on average, 10.5 if every word needs it, 2.9 in the most asked expert: 1.6e+08, 1.7e+09, 4.5e+08 in 5 years; one of 3 steps in a layer must answer in 0.52 ms; bits read at once at 1 / 4 / 100 us: 2.9e+06 / 1.1e+07 / 2.9e+08
+   poor: kept 2.81e+12 bits, read 358 GB/s = 3.21e+12 bits/s; passes 10.8 a second; a cell is read 1.14 times a second on average, 10.8 if every word needs it, 7.9 in the most asked expert: 1.8e+08, 1.7e+09, 1.2e+09 in 5 years; one of 3 steps in a layer must answer in 0.51 ms; bits read at once at 1 / 4 / 100 us: 3.2e+06 / 1.3e+07 / 3.2e+08
+2. the theory on real memories: circuits it asks for (R tau), lines asked for by the cells on a line, circuits there are
+   DDR5 chip, 16 Gb: R tau 2.24e+03, lines 1.66e+07, there are 1.66e+07; there are 7.4e+03 times what speed asks; the line decides, not the speed
+   1-bit fast flash chip, 128 Gb: R tau 4.72e+05, lines 5.24e+05, there are 5.24e+05; there are 1.1 times what speed asks; speed decides
+   3-bit flash chip, 1 Tb: R tau 7.08e+05, lines 7.86e+05, there are 7.86e+05; there are 1.1 times what speed asks; speed decides
+   tape, LTO-9, 18 TB: R tau 32, lines 32, there are 32; there are 1 times what speed asks; speed decides
+   hard disk, 30 TB: R tau 0.95, lines 1, there are 1; there are 1.1 times what speed asks; speed decides
+   pressed disc, 25 GB: R tau 1, lines 1, there are 1; there are 1 times what speed asks; speed decides
+   square-root rule on the 3-bit chip: at least 2.58e+05 circuits, it has 7.86e+05
+   the job on units one can buy: DDR5 chip, 16 Gb: 58 units for speed, 148 for room; 1-bit fast flash chip, 128 Gb: 22 units for speed, 18 for room; 3-bit flash chip, 1 Tb: 182 units for speed, 3 for room; tape, LTO-9, 18 TB: 803 units for speed, 1 for room; hard disk, 30 TB: 1,185 units for speed, 1 for room; pressed disc, 25 GB: 71,296 units for speed, 13 for room
+3. $1 backwards, memory alone without package, controller, board. Cells may cost 50 cents, circuits 50 cents
+   good: a cell at most $1.8e-13 (our flash today $1.1e-11); a flash circuit costs $4.7e-07, so at most 1.1e+06 of them and a read of 367 ns; at 4 us a circuit may cost $4.3e-08, at 100 us $1.7e-09
+   poor: a cell at most $1.8e-13 (our flash today $1.2e-11); a flash circuit costs $1.7e-06, so at most 2.9e+05 of them and a read of 90 ns; at 4 us a circuit may cost $3.9e-08, at 100 us $1.6e-09
+   package, test, controller, board of our flash machine: $5.7 / $23.2
+4. film with crossing lines, cheapest number of layers and cells a line
+   display plant, lines of 1.5 um, good: $987.30 = lines and film $983.47 + line ends $1.72 + sensing $2.11; 4 layers, 11585 cells a line, read 6.95 us, 2.2e+07 circuits, 5.4e+08 line ends, 7.025 m2, 955 at once on a line
+   display plant, lines of 1.5 um, poor: $2959.96 = lines and film $2845.03 + line ends $93.55 + sensing $21.38; 4 layers, 2896 cells a line, read 17.38 us, 6.2e+07 circuits, 2.8e+09 line ends, 9.032 m2, 129 at once on a line
+   rolls that press lines, 0.5 um, good: $14.31 = lines and film $12.10 + line ends $1.22 + sensing $0.99; 8 layers, 16384 cells a line, read 3.28 us, 1.0e+07 circuits, 3.8e+08 line ends, 0.390 m2, 901 at once on a line
+   rolls that press lines, 0.5 um, poor: $291.35 = lines and film $190.67 + line ends $93.55 + sensing $7.13; 8 layers, 2896 cells a line, read 5.79 us, 2.1e+07 circuits, 2.8e+09 line ends, 0.502 m2, 43 at once on a line
+   rolls that press lines, 0.1 um, good: $1.90 = lines and film $0.48 + line ends $1.22 + sensing $0.20; 8 layers, 16384 cells a line, read 0.66 us, 2.1e+06 circuits, 3.8e+08 line ends, 0.016 m2, 181 at once on a line
+   rolls that press lines, 0.1 um, poor: $102.60 = lines and film $7.63 + line ends $93.55 + sensing $1.43; 8 layers, 2896 cells a line, read 1.16 us, 4.1e+06 circuits, 2.8e+09 line ends, 0.020 m2, 9 at once on a line
+   map, good end, $: line width um down, $/m2 a layer across (1, 3, 10, 30)
+   0.05: 1.38 1.44 1.66 2.28   | poor: 94.4 94.5 94.8 95.6
+   0.1: 1.65 1.90 2.78 5.27   | poor: 95.5 95.9 97.0 100.2
+   0.2: 2.55 3.55 7.05 17.04   | poor: 98.7 99.9 104.4 117.3
+   0.5: 8.07 14.31 36.17 98.61   | poor: 114.7 122.8 150.9 231.1
+   1: 26.54 51.52 138.94 388.71   | poor: 164.0 196.1 308.5 629.6
+   1.5: 56.52 112.71 309.41 871.39   | poor: 241.4 313.6 566.5 1289.1
+   map, 0.1 um: side of a line end um down (1, 3, 8, 15), good / poor: 1: 0.61 / 9.17; 3: 0.85 / 12.79; 8: 1.90 / 35.66; 15: 4.97 / 102.60
