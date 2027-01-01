@@ -70,6 +70,9 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 | `SumCheck`, `SelfTest`, `Readback` | wrong answers that are always noticed |
 | `Tiers`, `Layout` | what was written is read back across layers; often used data on short lines |
 
+## A smaller circuit to tell 0 from 1: closed (January 1, 2027)
+Drawn with two open sets of research rules (`model/drawn.py`, `docs/sense_drawn.svg`, `docs/sense.md`). About 61% to 87% of its area is left at 14 nm, and the design with four states needs 42% or less. A guess from drawings, not a measurement. Correcting each circuit once at power on does not help enough either.
+
 ## Goals that are not reached (January 1, 2027)
 Good / plain assumptions, DeepSeek V3.2, memory alone. Calculated, never built. "Plain" was called "poor" until January 1, 2027; the Korean documents still say 나쁜 가정. It is not the worst case. When all numbers we do not know move at the same time (`docs/shake.md`, `docs/rescore.md`), the flash machine ($54 / $75) has its middle at $105, 9 of 10 draws between $64 and $184, the worst at $301. We chose the ranges, the shares are not chances, and designs that fail outright are not in them.
 - Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $50 (until January 1, 2027: $40): $26 / $89 on paper (middle $95; 9 of 10: $58 to $160; worst $314), cells written once, 64 lines to a circuit, one switch for each line (`model/ten.py`, `model/ends.py`, `model/leak.py`, `model/even.py`, `model/guesses.py`, `model/shake.py`, `model/rescore.py`, `model/dense.py`, `docs/ends.md`, `docs/dense.md`); $33 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
