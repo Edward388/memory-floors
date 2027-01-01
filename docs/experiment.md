@@ -10,6 +10,8 @@
 
 One page for a lab with a chip and a test board. Nobody here has done it. Written December 31, 2026. Korean summary at the end.
 
+**Also worth one more block:** write it the careful way (the same data, about twice the write time, in smaller steps to a higher level), and read it as often. On 160 chips such pages showed no wrong bit in 4.83 x 10^11 ([2209.05566](https://arxiv.org/abs/2209.05566)), but reads by the million were not tested. If they stay below about 7 wrong bits in a million, a far smaller mending circuit is enough.
+
 **Why.** Reading one layer puts a "pass" voltage (about 6 V) on all the others, and that slowly disturbs them. A cell with 1 bit should work at about 3.8 V. We found no measurement of the disturbance at different pass voltages on 3D flash with 1 bit. Our memory for one user of a 671B model depends on it.
 
 **What you need**

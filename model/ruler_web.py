@@ -9,11 +9,11 @@ def tag(b): return '<span style="background:%s;color:#111;padding:0 .4em;border-
 def ruler(r=20):
     o=[]; rows=(('HBM3E',1,lambda m:[R.hbm(m,e,r)[0] for e in E2]),('DDR5',1,lambda m:[R.ddr(m,e,r)[0] for e in E2]),('Ordinary SSDs, many at once',1,lambda m:[R.ssd(m,e,r)[0] for e in E2]),('HBF, at $0.64 a gigabyte (one analyst)',2,lambda m:[R.hbf(m,e,r)[0] for e in E2]),
      ('Ours, 16 GB of DRAM or more',0,lambda m:[x['cost'] for x in our(m,r)]),('<b>Ours, no DRAM</b>',0,lambda m:[x['cost'] for x in our(m,r,zero=SP)]),('Floor of flash at this speed, no DRAM',3,lambda m:[sum(R.floor(m,e,r,True)) for e in E2]))
-    for n,b,f in rows: o.append(F.row(n,tag(b),*['<b>'+d([x/m['size'] for x in f(m)])+'</b>' for m in (R.DS,R.K3)],*[d(f(m)) for m in (R.DS,R.K3)]))
-    return F.head('Memory','','DeepSeek 671B: $ for a trillion weights','Kimi K3, 2.8 trillion: $ for a trillion weights','DeepSeek, whole memory','Kimi K3, whole memory')+'\n'.join(o)+F.END
+    for n,b,f in rows: o.append(F.row(n,tag(b),*['<b>'+d([x/m['size'] for x in f(m)])+'</b>' for m in (R.D32,R.K3,R.DS)],*[d(f(m)) for m in (R.D32,R.K3,R.DS)]))
+    return F.head('Memory','','DeepSeek V3.2: $ for a trillion weights','Kimi K3, 2.8 trillion: $ for a trillion weights','Before, DeepSeek V3: $ for a trillion weights','DeepSeek V3.2, whole memory','Kimi K3, whole memory','DeepSeek V3, whole memory').replace('<table>','<table style="min-width:62em">')+'\n'.join(o)+F.END
 def speed():
     o=[]
-    for m in (R.DS,R.K3):
+    for m in (R.D32,R.K3,R.DS):
         for r in (20,50,100):
             v=our(m,r,zero=SP); l=our(m,r,zero=SP,cell=P.LOW); fl=[sum(R.floor(m,e,r,True)) for e in E2]; x=[R.ddr(m,e,r) for e in E2]
             o.append(F.row(m['name'],str(r),'<b>'+d([a['cost'] for a in v])+'</b>',yr([a['life'] for a in v]),yr([a['life'] for a in l]),g([a['watts'] for a in v]),d(fl),g([a['cost']/b for a,b in zip(v,fl)]),d([a[0] for a in x])+f'; {x[0][1]} / {x[1][1]} modules; '+g([a[3] for a in x])+' W'))
@@ -49,7 +49,7 @@ def reading():
     return F.head('Model','Words read','Our memory, seconds','Processor as fast as the Mac, seconds (calculated)','What one waits for')+'\n'.join(o)+F.END
 def sizes():
     o=[]
-    for m in (R.DS,R.K3,R.K3F):
+    for m in (R.D32,R.K3,R.K3F,R.DS):
         a=[sum(R.floor(m,e)) for e in E2]; b=[sum(R.floor(m,e,20,True)) for e in E2]; c=[x['cost'] for x in our(m,20)]; w=[x['cost'] for x in our(m,20,zero=SP)]
         o.append(F.row(m['name'],f'{m["gb"]:,.0f} GB',d([R.floor(m,e)[0] for e in E2]),d(a),d(b),d(c),'<b>'+d(w)+'</b>',g([x/y for x,y in zip(w,b)])))
     return F.head('Model','Weights','Floor, flash alone','with DRAM for the conversation','Floor at 20 words, no DRAM','Our design, with DRAM','Our design, no DRAM','Times above the floor at 20 words')+'\n'.join(o)+F.END

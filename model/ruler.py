@@ -9,14 +9,20 @@ ALW,EXB=[x*8/y for x,y in zip(Q.perpass(3)[:2],(16.6,20.4))]          # bits of 
 E1=3*3584*3072/1e9; K3E=92*896*E1; K3X=92*16*E1; K3A=104.2-K3X; K3R=1560.9-K3E*4.25/8
 # n: words checked in one pass; tau: words kept; s: measured speed-up; draft: GB in DRAM and reads of it for a pass
 DS=dict(name='DeepSeek 671B',size=.671,gb=Q.FILE[3],a=Q.perpass(3)[0]+.55,x=Q.perpass(3)[1],xs=Q.perpass(3)[2],kv=9.2,N=32,n=(2,2),tau=(1.9,1.85),s=(1.9,1.85),draft=((0,0),(0,0)))
+# V3.2: same size; an indexer picks 2,048 earlier words. S: shapes from its config: 1,536 -> 64 x 128 and 7,168 -> 128 in each of 61 layers and the MTP layer (D: 0.84 billion more weights, read in every pass). 16 bits each, as in the two tested files of 4 bits
+IW=(1536*64*128+7168*128)*62/1e9
+def v32(w=3):
+    """kv: GB kept for 128K words, with the indexer's keys; kvr: GB read in a pass, at worst one page of 16 KB for each word kept"""
+    a,x,xs=Q.perpass(w); b=a*8/16.6; return dict(DS,name='DeepSeek V3.2',gb=Q.FILE[w]+IW*2,a=a+.55*b/ALW+IW*2,x=x,xs=xs,kv=9.2*(1+128/1152),kvr=(128*131072+2048*16384)*61/1e9)
 K3=dict(name='Kimi K3, 2.8 trillion',size=2.78,gb=K3E*EXB/8+57.2*ALW/8,a=K3A*ALW/8,x=K3X*EXB/8,xs=K3E*EXB/8,kv=3.84,N=56,n=(9,4),tau=(4.11,2.66),s=(4.11*435/110/6.42,2.15),draft=((10,1),(6,3)),state=2)          # state: one 2 GB DRAM chip, for the part of the conversation rewritten with every word
 # tau, s good: vLLM, DSpark: 4.11 on average of nine kinds of text; 110 -> 435 words/s with 6.42 kept. Poor: EAGLE-3.1 card: 2.66 on a mixed workload, 2.15 times faster for one user
+D32=v32()
 K3F=dict(K3,name='Kimi K3, files as released',gb=1560.9,a=K3A*K3R/57.2,x=K3X*4.25/8,xs=K3E*4.25/8)
 PINS,DIE=48.,80.       # E: GB/s of a flash chip with 80 data pins; largest flash chip, mm2
 def traffic(m,e,r,spec=True):
     """GB/s from flash, GB/s from DRAM, passes a second that wear, GB of DRAM needed"""
     n,t,s=(m['n'][e],m['tau'][e],m['s'][e]) if spec else (1,1.,1.); k=1+(n-1)*(1-F.OV[e]); ex=m['N']*(1-(1-1/m['N'])**k)
-    d,c=m['draft'][e] if spec else (0,0); return (m['a']+m['x']*ex)*r/s,(m['kv']+d*c)*r/s,r/t,m['kv']+d+1,ex/m['N']
+    d,c=m['draft'][e] if spec else (0,0); return (m['a']+m['x']*ex)*r/s,(m.get('kvr',m['kv'])+d*c)*r/s,r/t,m['kv']+d+1,ex/m['N']
 def dram(need,bw):
     """16 Gb chips with 16 pins at 6.4 Gb/s, as in the machine at the top"""
     return max(16,math.ceil(need/4)*4,math.ceil(bw/12.8/2)*4)

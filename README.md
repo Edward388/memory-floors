@@ -3,7 +3,7 @@ Calculations and proofs behind https://yoonsulee.org/memory
 
 **Read this before you use a number.**
 - **Calculated, not built.** No chip has been made. Many inputs are our own estimates: in the programs `E` is an estimate, `S` was read in a source, `S2` in a second-hand report, `D` was worked out from one of these.
-- **Our cost may be too low, by 2.5 to 5 times if one outside figure holds for us.** An analyst is reported to put HBF, a different product with similar flash chips, at $0.64 a gigabyte. Ours comes to $0.13 with good and $0.26 with poor assumptions; the whole memory for one person, without DRAM, to $40 and $85. By our own split, most of the gap is stacking, base chip, packaging and test, which our flat design leaves out or makes cheaper. Nobody has shown that such a flat package works at this speed and cost. See `model/hbfsplit.py` and `model/package.py`.
+- **Our cost may be too low, by 2.5 to 5 times if one outside figure holds for us.** An analyst is reported to put HBF, a different product with similar flash chips, at $0.64 a gigabyte. Ours comes to $0.13 with good and $0.26 with poor assumptions; the whole memory for one person, without DRAM, to $38 and $81 with DeepSeek V3.2 (processor not included; with it $44 and $100). Answers at 3.6 bits a weight were not tested for this model. By our own split, most of the gap is stacking, base chip, packaging and test, which our flat design leaves out or makes cheaper. Nobody has shown that such a flat package works at this speed and cost. See `model/hbfsplit.py` and `model/package.py`.
 - **The life of our design rests on an experiment that we have not found anywhere:** see `docs/experiment.md`.
 - **Others were before us.** HyPAIC (SK hynix, arXiv 2611.04144) has the same structure: one person, a model of a trillion weights, weights in flash. FLINT, PACER, FlashAccel, HBFWeave and SSD-LLaMA also keep weights in flash. HBF itself comes from Sandisk and SK hynix. KVNAND (arXiv 2512.03608) keeps the conversation in flash, for models of up to 70 billion weights. The sources of the theory are at the end.
 - **What we add:** the cost of making such a memory, counted piece by piece; its life in years from the wear by reading; a version without DRAM for a model of 671 billion weights; floors that follow from named assumptions, checked in Lean; and small programs in which anyone can change the numbers. We did not find these in the works above. That does not mean that nobody has done them.
@@ -13,7 +13,7 @@ A floor follows from named assumptions. It is not a law of nature and not a valu
 ## Distance to the floor
     python3 share/distance.py          # DRAM, HBM, flash and our design
     python3 share/distance.py 0.05     # your memory: cost of making a gigabyte, $
-    python3 share/distance.py --machine 85 --weights 0.671   # second ruler: $ for a trillion weights, one person, 20 words a second
+    python3 share/distance.py --machine 81 --weights 0.671   # second ruler: $ for a trillion weights, one person, 20 words a second
 One file, needs only Python 3. The weakest number is `s`, the cost of one more layer. With twice the `s` the distance is half.
 
 ## Tables

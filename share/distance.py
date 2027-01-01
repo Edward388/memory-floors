@@ -22,14 +22,16 @@ Second ruler: cost of making the memory that holds a trillion weights, for ONE p
 Count chips, packages, test, controller and board; leave out the processor. 3.6 bits a weight, 128K words of conversation.
 Say whether it is built or on paper. A memory that is slower than 20 words a second does not count.
 
-  python3 distance.py --machine 85 --weights 0.671      your memory: $ to make all of it, trillions of weights it holds
+  python3 distance.py --machine 81 --weights 0.671      your memory: $ to make all of it, trillions of weights it holds
 """
 import argparse
 RULER={'good':dict(W=2000.,s=.0025,A=63617.25,d=.0291,b=3.),   # W: fits what Sandisk paid for wafers in fiscal 2025
        'poor':dict(W=2000.,s=.004,A=63617.25,d=.0291,b=3.)}    # s: our estimate; d: from the published size of a 332-layer chip
 EXAMPLES=(('HBM3E, chips alone',2.04,2.04),('DDR5',.68,.68),('Flash, 3 bits in a cell',.032,.032),
           ('Our flash, 1 bit, calculated, not built',.1056,.1584))      # $ for a GB, good / poor; all are estimates
-RIVALS=(('DeepSeek 671B',.671,(('HBM3E','built',1123,1581),('DDR5','built',426,626),('Ordinary SSDs','built',903,1140),
+RIVALS=(('DeepSeek V3.2',.671,(('HBM3E','built',1123,1581),('DDR5','built',411,621),('Ordinary SSDs','built',949,1192),
+          ('HBF at $0.64 a GB, one analyst','announced',221,229),('Ours, no DRAM','on paper, calculated',38.5,81.5))),
+        ('DeepSeek V3, our example before',.671,(('HBM3E','built',1123,1581),('DDR5','built',426,626),('Ordinary SSDs','built',903,1140),
           ('HBF at $0.64 a GB, one analyst','announced',220,228),('Ours, no DRAM','on paper, calculated',39.7,85))),
         ('Kimi K3, 2.8 trillion',2.78,(('HBM3E','built',4332,6090),('DDR5','built',1495,2252),('Ordinary SSDs','built',3542,3949),
           ('HBF at $0.64 a GB, one analyst','announced',834,853),('Ours, no DRAM','on paper, calculated',143.4,290))))      # $ for the whole memory, good / poor; our calculation, 20 words a second

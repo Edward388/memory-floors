@@ -43,8 +43,8 @@ def small(r=20):
 FAB=3000.                          # E: $ for a bought wafer of 28 nm circuits; the processor outside may use it at both ends
 PHY=(.05,.1); PKG=(3.,8.)          # E: mm2 of a data pin on the processor side; package with about 1,000 data pins
 def machine(e,r,ctx=CTX,sparse=False,inside=True,spec=True,chips=8,copies=False,pins=8,away=0.,cool=False,wide=80):
-    p,n=n_pass(r,e,spec); fl=R.traffic(D,e,r,spec)[0]+kv(ctx,sparse)*p; x=(chips-1)*TWO*R.ALW/8 if inside and copies else 0.; fl+=x*p
-    gb=D['gb']+x+D['kv']*z[e]*(1+(IDX[1]/(2*(KR+KP)) if sparse else 0)); q=sum(macs(ctx,sparse,e))*p*n; arr=CI.array(gb*Q.RES); W=CI.CW[e]/(R.S.A*CI.YC)
+    p,n=n_pass(r,e,spec); iw=R.IW*2 if sparse else 0.; fl=R.traffic(D,e,r,spec)[0]+(kv(ctx,sparse)+iw)*p; x=(chips-1)*TWO*R.ALW/8 if inside and copies else 0.; fl+=x*p
+    gb=D['gb']+iw+x+D['kv']*z[e]*(1+(IDX[1]/(2*(KR+KP)) if sparse else 0)); q=sum(macs(ctx,sparse,e))*p*n; arr=CI.array(gb*Q.RES); W=CI.CW[e]/(R.S.A*CI.YC)
     nd=SC[e] if inside else 1.; en=SE[e] if inside else 1.; lm=q/UT[e]/MMT*nd; em=fl*Q.CODE*EA[e]/(1 if inside else SC[e]); sram=R.SRAM[e]*(3 if inside else 1)       # E: 12 MB of buffers inside
     if inside: b=out(e,chips,copies,sparse=sparse); bus=sum(b[:2])*n*p/1e9+away*fl*Q.CODE/chips; u=bus/PIN8[e]/(pins/8)
     else: u=bus=0.; chips=max(8,math.ceil(fl*Q.CODE/(R.PINS*wide/80)/4)*4)
@@ -60,9 +60,9 @@ def best(e,r,ctx=CTX,sparse=False,pins=8):
 def prompt(e,m,L,sparse=False,pins=8):
     """seconds to read a text of L words at once: the slowest of multipliers, pins, flash"""
     w=macs(L/2,sparse,e); b=out(e,m['chips'],m['copies'],sparse=sparse); mm=L*sum(w)/m['eff']; pn=L*sum(b[:2])/1e9/PIN8[e]/(pins/8); f=math.ceil(L/2048)*D['gb']/m['fl']; return mm,pn,f
-def life(e,m,f):
+def life(e,m,f,sp=0):
     """years, if charge is lost f times faster. The cells read for every word and the experts, places changed at each rewrite"""
-    o=R.F.KEEP; R.F.KEEP=tuple(x/f for x in o); t=R.traffic(D,e,20); v=R.life(D,e,t[2],t[4],R.P.BASE); R.F.KEEP=o; return v
+    o=R.F.KEEP; R.F.KEEP=tuple(x/f for x in o); d=R.D32 if sp else D; t=R.traffic(d,e,20); v=R.life(d,e,t[2],t[4],R.P.BASE); R.F.KEEP=o; return v
 def hotter(extra,packs,rth=(1.,3.),ea=1.05,base=328.):
     """times faster charge is lost when the circuits below add `extra` W to each package. ea S: 1.01-1.08 eV fitted on 3D flash. rth, K for a W: E"""
     return [math.exp(ea/8.617e-5*(1/base-1/(base+x*t))) for x,t in zip([a/b for a,b in zip(extra,packs)],rth)]
@@ -109,7 +109,7 @@ if __name__=='__main__':
                 print(f'{ctx} {"V3.2" if sp else "V3"} {r} {nm}: ${g(v,"cost")} W {g(v,"W")} T/s {g(v,"mac",".1f")} (weights {g(v,"wm",".1f")}) mm2: mult {g(v,"lm")} mend {g(v,"em")} under cells {g(v,"arr")} sense {g(v,"sense")} | pins GB/s a chip {g(v,"bus",".2f")} busy {g(v,"u",".2f")} chips {g(v,"chips")} packs {g(v,"packs")} copies {g(v,"copies","")} flash {g(v,"fl")}')
                 if r==20 and nm!='inside, 16 pins': print('     ',{k:[round(x['o'][k],1) for x in v] for k in v[0]['o']},{k:[round(x['w'][k],1) for x in v] for k in v[0]['w']})
     for sp in (0,1):
-        v=[best(e,20,CTX,sp) for e in e2]; ex=[x['w']['mult']+x['w']['mend'] for x in v]; h=hotter(ex,[x['packs'] for x in v]); print('heat from below, W',[round(x,1) for x in ex],'K',[round(a/x['packs']*b,1) for a,x,b in zip(ex,v,(1,3))],'charge lost faster x',[round(x,1) for x in h],'life y',[round(life(e,v[e],1),1) for e in e2],'->',[round(life(e,v[e],h[e]),1) for e in e2])
+        v=[best(e,20,CTX,sp) for e in e2]; ex=[x['w']['mult']+x['w']['mend'] for x in v]; h=hotter(ex,[x['packs'] for x in v]); print('heat from below, W',[round(x,1) for x in ex],'K',[round(a/x['packs']*b,1) for a,x,b in zip(ex,v,(1,3))],'charge lost faster x',[round(x,1) for x in h],'life y',[round(life(e,v[e],1,sp),1) for e in e2],'->',[round(life(e,v[e],h[e],sp),1) for e in e2])
         for L in (100,2048,15777,CTX): print('  reading',L,'words, s: multipliers, pins, flash',[[round(x,1) for x in prompt(e,v[e],L,sp)] for e in e2])
     for nm in (65,55,40,28): m=node(nm); print(f'poor end, circuits of {nm} nm, V3.2, 20 words: ${m["cost"]:.0f}, {m["W"]:.0f} W, mult {m["lm"]:.0f} mend {m["em"]:.0f} mm2')
     print('the wide machine without its processor, V3.2:',[round(x['cost']-x['o']['processor'],1) for x in (machine(e,20,CTX,1,False) for e in e2)])

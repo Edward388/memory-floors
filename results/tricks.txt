@@ -1,0 +1,59 @@
+|
+|Piece, poor assumptions|Now|With all tricks|Saved|By what|
+|Cells, 1 bit|$34.5|$33.8|$0.8|&ndash;|
+|Circuits that read|$23.8|$13.2|$10.6|8 layers on one charge; fewer reads for a word|
+|Thrown away for a bad chip|$8.6|$0.4|$8.1|bad chips found before packing|
+|Packages and wires|$5.6|$4.4|$1.2|fewer chips: 8, not 12|
+|Test|$3.0|$2.0|$1.0|fewer chips|
+|Controller in the circuit wafer|$3.0|$3.0|$0.0|&ndash;|
+|Power chip|$3.0|$3.0|$0.0|&ndash;|
+||All||$81.5||$59.8||$21.7|||
+| 
+
+|
+|Order|Trick|Alone: cost; times cheaper than DDR5|If this one is wrong and the rest hold|What to measure|What it takes|
+|1|Guess words whose experts are being read anyway|$73.9; 8.4|$63.5; 9.8|Software alone: run the model on ordinary text and count how many experts neighbouring words share, and how many guesses are still right|none to buy; a large computer for days|
+|2|Conversation in flash, no DRAM|(in all rows)|$72.2; 8.6|Write and erase 1-bit flash 50,000 times, keep each page for a day, count wrong bits|one chip and a test board; weeks|
+|3|Pass voltage 3.8 V|$80.7; 7.7|$60.0; 10.3||Our experiment|, down to 3.8 V|the same board; 1 to 2 weeks; perhaps the maker's command|
+|4|Charge the lines once, read 8 layers|$70.4; 8.8|$68.5; 9.1|Keep the unread lines charged while 8 layers are read in turn; see if harm goes with time, and if the eighth read is as clean as one alone|the maker's test mode|
+|5|Find bad chips before packing: 1 in 1,000 slips through, not 1 in 100|$73.7; 8.4|$63.8; 9.7|Test thousands of chips before packing and see how many fail after it|a production line|
+|||None of 1, 3, 4, 5: today||$81.5; 7.6|||||
+|||All five||$59.8; 10.4|||||
+| 
+
+poor
+  share+volt+layers+good     ours $59.76 + 17.3, 59.4 y, 60 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 10.39, whole 8.23 times
+  share+layers+good          ours $60.01 + 17.3, 9.7 y, 60 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 10.35, whole 8.20 times
+  volt+layers+good           ours $63.54 + 19.3, 58.1 y, 65 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 9.77, whole 7.65 times
+  layers+good                ours $63.79 + 19.3, 8.8 y, 65 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 9.73, whole 7.62 times
+  share+volt+layers          ours $63.80 + 17.3, 59.4 y, 60 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 9.73, whole 7.82 times
+  share+layers               ours $64.07 + 17.3, 9.7 y, 60 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 9.69, whole 7.79 times
+  share+volt+good            ours $68.48 + 17.3, 48.5 y, 94 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 9.07, whole 7.39 times
+  share+good                 ours $69.17 + 17.3, 6.2 y, 94 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 8.98, whole 7.33 times
+  volt+layers                ours $70.14 + 19.3, 58.1 y, 65 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 8.85, whole 7.08 times
+  layers                     ours $70.42 + 19.3, 8.8 y, 65 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 8.82, whole 7.06 times
+  volt+good                  ours $73.04 + 19.3, 46.6 y, 102 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 8.50, whole 6.86 times
+  share+volt                 ours $73.17 + 17.3, 48.5 y, 94 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 8.49, whole 7.01 times
+  good                       ours $73.73 + 19.3, 5.7 y, 102 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 8.42, whole 6.81 times
+  share                      ours $73.91 + 17.3, 6.2 y, 94 W, 8 chips | DDR5 $620.9 + 13.0, 7 modules | memory 8.40, whole 6.95 times
+  volt                       ours $80.73 + 19.3, 46.6 y, 102 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 7.69, whole 6.33 times
+  none                       ours $81.50 + 19.3, 5.7 y, 102 W, 12 chips | DDR5 $620.9 + 13.0, 7 modules | memory 7.62, whole 6.29 times
+good
+  layers                     ours $38.03 + 5.6, 733.8 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  share+layers               ours $38.03 + 5.6, 733.8 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  volt+layers                ours $38.03 + 5.6, 2219.2 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  layers+good                ours $38.03 + 5.6, 733.8 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  share+volt+layers          ours $38.03 + 5.6, 2219.2 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  share+layers+good          ours $38.03 + 5.6, 733.8 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  volt+layers+good           ours $38.03 + 5.6, 2219.2 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  share+volt+layers+good     ours $38.03 + 5.6, 2219.2 y, 17 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.81, whole 9.55 times
+  none                       ours $38.50 + 5.6, 531.6 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+  share                      ours $38.50 + 5.6, 531.6 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+  volt                       ours $38.50 + 5.6, 2219.2 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+  good                       ours $38.50 + 5.6, 531.6 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+  share+volt                 ours $38.50 + 5.6, 2219.2 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+  share+good                 ours $38.50 + 5.6, 531.6 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+  volt+good                  ours $38.50 + 5.6, 2219.2 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+  share+volt+good            ours $38.50 + 5.6, 2219.2 y, 26 W, 8 chips | DDR5 $411.3 + 5.0, 7 modules | memory 10.68, whole 9.45 times
+smallest sets that reach 10: [('share', 'layers', 'good')]
+saved one by one, added up $27.2; together $21.7

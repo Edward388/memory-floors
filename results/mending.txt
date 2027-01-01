@@ -1,0 +1,31 @@
+|
+|Wrong bits|Errors to mend in 1 KB|Extra bits|Words of 1 KB with an error in them|
+|2.5 in 1,000: our worst page|63|10.8%|100%|
+|1 in 1,000: our rule for rewriting, and ordinary 1-bit flash as measured|36|6.2%|100%|
+|1 in 10,000|13|2.2%|56.7%|
+|1 in 100,000|7|1.2%|7.96%|
+|1 in a million|4|0.7%|0.821%|
+| 
+
+|
+|Circuit|Wrong bits it can mend|Enough for 1 in 1,000?|mm&sup2; at 65 nm|mm&sup2; at 28 nm|Machine, 65 nm|Machine, 28 nm|
+|BCH, 64 errors in 1 KB (KVNAND)|about 2.6 in 1,000|yes|389|72|$105|$93|
+|Two BCH codes, 8 KB (built for flash at 65 nm)|2.5 in 1,000|yes|141|26|$102|$92|
+|LDPC, 4 KB (synthesis, 65 nm)|more; not stated where we read|yes|1309|243|$135|$101|
+|The small one (NVLLM)|not stated; we estimate 7 in a million|no, 18 times too small|10|2|$95|$91|
+| 
+
+small circuit: can mend 5.6% of the words, so at most 6.9e-06 wrong bits; ours 1e-03: 144 times too many
+mm2 for a GB/s at 65 nm: {'KVNAND': 0.855, 'two BCH': 0.311, 'LDPC': 2.88, 'NVLLM': 0.0219}
+written higher, errors 1e-04, good: Z 3.72, 0.09 V higher, lowest pass voltage 1.49 V against 5.7 used, current x0.99
+written higher, errors 1e-04, poor: Z 3.72, 0.31 V higher, lowest pass voltage 3.07 V against 4.7 used, current x0.93
+written higher, errors 1e-05, good: Z 4.27, 0.18 V higher, lowest pass voltage 1.57 V against 5.7 used, current x0.98
+written higher, errors 1e-05, poor: Z 4.27, 0.58 V higher, lowest pass voltage 3.35 V against 4.7 used, current x0.87
+written higher, errors 5e-06, good: Z 4.42, 0.20 V higher, lowest pass voltage 1.59 V against 5.7 used, current x0.98
+written higher, errors 5e-06, poor: Z 4.42, 0.66 V higher, lowest pass voltage 3.42 V against 4.7 used, current x0.85
+written higher, errors 1e-06, good: Z 4.76, 0.25 V higher, lowest pass voltage 1.64 V against 5.7 used, current x0.97
+written higher, errors 1e-06, poor: Z 4.76, 0.83 V higher, lowest pass voltage 3.59 V against 4.7 used, current x0.81
+BCH, 64 errors in 1 KB (KVNAND): inside $105.3 W 117 mend 389 mm2 | at 28 nm $93.1 | outside $100.5 / 100.5; energy 3.9 W
+Two BCH codes, 8 KB (built for flash at 65 nm): inside $101.5 W 123 mend 141 mm2 | at 28 nm $91.8 | outside $98.2 / 98.2; energy 10.0 W
+LDPC, 4 KB (synthesis, 65 nm): inside $134.5 W 147 mend 1309 mm2 | at 28 nm $101.0 | outside $108.8 / 108.8; energy 34.3 W
+The small one (NVLLM): inside $94.6 W 117 mend 10 mm2 | at 28 nm $91.1 | outside $97.1 / 97.1; energy 3.6 W
