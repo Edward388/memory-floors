@@ -57,3 +57,44 @@ Numbers: `model/volts.py`, `model/passv.py`. All of ours are calculated.
 
 ---
 **한국어 요약.** 준비물: 1비트 모드가 되는 3D 낸드 생칩, 칩에 직접 명령하는 보드, 25도와 70도. 통과 전압 자체는 제조사 명령이 있어야 바꾸지만, 한 층의 *읽기 전압*을 옮겨 그 층을 N번 읽으면 흉내 낼 수 있다(Cai 2015). 보통 통과 전압을 받은 층, 안 읽은 층과 나란히 비교한다. 세팅까지 1-2주. 3.8 V에서 덜 닳는 배수 G: 1.7 미만이면 실패, 1.7 이상 20토큰, 4.2 이상 50토큰, 16 이상이면 매번 다 읽는 모델까지. 제일 큰 의문은 읽기 전압이 3.8 V까지 올라가는가이다. **바뀐 것:** 3.8 V가 아니라 지금보다 0.3 V 낮은 데서 시작한다. 먼저 특별한 명령 없이 이웃 층과 먼 층의 수명을 비교한다(2.0배 이상이면 통과). 0.3 V 낮춤은 읽기 전압으로 닿기가 3.8 V보다 더 어렵다. 연락은 아무 데도 하지 않았다.
+
+# Second experiment: does one cell stand out among 3,000 on one line?
+For the pressed film (`docs/two_paths.md`). Written December 31, 2026. Nobody here has done it. Calculated needs, not measured.
+
+**Why.** Lines cross without a transistor at each cell. If half-chosen cells leak too much, lines must be short, each short line needs a transistor at its end, and that is most of the cost of the film. In our count, with all else poor, the film alone costs $103 at a ratio of 10,000 and $32 at 100,000. The best ratio we found on plastic is 1,000,000, in a field of 8 by 8 cells ([read in an extract](https://www.researchgate.net/publication/324840076_Low-Temperature-Processed_SiO_x_One_Diode-One_Resistor_Crossbar_Array_and_Its_Flexible_Memory_Application)), not on a long line.
+
+| You need | Notes |
+|---|---|
+| Plate | glass to begin with, then plastic film (polyimide) |
+| Metal | copper or aluminium with a thin barrier, or tungsten. No gold, no platinum: they would hide the real cost |
+| Diode and memory | a silicon-oxide memory film and an oxide diode, or one film that does both. Any common material will do |
+| Lines | 10 um wide, 10 um apart; 3,000 of them take 60 mm. An ordinary mask aligner is enough |
+| Measuring | a source-meter that reads 1 pA, a second supply for the half voltage, a hot plate. Groups of top lines can be tied together, so few probes are needed |
+
+**Steps**
+1. One bottom line, the two films, 3,000 top lines. Tie the top lines in groups, but leave three alone: near the contact, in the middle, at the far end. Beside it, a short line with 100 crossings, and one single cell.
+2. Single cell: current at the reading voltage V and at V/2, on and off. Their ratio is the promise.
+3. Count shorts and breaks on the long line. If a group is shorted, cut it off and say so.
+4. All cells off, one of the three on. V on its top line, V/2 on all others (both measured against the bottom line). Write down the current.
+5. Switch that cell off. Measure again: this is the sum of the leaks.
+6. **Hard case:** all other cells on. Repeat 4 and 5.
+7. Do it for the three places, at 25 and 70 C, and after 10^6 reads.
+
+**Result**
+| Chosen cell on, divided by the sum of the leaks, hard case | Meaning |
+|---|---|
+| under 1 | **Failed.** The cell cannot be seen |
+| 1 to 3 | Failed for us; shorter lines, and the film costs more than $103 |
+| 3 or more | **Pass.** About 10,000 between a chosen and a half-chosen cell |
+| 30 or more | About 100,000. The film alone at $32 with all else poor |
+
+Also failed: more than 30% of the crossings shorted or broken, or the far cell below half of the near one.
+
+**Time and cost.** Our guess: two to four weeks in a clean room. We found no public price.
+
+**What it cannot show.** Speed, wear over 1.7 billion reads, lines of 0.1 um, and the slow wires that take the bits off the film. In the poor case those wires cost $491, more than everything else, so a pass here does not make the film cheap by itself.
+
+**What to send back.** Materials and thickness, V, all currents, shorts, heat, and the single cell. A failure is as useful as a success.
+
+---
+**한국어 요약.** 준비물: 유리(다음은 플라스틱), 흔한 금속, 산화막 메모리와 다이오드, 폭 10 um 선 3,000개(60 mm). 순서: 아래 선 하나에 위 선 3,000개를 교차시키고, 한 칸만 켠 뒤 그 선에 읽기 전압, 나머지에 절반을 걸어 전류를 잰다. 그 칸을 끄고 다시 재면 새는 전류의 합이다. 제일 나쁜 경우는 나머지가 전부 켜진 때다. **합격: 그때도 고른 칸이 새는 합의 3배 이상**(비율 약 1만). 30배 이상이면 비율 약 10만이고 필름만 $32까지 내려간다. 통과해도 필름 밖으로 나가는 느린 선($491)이 남는다. 연락은 아무 데도 하지 않았다.

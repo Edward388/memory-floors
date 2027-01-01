@@ -10,7 +10,7 @@ LAY={'DeepSeek 671B':61,'Kimi K3, 2.8 trillion':24}; PAGE=16384
 SPOT,NSPOT=50.17/2,9.236/64*3                                         # PRICES, $ a GB, Dec 22 2026: DDR5 16 Gb chip $50.17, 512 Gb wafer of 3 bits $9.236 (TrendForce); flash used with 1 bit
 def spare(m,e,new,active,cell=P.BASE,layers=1,r=20):
     """times the size of the conversation that five years take. new: GB written a day for new words; active: seconds of reading a day"""
-    h=Q.wear(layers,e) if layers>1 else 1.; pas=R.traffic(m,e,r,R.ours(m,e,r)['spec'])[2]; g=F.gap(cell,e,pas/h); idle=F.KEEP[e]; re=(active/g+(86400-active)/idle)*m['kv']
+    h=Q.wear(layers,e) if layers>1 else 1.; pas=R.traffic(m,e,r,R.ours(m,e,r)['spec'])[2]; g=R.gap(cell,e,pas/h); idle=F.KEEP[e]; re=(active/g+(86400-active)/idle)*m['kv']
     a,b=[x*365.25*5/(END[e]*m['kv']) for x in (new,re)]; return max(1.,a+b),a,b
 def cases(m):
     kb=m['kv']/WORDS; full=lambda e:m['kv']*86400/OLD[e]
@@ -28,7 +28,7 @@ def table():
     return F.head('How it is used, and what is done','From new words','From reading and keeping','Flash set aside, times the conversation','Whole machine, no DRAM')+'\n'.join(r)+F.END
 def person(): return [spare(R.DS,e,DAY[e]*R.DS['kv']/WORDS,OUT[e]/20)[0] for e in (0,1)]
 def moneys():
-    z=person(); g=[9.2*x*Q.RES for x in z]; c=[P.cost(1,e)/P.WIDE[e]*g[e] for e in (0,1)]
+    z=person(); g=[9.2*x*Q.RES for x in z]; c=[P.cost(1,e)/P.WIDE[e]*g[e]*R.layer(e) for e in (0,1)]
     return dict(dram_make=16*F.S.DDR[0],dram_price=16*SPOT,flash_gb=g,flash_make=c,flash_price=[x*NSPOT for x in g])
 if __name__=='__main__':
     import re; print(re.sub('<[^>]+>','|',table()).replace('||','|')); print(moneys())

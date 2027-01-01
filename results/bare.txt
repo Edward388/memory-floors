@@ -1,0 +1,57 @@
+== 160
+|
+|Piece|With a package|Without|
+|Cells|$44.6 / $41.7|$44.6 / $45.2|
+|Circuits that read|$2.3 / $9.4|$2.3 / $10.2|
+|Package, its board, and placing the chips|$1.8 / $5.6|&ndash; / &ndash;|
+|Test|$0.6 / $3.0|$0.2 / $2.6|
+|Thrown away|$0.4 / $7.6|$1.2 / $3.7|
+|Controller (in the circuit wafer)|$1.0 / $3.0|$1.0 / $3.0|
+|Power chip, on the board of the processor|$2.0 / $3.0|$2.0 / $3.0|
+|Film in place of a package|&ndash; / &ndash;|$0.3 / $0.8|
+|Putting chips on|&ndash; / &ndash;|$0.4 / $2.6|
+|Cover, heat plate|&ndash; / &ndash;|$0.3 / $1.0|
+||All||$52.7 / $73.3||$52.3 / $72.0||
+|
+[{'n': 8, 'die': 76.94662037719716, 'spare': False, 'lost': 0.023749506343587634, 'W': 20.3477060403039, 'life': 1017.7448783195937}, {'n': 12, 'die': 51.297746918131445, 'spare': True, 'lost': 0.056374389046204676, 'W': 80.15479898486753, 'life': 11.67276926942043}]
+== best
+|
+|Piece|With a package|Without|
+|Cells|$37.2 / $32.4|$37.2 / $35.1|
+|Circuits that read|$2.0 / $8.7|$2.0 / $9.4|
+|Package, its board, and placing the chips|$1.8 / $5.6|&ndash; / &ndash;|
+|Test|$0.6 / $3.0|$0.2 / $2.6|
+|Thrown away|$0.3 / $6.4|$1.0 / $3.1|
+|Controller (in the circuit wafer)|$1.0 / $3.0|$1.0 / $3.0|
+|Power chip, on the board of the processor|$2.0 / $3.0|$2.0 / $3.0|
+|Film in place of a package|&ndash; / &ndash;|$0.3 / $0.8|
+|Putting chips on|&ndash; / &ndash;|$0.4 / $2.6|
+|Cover, heat plate|&ndash; / &ndash;|$0.3 / $1.0|
+||All||$44.9 / $62.0||$44.4 / $60.5||
+|
+[{'n': 8, 'die': 75.6530467379724, 'spare': False, 'lost': 0.023749506343587634, 'W': 21.015049734550185, 'life': 583.6817231044353}, {'n': 12, 'die': 50.4353644919816, 'spare': True, 'lost': 0.056374389046204676, 'W': 83.12724106131216, 'life': 5.572843262278956}]
+== film
+|
+|Piece|With a package|Without|
+|Film and lines|$0.5 / $7.6|$0.5 / $7.6|
+|Ends of lines|$1.2 / $93.6|$1.2 / $93.6|
+|Sensing|$0.2 / $1.4|$0.2 / $1.4|
+|Chips that take the bits off the film|$3.5 / $491|$3.5 / $491|
+|Package, its board, and placing the chips|$1.8 / $5.6|&ndash; / &ndash;|
+|Test|$0.6 / $3.0|$0.2 / $1.0|
+|Thrown away|$0.3 / $8.6|$0.1 / $66.4|
+|Controller (in the circuit wafer)|$1.0 / $3.0|$1.0 / $3.0|
+|Power chip, on the board of the processor|$2.0 / $3.0|$2.0 / $3.0|
+|Cover against water|&ndash; / &ndash;|$0.2 / $3.2|
+|Processor put on the film|&ndash; / &ndash;|$0.1 / $0.2|
+||All||$11.1 / $616||$8.9 / $670||
+|
+[{'wires': 287465.46405876166, 'mm': 258.7189176528855, 'area': 0.015610608473909732}, {'wires': 8012966.425723437, 'mm': 16226.257012089962, 'area': 0.02007078232359823}]
+sums {'160': [[52.68471788947857, 73.31639628366788], [52.275915029532435, 72.04755708877906]], 'best': [[44.946316104504234, 61.98751837786938], [44.407680669448304, 60.504831674802986]], 'film': [[11.134856553576261, 616.4889924081598], [8.917126568269756, 670.1360723594819]]}
+signal: loss dB at 5, 10, 20 cm, 4.8 Gb/s: [1.4, 2.8, 5.7] at 3.6: [1.2, 2.4, 4.9] ; length of a bit at 4.8 Gb/s 208 ps; pad of 1 pF with two ends of 50 ohm: 55 ps to rise; chip edge for 80 data pins 4.1 mm in two rows, 8.1 in one
+good slip 0.001 $51.5 spare False, with a package $52.7
+good slip 0.003 $52.3 spare False, with a package $52.7
+good slip 0.01 $55.1 spare False, with a package $52.7
+poor slip 0.01 $68.8 spare True, with a package $73.3
+poor slip 0.03 $72.0 spare True, with a package $73.3
+poor slip 0.1 $106.3 spare True, with a package $73.3

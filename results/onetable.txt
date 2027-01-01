@@ -1,7 +1,7 @@
 |
 |Words a second|Size of the weights|DRAM it uses|Ours: C8 flash|Its life, years|HBM3E|DDR5|Ordinary SSDs|
-||20||about 3.6 bits, 302 GB||none||$40 / $85|; 29 / 116 W; 12 chips with more pins than are sold; 0.3 V lower|over 100 / 6.0|$1,123 / $1,581; 107 / 108 W; 9 stacks|$426 / $626; 34 / 53 W; 10 modules|$903 / $1,140; 165 / 186 W; 19 / 21 drives|
-|50, the next target|about 3.6 bits, 302 GB||none||$50 / $160|; 74 / 290 W; 24 chips with more pins than are sold; 0.3 V lower|over 100 / 2.4|$1,123 / $1,581; 132 / 137 W; 9 stacks|$526 / $726; 50 / 98 W; 20 modules|$2,169 / $2,793; 412 / 466 W; 46 / 52 drives|
+||20||about 3.6 bits, 302 GB||none||$53 / $76|; 23 / 91 W; 12 chips with more pins than are sold; 0.3 V lower|over 100 / 12|$1,123 / $1,581; 107 / 108 W; 9 stacks|$426 / $626; 34 / 53 W; 10 modules|$903 / $1,140; 165 / 186 W; 19 / 21 drives|
+|50, the next target|about 3.6 bits, 302 GB||none||$59 / $135|; 58 / 227 W; 24 chips with more pins than are sold; 0.3 V lower|over 100 / 4.8|$1,123 / $1,581; 132 / 137 W; 9 stacks|$526 / $726; 50 / 98 W; 20 modules|$2,169 / $2,793; 412 / 466 W; 46 / 52 drives|
 |20|8 bits, 685 GB|32 GB||$170 / $349|; 48 / 185 W; 3 tall stacks; 0.3 V lower|over 100 / 6.7|$1,869 / $2,669; 229 / 232 W; 20 stacks|$856 / $1,288; 71 / 105 W; 15 modules|$1,735 / $2,239; 325 / 373 W; 37 / 42 drives|
 |20|about 4 bits, 405 GB|16 GB||$78 / $145|; 30 / 114 W; 20 / 24 chips, no tall stack; 0.3 V lower|over 100 / 6.7|$1,121 / $1,601; 139 / 141 W; 12 stacks|$513 / $787; 44 / 65 W; 9 / 13 modules|$1,040 / $1,342; 196 / 225 W; 22 / 25 drives|
 |20|about 3.6 bits, 302 GB|16 GB||$65 / $125|; 26 / 96 W; 16 / 20 chips, no tall stack; 0.3 V lower|over 100 / 6.0|$841 / $1,201; 107 / 109 W; 9 stacks|$414 / $606; 34 / 53 W; 10 modules|$901 / $1,131; 165 / 186 W; 19 / 21 drives|

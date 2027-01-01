@@ -1,17 +1,17 @@
 == no DRAM
 |
 |How it is used, and what is done|From new words|From reading and keeping|Flash set aside, times the conversation|Whole machine, no DRAM|
-|Never stopping, as we had assumed|1.8 / 26|0.18 / 5.3|1.9 / 31.6|$41 / $115|
-|The same words are not written again|0.077 / 3.2|0.18 / 5.3|1.0 / 8.5|$40 / $92|
-|and 8 layers on one charge|0.077 / 3.2|0.13 / 3.4|1.0 / 6.6|$39 / $78|
-|and pass voltage 3.8 V (not measured)|0.077 / 3.2|0.0041 / 0.31|1.0 / 3.5|$39 / $75|
-|What a person uses in a day|0.032 / 0.44|0.0067 / 1.2|1.0 / 1.7|$40 / $85|
+|Never stopping, as we had assumed|1.8 / 26|0.093 / 2.7|1.8 / 29.0|$54 / $122|
+|The same words are not written again|0.077 / 3.2|0.093 / 2.7|1.0 / 5.8|$53 / $81|
+|and 8 layers on one charge|0.077 / 3.2|0.066 / 1.7|1.0 / 4.9|$53 / $76|
+|and pass voltage 3.8 V (not measured)|0.077 / 3.2|0.0041 / 0.16|1.0 / 3.3|$53 / $74|
+|What a person uses in a day|0.032 / 0.44|0.0053 / 0.64|1.0 / 1.1|$53 / $76|
 |
 == money
 |
 |Where the conversation is|Cost to make|Market price, Dec 22, 2026|
 |16 GB of DDR5 chips|$11|$401|
-|Flash used with 1 bit, 9 / 16 GB|$0.9 / $1.7|$4 / $7|
+|Flash used with 1 bit, 9 / 10 GB|$1.3 / $1.3|$4 / $4|
 |
 == one ruler
 |
@@ -20,45 +20,45 @@
 |DDR5|built and sold|$613 / $925|$538 / $810|$634 / $932|$411 / $621|$1,495 / $2,252|$426 / $626|
 |Ordinary SSDs, many at once|built and sold|$1,414 / $1,777|$1,274 / $1,420|$1,345 / $1,698|$949 / $1,192|$3,542 / $3,949|$903 / $1,140|
 |HBF, at $0.64 a gigabyte (one analyst)|announced|$329 / $341|$300 / $307|$328 / $340|$221 / $229|$834 / $853|$220 / $228|
-|Ours, 16 GB of DRAM or more|on paper|$74 / $140|$55 / $114|$74 / $137|$50 / $94|$153 / $318|$49 / $92|
-|Ours, no DRAM|on paper|$57 / $121|$52 / $104|$59 / $127|$38 / $81|$143 / $290|$40 / $85|
+|Ours, 16 GB of DRAM or more|on paper|$95 / $130|$76 / $113|$95 / $128|$64 / $87|$212 / $313|$64 / $86|
+|Ours, no DRAM|on paper|$79 / $109|$72 / $94|$79 / $113|$53 / $73|$201 / $262|$53 / $76|
 |Floor of flash at this speed, no DRAM|a floor|$8.0 / $11|$7.4 / $9.6|$8.6 / $11|$5.4 / $7.1|$21 / $27|$5.8 / $7.5|
 |
 == speed
 |
 |Model|Words a second|Ours, no DRAM|Life in years, 0.3 V lower|Life at 3.8 V (not measured)|Reading, W|Floor at this speed|Times above it|DDR5 at the same speed|
-|DeepSeek V3.2|20|$38 / $81|over 100 / 5.7|over 100 / 47|26 / 102|$5.4 / $7.1|7.2 / 12|$411 / $621; 7 / 7 modules; 34 / 51 W|
-|DeepSeek V3.2|50|$48 / $149|over 100 / 2.3|over 100 / 24|64 / 256|$10 / $12|4.8 / 12|$526 / $726; 20 / 20 modules; 46 / 89 W|
-|DeepSeek V3.2|100|$63 / $244|over 100 / 1.1|over 100 / 12|128 / 512|$18 / $21|3.6 / 12|$834 / $1,255; 32 / 35 modules; 84 / 173 W|
-|Kimi K3, 2.8 trillion|20|$143 / $290|over 100 / 8.6|over 100 / 59|96 / 368|$21 / $27|7.0 / 11|$1,495 / $2,252; 26 / 26 modules; 126 / 179 W|
-|Kimi K3, 2.8 trillion|50|$177 / $503|over 100 / 3.5|over 100 / 34|239 / 920|$38 / $45|4.7 / 11|$1,990 / $2,772; 59 / 78 modules; 190 / 311 W|
-|Kimi K3, 2.8 trillion|100|$234 / $846|over 100 / 1.7|over 100 / 19|478 / 1,841|$67 / $77|3.5 / 11|$3,017 / $4,148; 117 / 117 modules; 309 / 577 W|
-|DeepSeek 671B|20|$40 / $85|over 100 / 6.0|over 100 / 48|29 / 116|$5.8 / $7.5|6.9 / 11|$426 / $626; 10 / 10 modules; 34 / 53 W|
-|DeepSeek 671B|50|$50 / $160|over 100 / 2.4|over 100 / 25|74 / 290|$11 / $13|4.5 / 12|$526 / $726; 20 / 20 modules; 50 / 98 W|
-|DeepSeek 671B|100|$67 / $273|over 100 / 1.2|over 100 / 13|147 / 581|$20 / $23|3.3 / 12|$936 / $1,431; 36 / 40 modules; 95 / 196 W|
+|DeepSeek V3.2|20|$53 / $73|over 100 / 11|over 100 / 63|20 / 80|$5.4 / $7.1|9.8 / 10|$411 / $621; 7 / 7 modules; 34 / 51 W|
+|DeepSeek V3.2|50|$57 / $127|over 100 / 4.5|over 100 / 40|51 / 200|$10 / $12|5.7 / 10|$526 / $726; 20 / 20 modules; 46 / 89 W|
+|DeepSeek V3.2|100|$71 / $201|over 100 / 2.3|over 100 / 23|102 / 401|$18 / $21|4.0 / 9.6|$834 / $1,255; 32 / 35 modules; 84 / 173 W|
+|Kimi K3, 2.8 trillion|20|$201 / $262|over 100 / 17|over 100 / 72|76 / 288|$21 / $27|9.8 / 9.8|$1,495 / $2,252; 26 / 26 modules; 126 / 179 W|
+|Kimi K3, 2.8 trillion|50|$213 / $429|over 100 / 6.9|over 100 / 53|190 / 720|$38 / $45|5.6 / 9.4|$1,990 / $2,772; 59 / 78 modules; 190 / 311 W|
+|Kimi K3, 2.8 trillion|100|$264 / $699|over 100 / 3.4|over 100 / 34|379 / 1,441|$67 / $77|4.0 / 9.1|$3,017 / $4,148; 117 / 117 modules; 309 / 577 W|
+|DeepSeek 671B|20|$53 / $76|over 100 / 12|over 100 / 65|23 / 91|$5.8 / $7.5|9.2 / 10|$426 / $626; 10 / 10 modules; 34 / 53 W|
+|DeepSeek 671B|50|$59 / $135|over 100 / 4.8|over 100 / 42|58 / 227|$11 / $13|5.3 / 10|$526 / $726; 20 / 20 modules; 50 / 98 W|
+|DeepSeek 671B|100|$74 / $224|over 100 / 2.4|over 100 / 25|117 / 455|$20 / $23|3.7 / 9.7|$936 / $1,431; 36 / 40 modules; 95 / 196 W|
 |
 == where speed costs
 |
 |Poor assumptions|DeepSeek, 20 words|50|100|Kimi K3, 20 words|50|100|
-|Cells|$34|$34|$34|$135|$135|$135|
-|Circuits that read them|$27|$72|$146|$82|$222|$456|
+|Cells|$41|$41|$41|$166|$166|$166|
+|Circuits that read them|$12|$45|$100|$27|$131|$304|
 |Packages|$6|$9|$18|$14|$31|$62|
 |Test|$3|$6|$12|$8|$19|$38|
-|Thrown away for a bad chip|$9|$33|$57|$43|$87|$147|
+|Thrown away for a bad chip|$8|$28|$47|$39|$74|$121|
 |Flash chips|12|24|48|32|76|152|
 |
 == five designs
 |
 |50 words a second|Term of the floor it changes|DeepSeek|life|W|Kimi K3|life|W|
-|As it is, no DRAM|-|$50 / $160|over 100 / 2.4|74 / 290|$177 / $503|over 100 / 3.5|239 / 920|
-|1. Fill the lines once, read 8 layers|circuits for speed, and electricity|$46 / $126|over 100 / 3.7|48 / 185|$165 / $400|over 100 / 5.4|156 / 585|
-|2. Guess words whose experts are being read anyway|reads for a word|$50 / $154|over 100 / 2.6|74 / 270|$177 / $474|over 100 / 4.1|239 / 797|
-|3. Pass voltage 3.8 V|none for cost: life|$50 / $160|over 100 / 25|74 / 290|$177 / $503|over 100 / 34|239 / 920|
-|4. Find bad chips before they are packed: 1 in 1,000 slips through|none: the shell, which no floor holds|$50 / $130|over 100 / 2.4|74 / 290|$177 / $423|over 100 / 3.5|239 / 920|
-|5. Conversation in flash instead of DRAM (already in all rows above; here it is undone)|DRAM|$76 / $175|over 100 / 2.4|64 / 241|$198 / $548|over 100 / 3.5|231 / 818|
-|1 to 5 together||$46 / $99|over 100 / 38|48 / 172|$165 / $311|over 100 / 51|156 / 507|
-|Lost: the part read for every word in DRAM|reads from flash|$107 / $200|over 100 / 3.7|53 / 182|$382 / $613|over 100 / 4.8|163 / 658|
-|Lost: the 5% most read experts in DRAM|reads from flash|$82 / $190|over 100 / 2.7|61 / 214|$223 / $587|over 100 / 4.1|225 / 713|
+|As it is, no DRAM|-|$59 / $135|over 100 / 4.8|58 / 227|$213 / $429|over 100 / 6.9|190 / 720|
+|1. Fill the lines once, read 8 layers|circuits for speed, and electricity|$56 / $110|over 100 / 7.4|46 / 177|$211 / $353|over 100 / 11|150 / 560|
+|2. Guess words whose experts are being read anyway: almost no effect on DeepSeek (31.4 to 31.2 experts, EcoSpec), so not counted|reads for a word|-|-|-|-|-|-|
+|3. Pass voltage 3.8 V|none for cost: life|$59 / $135|over 100 / 42|58 / 227|$213 / $429|over 100 / 53|190 / 720|
+|4. Find bad chips before they are packed: 1 in 1,000 slips through|none: the shell, which no floor holds|$59 / $110|over 100 / 4.8|58 / 227|$213 / $361|over 100 / 6.9|190 / 720|
+|5. Conversation in flash instead of DRAM (already in all rows above; here it is undone)|DRAM|$85 / $158|over 100 / 4.8|53 / 193|$234 / $486|over 100 / 6.9|185 / 650|
+|1, 3, 4 and 5 together||$56 / $90|over 100 / 54|46 / 177|$211 / $298|over 100 / 64|150 / 560|
+|Lost: the part read for every word in DRAM|reads from flash|$120 / $189|over 100 / 7.4|46 / 152|$442 / $570|over 100 / 9.5|145 / 539|
+|Lost: the 5% most read experts in DRAM|reads from flash|$91 / $175|over 100 / 5.4|51 / 175|$262 / $538|over 100 / 8.1|182 / 578|
 |
 == long text
 |
@@ -75,12 +75,12 @@
 == sizes
 |
 |Model|Weights|Floor, flash alone|with DRAM for the conversation|Floor at 20 words, no DRAM|Our design, with DRAM|Our design, no DRAM|Times above the floor at 20 words|
-|DeepSeek V3.2|303 GB|$2.2 / $3.5|$8.1 / $9.4|$5.4 / $7.1|$50 / $94|$38 / $81|7.2 / 12|
-|Kimi K3, 2.8 trillion|1,242 GB|$8.9 / $14|$11 / $17|$21 / $27|$153 / $318|$143 / $290|7.0 / 11|
-|Kimi K3, files as released|1,561 GB|$11 / $18|$13 / $20|$33 / $39|$204 / $449|$192 / $421|5.9 / 11|
-|DeepSeek 671B|302 GB|$2.2 / $3.5|$7.5 / $8.8|$5.8 / $7.5|$49 / $92|$40 / $85|6.9 / 11|
+|DeepSeek V3.2|303 GB|$2.2 / $3.5|$8.1 / $9.4|$5.4 / $7.1|$64 / $87|$53 / $73|9.8 / 10|
+|Kimi K3, 2.8 trillion|1,242 GB|$8.9 / $14|$11 / $17|$21 / $27|$212 / $313|$201 / $262|9.8 / 9.8|
+|Kimi K3, files as released|1,561 GB|$11 / $18|$13 / $20|$33 / $39|$269 / $404|$256 / $373|7.8 / 9.6|
+|DeepSeek 671B|302 GB|$2.2 / $3.5|$7.5 / $8.8|$5.8 / $7.5|$64 / $86|$53 / $76|9.2 / 10|
 |
-== 1 to 5 together at 20 words
-</b></td><td></td><td>$39 / $64</td><td>over 100 / 61</td><td>19 / 69</td><td>$143 / $206</td><td>over 100 / 70</td><td>62 / 203</td></tr>
-<tr><td>Lost: the part read for every word in DRAM</td><td>reads from flash</td><td>$66 / $115</td><td>over 100 / 9.3</td><td>21 / 73</td><td>$234 / $343</td><td
+== 1, 3, 4 and 5 together at 20 words
+</b></td><td></td><td>$53 / $64</td><td>over 100 / 72</td><td>18 / 71</td><td>$201 / $225</td><td>over 100 / 77</td><td>60 / 224</td></tr>
+<tr><td>Lost: the part read for every word in DRAM</td><td>reads from flash</td><td>$80 / $119</td><td>over 100 / 18</td><td>19 / 61</td><td>$296 / $362</td><td>
 thousand trillion weights, 3.6 bits: flash floor $3,241 / $5,186

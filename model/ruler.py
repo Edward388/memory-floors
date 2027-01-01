@@ -18,6 +18,24 @@ K3=dict(name='Kimi K3, 2.8 trillion',size=2.78,gb=K3E*EXB/8+57.2*ALW/8,a=K3A*ALW
 # tau, s good: vLLM, DSpark: 4.11 on average of nine kinds of text; 110 -> 435 words/s with 6.42 kept. Poor: EAGLE-3.1 card: 2.66 on a mixed workload, 2.15 times faster for one user
 D32=v32()
 K3F=dict(K3,name='Kimi K3, files as released',gb=1560.9,a=K3A*K3R/57.2,x=K3X*4.25/8,xs=K3E*4.25/8)
+LAYERS=160             # layers of our flash, 1 bit in a cell. 332 until Dec 31, 2026: see bits.py
+import contextlib
+@contextlib.contextmanager
+def at(L):
+    """count our flash with L layers instead"""
+    global LAYERS
+    o=LAYERS; LAYERS=L
+    try: yield
+    finally: LAYERS=o
+def wafer(e,L): return (.8,1.)[e]+S.STO['charge trap']['k'][e]*L
+def layer(e,L=None):
+    """cost of a cell against one of 332 layers: the wafer, its layers, and bad chips that grow with layers"""
+    L=L or LAYERS; return wafer(e,L)/wafer(e,332)*332/L*math.exp((.0003,.001)[e]*(L-332))
+def slow(e,L=None):
+    """time of a read against 332 layers: fewer cells in a string let more current through"""
+    w=S.READ['wide']; t=lambda n:w['wl']+w['C']*.3/(3.3e-5/n*(1,.4)[e]); return t(L or LAYERS)/t(332)
+def gap(cell,e,f): return F.gap(cell,e,f*S.shakes(LAYERS)/S.shakes(332))      # seconds until a place read f times a second must be rewritten
+def charge(m=1): return .5*LAYERS/332*(1/m+2*(m-1)/(m*LAYERS))+.5               # electricity of a read against 332 layers, one at a time: half fills the plates
 PINS,DIE=48.,80.       # E: GB/s of a flash chip with 80 data pins; largest flash chip, mm2
 def traffic(m,e,r,spec=True):
     """GB/s from flash, GB/s from DRAM, passes a second that wear, GB of DRAM needed"""
@@ -29,7 +47,7 @@ def dram(need,bw):
 def life(m,e,pas,ex,cell,harm=1.,skip=0.,a=True):
     """years with places changed at each rewrite. skip: share of the most-read experts kept in DRAM; a: always-read part in flash"""
     q=[math.exp(F.SK[e]*x) for x in F.ZQ]; t=sum(q); q=sorted(q)[:round(F.NX*(1-skip))]; c=([(m['a'],pas)] if a else [])+[(m['xs']/F.NX,pas*min(1.,ex*F.NX*x/t)) for x in q]
-    E=F.cyc(cell,e); return E*sum(g for g,_ in c)/sum(g/F.gap(cell,e,f/harm) for g,f in c)/F.Y
+    E=F.cyc(cell,e); return E*sum(g for g,_ in c)/sum(g/gap(cell,e,f/harm) for g,f in c)/F.Y
 SRAM=(8.5,35.)         # mm2 for 4 MB in the circuit wafer: cells of 0.127 um2 (28 nm class) or 0.525 (65 nm class), times two for the rest. E; model/nodram.py
 def ours(m,e,r,cell=P.BASE,spec=None,layers=1,warm=False,hot=0.,share=None,zero=None):
     if spec is None: spec=traffic(m,e,r)[0]<traffic(m,e,r,False)[0]
@@ -41,10 +59,10 @@ def ours(m,e,r,cell=P.BASE,spec=None,layers=1,warm=False,hot=0.,share=None,zero=
     if hot: y=m['x']*ex*m['N']*top*per; fl-=y; dr+=y; need+=m['xs']*hot
     D=dram(need,dr); mm=0.
     if zero is not None: gb+=m['kv']*zero[e]+(m['draft'][e][0] if spec else 0); fl+=dr; dr=0.; D=m.get('state',0); mm=SRAM[e]      # conversation in 1-bit flash; zero: times its size set aside
-    c=P.cost(1,e)*gb*Q.RES/P.WIDE[e]; n=max(8,math.ceil(fl*Q.CODE/PINS/4)*4,math.ceil(CI.array(gb*Q.RES)/DIE/4)*4); k=n+D/2; packs=max(1,round(k/20))
-    o={'cells':c,'reading circuits':CI.cost(e,gb*Q.RES,fl,c,1,None,h)+mm*CI.CW[e]/(S.A*CI.YC),'DRAM':D*S.DDR[e],'packages':packs*H.BIG[e]+k*Q.WIRE[e],'test':k*M.TEST[e]*H.QUICK,'controller':H.CMOS[e],'board, power':H.POWER[e]}
+    c=P.cost(1,e)*gb*Q.RES/P.WIDE[e]*layer(e); n=max(8,math.ceil(fl*Q.CODE/PINS/4)*4,math.ceil(CI.array(gb*Q.RES,LAYERS)/DIE/4)*4); k=n+D/2; packs=max(1,round(k/20))
+    o={'cells':c,'reading circuits':CI.cost(e,gb*Q.RES,fl,c,1,slow(e),h,LAYERS)+mm*CI.CW[e]/(S.A*CI.YC),'DRAM':D*S.DDR[e],'packages':packs*H.BIG[e]+k*Q.WIRE[e],'test':k*M.TEST[e]*H.QUICK,'controller':H.CMOS[e],'board, power':H.POWER[e]}
     o['thrown away']=((1/(1-H.BAD[e]))**(k/packs)-1)*sum(o[x] for x in ('cells','reading circuits','DRAM','packages','test'))
-    w=fl*8e-3*(MA.CELL[e]*(Q.many(.5,layers) if layers>1 else 1)+MA.WAY[e])+dr*8e-3*MA.DR[e]+D*MA.DI
+    w=fl*8e-3*(MA.CELL[e]*charge(layers)+MA.WAY[e])+dr*8e-3*MA.DR[e]+D*MA.DI
     return dict(cost=sum(o.values()),o=o,life=life(m,e,pas,ex,cell,h,hot,not warm),watts=w,n=n,D=D,fl=fl,dr=dr,spec=spec)
 SHELL=lambda e:MA.CTRL[e]+M.BOARD[e]
 def ddr(m,e,r):

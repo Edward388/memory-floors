@@ -27,12 +27,13 @@ def dearer():
 def five(r=50):
     def bad(f):
         o=H.BAD; H.BAD=(.001,.001); v=f(); H.BAD=o; return v
-    L=(('As it is, no DRAM','&ndash;',dict(zero=SP),0),('1. Fill the lines once, read 8 layers','circuits for speed, and electricity',dict(zero=SP,layers=8),0),('2. Guess words whose experts are being read anyway','reads for a word',dict(zero=SP,share=.332),0),
+    L=(('As it is, no DRAM','&ndash;',dict(zero=SP),0),('1. Fill the lines once, read 8 layers','circuits for speed, and electricity',dict(zero=SP,layers=8),0),('2. Guess words whose experts are being read anyway: almost no effect on DeepSeek (31.4 to 31.2 experts, EcoSpec), so not counted','reads for a word',None,0),
      ('3. Pass voltage 3.8 V','none for cost: life',dict(zero=SP,cell=P.LOW),0),('4. Find bad chips before they are packed: 1 in 1,000 slips through','none: the shell, which no floor holds',dict(zero=SP),1),('5. Conversation in flash instead of DRAM (already in all rows above; here it is undone)','DRAM',{},0),
-     ('<b>1 to 5 together</b>','',dict(zero=BSP,layers=8,share=.332,cell=P.LOW),1),('Lost: the part read for every word in DRAM','reads from flash',dict(warm=True),0),('Lost: the 5% most read experts in DRAM','reads from flash',dict(hot=.05),0))
+     ('<b>1, 3, 4 and 5 together</b>','',dict(zero=BSP,layers=8,cell=P.LOW),1),('Lost: the part read for every word in DRAM','reads from flash',dict(warm=True),0),('Lost: the 5% most read experts in DRAM','reads from flash',dict(hot=.05),0))
     o=[]
     for n,t,k,b in L:
         c=[]
+        if k is None: o.append(F.row(n,t,*['&ndash;']*6)); continue
         for m in (R.DS,R.K3): v=bad(lambda:our(m,r,**k)) if b else our(m,r,**k); c+=[d([x['cost'] for x in v]),yr([x['life'] for x in v]),g([x['watts'] for x in v])]
         o.append(F.row(n,t,*c))
     return F.head(f'{r} words a second','Term of the floor it changes','DeepSeek','life','W','Kimi K3','life','W')+'\n'.join(o)+F.END
@@ -58,5 +59,5 @@ def money():
 if __name__=='__main__':
     import re
     for n,t in (('no DRAM',N.table()),('money',money()),('one ruler',ruler()),('speed',speed()),('where speed costs',dearer()),('five designs',five()),('long text',reading()),('sizes',sizes())): print('==',n); print(re.sub('<[^>]+>','|',t).replace('||','|').replace('||','|').replace('&ndash;','-'))
-    print('== 1 to 5 together at 20 words'); print(five(20).split('1 to 5 together')[1][:300])
+    print('== 1, 3, 4 and 5 together at 20 words'); print(five(20).split('1, 3, 4 and 5 together')[1][:300])
     print('thousand trillion weights, 3.6 bits: flash floor '+d([R.floor(dict(R.K3,gb=1e15*3.6/8/1e9),e)[0] for e in E2]))

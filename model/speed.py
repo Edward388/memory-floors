@@ -33,6 +33,14 @@ def film(e,w,base,step,tft,end,sen,L,n,job=None,on=None,parts=False):
     if tau>step_time(e)/2: return None
     area=N*p*p/L; ends=2*N/n*(end[e]*1e-6)**2; sens=min(M*(sen[e]*1e-6)**2*tft[e],M*silicon(e)/5)   # low voltage silicon taken as 5 times smaller than flash circuits, E
     c=(area*(base[e]+step[e]*L),ends*tft[e],sens); o=dict(cost=sum(c),c=c,tau=tau,M=M,area=area,L=L,n=n,ends=2*N/n,k=k); return o
+# Every bit must leave the film through a wire that film transistors drive. Left out until Dec 31, 2026
+BOND=(.05,.2)                     # $, E: one chip turned over and pressed on a film, with its bumps
+CLOCK=(1e7,4e5)                    # S (search extracts): shift registers of film transistors: over 10 MHz (silicon film on steel), 0.417 MHz (oxide). One bit a wire for each step
+PAD=(30e-6,45e-6)                  # m: pads of receiving chips on the film. S: 20 to 45 um in a single row today; a full field of them is E
+def wires(e,Rb): return Rb/CLOCK[e]
+def leave(e,Rb):
+    """$ of old, cheap silicon that is nothing but pads, and putting it on the film in pieces of 80 mm2"""
+    n=wires(e,Rb); mm=n*PAD[e]**2*1e6; return mm*CI.CW[e]/(S.A*CI.YC)+math.ceil(mm/80)*BOND[e],mm,n
 def step_time(e): return 1/J[e]['pas']/LAYERS/STEPS
 def bestfilm(e,f,on=None,**kw):
     a={k:v for k,v in dict(FAB[f],**kw).items() if k!='lmax'}; r=[film(e,L=L,n=2**(h/2),on=on,**a) for L in range(1,FAB[f]['lmax']+1) for h in range(8,44)]; r=[x for x in r if x]; return min(r,key=lambda x:x['cost']) if r else None

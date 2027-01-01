@@ -40,3 +40,10 @@ if __name__=='__main__':
     for v in (1e4,3e4,1e5,3e5,1e6):
         o=P.SEL; P.SEL=(v,v); print(f'  switch {v:.0e}, all else poor: ${P.bestfilm(1,K)["cost"]:.1f}'); P.SEL=o
     for e in e2: x=P.bestfilm(e,K); W=watts(e,x); print(f'  electricity of the film, {("good","poor")[e]}: {W[0]:.1f} W if just the chosen lines move, {W[1]:.0f} W if all lines of a field are lifted; total ${x["cost"]+SH[e]:.1f} with shell; one cell read {P.J[e]["pas"]*5*B.F.Y:.1e} times in 5 years')
+    import bare as X
+    print('two and three good at once. Film alone; with the shell; and with the chips that take the bits off the film (film transistors slow / fast)')
+    for n in (2,3):
+        for s in itertools.combinations(('switch','end','tft'),n):
+            x=val(set(s))['cost']; out=[X.leave(e,P.J[1]['Rb'])[0] for e in (1,0)]; print('  ','+'.join(s),f'${x:.1f}; ${x+SH[1]:.1f}; ${x+SH[1]+out[0]:.0f} / ${x+SH[1]+out[1]:.1f}')
+    x=val(set(A))['cost']; print(f'   all nine good, shell and wires poor: ${x+SH[1]+out[0]:.0f}; wires good: ${x+SH[1]+out[1]:.1f}')
+    for e in e2: print('   as on the page with the wires:',round(P.bestfilm(e,K)['cost']+SH[e]+X.leave(e,P.J[e]['Rb'])[0],1))

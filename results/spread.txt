@@ -23,3 +23,11 @@ film alone: all good $2.13 (job of the poor end), all poor $102.6; shell $5.7 / 
   switch 1e+06, all else poor: $32.2
   electricity of the film, good: 4.2 W if just the chosen lines move, 196 W if all lines of a field are lifted; total $7.6 with shell; one cell read 1.7e+09 times in 5 years
   electricity of the film, poor: 0.8 W if just the chosen lines move, 141 W if all lines of a field are lifted; total $125.8 with shell; one cell read 1.7e+09 times in 5 years
+two and three good at once. Film alone; with the shell; and with the chips that take the bits off the film (film transistors slow / fast)
+   switch+end $20.0; $43.2; $534 / $47.1
+   switch+tft $21.1; $44.3; $535 / $48.2
+   end+tft $17.9; $41.1; $532 / $45.0
+   switch+end+tft $14.8; $38.0; $529 / $41.9
+   all nine good, shell and wires poor: $516; wires good: $29.2
+   as on the page with the wires: 11.1
+   as on the page with the wires: 616.5

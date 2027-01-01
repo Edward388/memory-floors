@@ -21,12 +21,12 @@ def options():
     def fl(n,pl,L,why,made,fast=(1,1),dev=(0,0),avg=(1,1)):
         m=[flashlike(e,pl[e],L[e],fast[e]) for e in e2]; w=[area(e,L[e],m[e]['avg']) for e in e2]; add(n,0,[x['cost'] for x in m],(FLASHFAB,)*2,[(WPM[0] if L[e]<=128 else WPM[e])*12*AGE[e]/w[e] for e in e2],True,why,made,dev); return m
     one=((1,1,1),)*2
-    fl('Flash, 1 bit, our machine today',one,(332,332),'stacking and etching of layers; package and test at the poor end','cells sold, machine on paper')
-    fl('Flash at its best point, 1 to 3 bits',((1,2.5,3,.7),(1,1.5,2,.3)),(430,112),'the same, and wear','cells sold, machine on paper')
+    fl('Flash, 1 bit, our machine today',one,(160,160),'stacking and etching of layers; package and test at the poor end','cells sold, machine on paper')
+    fl('Flash at its best point, 1 to 3 bits',((1,2.5,3,.7),(1,1.5,2,.3)),(430,96),'the same, and wear','cells sold, machine on paper')
     best=[min(((flashlike(e,(1,1,1),L,5)['cost'],L) for L in B.LAY)) for e in e2]
     fl('Written once, on a flash line',one,(best[0][1],best[1][1]),'the same stack of layers as flash, 1 bit in a cell','patents for the stack; flat kind was sold',(5,5),DEV)
-    for n,k,Fc,ly,why in (('Crossing lines, display plant, 1.5 um','display plant, lines of 1.5 um',(GLASS,)*2,(SHEET*25,SHEET*17.5),'area: lines too wide'),('Crossing lines, pressed by rolls, 0.1 um','rolls that press lines, 0.1 um',ROLL,(WEB[0]*10,WEB[1]*7),'package and test, then the ends of the lines')):
-        x=[P.bestfilm(e,k) for e in e2]; sh=[shell(B.machine(e,1,1,1)) for e in e2]; add(n,0,[x[e]['cost']+sh[e] for e in e2],Fc,[ly[e]/(x[e]['area']*x[e]['L']) for e in e2],True,why,'printed memories of tens of bits were sold; this was not made',DEV)
+    for n,k,Fc,ly,why in (('Crossing lines, display plant, 1.5 um','display plant, lines of 1.5 um',(GLASS,)*2,(SHEET*25,SHEET*17.5),'area: lines too wide'),('Crossing lines, pressed by rolls, 0.1 um','rolls that press lines, 0.1 um',ROLL,(WEB[0]*10,WEB[1]*7),'the wires that take the bits off the film')):
+        x=[P.bestfilm(e,k) for e in e2]; sh=[shell(B.machine(e,1,1,1)) for e in e2]; add(n,0,[x[e]['cost']+sh[e]+P.leave(e,J[e]['Rb'])[0] for e in e2],Fc,[ly[e]/(x[e]['area']*x[e]['L']) for e in e2],True,why,'printed memories of tens of bits were sold; this was not made',DEV)
     return o
 def best_layers(): return [min((flashlike(e,(1,1,1),L,5)['cost'],L) for L in B.LAY)[1] for e in e2]
 def unit(o,e,q):

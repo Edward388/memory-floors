@@ -1,0 +1,23 @@
+|
+|Words a second, one person|Flash, 160 layers|Life, years|Reading, W|Pressed film (from a theory)|Film, W: chosen lines to all lines|DDR5|HBM3E|Multipliers needed, mm2|
+|20||$53 / $72||over 100 / 12|20 / 80|$8.9 / $670|19 to 211 / 145 to 285|$411 / $621|$1,123 / $1,581|7 / 27|
+|50||$57 / $120||over 100 / 4.7|51 / 200|$15 / $1,490|43 to 316 / 363 to 503|$526 / $726|$1,123 / $1,581|19 / 67|
+|100||$72 / $201||over 100 / 2.4|102 / 401|$24 / $2,857|87 to 359 / 725 to 866|$834 / $1,255|$1,123 / $1,581|37 / 134|
+|200||$100 / $358||over 100 / 1.2|203 / 802|$43 / $5,591|165 to 550 / 1451 to 1,591|$1,630 / $2,490|$1,123 / $1,581|74 / 268|
+|250||$115 / $439||89 / 0.94|254 / 1002|$52 / $6,958|206 to 591 / 1813 to 1,954|$2,041 / $3,125|$1,123 / $1,581|93 / 335|
+| 
+
+|
+|Machines made|Flash, in a plant that exists|Flash, with a new plant of its own|Pressed film, new plant|
+|10,000|$5,053 / $30,072|$1,135,043 / $1,160,049|$55,009 / $230,665|
+|1 million|$103 / $372|$11,393 / $11,649|$559 / $2,965|
+|100 million|$53 / $75|$157 / $165|$14 / $690|
+| 
+
+HBM4: stacks, words a second if memory were the only limit: [(9, 1851.436316855115), (9, 1408.9164237301466)] ; measured for one person, HBM3E, 8 chips: 250.0 = share of what 8 x 8 TB/s would allow: [0.063, 0.07]
+waiting for reads in a row, share of time at 20, 250: [[0.005, 0.006], [0.061, 0.073]] ; multipliers fill a chip of 800 mm2 at [2148, 598] words
+under $10: flash never; cheapest flash machine of all at 1 word: [(16.07676844930751, (3, 3, 3), 500), (30.484670664533503, (3, 3, 3), 332)]
+   film: [(0.0, 25.76068948135527), (0.0, 0.0)] good end pieces at 20: {'film and lines': 0.48, 'ends of lines': 1.22, 'sensing': 0.2, 'chips that take the bits off the film': 3.55, 'cover against water': 0.16, 'processor put on the film': 0.05, 'test': 0.2, 'thrown away': 0.06, 'controller': 1.0, 'board, power': 2.0}
+flash 160 fastest with 5 years: [4439, 47] ; under 300 W: [295, 75] ; under DDR5/10 at the same speed: [0, 0]
+best point fastest with 5 years: [2784, 22] ; under 300 W: [286, 72] ; under DDR5/10 at the same speed: [0, 21]
+250 words with the three open tricks: [(100, 2305.6, 201), (317, 15.8, 778)]
