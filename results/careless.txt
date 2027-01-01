@@ -1,0 +1,19 @@
+share dead f | p(f)/p(today) must stay below | with 10% for code and map | map of every cell, bits per cell | left after such a map
+  1% | 1.10 / 1.24 | 1.00 / 1.12 | 0.08 | 91%
+  10% | 1.00 / 1.12 | 0.91 / 1.02 | 0.47 | 43%
+  30% | 0.78 / 0.87 | 0.71 / 0.80 | 0.88 | 0%
+  50% | 0.56 / 0.62 | 0.51 / 0.57 | 1.00 | 0%
+  a stored map of every cell uses up all good cells at f = 22.7%
+less care in the same factory: p/p(today) 0.82 / 0.94; wins while f is below 27% / 25%; cost at f 1, 10, 30, 50%: 0.024 / 0.024, 0.026 / 0.027, 0.034 / 0.034, 0.047 / 0.048
+not drawn, 4 layers, 7 nm, 1 bit, f 1, 10, 30, 50%: 0.0055 / 0.0119, 0.0061 / 0.0130, 0.0078 / 0.0168, 0.0109 / 0.0235; cheaper than $0.032 while f below 83% / 63%
+whole units: chain of 332, a blocking cell takes the chain
+  0.0001 of cells block: 0.967 of chains left
+  0.001 of cells block: 0.717 of chains left
+  0.01 of cells block: 0.0356 of chains left
+  0.1 of cells block: 6.43e-16 of chains left
+  to lose 10% of chains: 1 cell in 3,152; shorts between neighbouring plates, block lost: 1 pair in 3,142
+  grid 700 x 700, a shorted crossing takes its two wires: to lose 10%, 1 crossing in 13,279
+  grid 400 x 400, a shorted crossing takes its two wires: to lose 10%, 1 crossing in 7,584
+  one layer of 332 lost but still conducting: 0.3%; a whole chip of 16 lost, mended by one spare chip: 6.2%
+machine, poor, 16 GB: now $92; cells with circuits $52; with less care and no cell dead $79
+machine, poor, 8 GB: now $80; cells with circuits $52; with less care and no cell dead $67

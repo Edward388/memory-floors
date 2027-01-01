@@ -1,0 +1,23 @@
+0. check: sizes from the places 8: 669 GB against 685; 4: 403 GB against 405; 3: 300 GB against 302; read in one pass 8: 16.6 + 20.4 GB; 4: 9.8 + 12.3 GB; 3: 10.3 + 9.0 GB; AMD's 4-bit file, attention kept in 16 bits: 376 GB, about 37 GB a pass
+1. pieces
+tall stacks, 685 GB, 1 bit a cell, 32 GB DRAM, 3/3 stacks: $143 / $349  | weight cells 41.1/73.8, reading circuits 2.1/37.7, DRAM chips 21.8/21.8, stacks, test 60.0/180.0, controllers 12.0/30.0, DRAM packages 6.0/6.0
+tall stacks, 405 GB, 1 bit a cell, 16 GB DRAM, 2/2 stacks: $88 / $229  | weight cells 24.3/43.6, reading circuits 1.2/22.8, DRAM chips 10.9/10.9, stacks, test 40.0/120.0, controllers 8.0/20.0, DRAM packages 3.8/12.0
+tall stacks, 302 GB, 1 bit a cell, 16 GB DRAM, 2/2 stacks: $82 / $215  | weight cells 18.1/32.5, reading circuits 0.9/19.3, DRAM chips 10.9/10.9, stacks, test 40.0/120.0, controllers 8.0/20.0, DRAM packages 3.8/12.0
+tall stacks, 405 GB, 2 bit a cell, 16 GB DRAM, 1/1 stacks: $55 / $153  | weight cells 12.1/21.8, reading circuits 4.6/38.3, DRAM chips 10.9/10.9, stacks, test 20.0/60.0, controllers 4.0/10.0, DRAM packages 3.8/12.0
+tall stacks, 302 GB, 2 bit a cell, 16 GB DRAM, 1/1 stacks: $52 / $141  | weight cells 9.1/16.2, reading circuits 4.1/31.9, DRAM chips 10.9/10.9, stacks, test 20.0/60.0, controllers 4.0/10.0, DRAM packages 3.8/12.0
+no tall stack, 405 GB, 1 bit a cell, 16 GB, 20/24 chips: $62 / $145  | weight cells 24.3/43.6, reading circuits 1.2/22.8, DRAM chips 10.9/10.9, packages 3.5/12.0, test 6.0/24.0, controller 4.0/10.0, DRAM packages 3.8/12.0, board, power 8.0/10.0
+no tall stack, 405 GB, 2 bit a cell, 16 GB, 20/24 chips: $53 / $139  | weight cells 12.1/21.8, reading circuits 4.6/38.3, DRAM chips 10.9/10.9, packages 3.5/12.0, test 6.0/24.0, controller 4.0/10.0, DRAM packages 3.8/12.0, board, power 8.0/10.0
+no tall stack, 302 GB, 1 bit a cell, 16 GB, 16/20 chips: $53 / $125  | weight cells 18.1/32.5, reading circuits 0.9/19.3, DRAM chips 10.9/10.9, packages 2.8/10.0, test 4.8/20.0, controller 4.0/10.0, DRAM packages 3.8/12.0, board, power 8.0/10.0
+no tall stack, 302 GB, 2 bit a cell, 16 GB, 16/20 chips: $47 / $121  | weight cells 9.1/16.2, reading circuits 4.1/31.9, DRAM chips 10.9/10.9, packages 2.8/10.0, test 4.8/20.0, controller 4.0/10.0, DRAM packages 3.8/12.0, board, power 8.0/10.0
+685 GB: reading 535 / 613 GB/s, 43 + 3 / 175 + 8 W; HBM $1869 / $2669 (20 stacks), DDR5 $856 / $1288 (15/15 modules); life 1 bit, 0.3 V lower 635 / 6.67, 1 bit, 3.8 V 2.22e+03 / 52.2, 2 bits 51.8 / 0.631
+405 GB: reading 322 / 370 GB/s, 26 + 3 / 106 + 8 W; HBM $1121 / $1601 (12 stacks), DDR5 $513 / $787 (9/13 modules); life 1 bit, 0.3 V lower 635 / 6.67, 1 bit, 3.8 V 2.22e+03 / 52.2, 2 bits 51.8 / 0.631
+302 GB: reading 271 / 306 GB/s, 22 + 3 / 88 + 8 W; HBM $841 / $1201 (9 stacks), DDR5 $414 / $606 (10/10 modules); life 1 bit, 0.3 V lower 563 / 5.98, 1 bit, 3.8 V 2.22e+03 / 48.3, 2 bits 45.8 / 0.566
+DRAM: words of conversation 8 GB: 65,650 (room 7.0 GB, speed allows 4.6 GB) 12 GB: 98,475 (room 9.2 GB, speed allows 6.9 GB) 16 GB: 131,300 (room 9.2 GB, speed allows 9.2 GB)
+charge once, read m layers. energy of a page against today, share 50% / 90%: m=1: 1.00/1.00 m=2: 0.75/0.55 m=4: 0.63/0.33 m=8: 0.57/0.22 m=16: 0.53/0.16 m=32: 0.52/0.13 m=332: 0.50/0.11
+   time under pass voltage, times less: m=2: 1.20/1.26 m=4: 1.33/1.45 m=8: 1.41/1.56 m=16: 1.45/1.63 m=332: 1.50/1.70
+   largest m: {'slot': 0.0007377049180327869, 'pages': 51499.177618340196, 'each': 160.93493005731312, 'mtime': 245, 'm': 245, 'planes': 210.2007249728171} {'slot': 0.0007377049180327869, 'pages': 56722.62536351456, 'each': 177.258204260983, 'mtime': 91, 'm': 91, 'planes': 623.325553445215} {'slot': 0.0007377049180327869, 'pages': 51499.177618340196, 'each': 20.11686625716414, 'mtime': 245, 'm': 245, 'planes': 210.2007249728171} {'slot': 0.0007377049180327869, 'pages': 56722.62536351456, 'each': 22.157275532622876, 'mtime': 91, 'm': 91, 'planes': 623.325553445215}
+   2 bits with 1.45 times less disturbance, poor: 0.82 years
+   2 bits with 5 times less disturbance, poor: 2.8 years
+   2 bits with 8 times less disturbance, poor: 4.4 years
+   2 bits with 10 times less disturbance, poor: 5.5 years
+   2 bits with 12 times less disturbance, poor: 6.5 years

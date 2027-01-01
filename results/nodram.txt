@@ -1,0 +1,24 @@
+|
+|How it is used, and what is done|From new words|From reading and keeping|Flash set aside, times the conversation|Whole machine, no DRAM|
+|Never stopping, as we had assumed|1.8 / 26|0.18 / 5.3||1.9 / 31.6||$28 / $115|
+|The same words are not written again|0.077 / 3.2|0.18 / 5.3||1.0 / 8.5||$27 / $92|
+|and 8 layers on one charge|0.077 / 3.2|0.13 / 3.4||1.0 / 6.6||$26 / $78|
+|and pass voltage 3.8 V (not measured)|0.077 / 3.2|0.0041 / 0.31||1.0 / 3.5||$26 / $75|
+|What a person uses in a day|0.032 / 0.44|0.0067 / 1.2||1.0 / 1.7||$27 / $85|
+|
+{'dram_make': 10.88, 'dram_price': 401.36, 'flash_gb': [9.383999999999999, 15.833029437221883], 'flash_make': [0.5520047991164204, 1.6719679085706307], 'flash_price': [4.0626855, 6.854712181977249]}
+DeepSeek 671B SRAM for gathering 2.0 MB; without it each page would be written 14 times
+Kimi K3, 2.8 trillion SRAM for gathering 0.8 MB; without it each page would be written 13 times
+DeepSeek 671B 20 16 GB or more 37 / 92 563 / 5.98 26 / 96 8 / 8 {'cells': 32, 'reading circuits': 19, 'DRAM': 11, 'packages': 7, 'test': 4, 'controller': 3, 'board, power': 3, 'thrown away': 13}
+DeepSeek 671B 20 no DRAM 27 / 85 563 / 5.98 29 / 116 12 / 12 {'cells': 34, 'reading circuits': 27, 'DRAM': 0, 'packages': 6, 'test': 3, 'controller': 3, 'board, power': 3, 'thrown away': 9}
+DeepSeek 671B 20 no DRAM, 8 layers, 3.8 V 26 / 72 2.22e+03 / 59.8 19 / 74 12 / 12 {'cells': 33, 'reading circuits': 17, 'DRAM': 0, 'packages': 6, 'test': 3, 'controller': 3, 'board, power': 3, 'thrown away': 8}
+DeepSeek 671B 50 16 GB or more 64 / 175 227 / 2.39 64 / 241 16 / 20 {'cells': 32, 'reading circuits': 53, 'DRAM': 27, 'packages': 16, 'test': 10, 'controller': 3, 'board, power': 3, 'thrown away': 31}
+DeepSeek 671B 50 no DRAM 37 / 160 227 / 2.39 74 / 290 24 / 24 {'cells': 34, 'reading circuits': 72, 'DRAM': 0, 'packages': 9, 'test': 6, 'controller': 3, 'board, power': 3, 'thrown away': 33}
+DeepSeek 671B 50 no DRAM, 8 layers, 3.8 V 34 / 125 2.22e+03 / 35.5 48 / 185 24 / 24 {'cells': 33, 'reading circuits': 45, 'DRAM': 0, 'packages': 9, 'test': 6, 'controller': 3, 'board, power': 3, 'thrown away': 26}
+Kimi K3, 2.8 trillion 20 16 GB or more 102 / 318 553 / 8.64 93 / 327 28 / 28 {'cells': 134, 'reading circuits': 66, 'DRAM': 22, 'packages': 17, 'test': 11, 'controller': 3, 'board, power': 3, 'thrown away': 62}
+Kimi K3, 2.8 trillion 20 no DRAM 92 / 290 553 / 8.64 96 / 368 28 / 32 {'cells': 135, 'reading circuits': 82, 'DRAM': 1, 'packages': 14, 'test': 8, 'controller': 3, 'board, power': 3, 'thrown away': 43}
+Kimi K3, 2.8 trillion 20 no DRAM, 8 layers, 3.8 V 92 / 250 2.22e+03 / 68.7 62 / 234 28 / 32 {'cells': 135, 'reading circuits': 48, 'DRAM': 1, 'packages': 14, 'test': 8, 'controller': 3, 'board, power': 3, 'thrown away': 37}
+Kimi K3, 2.8 trillion 50 16 GB or more 147 / 548 228 / 3.47 231 / 818 68 / 64 {'cells': 134, 'reading circuits': 185, 'DRAM': 54, 'packages': 41, 'test': 26, 'controller': 3, 'board, power': 3, 'thrown away': 102}
+Kimi K3, 2.8 trillion 50 no DRAM 127 / 503 228 / 3.47 239 / 920 72 / 76 {'cells': 135, 'reading circuits': 222, 'DRAM': 1, 'packages': 31, 'test': 19, 'controller': 3, 'board, power': 3, 'thrown away': 87}
+Kimi K3, 2.8 trillion 50 no DRAM, 8 layers, 3.8 V 115 / 400 2.22e+03 / 46.4 156 / 585 72 / 76 {'cells': 135, 'reading circuits': 138, 'DRAM': 1, 'packages': 31, 'test': 19, 'controller': 3, 'board, power': 3, 'thrown away': 69}
+K3: state of .217 GB (16 bits, D) rewritten for each word: 6.8e+08 GB in five years = 4,562 / 13,687 GB of flash to bear it

@@ -1,0 +1,43 @@
+# Floors for memory, and a memory without DRAM
+Calculations and proofs behind https://yoonsulee.org/memory
+
+**Read this before you use a number.**
+- **Calculated, not built.** No chip has been made. Many inputs are our own estimates: in the programs `E` is an estimate, `S` was read in a source, `S2` in a second-hand report, `D` was worked out from one of these.
+- **Our cost may be too low, by 2.5 to 8 times if one outside figure holds for us.** An analyst is reported to put HBF, a different product with similar flash chips, at $0.64 a gigabyte. Ours comes to $0.09 with good and $0.26 with poor assumptions. By our own split, most of the gap is stacking, base chip, packaging and test, which our flat design leaves out or makes cheaper. Nobody has shown that such a flat package works at this speed and cost. See `model/hbfsplit.py`.
+- **The life of our design rests on an experiment that we have not found anywhere:** see `docs/experiment.md`.
+- **Others were before us.** HyPAIC (SK hynix, arXiv 2611.04144) has the same structure: one person, a model of a trillion weights, weights in flash. FLINT, PACER, FlashAccel, HBFWeave and SSD-LLaMA also keep weights in flash. HBF itself comes from Sandisk and SK hynix. KVNAND (arXiv 2512.03608) keeps the conversation in flash, for models of up to 70 billion weights. The sources of the theory are at the end.
+- **What we add:** the cost of making such a memory, counted piece by piece; its life in years from the wear by reading; a version without DRAM for a model of 671 billion weights; floors that follow from named assumptions, checked in Lean; and small programs in which anyone can change the numbers. We did not find these in the works above. That does not mean that nobody has done them.
+
+A floor follows from named assumptions. It is not a law of nature and not a value that can be reached.
+
+## Distance to the floor
+    python3 share/distance.py          # DRAM, HBM, flash and our design
+    python3 share/distance.py 0.05     # your memory: cost of making a gigabyte, $
+    python3 share/distance.py --machine 85 --weights 0.671   # second ruler: $ for a trillion weights, one person, 20 words a second
+One file, needs only Python 3. The weakest number is `s`, the cost of one more layer. With twice the `s` the distance is half.
+
+## Tables
+    python3 make_tables.py check       # makes every table again and compares it with results/
+    python3 make_tables.py             # writes them
+
+## Proofs
+    cd lean && lake exe cache get && lake build
+Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this follows".
+
+| File | What it says |
+|---|---|
+| `Floor` | floors for cost, electricity, time and life from named assumptions |
+| `Tower` | a definition of memory; counting, errors, clearing, threshold, one wall |
+| `OneWall` | height and thickness of a wall, volume, cost of material |
+| `Wiring` | cells in a row, side by side, and short rows side by side, when some are dead |
+| `Dead`, `RandomNames` | how much is left when the dead cells are known; names for wires connected at random |
+| `SumCheck`, `SelfTest`, `Readback` | wrong answers that are always noticed |
+| `Tiers`, `Layout` | what was written is read back across layers; often used data on short lines |
+
+## An experiment anyone with a flash chip can do
+`docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it.
+
+## Not ours
+The height and thickness of the wall: Zhirnov, Cavin and Gammaitoni (2014). Heat of clearing: Landauer (1961). Two kinds of failure, series and parallel: Moore and Shannon (1956). That the cost of a bit flattens out with more layers is known from the makers of flash.
+
+Apache License 2.0, see `LICENSE`. No files of others are included.

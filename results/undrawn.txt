@@ -1,0 +1,23 @@
+0. one cell takes 1.37e+06 nm3; all 2.41e+12 cells as silicon: 7.7 mg, $1.1e-05 to $2.4e-05 (at $10 a kg $7.7e-05); metal plates of tungsten: 27 mg, $0.0032 to $0.0039
+1. a wafer: 6.9 g of tungsten, 128 g of silicon under it; raw material $1.00 / $1.38 of $3260 / $4656: 0.031% / 0.030%; steps that do not depend on layers 49% / 43%
+2. coarse wires: N, fewest (log2 N), 10% lost, 1% lost, all good:
+   64: 6.0, 22, 30, 29 = 4.82 log2 N; share shadowed with 20 / 30 / 40 wires: 0.18 / 0.011 / 0.00063
+   400: 8.6, 29, 37, 42 = 4.82 log2 N; share shadowed with 20 / 30 / 40 wires: 0.72 / 0.069 / 0.004
+   1000: 10.0, 32, 40, 48 = 4.82 log2 N; share shadowed with 20 / 30 / 40 wires: 0.96 / 0.16 / 0.01
+   10000: 13.3, 40, 48, 64 = 4.82 log2 N; share shadowed with 20 / 30 / 40 wires: 1 / 0.83 / 0.096
+3. one layer: pitch nm | fine wires, coarse wires, cells share of area, Gb/mm2, map share | cost, $/GB, all cells good | usable share needed against our 3-bit flash | against $0.032
+   33: 3300, 44, 95%, 0.9, 3% / 3300, 44, 92%, 0.8, 3% | 0.2453 / 0.3277 | 1734% / 1622% | 767% / 1024%
+   20: 2000, 42, 90%, 2.3, 4% / 2000, 42, 83%, 2.1, 4% | 0.0948 / 0.1329 | 670% / 658% | 296% / 415%
+   14: 1400, 41, 83%, 4.3, 6% / 1400, 41, 72%, 3.7, 6% | 0.0502 / 0.0755 | 355% / 374% | 157% / 236%
+   10: 1000, 40, 73%, 7.3, 8% / 1000, 40, 56%, 5.6, 8% | 0.0294 / 0.0492 | 208% / 244% | 92% / 154%
+   7: 700, 39, 57%, 11.5, 11% / 700, 39, 37%, 7.5, 11% | 0.0185 / 0.0369 | 131% / 183% | 58% / 115%
+   5: 500, 38, 38%, 15.3, 15% / 500, 38, 20%, 8.1, 15% | 0.0140 / 0.0343 | 99% / 170% | 44% / 107%
+   4: 400, 37, 27%, 16.6, 18% / 400, 37, 12%, 7.6, 18% | 0.0129 / 0.0365 | 91% / 181% | 40% / 114%
+   3: 300, 36, 15%, 16.2, 24% / 300, 36, 6%, 6.2, 24% | 0.0132 / 0.0445 | 93% / 220% | 41% / 139%
+   flash today, same assumptions: $0.0141 / 0.0202; its density with 3 bits 29.0, 1 bit 9.7 Gb/mm2
+   layers needed and usable share, pitch 7 nm: 1: 131% / 183% 2: 69% / 100% 4: 39% / 58% 8: 23% / 37% 16: 15% / 27%
+4. map: 4.93e+06 arrays, 16 s to find all names at 1 us a try and 16384 arrays at once; reading every cell once at 300 GB/s 1 s; names 33 GB
+   map of each cell if 90% work: 0.52 bits for a good bit; with coding known to the writer alone: none needed, 90% of the bits stay
+5. cells free, now: $35 / $92; circuits free too: $34 / $73
+5. cells free, thin shell: $19 / $60; circuits free too: $18 / $40
+5. cells free, thin shell, 8 GB: $13 / $48; circuits free too: $12 / $28

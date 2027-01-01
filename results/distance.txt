@@ -1,0 +1,26 @@
+floor $/GB [0.0072022941719706276, 0.011523670675153004] own {'dram': [0.5768442834908427, 0.5768442834908427], 3: [0.014144264183582169, 0.02020113314072349], 1: [0.04243279255074651, 0.060603399422170474]} machine [7.479969379861727, 8.78377056290931]
+|
+|Memory|Cost to make, good / poor|Distance to the floor, times|Distance to the floor of its own cells|
+|HBM3E, chips alone|$2.04 / $2.04 a GB||283 / 177||3.5 / 3.5|
+|DDR5|$0.68 / $0.68 a GB||94 / 59||1.2 / 1.2|
+|Flash as sold, 3 bits in a cell|$0.032 / $0.032 a GB||4.4 / 2.8||2.3 / 1.6|
+|Our flash, 1 bit in a cell|$0.0647 / $0.158 a GB||9.0 / 14||1.5 / 2.6|
+|Machine: HBM3E|$841 / $1,201||112 / 137||&ndash;|
+|Machine: Ordinary SSDs|$901 / $1,131||121 / 129||&ndash;|
+|Machine: DDR5|$414 / $606||55 / 69||&ndash;|
+|Machine: Ours|$53 / $125||7.1 / 14||&ndash;|
+|Machine: Ours with the thin shell|$37 / $92||5.0 / 11||&ndash;|
+|
+|
+|Share of good DRAM chips|Cost of a GB|Distance to the shared floor, good / poor|To the floor of its own cells|
+|70%|$0.82|114 / 72|1.43|
+|80%|$0.72|100 / 63|1.25|
+|85%, as assumed|$0.68|94 / 59|1.18|
+|95%|$0.61|84 / 53|1.05|
+||
+|One layer, good|Poor||HBM3E|DDR5|Flash as sold|Our flash, 1 bit|
+|0.125%|0.2%|half|566 / 354|189 / 118|8.9 / 5.6|18 / 27|
+|0.25%|0.4%|as assumed|283 / 177|94 / 59|4.4 / 2.8|9.0 / 14|
+|0.50%|0.8%|twice|142 / 89|47 / 30|2.2 / 1.4|4.5 / 6.9|
+|
+public: one layer 0.21% to 0.85% of W; $ 4.4 to 8.6 for a layer of a wafer; ours $5.0 / $8.0

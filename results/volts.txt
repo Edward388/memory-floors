@@ -1,0 +1,30 @@
+|
+|Assumption|All, 20 words|All, 50 words|Each stack, 20|Each stack, 50|
+|Poor: 30 pJ, half of it follows the voltage, from 5 V|185 -> 154 W|460 -> 383 W|58 -> 48 W|146 -> 120 W|
+|Poor, from 6 V|185 -> 141 W|460 -> 350 W|58 -> 44 W|146 -> 110 W|
+|Poor, from 6 V, 90% of it follows the voltage|185 -> 106 W|460 -> 262 W|58 -> 32 W|146 -> 80 W|
+|With Kioxia's figure of 12.7 pJ, half, from 5 V|101 -> 88 W|249 -> 216 W|30 -> 26 W|76 -> 65 W|
+|Good: 8 pJ, 90%, from 6 V|48 -> 30 W|129 -> 83 W|14 -> 8 W|36 -> 20 W|
+|
+good 6.0 V: 48 W at 20, 129 W at 50; life 94.1 / 52.1 y
+good 5.6 V: 44 W at 20, 119 W at 50; life 761 / 437 y
+good 5.2 V: 40 W at 20, 110 W at 50; life 1.97e+03 / 1.86e+03 y
+good 4.8 V: 37 W at 20, 101 W at 50; life 2.22e+03 / 2.22e+03 y
+good 4.4 V: 34 W at 20, 93 W at 50; life 2.22e+03 / 2.22e+03 y
+good 4.0 V: 31 W at 20, 86 W at 50; life 2.22e+03 / 2.22e+03 y
+good 3.6 V: 28 W at 20, 79 W at 50; life 2.22e+03 / 2.22e+03 y
+good 3.2 V: 26 W at 20, 74 W at 50; life 2.22e+03 / 2.22e+03 y
+good 2.8 V: 24 W at 20, 69 W at 50; life 2.22e+03 / 2.22e+03 y
+poor 5.0 V: 185 W at 20, 460 W at 50; life 2.49 / 1.2 y
+poor 4.6 V: 174 W at 20, 432 W at 50; life 7.19 / 3.48 y
+poor 4.2 V: 164 W at 20, 406 W at 50; life 20 / 10 y
+poor 3.8 V: 154 W at 20, 383 W at 50; life 45.1 / 27.3 y
+poor 3.4 V: 146 W at 20, 362 W at 50; life 68.1 / 56.1 y
+poor 3.0 V: 138 W at 20, 343 W at 50; life 78.4 / 75.3 y
+HBM at 20 / 50 words: 232 / 282 W. DDR5: 105 / 183
+less disturbance needed for 5 years, poor: Qwen2.5 7B, 32K: 5.7 at 20 words, 8.5 at 50; without guessing ahead at 20: 16.7
+less disturbance needed for 5 years, poor: Llama 70B, 8K: 7.5 at 20 words, 10.7 at 50; without guessing ahead at 20: 16.7
+less disturbance needed for 5 years, poor: Llama 70B, 128K: 2.8 at 20 words, 2.8 at 50; without guessing ahead at 20: 16.7
+less disturbance needed for 5 years, poor: Llama 405B, 128K: 3.9 at 20 words, 3.9 at 50; without guessing ahead at 20: 16.7
+less disturbance needed for 5 years, poor: DeepSeek 671B, 128K: 1.7 at 20 words, 4.2 at 50; without guessing ahead at 20: 2.0
+reads a cell stands before it is rewritten, poor: 1.0e+06; 16 times that, at 25 / 52 us: 7 / 14 min

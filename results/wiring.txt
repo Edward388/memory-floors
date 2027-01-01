@@ -1,0 +1,15 @@
+|
+|Cells that block|Always on|Usable, one row of 332|Ladder|Short rows side by side|Cheapest: cost of a good cell against a row without faults|
+|0.10%|0.10%|72%|72%|100%, rows of 2|1.4 / 1.4 times, one row of 332|
+|1%|1%|3.5%|3.5%|96%, rows of 3|1.8 / 2.2 times, short rows side by side|
+|1%|0.01%|3.6%|96%|98%, rows of 2|1.6 / 1.9 times, ladder|
+|0.01%|1%|96%|3.6%|99%, rows of 4|1.0 / 1.0 times, one row of 332|
+|10%|10%|under 0.1%|under 0.1%|58%, rows of 3|3.2 / 3.9 times, short rows side by side|
+|
+good one row is cheapest while a = b is below 0.145%
+  less care pays with a row while a + b small: survive > 0.82 : a below 0.060%
+  at 1% + 1% process cost must fall to 0.54 of today; least care can give with side lines: 0.66
+poor one row is cheapest while a = b is below 0.204%
+  less care pays with a row while a + b small: survive > 0.94 : a below 0.019%
+  at 1% + 1% process cost must fall to 0.45 of today; least care can give with side lines: 0.55
+Moore-Shannon square of 4 for one bit, 1% + 1%: blocks 3.96e-04, always on 2.00e-04; row of 332 such: 0.877 usable, 4 cells a bit

@@ -1,0 +1,28 @@
+As above: 16 / 20 flash chips, 8 DRAM chips: $53.3 / $124.6 | cells 18.1/32.5, reading circuits 0.9/19.3, DRAM 10.9/10.9, packages 4.2/14.0, test 7.2/28.0, thrown away 0.0/0.0, controller 4.0/10.0, board, power 8.0/10.0
+8 flash chips with more pins: $49.5 / $106.6 | cells 18.1/32.5, reading circuits 0.9/19.3, DRAM 10.9/10.9, packages 2.8/8.0, test 4.8/16.0, thrown away 0.0/0.0, controller 4.0/10.0, board, power 8.0/10.0
+Controller in the circuit wafer under the cells: $46.5 / $99.6 | cells 18.1/32.5, reading circuits 0.9/19.3, DRAM 10.9/10.9, packages 2.8/8.0, test 4.8/16.0, thrown away 0.0/0.0, controller 1.0/3.0, board, power 8.0/10.0
+Flash and DRAM in one package: $46.3 / $98.4 | cells 18.1/32.5, reading circuits 0.9/19.3, DRAM 10.9/10.9, packages 2.6/6.8, test 4.8/16.0, thrown away 0.0/0.0, controller 1.0/3.0, board, power 8.0/10.0
+No board of its own, soldered beside the processor: $40.3 / $91.4 | cells 18.1/32.5, reading circuits 0.9/19.3, DRAM 10.9/10.9, packages 2.6/6.8, test 4.8/16.0, thrown away 0.0/0.0, controller 1.0/3.0, board, power 2.0/3.0
+Quick test in the factory, the rest by itself in use: $37.2 / $92.3 | cells 18.1/32.5, reading circuits 0.9/19.3, DRAM 10.9/10.9, packages 2.6/6.8, test 1.2/4.0, thrown away 0.5/12.8, controller 1.0/3.0, board, power 2.0/3.0
+8 GB of DRAM: about 65,000 words of conversation: $30.9 / $80.2 | cells 18.1/32.5, reading circuits 0.9/19.3, DRAM 5.4/5.4, packages 2.2/5.6, test 0.9/3.0, thrown away 0.3/8.4, controller 1.0/3.0, board, power 2.0/3.0
+|
+|Piece|Now, good / poor|With the thin shell|
+|Cells|$18 / $32|$18 / $32|
+|Circuits that read them|$1 / $19|$1 / $19|
+|16 GB of DRAM|$11 / $11|$11 / $11|
+|Packages|$4 / $14|$3 / $7|
+|Test|$7 / $28|$1 / $4|
+|Packages thrown away for one bad chip|$0 / $0|$1 / $13|
+|Controller|$4 / $10|$1 / $3|
+|Board and power|$8 / $10|$2 / $3|
+||All||$53 / $125||$37 / $92||
+|
+same scope {0: {'ours': 53.28787635401894, 'core': 41.28787635401894, 'hbm': 840.96, 'hbmall': 1122.96}, 1: {'ours': 124.64852228088742, 'core': 104.64852228088742, 'hbm': 1200.96, 'hbmall': 1580.96}}
+no shell at all: [29.9, 62.6] with 8 GB: [24.4, 57.2]
+quick test pays below 0.94% bad chips, poor
+floor [18.1, 23.6]
+chip area mm2 with 8 and 20 chips [[39, 54], [16, 21]]
+bad 0.001 thrown away, one package, 16 chips: $1.2
+bad 0.003 thrown away, one package, 16 chips: $3.6
+bad 0.01 thrown away, one package, 16 chips: $12.8
+bad 0.03 thrown away, one package, 16 chips: $46.1

@@ -1,0 +1,23 @@
+|
+|Must stay|77 K|27 C|85 C|
+|0.06 seconds|0.22 eV|0.84 eV|1.00 eV|
+|1 day|0.31 eV|1.21 eV|1.44 eV|
+|3 days|0.32 eV|1.23 eV|1.47 eV|
+|10 years|0.36 eV|1.42 eV|1.69 eV|
+|
+|
+|Film|Wall against silicon, eV|Mass of the electron in it|Thickness, 0.06 s|3 days|10 years|Smallest volume, 3 days|
+|SiO|2||3.0 to 3.5|0.42 to 0.5|2.4 to 2.8 nm|3.5 to 4.1 nm|4.0 to 4.8 nm|44 to 71 nm|3||
+|Al|2|O|3||2.3 to 3.6|0.32 to 0.38|2.7 to 3.7 nm|4.0 to 5.4 nm|4.6 to 6.2 nm|64 to 157 nm|3||
+|HfO|2||1.5 to 1.9|0.13 to 0.17|5.6 to 7.2 nm|8.2 to 10.5 nm|9.4 to 12.1 nm|549 to 1171 nm|3||
+|Si|3|N|4||2.0 to 2.4|0.5|2.9 to 3.2 nm|4.2 to 4.7 nm|4.9 to 5.3 nm|77 to 101 nm|3||
+|
+ref 76.72483721335014 1.0 times below 77 nm3
+film3 (43.5663094275414, 'SiO<sub>2</sub>') 1.8 times below 77 nm3
+mid3 (54.23410328605066, 'SiO<sub>2</sub>') 1.4 times below 77 nm3
+film0 (13.677822860655517, 'SiO<sub>2</sub>') 5.6 times below 77 nm3
+mid0 (17.027020821831382, 'SiO<sub>2</sub>') 4.5 times below 77 nm3
+any3 3.735459916681219 20.5 times below 77 nm3
+any0 1.1727630757528698 65.4 times below 77 nm3
+d0 1.0545570869044105 nm
+middle values, nm, 3 days: {'SiO2': 3.79, 'Al2O3': 4.8, 'HfO2': 8.76, 'Si3N4': 4.34}

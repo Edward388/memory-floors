@@ -1,0 +1,13 @@
+|
+|Words a second|Size of the weights|Ours: C8 flash and DRAM|Its life, years|HBM3E|DDR5|Ordinary SSDs|
+|20|8 bits, 685 GB||$143 / $349|; 48 / 185 W; 3 tall stacks; 0.3 V lower|over 100 / 6.7|$1,869 / $2,669; 229 / 232 W; 20 stacks|$856 / $1,288; 71 / 105 W; 15 modules|$1,735 / $2,239; 325 / 373 W; 37 / 42 drives|
+|20|about 4 bits, 405 GB||$62 / $145|; 30 / 114 W; 20 / 24 chips, no tall stack; 0.3 V lower|over 100 / 6.7|$1,121 / $1,601; 139 / 141 W; 12 stacks|$513 / $787; 44 / 65 W; 9 / 13 modules|$1,040 / $1,342; 196 / 225 W; 22 / 25 drives|
+|20|about 3.6 bits, 302 GB||$53 / $125|; 26 / 96 W; 16 / 20 chips, no tall stack; 0.3 V lower|over 100 / 6.0|$841 / $1,201; 107 / 109 W; 9 stacks|$414 / $606; 34 / 53 W; 10 modules|$901 / $1,131; 165 / 186 W; 19 / 21 drives|
+|20|about 3.6 bits, 302 GB, with the thin shell||$37 / $92|; 26 / 96 W; 8 chips with more pins than are sold; 0.3 V lower|over 100 / 6.0|as above|as above|as above|
+|20|about 3.6 bits, 302 GB||$47 / $121|; 26 / 96 W; 16 / 20 chips, no tall stack; 2 bits in a cell, today's voltage|46 / 0.57|$841 / $1,201; 107 / 109 W; 9 stacks|$414 / $606; 34 / 53 W; 10 modules|$901 / $1,131; 165 / 186 W; 19 / 21 drives|
+|50, the next target|8 bits, 685 GB||$218 / $522|; 129 / 460 W; 3 tall stacks; 3.8 V, with a stack of HBM|over 100 / 27|$1,869 / $2,669; 273 / 282 W; 20 stacks|$1,073 / $1,552; 102 / 183 W; 32 / 44 modules|$4,235 / $5,513; 813 / 932 W; 91 / 104 drives|
+|
+8 life without guessing ahead, 1 bit, 0.3 V lower: [461.51, 5.52]
+4 life without guessing ahead, 1 bit, 0.3 V lower: [465.54, 5.57]
+3 life without guessing ahead, 1 bit, 0.3 V lower: [396.32, 4.74]
+check: [(1121.28, 513.36), (1601.28, 787.28), (840.96, 413.6), (1200.96, 605.6)]

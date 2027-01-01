@@ -1,0 +1,34 @@
+check of an estimate by hand: 37 GB x 8 bits x 20 = 5.92 Tb/s; x 8 pJ = 47 W, x 30 pJ = 178 W
+HBM3E measured: 6.86 pJ for a bit with idle, 5.78 without; idle 0.277 W for a GB. Whole SSD: 76 pJ
+20 words a second. weights 535 / 613 GB/s, conversation 102 / 102 GB/s
+  C8 1 bit, lower voltage: 3/3 stacks, 37/37 chips; flash $43, dram $22, stack $78 = $143; reading 43 W + DRAM 5 W; 14 W a stack; life 635 y | flash $112, dram $22, stack $216 = $349; reading 175 W + DRAM 10 W; 58 W a stack; life 6.67 y
+  C8 1 bit today: 3/3 stacks, 37/37 chips; flash $43, dram $22, stack $78 = $143; reading 43 W + DRAM 5 W; 14 W a stack; life 247 y | flash $112, dram $22, stack $216 = $349; reading 175 W + DRAM 10 W; 58 W a stack; life 3.01 y
+  C8 2 bits: 2/2 stacks, 18/18 chips; flash $28, dram $22, stack $54 = $104; reading 43 W + DRAM 5 W; 21 W a stack; life 51.8 y | flash $100, dram $22, stack $146 = $268; reading 175 W + DRAM 10 W; 88 W a stack; life 0.631 y
+  HBM: 20/20 units; chips $1469 + $400; idle 199 + reading 29 W | chips $1469 + $1200; idle 199 + reading 33 W
+  DDR5: 15/15 units; chips $490 + $366; idle 53 + reading 18 W | chips $490 + $798; idle 53 + reading 53 W
+  SSD: 37/42 units; chips $1206 + $529; idle 0 + reading 325 W | chips $1366 + $874; idle 0 + reading 373 W
+50 words a second. weights 1337 / 1533 GB/s, conversation 256 / 256 GB/s
+  C8 1 bit, lower voltage: 3/3 stacks, 37/37 chips; flash $53, dram $73, stack $92 = $218; reading 107 W + DRAM 22 W; 36 W a stack; life 2.22e+03 y | flash $178, dram $73, stack $270 = $522; reading 439 W + DRAM 22 W; 146 W a stack; life 27.3 y
+  C8 1 bit today: 3/3 stacks, 37/37 chips; flash $53, dram $73, stack $92 = $218; reading 107 W + DRAM 22 W; 36 W a stack; life 98.6 y | flash $178, dram $73, stack $270 = $522; reading 439 W + DRAM 22 W; 146 W a stack; life 1.2 y
+  C8 2 bits: 2/2 stacks, 18/18 chips; flash $44, dram $73, stack $68 = $186; reading 107 W + DRAM 22 W; 53 W a stack; life 20.7 y | flash $201, dram $73, stack $200 = $474; reading 439 W + DRAM 22 W; 219 W a stack; life 0.253 y
+  HBM: 20/20 units; chips $1469 + $400; idle 199 + reading 74 W | chips $1469 + $1200; idle 199 + reading 83 W
+  DDR5: 32/44 units; chips $522 + $550; idle 56 + reading 46 W | chips $479 + $1074; idle 51 + reading 132 W
+  SSD: 91/104 units; chips $2934 + $1301; idle 0 + reading 813 W | chips $3350 + $2163; idle 0 + reading 932 W
+stacks needed to stay at 30 W each [30 W: assumption of arXiv 2603.01175]: 20 words: 2 / 6 50 words: 4 / 15
+one ordinary SSD: 0.55 / 0.48 words a second
+step 0, chips of 1 Tb used with 1 bit: 17 chips; 2.9/1.3 GB/s each; 1.9/0.7 words a second; chips for 20 words 184/487; cost to make $68, selling price $307; at 20 words cost $736/1948
+  life at that speed, today's voltage, swapped: 1.7e+03 y, in place 202 y
+  life at that speed, today's voltage, swapped: 56.5 y, in place 7.28 y
+|
+|Memory|Parts|Cost to make|Watts|
+|C8, 1 bit, pass voltage 0.3 V lower, 32 GB of DDR5|3 / 3 stacks|$143 / $349|48 / 185|
+|HBM3E|20 / 20 stacks|$1,869 / $2,669|229 / 232|
+|DDR5|15 / 15 modules|$856 / $1,288|71 / 105|
+|Ordinary SSDs|37 / 42 drives|$1,735 / $2,239|325 / 373|
+||
+|Memory|Parts|Cost to make|Watts|
+|C8, 1 bit, 3.8 V (not tested), 1 HBM stack|3 / 3 stacks|$218 / $522|129 / 460|
+|HBM3E|20 / 20 stacks|$1,869 / $2,669|273 / 282|
+|DDR5|32 / 44 modules|$1,073 / $1,552|102 / 183|
+|Ordinary SSDs|91 / 104 drives|$4,235 / $5,513|813 / 932|
+|

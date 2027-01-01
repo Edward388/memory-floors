@@ -1,0 +1,11 @@
+name = "memory_floors"
+defaultTargets = ["Floors"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Floors"
+roots = ["Floor", "OneWall", "Tower", "Wiring", "Dead", "RandomNames", "Readback", "SelfTest", "SumCheck", "Tiers", "Layout"]

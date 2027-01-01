@@ -1,0 +1,8 @@
+electron or atom 10 years threshold at least, 27 / 85 C: 1.28 / 1.53 eV; 0.5% lost 1.42 / 1.69
+electron or atom 3 days threshold at least, 27 / 85 C: 1.10 / 1.31 eV; 0.5% lost 1.23 / 1.47
+magnet 10 years threshold at least, 27 / 85 C: 1.04 / 1.24 eV; 0.5% lost 1.18 / 1.41; volume at least 27 / 32 nm3 with 0.5% lost
+magnet 3 days threshold at least, 27 / 85 C: 0.86 / 1.02 eV; 0.5% lost 1.00 / 1.19; volume at least 23 / 27 nm3 with 0.5% lost
+at the wall: 4.249 nm, 76.7 nm3, 0.43 ug of silicon, $6.2e-10 / 1.3e-09
+2. errors: 1 bits, e = 1%: at least 0.986 bits of states
+2. errors: 4 bits, e = 1%: at least 3.986 bits of states
+2. errors: 1000 bits, e = 1%: at least 999.986 bits of states
