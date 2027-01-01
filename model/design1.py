@@ -113,6 +113,7 @@ def split(a):
     return o
 PIECE=(('store','Layers and the wafer area for them'),('mult','Multipliers, and wires between chips'),('sense','Circuits that tell 0 from 1'),('mend','Mending'),('lines','Line ends in silicon'),('shell','Package, test, power'),('talk','The conversation'),('sum','<b>Sum</b>'))
 def page():
+    import twice as TW
     u=told(); H_,R_,END=T.F.head,T.F.row,T.F.END; a=u['aim']; n=split(NOW); g=split(AIM); w=u['circuit that tells 0 from 1 at its worst']; ab=u['all four at their best']; now=RS.told()['now']; c2=lambda x,k:_D(x[0][k])+' / '+_D(x[1][k])
     return f"""<h2 id="design1">Design 1.0: what we have, and what must be true</h2>
 <p><b>The design we aim at rests on things nobody has confirmed, and it does not reach the goal. Its middle is {_D(a['mid'])}, 9 of 10 draws land between {_D(a['lo'])} and {_D(a['hi'])}, the worst is {_D(a['worst'])}, and {_pc(a['u40'])} come under $40.</b> Electricity is not in these sums; with five years of it {EL} come under $40 (<a href="#third">counted below</a>). Our design today, $26 / $89, stays our number. Both are for DeepSeek V3.2, one person, 250 words a second, no DRAM, with package and test. Calculated, never built; good / plain assumptions. {RS.WARN}</p>
@@ -130,9 +131,9 @@ def page():
 """+H_('Piece','Today','Design we aim at')+''.join(R_(s,c2(n,k),c2(g,k)) for k,s in PIECE)+END+f"""
 <p>Good / plain. Steps taken: <a href="#rescore">film switches and multipliers for 4 bits</a>, then <a href="#dense">printed layers</a>.</p>
 <h3 id="musttrue">What must be true</h3>
-<p><b>The circuit that tells 0 from 1 matters most, more than the film switch. At its worst the middle is {_D(w['mid'])} and {int(w['u40'])} of 10,000 draws come under $40.</b> In each row one thing is held at its worst, and all else moves as before. The last column holds the same thing at its best. We fixed these rules before the run.</p>
+<p><b>The circuit that tells 0 from 1 matters most, more than the film switch. At its worst the middle is {_D(w['mid'])} and {int(w['u40'])} of 10,000 draws come under $40, {TW.told()['design1|'+ORDER[0]]['make']['u50']:,} under $50.</b> In each row one thing is held at its worst, and all else moves as before. The last column holds the same thing at its best. We fixed these rules before the run.</p>
 <div class="wide">{chart()}</div>
-"""+H_('If this is false','Plain','Middle','9 of 10 land between','Worst','Under $40','Under $40 if it is at its best')+''.join(R_(NAME[k],_D(u[k]['plain']),_D(u[k]['mid']),_D(u[k]['lo'])+' to '+_D(u[k]['hi']),_D(u[k]['worst']),'<b>'+_pc(u[k]['u40'])+'</b>',_pc(u[BEST_OF[k]]['u40']) if k in BEST_OF else '') for k in ('aim',)+ORDER)+END+f"""
+"""+TW.RULER+H_('If this is false','Plain, making',*TW.COLS,'Under $40, making, if it is at its best')+''.join(R_(NAME[k],_D(u[k]['plain']),*TW.cells('design1|'+k,False),_pc(u[BEST_OF[k]]['u40']) if k in BEST_OF else '') for k in ('aim',)+ORDER)+END+f"""
 <ul>
 <li><b>One thing has no price:</b> the oxide must stand five years of reading. If it does not, there is no such memory.</li>
 <li><b>Even with all four at their best,</b> {_pc(ab['u40'])} of the draws come under $40 and the middle is {_D(ab['mid'])}. So these four are needed and not enough.</li>

@@ -111,10 +111,11 @@ def told():
 _D=lambda v:f'${v:,.0f}'; _pc=lambda v:'none' if v==0 else f'{v/N:.2%}' if v<N/100 else f'{v/N:.1%}'
 SAY=('Step 2 of the table above','Our design now, four states in a cell','Three states, two cells for 3 bits','Four states, 2 bits','Layers printed, not exposed','Weights of 3 bits*','Three states, and 3 bits*','Four states, and 3 bits*','Printed layers, and 3 bits*','Three states, printed layers, and 3 bits*','Printed layers, and 2.5 bits*','Four states, printed layers, and 3 bits*')
 def page():
+    import twice as TW
     t=told(); H_,R_,END=T.F.head,T.F.row,T.F.END; n=[x for x,_ in DES]; a=t[n[0]]; q=lambda i:t[n[i]]; c=t['closed']
     return f"""<h3 id="dense">Keeping a bit for less: more states in a cell, printed layers, fewer bits</h3>
 <p><b>Not reached. More states in a cell help with luck and hurt without it. Printing the layers helps in every draw: {_pc(q(4)['u40'])} come under $40, before it was {_pc(a['u40'])}.</b> With weights of 3 bits as well it is {_pc(q(8)['u40'])}, but nobody has shown that V3.2 stays good at 3 bits. {RS.WARN}</p>
-"""+H_('On top of step 2','Good / plain','Middle','9 of 10 land between','Worst','Under $40')+''.join(R_(s,_D(x['case'][0])+' / '+_D(x['case'][1]),_D(x['mid']),_D(x['lo'])+' to '+_D(x['hi']),_D(x['worst']),'<b>'+_pc(x['u40'])+'</b>') for s,x in zip(SAY,(t[i] for i in n)))+END+f"""
+"""+TW.RULER+H_('On top of step 2',*TW.CASE,*TW.COLS)+''.join(R_(s,*TW.cells('dense|'+i)) for s,i in zip(SAY,n))+END+f"""
 <p>* Quality not confirmed. At 3.0 bits a sister model, V3.1, <a href="#fewbits">lost 5.8 to 9.4 points in code</a>. These rows are never our number. All rows rest on the switch in a film, which is not measured at our size. The last row was added after the run.</p>
 <ul>
 <li><b>Has anyone measured more than two states in a film that breaks?</b> Yes. Macronix broke a film of 1.5 nm step by step and <a href="https://patents.google.com/patent/US7180123B2/en">told four states apart at 4, 12 and 21 uA</a>; it says that reading and heat did not change them, but writing took tens of seconds. SanDisk tells of <a href="https://patents.google.com/patent/US9472301B2/en">four states from 0.5 nA to 20 uA in a film with a diode</a>, like ours. We found no number of cells and no spread, and SanDisk says that earlier cells jumped from one state to the next.</li>

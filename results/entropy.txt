@@ -1,0 +1,10 @@
+12.6 million weights from 12 matrices
+64 steps | as in the table 6.25 | with an entropy code 5.88 | a table for each kind 5.85 | saved 0.40
+32 steps | as in the table 5.25 | with an entropy code 4.89 | a table for each kind 4.86 | saved 0.39
+16 steps | as in the table 4.25 | with an entropy code 3.92 | a table for each kind 3.90 | saved 0.35
+12 steps | as in the table 3.83 | with an entropy code 3.54 | a table for each kind 3.52 | saved 0.32
+8 steps | as in the table 3.25 | with an entropy code 3.02 | a table for each kind 3.01 | saved 0.24
+6 steps | as in the table 2.83 | with an entropy code 2.66 | a table for each kind 2.65 | saved 0.18
+4 steps | as in the table 2.25 | with an entropy code 2.16 | a table for each kind 2.15 | saved 0.10
+3 steps | as in the table 1.83 | with an entropy code 1.79 | a table for each kind 1.78 | saved 0.05
+2 steps | as in the table 1.25 | with an entropy code 1.25 | a table for each kind 1.25 | saved 0.00

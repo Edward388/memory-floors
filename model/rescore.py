@@ -132,11 +132,11 @@ WARN='We chose the ranges, the shares are not chances, and a design that fails o
 SAY=('Our design now','1. Line switches in a film over the base, not in silicon','2. And multipliers for weights of 4 bits, same answer','3. And no package','4. Like 3, with holes through 48 layers','5. Like 3, on a base of 14 nm')
 def page():
     t=told(); D=lambda v:f'${v:,.0f}'; pc=lambda v:'none' if v==0 else f'{v/N:.2%}' if v<N/100 else f'{v/N:.1%}'; R_,H_,END=T.F.row,T.F.head,T.F.END; n=[x for x,_ in DES]; a,b=t[n[0]],t[n[2]]; z=t[n[1]]; tie=dict(b['tie'])
-    line=lambda nm,x,case=True:R_(nm,*([D(x['case'][0])+' / '+D(x['case'][1])] if case else []),D(x['mid']),D(x['lo'])+' to '+D(x['hi']),D(x['worst']),'<b>'+pc(x['u40'])+'</b>')
+    import twice as TW; line=lambda nm,k:R_(nm,*TW.cells('rescore|'+k))
     sp=[('Our design now',0),('With steps 1 to 3',3)]; row=lambda w,i:t[n[i] if w==250 else f'{n[i]} at {w:.0f} words']
     return f"""<h3 id="rescore">Changing the design for $40: each change shaken again</h3>
 <p><b>Not reached. Moving the line switches off the silicon brings the middle from {D(a['mid'])} to {D(z['mid'])}, and smaller multipliers to {D(b['mid'])}. Then {pc(b['u40'])} of 10,000 draws come under $40, before it was {pc(a['u40'])}.</b> The same draws, the same ranges, and a new timetable for each design. Designs, ranges and the score were written down before the run. {WARN}</p>
-"""+H_('Design','Good / plain','Middle','9 of 10 land between','Worst','Under $40')+''.join(line(x,t[k]) for x,k in zip(SAY,n))+END+f"""
+"""+TW.RULER+H_('Design',*TW.CASE,*TW.COLS)+''.join(line(x,k) for x,k in zip(SAY,n))+END+f"""
 <ul>
 <li><b>Why the switches come before the rest:</b> in the plain case the circuits take 645 mm<sup>2</sup> and the cells above them 514, so circuits set the size of the chips. 230 of the 645 are line ends.</li>
 <li><b>The switch in a film is the idea of others.</b> A <a href="https://patents.google.com/patent/US9853053B2/en">patent from 2012</a> chooses the lines of such a memory with film transistors. We add the count for this memory. One upright film transistor made by <a href="https://kioxia.com/en-jp/rd/technology/topics/topics-77.html">Kioxia for DRAM</a> passes 15 uA; we need 8 to 78 of them for a line.</li>
@@ -145,7 +145,7 @@ def page():
 <li><b>What is left:</b> the price of drawing layers and of wafers now holds {tie['drawing and wafers']:.0f}% of the spread. That is the next thing to change.</li>
 </ul>
 <p><b>Speed and cost,</b> in the same way:</p>
-"""+H_('Design','Words a second','Good / plain','Middle','9 of 10 land between','Worst','Under $40')+''.join(R_(nm,f'{w:.0f}',D(x['case'][0])+' / '+D(x['case'][1]),D(x['mid']),D(x['lo'])+' to '+D(x['hi']),D(x['worst']),'<b>'+pc(x['u40'])+'</b>') for nm,i in sp for w in SPEED for x in (row(w,i),))+END+"""
+"""+H_('Design','Words a second',*TW.CASE,*TW.COLS)+''.join(R_(nm,f'{w:.0f}',*TW.cells('rescore|'+(n[i] if w==250 else f'{n[i]} at {w:.0f} words'))) for nm,i in sp for w in SPEED)+END+"""
 <p>Going slower helps, but not enough: most of the cost is for keeping the bits, not for reading them.</p>
 """
 def fpage():

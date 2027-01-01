@@ -117,7 +117,7 @@ IDEAS=(('drawing, line ends','Lines that sort themselves and get names afterward
 ('stacking','One layer on a long film, rolled up','closed','our film costs $8.9 / $671 at 20 words a second, and its lines are too slow for 250'),
 ('drawing each layer','Everything in one deep hole','closed','the same, $29 / $76'),
 ('layers, lines','Press a thick hologram','closed','it fits into 0.16 cm<sup>3</sup>, but 80,000 pages on top of each other leave so little light that the laser needs 26 W; others tried to sell such discs'),
-('<b>bits we keep</b>','<b>Make weights from a rule, keep just what differs</b>','<b>kept, to be measured</b>','a wall if weights have no pattern: k bits make at most 2<sup>k</sup> models'),
+('<b>bits we keep</b>','<b>Make weights from a rule, keep just what differs</b>','closed for trained models','<a href="#seeds">at most a quarter of a bit for each weight can be won</a>, $1.7 / $2.8'),
 ('line ends','Each line rings at its own pitch','wall','our lines are resistors and do not ring'),
 ('lines in a layer','A layer without lines, place told by time','closed','gives one bit at a time; we need 930,000 at once'),
 ('0-or-1 circuit','Light up a page and use a camera','wall','a plate and a camera that stand still need a camera of 0.41 m<sup>2</sup>'),

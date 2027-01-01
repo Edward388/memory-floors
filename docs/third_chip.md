@@ -166,3 +166,6 @@
 - `lots_read_back`: 이름을 가진 선은 어떤 순서로 나와도 쓴 것이 그대로 읽힌다.
 - `two_are_noticed`: 이름마다 켜진 칸 수가 같으면, 둘이 같이 읽힌 것은 반드시 들킨다.
 - 물결: `wave_reaches`, `read_back`, `stuck_share`. 벽: `control_floor`, `rule_floor`.
+
+## 두 가지 값 (2027-01-01)
+기계값만 / 5년 전기까지. 목표는 기계값으로 판정한다(`model/twice.py`). 목표 설계 가운데 $62 / 73, 제비뽑기(한쪽, 막 스위치) $57 / 68, 2줄 물결 $54 / 71. $50 아래의 몫은 웹의 점수판과 `results/twice.txt`에.

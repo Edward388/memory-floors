@@ -1,0 +1,11 @@
+UD-Q3_K_XL share of weights by type {'Q3_K': 0.653, '0': 0.0, 'Q4_K': 0.344, 'Q8_0': 0.002, 'Q6_K': 0.0, 'Q5_K': 0.0}
+UD-Q4_K_XL share of weights by type {'Q4_K': 0.86, '0': 0.0, 'Q8_0': 0.002, 'Q6_K': 0.115, 'Q5_K': 0.023}
+{"file": "UD-Q3_K_XL", "type": "Q3_K", "pieces": 18, "stored": 3.4375, "code": 3, "entropy": 2.983, "lo": 2.9821, "hi": 2.983, "saved": 0.017}
+{"file": "UD-Q3_K_XL", "type": "Q4_K", "pieces": 18, "stored": 4.5, "code": 4, "entropy": 3.866, "lo": 3.8459, "hi": 3.8731, "saved": 0.134}
+{"file": "UD-Q3_K_XL", "type": "Q5_K", "pieces": 4, "stored": 5.5, "code": 5, "entropy": 4.863, "lo": 4.8512, "hi": 4.8719, "saved": 0.137}
+{"file": "UD-Q3_K_XL", "type": "Q6_K", "pieces": 2, "stored": 6.5625, "code": 6, "entropy": 5.832, "lo": 5.8218, "hi": 5.8426, "saved": 0.168}
+{"file": "UD-Q3_K_XL", "type": "Q8_0", "pieces": 18, "stored": 8.5, "code": 8, "entropy": 7.345, "lo": 7.3314, "hi": 7.3606, "saved": 0.655}
+{"file": "UD-Q4_K_XL", "type": "Q4_K", "pieces": 12, "stored": 4.5, "code": 4, "entropy": 3.868, "lo": 3.8639, "hi": 3.8702, "saved": 0.132}
+{"file": "UD-Q4_K_XL", "type": "Q5_K", "pieces": 1, "stored": 5.5, "code": 5, "entropy": 4.867, "lo": 4.8665, "hi": 4.8665, "saved": 0.133}
+{"file": "UD-Q4_K_XL", "type": "Q6_K", "pieces": 12, "stored": 6.5625, "code": 6, "entropy": 5.815, "lo": 5.7716, "hi": 5.8491, "saved": 0.185}
+{"file": "UD-Q4_K_XL", "type": "Q8_0", "pieces": 12, "stored": 8.5, "code": 8, "entropy": 7.344, "lo": 7.2772, "hi": 7.3623, "saved": 0.656}

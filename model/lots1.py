@@ -119,16 +119,17 @@ def cut():
     t(26,246,'The voltage of the node rises slowly until one film fires. Which one is chance; the name tells it afterwards.',M_); t(26,264,'If two fire together, more cells of the name are on than one name can have, and the block draws again.',M_); t(26,286,'Not to scale. 4 lines in a block; 16 cells for a name, 4 drawn.',M_); o.append('</svg>'); return ''.join(o)
 def block():
     """the part of the page before the list of ideas"""
+    import twice as TW
     u=told(); D_,pc=X1._D,X1._pc; H_,R_,END=T.F.head,T.F.row,T.F.END; a,f=u['the target, with electricity'],u['lots for the rows only, the switch of a block in film too']; worst=u['film switch, self-sorted layers at their dearest']; g=ends(); t=table(); z=[x for k,x in t.items() if k[0]==4]
     return f"""<h2 id="third">A third chip: lines draw lots</h2>
-<p><b>Nobody we found has shown this running, in any size. On paper it saves {D_(a['mid']-f['mid'])} on the design we aimed at: a middle of {D_(f['mid'])} against {D_(a['mid'])}, and {pc(f['u40'])} of 10,000 draws under $40 against {pc(a['u40'])}.</b> 9 of 10 land between {D_(f['lo'])} and {D_(f['hi'])}, the worst is {D_(f['worst'])}. The saving rests on one guess, the cost of lines that sort themselves. If they cost as much as drawn lines, it is gone: {D_(worst['mid'])}. We chose the ranges, they are not a probability, and a design that fails outright is not in them. DeepSeek V3.2, one person, 250 words a second, no DRAM. Our number stays $26 / $89. Written down on January 1, 2027.</p>
+<p><b>Nobody we found has shown this running, in any size. On paper, with five years of electricity, it saves {D_(a['mid']-f['mid'])} on the design we aimed at: a middle of {D_(f['mid'])} against {D_(a['mid'])}, and {pc(f['u40'])} of 10,000 draws under $40 against {pc(a['u40'])}.</b> 9 of 10 land between {D_(f['lo'])} and {D_(f['hi'])}, the worst is {D_(f['worst'])}. The saving rests on one guess, the cost of lines that sort themselves. If they cost as much as drawn lines, it is gone: {D_(worst['mid'])}. We chose the ranges, they are not a probability, and a design that fails outright is not in them. DeepSeek V3.2, one person, 250 words a second, no DRAM. Our number stays $26 / $89. Written down on January 1, 2027.</p>
 <p><b>What to know before the numbers</b> (January 1, 2027):</p>
 <ul>
 <li><b>Electricity.</b> With lots in both directions the chip draws {g[6]['watt']-g[0]['watt']:.0f} / {g[7]['watt']-g[1]['watt']:.0f} W more than the design we aimed at, good / plain. An earlier count of ours, with lines that rest at a lower level, said 72 / 140 W more, and that was not in its cost. Now it is in every cost below, and that version lost. With lots in one direction it is {g[4]['watt']-g[0]['watt']:.1f} / {g[5]['watt']-g[1]['watt']:.1f} W more.</li>
 <li><b>Crossing lines are not simulated.</b> We simulated the lines that draw lots. Those that cross them have ordinary film switches here, and we took their behaviour from the design we aimed at.</li>
 <li><b>Search for earlier work:</b> done on January 1, 2027, by web search, much of it read in extracts. Each part is known, and the names are at the end of this section. We did not see the whole. A search by a patent office would go further.</li>
 </ul>
-<p><b>These sums hold five years of electricity, which most other sums on this page leave out.</b> For one person who uses it about 10 minutes of work a day it is {' / '.join(D_(g[i]['five']) for i in (0,1))} in the design we aimed at. With it, that design falls from 5.5% under $40 to {pc(a['u40'])}.</p>
+<p><b>Goals are judged on making alone. Electricity stands beside it,</b> for five years. The sums at the top of this section hold it. For one person who uses it about 10 minutes of work a day it is {' / '.join(D_(g[i]['five']) for i in (0,1))} in the design we aimed at. With it, that design falls from 5.5% under $40 to {pc(a['u40'])}.</p>
 <h3 id="thirdpic">How it works</h3>
 <div class="wide">{cut()}</div>
 <ol>
@@ -140,9 +141,9 @@ def block():
 </ol>
 <p><b>How to make it:</b> a plain 28 nm base with one layer of film switches; lines that sort themselves, 1 nm of oxide, a diode, printed crossing lines, again and again; a contact for every 4 lines and the two films over the line ends; cut and test; then write once. A line gets its name when it is written.</p>
 <h3 id="thirdcost">What it costs, and what loses</h3>
-"""+H_('In 10,000 draws, with electricity','Middle','9 of 10 land between','Worst','Under $40')+''.join(R_(n,D_(u[k]['mid']),D_(u[k]['lo'])+' to '+D_(u[k]['hi']),D_(u[k]['worst']),pc(u[k]['u40'])) for k,n in NM.items())+END+f"""
+"""+TW.RULER+H_('In 10,000 draws',*TW.COLS)+''.join(R_(n,*TW.cells('lots1|'+k,False)) for k,n in NM.items())+END+f"""
 <ul>
-<li><b>Good / plain:</b> {' / '.join(D_(g[i]['all']) for i in (4,5))}, against {' / '.join(D_(g[i]['all']) for i in (0,1))} for the design we aimed at. None of the 10,000 draws came under $11, which was our own test for a new principle.</li>
+<li><b>Good / plain, making alone:</b> {' / '.join(D_(g[i]['all']-g[i]['five']) for i in (4,5))}, against {' / '.join(D_(g[i]['all']-g[i]['five']) for i in (0,1))} for the design we aimed at. <b>With electricity:</b> {' / '.join(D_(g[i]['all']) for i in (4,5))}, against {' / '.join(D_(g[i]['all']) for i in (0,1))}. None of the 10,000 draws came under $11, which was our own test for a new principle.</li>
 <li><b>Both directions by lot loses.</b> Every bit then moves a whole crossing line: {g[7]['watt']:.0f} W in the plain case, against {g[1]['watt']:.0f}. Waiting for the draws also needs more circuits.</li>
 <li><b>A silicon switch for each block loses too.</b> With film switches, a line needs about 0.016 square micrometers of silicon. A silicon switch shared by four lines takes 0.75 for each.</li>
 </ul>

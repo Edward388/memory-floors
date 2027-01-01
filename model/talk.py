@@ -74,7 +74,7 @@ def page():
 <p><a href="#solved">Which of these are solved by drawing, and which must be measured, is told below.</a></p>
 <p><b>If the conversation were free, ${x['cost']:.0f} would be left.</b> It is: line ends ${x['lines']*f:.0f}, multipliers and the wires between chips ${x['mult']*f:.0f}, sensing and mending ${(x['sense']+x['mend'])*f:.0f}, layers and base that circuits do not fill ${x['store']:.0f}, package, test and power chip ${x['shell']:.0f}. The conversation adds ${con:.0f}.</p>
 """+head('Step, the largest at the top; each keeps those above','Whole memory')+'\n'.join(row_('Today' if n is None else n,f'<b>${v:.0f}</b>' if i==k else f'${v:.0f}') for i,(n,v) in enumerate(l))+END+f"""
-<p><b>{k} steps are needed to get under $40.</b> Most rows mean that one of our plain guesses must turn out to be our good one. None was measured for this design, so the plain case stays at ${l[0][1]:.0f}.</p>
+<p><b>{k} steps are needed to get under $40, and {next(i for i,z in enumerate(l) if z[1]<50)} to get under $50, our goal since January 1, 2027.</b> Most rows mean that one of our plain guesses must turn out to be our good one. None was measured for this design, so the plain case stays at ${l[0][1]:.0f}.</p>
 """
 if __name__=='__main__':
     for e in e2:

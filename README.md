@@ -10,6 +10,40 @@ Calculations and proofs behind https://yoonsulee.org/memory
 
 A floor follows from named assumptions. It is not a law of nature and not a value that can be reached.
 
+## Where does it end?
+The model is DeepSeek V3.2, 303 GB, for one person. Cost of making, good / plain assumptions. Each row asks for less than the one above it. Nothing here was built, and a floor is not a value that can be reached. `model/endpage.py`.
+
+| Layer | Cost | What stands in the way | How we know |
+|---|---|---|---|
+| HBM today, 250 words a second | $1,123 / $1,581 | nine stacks just to hold the model | counted, wafer cost guessed |
+| Our flash machine, 20 words | $54 / $75 (middle $105; 9 of 10: $64 to $184; worst $301) | price of cells, circuits that read | counted, guessed |
+| Our new memory today, 250 words | $26 / $89 (middle $95; 9 of 10: $58 to $160; worst $314) | layers and wafers, multipliers, line ends | counted, guessed |
+| Design 1.0, the one we aim at | $14 / $61 (middle $62; 9 of 10: $40 to $99; worst $182) | four things nobody has confirmed | counted, guessed |
+| The end of this way: any number of layers, all else free | $6.0 / $15 | each layer must be laid down and printed | proved (`lean/Floor.lean`) from a guessed price of a layer |
+| Material alone, cells of today | $0.0032 / $0.0039 | atoms must be there | counted |
+| The wall of physics | about a billionth of a dollar | a bit leaves by heat or through its wall | proved (`lean/OneWall.lean`, `lean/Tower.lean`) for a square wall |
+
+**The far end, if every assumption is the good one:** $11 to $14. None of 10,000 draws came that low.
+
+**Scoreboard** (`model/cross.py`, `docs/cross.md`): the goal is under $10 good and under $50 plain, making alone. Until January 1, 2027 it was $10 / $40. No design is under both. One was, on paper, at $9.1 / $48.3, and broke in our own two checks: $9.1 / $60.7 if the circuit that tells 0 from 1 does not shrink, and 32% of the draws under $50.
+
+**What must be true:** a small fast circuit that tells 0 from 1, a film switch that holds 3 to 4 V, enough current in a very small cell, printed layers cheaper than exposed ones, and an oxide that stands five years of reading. What each costs if false: `model/design1.py`.
+
+**Ways that did not work,** with reasons: `docs/third_chip.md` (ideas), `docs/rule.md` (weights made from a seed: at most a quarter of a bit for each weight, $1.7 / $2.8, `model/slackcost.py`), `docs/dense.md`, and the page.
+
+**Electricity** stands beside the cost of making in `model/twice.py` and `model/twiceflash.py`: with five years of it the flash machine is $54 / $82 if a question is read in one go, $63 / $167 word by word.
+
+## Three experiments, one page each
+`docs/exp_flash.md`, `docs/test_chip.md`, `docs/exp_film.md`: what to make, what to measure, when it passes, money and time.
+
+`docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it. `docs/test_chip.md`: one page for a small test chip of a memory written once. `model/own.py`: one person owning the whole machine against sharing one, electricity included. `docs/center.md` (Korean) and `model/dc.py`: many users at once against HBM. With a 5 nm processor glued on the memory at the good end it loses nowhere up to 4,096 users on paper, but at the plain end it loses on cost from 128 to 1,024 users, depending on the use, because of the place for the conversations. `docs/rram_pc.md` (Korean) and `model/rram_pc.py`: resistance memory for ordinary computers, calculated from counts of nine programs. Closed: $0.140 / 0.82 a gigabyte against a line of $0.068, with what would have to be measured to open it again.
+
+## Design 1.0
+`docs/design_1_0.md` (Korean, with pictures) and `model/design1.py`: what we have, the design we aim at ($14 / $61, middle $62, 9 of 10: $40 to $99, worst $182), and what must be true for it. It rests on four things nobody has confirmed, and it does not reach the goal.
+
+## A third chip, from a new principle (January 1, 2027)
+`docs/third_chip.md` (Korean, with a picture), `model/third.py`, `model/lots1.py` and `docs/wave_sim.md`: 31 ideas that each remove a piece of the cost, with the reason for each one that is closed. The one drawn in full lets lines draw lots and say their own name afterwards. On paper, with five years of electricity: middle $67.5 against $72.8 for the design we aimed at, 0.89% of the draws under $40 against 0.57%. The saving is gone if self-sorted lines cost as much as drawn ones. We found nobody who has shown it running. An earlier drawing, a wave through 64 lines, does not run as drawn in our own simulation; a wave of 2 lines does, at a middle of $70.5. The record is kept. Circuit simulation: `cc -O3 -o lots_t measure/wave/lots_t.c -lm`, then `python3 measure/wave/lots_scan.py ./lots_t`. `docs/rule.md` and `measure/pages/rule.py`: a test of how few bits of a model must be kept if the rest comes from a rule.
+
 ## Distance to the floor
     python3 share/distance.py          # DRAM, HBM, flash and our design
     python3 share/distance.py 0.05     # your memory: cost of making a gigabyte, $
@@ -36,25 +70,14 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 | `SumCheck`, `SelfTest`, `Readback` | wrong answers that are always noticed |
 | `Tiers`, `Layout` | what was written is read back across layers; often used data on short lines |
 
-## Design 1.0
-`docs/design_1_0.md` (Korean, with pictures) and `model/design1.py`: what we have, the design we aim at ($14 / $61, middle $62, 9 of 10: $40 to $99, worst $182), and what must be true for it. It rests on four things nobody has confirmed, and it does not reach the goal.
-
-## A third chip, from a new principle (January 1, 2027)
-`docs/third_chip.md` (Korean, with a picture), `model/third.py`, `model/lots1.py` and `docs/wave_sim.md`: 31 ideas that each remove a piece of the cost, with the reason for each one that is closed. The one drawn in full lets lines draw lots and say their own name afterwards. On paper, with five years of electricity: middle $67.5 against $72.8 for the design we aimed at, 0.89% of the draws under $40 against 0.57%. The saving is gone if self-sorted lines cost as much as drawn ones. We found nobody who has shown it running. An earlier drawing, a wave through 64 lines, does not run as drawn in our own simulation; a wave of 2 lines does, at a middle of $70.5. The record is kept. Circuit simulation: `cc -O3 -o lots_t measure/wave/lots_t.c -lm`, then `python3 measure/wave/lots_scan.py ./lots_t`. `docs/rule.md` and `measure/pages/rule.py`: a test of how few bits of a model must be kept if the rest comes from a rule.
-
-## Three experiments, one page each
-`docs/exp_flash.md`, `docs/test_chip.md`, `docs/exp_film.md`: what to make, what to measure, when it passes, money and time.
-
-`docs/experiment.md`: does a lower pass voltage make reads disturb 3D flash less? Our design depends on it and nobody we know of has measured it. `docs/test_chip.md`: one page for a small test chip of a memory written once. `model/own.py`: one person owning the whole machine against sharing one, electricity included. `docs/center.md` (Korean) and `model/dc.py`: many users at once against HBM. With a 5 nm processor glued on the memory at the good end it loses nowhere up to 4,096 users on paper, but at the plain end it loses on cost from 128 to 1,024 users, depending on the use, because of the place for the conversations. `docs/rram_pc.md` (Korean) and `model/rram_pc.py`: resistance memory for ordinary computers, calculated from counts of nine programs. Closed: $0.140 / 0.82 a gigabyte against a line of $0.068, with what would have to be measured to open it again.
+## Goals that are not reached (January 1, 2027)
+Good / plain assumptions, DeepSeek V3.2, memory alone. Calculated, never built. "Plain" was called "poor" until January 1, 2027; the Korean documents still say 나쁜 가정. It is not the worst case. When all numbers we do not know move at the same time (`docs/shake.md`, `docs/rescore.md`), the flash machine ($54 / $75) has its middle at $105, 9 of 10 draws between $64 and $184, the worst at $301. We chose the ranges, the shares are not chances, and designs that fail outright are not in them.
+- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $50 (until January 1, 2027: $40): $26 / $89 on paper (middle $95; 9 of 10: $58 to $160; worst $314), cells written once, 64 lines to a circuit, one switch for each line (`model/ten.py`, `model/ends.py`, `model/leak.py`, `model/even.py`, `model/guesses.py`, `model/shake.py`, `model/rescore.py`, `model/dense.py`, `docs/ends.md`, `docs/dense.md`); $33 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
+- Flash at $30 / $50: the best point is $46 / $64 (middle $97; 9 of 10: $53 to $200; worst $356; 38% of the draws last under five years); $28 / $48 if four further steps are confirmed (`model/goal50.py`).
+- Not flash, at the speed of HBM4 (18 TB/s), $30: $43 / $876 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
+- Not flash, 20 words a second, $1: the closest is a pressed film at $8.9 / $671, a range from a theory and not a design (`model/dollar.py`).
 
 ## Not ours
 The height and thickness of the wall: Zhirnov, Cavin and Gammaitoni (2014). Heat of clearing: Landauer (1961). Two kinds of failure, series and parallel: Moore and Shannon (1956). That the cost of a bit flattens out with more layers is known from the makers of flash.
 
 Apache License 2.0, see `LICENSE`. No files of others are included.
-
-## Goals that are not reached (January 1, 2027)
-Good / plain assumptions, DeepSeek V3.2, memory alone. Calculated, never built. "Plain" was called "poor" until January 1, 2027; the Korean documents still say 나쁜 가정. It is not the worst case. When all numbers we do not know move at the same time (`docs/shake.md`, `docs/rescore.md`), the flash machine ($54 / $75) has its middle at $105, 9 of 10 draws between $64 and $184, the worst at $301. We chose the ranges, the shares are not chances, and designs that fail outright are not in them.
-- Main goal: not flash, 250 words a second for one person, with package, test and multipliers, under $10 / under $40: $26 / $89 on paper (middle $95; 9 of 10: $58 to $160; worst $314), cells written once, 64 lines to a circuit, one switch for each line (`model/ten.py`, `model/ends.py`, `model/leak.py`, `model/even.py`, `model/guesses.py`, `model/shake.py`, `model/rescore.py`, `model/dense.py`, `docs/ends.md`, `docs/dense.md`); $33 / $167 if the contents are printed in the plant, at a million machines (`model/printed.py`). Where the conversation lives: `model/talk.py`. A timetable for the multipliers, layers and line ends: `model/busy.py`. Starting cost: `model/firstcost.py`. A solar plant as anchor: `model/solar.py`.
-- Flash at $30 / $50: the best point is $46 / $64 (middle $97; 9 of 10: $53 to $200; worst $356; 38% of the draws last under five years); $28 / $48 if four further steps are confirmed (`model/goal50.py`).
-- Not flash, at the speed of HBM4 (18 TB/s), $30: $43 / $876 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
-- Not flash, 20 words a second, $1: the closest is a pressed film at $8.9 / $671, a range from a theory and not a design (`model/dollar.py`).

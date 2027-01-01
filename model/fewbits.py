@@ -43,6 +43,7 @@ def run():
         J=[(b,e,None) for b in BITS for e in e2]; r=dict(zip(J,X.map(main,J))); S={(b,w):X.submit(side,(b,w)) for b in BITS for w in (20,250)}; c=list(X.map(main,[(2.,e,1.12) for e in e2])); return r,{k:v.result() for k,v in S.items()},c
 def page(z=None):
     r,S,c=z or run(); [r[3.6,e,None].__setitem__(0,T.cost(e,'once')) for e in e2]        # the settled timetable, as in every other table; a fresh one differs by 30 cents
+    assert r[2.,1,None][0]>50
     d=lambda v,n=0:' / '.join('&ndash;' if x is None else f'${x:,.{n}f}' for x in v); o=[]; row=R.F.row; M=lambda b:[r[b,e,None] for e in e2]
     for b in BITS:
         f=(lambda t:f'<b>{t}</b>') if b==3.6 else (lambda t:t); s=S[b,20]; l=S[b,250]
@@ -50,7 +51,7 @@ def page(z=None):
     t=R.F.head('Bits for a weight, on average','Size','Our main goal: new memory, 250 words','HBM3E, 250 words','DDR5, 250 words','Our flash, 20 words','DDR5, 20 words')+'\n'.join(o)+R.F.END
     q=R.F.head('Model','Bits','How','Points lost or won against 8 bits','Who tested')+'\n'.join(row(a,b,h,'; '.join(f'{n} {v.replace("-","&minus;")}' for n,v in x),SRC[k]) for a,b,h,x,k in QUALITY)+R.F.END
     a,b=M(2.),M(3.6); k=S[2.,250]; k3=S[3.6,250]; x=[y[0] for y in a]; ten=lambda u,v:' / '.join(f'{p/q:.0f}' for p,q in zip(u,v))
-    return dict(cost=t,quality=q,text=f'''<p><b>With 2 bits the main goal would cost {d(x)}, not {d([y[0] for y in b])}. That is still over $10 / $40, and nobody we found has shown that V3.2 stays good at 2 bits.</b> So our numbers stay at 3.6 bits. Good / plain assumptions, memory alone with its multipliers, calculated, not built.</p>''',why=f'''<ul>
+    return dict(cost=t,quality=q,text=f'''<p><b>With 2 bits the main goal would cost {d(x)}, not {d([y[0] for y in b])}. That is still over $10 / $50, and nobody we found has shown that V3.2 stays good at 2 bits.</b> So our numbers stay at 3.6 bits. Good / plain assumptions, memory alone with its multipliers, calculated, not built.</p>''',why=f'''<ul>
 <li><b>Why the plain case falls so little.</b> The bits fall by {100*(1-form(2.)['gb']/form(3.6)['gb']):.0f}%, the cost by {100*(1-x[1]/b[1][0]):.0f}%. A part of 16 billion weights is read for each word, and the files that stay good keep it near 5 bits. So the reading falls by just {100*(1-a[1][2]/b[1][2]):.0f}%. Multipliers, wires between chips and the place for the conversation hardly fall with the bits.</li>
 <li><b>Spare bits against errors are in it:</b> {100*(E.CODE-1):.0f}% more. With 12% it would be {d([y[0] for y in c])} at 2 bits.</li>
 <li><b>HBM and DDR5 get the same bits.</b> At 250 words HBM then costs {ten(k['hbm'],x)} times ours, against {ten(k3['hbm'],[y[0] for y in b])} times at 3.6 bits. Fewer bits help them about as much as us.</li>
