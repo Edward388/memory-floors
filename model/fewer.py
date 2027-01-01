@@ -59,6 +59,11 @@ def best(f,*a): return min((f(*a,sp),sp) if f is hbm else (f(*a,sp)['all'],sp) f
 def versus(m,n,e,rate,B=1):
     """each side guesses ahead only if that makes it cheaper; ours takes the cheapest choice that lasts 5 years, or the cheapest if none does"""
     c=[(ours(m,n,e,rate,B,sp),sp) for sp in (False,True)]; ok=[z for z in c if z[0]['life']>=5] or c; o,sp=min(ok,key=lambda z:z[0]['all']); h,hs=best(hbm,m,e,rate,B); return h/o['all'],o,sp,hs
+def measured(rate=20):
+    """Qwen with our own count: 7.22 (code, long) / 2.68 (Shakespeare, long) words for each read, results/guess.csv. E: the speedup shrinks in the same proportion as the words"""
+    m='Qwen2.5 7B, 32K'; x=list(M[m]); t=(7.22,2.68); x[6]=tuple(s*a/b for s,a,b in zip(x[6],t,x[5])); x[5]=t; x[7]=(15.6,15.9); M['Qwen, our count']=tuple(x)
+    try: return [ours('Qwen, our count','C8, 332 layers, 1 bit',e,rate) for e in (0,1)]
+    finally: del M['Qwen, our count']
 def z(x): return '%.2g'%x if x<1 else '%.1f'%x if x<9.95 else f'{x:,.0f}'
 def z2(x): return 'over 100' if x>100 else '%.0f'%x if x>=9.95 else '%.1f'%x if x>=1 else '%.2g'%x
 def pr(v,f): return ' / '.join(f(x) for x in v)

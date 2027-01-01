@@ -9,5 +9,6 @@ code         3079 words in: 6.77 words for each read, 38% of the guesses kept
 code        11114 words in: 7.22 words for each read, 40% of the guesses kept
 chat          428 words in: 3.77 words for each read, 17% of the guesses kept
 chat         2496 words in: 3.69 words for each read, 17% of the guesses kept
+chat         9727 words in: 5.06 words for each read, 25% of the guesses kept
 new           572 words in: 5.25 words for each read, 28% of the guesses kept
 new          3371 words in: 3.63 words for each read, 17% of the guesses kept
