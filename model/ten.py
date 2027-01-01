@@ -5,7 +5,8 @@ import math,itertools
 import endgame as E,firstcost as FC
 R,Q,S,F,M,H,V,I,D=E.R,E.Q,E.S,E.F,E.M,E.H,E.V,E.I,E.D; e2=(0,1); AIM=(10.,40.); W0=250.; BITS=E.N*E.CODE
 NODE={'28':(1.,3000.),'14':(.35,5000.),'7':(.12,10000.)}          # size of circuits against 28 nm, $ a bought wafer; as in endgame.py
-DIODE=(1e5,1e4)          # chosen against half-chosen current of a diode cell: 1,000,000 in a field of 8 x 8 (search extract); E for long lines, as for the film
+DIODE=(1e5,1e4)         # chosen against half-chosen current of a cell written once. Since Jan 1, 2027 from two measured curves (leak.py, which checks these numbers): a half-chosen cell gets 0.3 V, not half the reading voltage. At half it would be 1,000 to 2,450 at 1 V and 175 at 1.5 V; that was our mistake until then. At 0.3 V the curves give 234,000 / 46,900 for our weak cell; we count less, since nobody measured them hot
+SWING=(1.4,1.6); BACKW=(.0203,7.74); AGAIN=(.0022,.19)      # the price of that, for such cells: chosen lines move further; W that leak backward through all resting cells; share of the time in which the circuits set resting lines again
 # ferroelectric capacitor in the wall of a hole; one transistor for the cells of a pillar. Reading empties it, so each read writes it back
 PR=(50e-2,20e-2)         # C/m2, both ways. good S: "typically 50 uC/cm2" (arXiv 2504.09713); poor E
 SWITCH=(.08,.25)       # um2 at 28 nm, E: one switch for each line; `share` lines use one circuit. Jan 1, 2027: the second one, which held a line at rest, is gone. A line not chosen is set to its rest voltage through the same switch and left floating (S, patents US6667900, US6462984); ends.py checks how long it stays there
@@ -21,9 +22,10 @@ FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide);
 HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the poor end does not let them shrink with the base
 TABLE=dict(busy=(0.9036,0.7214),link=(10.27,63.78),peak=(2.695,2.833),die=(100.,100.)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
 NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
-def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=None,sx=None):
+def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=None,sx=None,dio=False):
     """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory; die: mm2 of a chip at most; sx: how much faster than the average bits must be read"""
     BITS=bits_ or E.N*E.CODE
+    dio=dio or kind=='once'        # cells with a diode, drawn or in a hole: lines rest at two voltages
     x=lambda n,t:t[0] if n in good else t[e]
     sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; u_=0 if 'USE' in good else e; tab=mul and sx is None; sx=sx or (TABLE['peak'][u_] if tab else 1.); die=die or (TABLE['die'][u_] if tab else 100.); mult=((V.work(u_,w)*mm*(TABLE['busy'][u_] if tab else 1.)+(TABLE['link'][u_]*w/W0 if tab else 0.)) if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
     DR=x('DRV',E.DRV); drv=DR/share+(x('SW',SWITCH) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
@@ -37,9 +39,9 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
                 pt=BITS/bits/l*x('PT',PT)
             else:
                 if k>top: continue
-                t=x('TAU',E.TAU)+k*x('CC',E.CC)*x('DV',E.DV)/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k*k; ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k))+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
+                t=x('TAU',E.TAU)+k*x('CC',E.CC)*x('DV',E.DV)/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k*k; ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k))*(SWING[e] if dio else 1.)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
             sh_=share; m=rb*t/bits; one=m*sx*k*k*bits/BITS                       # one: cells read at once in a field of k x k on one layer, if the data lie evenly over all fields
-            while kind!='fer' and sh_>1 and one>FREE*k/sh_: sh_/=2       # fewer lines to a circuit where much is read at once
+            while kind!='fer' and sh_>1 and one>(FREE-(AGAIN[e] if dio and sh_>1 else 0))*k/sh_: sh_/=2       # fewer lines to a circuit where much is read at once
             drv=DR/sh_+(x('SW',SWITCH)*(2 if kind=='fer' else 1) if sh_>1 else 0.)        # ferroelectric: still two, a floating line may disturb a cell that reading empties; not studied
             if kind!='fer' and (one*x('ION',E.ION)*x('RL',RL)*k/8>SAG*x('VR',E.VR)): continue      # each circuit reads one line of its group; the current of a word line, which up to 8 layers share as one switch, must not pull it down
             cells=BITS/bits*c0*cell*1e-6/l; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*sx*lv*1e-6*sz; area=max(cells,lines+sense+mult+mend)
@@ -48,7 +50,7 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
             sh=n*(H.BIG[she]*0+ (.05,.2)[she]+M.TEST[she]*H.QUICK)+(1.,3.)[she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
             if tab: sh+=n*MATE(she)
             if guest: sh-=(1.,3.)[she]+H.POWER[she] if bare else H.BIG[she]+H.POWER[she]
-            used=lines+sense+mult+mend; o=dict(circ=s(used,base),store=s(area-used,base)+s(area,top_),shell=sh,L=l,k=k,area=area,cells=cells,lines=lines,sense=sense,mult=mult,mend=mend,n=n,W=(pj+E.LOC[e])*1e-12*rb,t=t); o['cost']=o['circ']+o['store']+sh
+            used=lines+sense+mult+mend; o=dict(circ=s(used,base),store=s(area-used,base)+s(area,top_),shell=sh,L=l,k=k,area=area,cells=cells,lines=lines,sense=sense,mult=mult,mend=mend,n=n,W=(pj+E.LOC[e])*1e-12*rb+(BACKW[e]*BITS/(E.N*E.CODE) if dio else 0.),t=t); o['cost']=o['circ']+o['store']+sh
             if o['W']<=HOT and (best is None or o['cost']<best['cost']): best=o
     return best or NO
 CTX=131072; STEP=(1.9,1.85); BYTE=(1,2)      # words of conversation; words won for each pass, two looked at (ruler.py); bytes a number: 8 bits good E, 16 bits poor, as the model keeps it

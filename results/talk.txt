@@ -56,13 +56,13 @@ poor keys 1.02 GB, rest 9.21 GB; reads 138 + 38.9 GB/s (two words looked at, 1.8
       fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 69.44, 'keys': 6.79, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
       fast flash, 128 Gb no SRAM shown {'cost': 1769.64, 'keys': 6.79, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
       fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 45.87, 'keys': 6.79, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
-the $110: {'lines': 13.2, 'mult': 13.8, 'sense': 7.8, 'mend': 1.0} base not filled, and layers 38.19797013887873 shell 14.100000000000001 all 88.10856714407754
+the $110: {'lines': 14.0, 'mult': 13.8, 'sense': 7.8, 'mend': 1.0} base not filled, and layers 39.177340923944044 shell 14.100000000000001 all 90.00609804014158
 down:
-  (None, 95.4316390368582)
-  ('Drawing each layer', 71.55790770005899)
+  (None, 97.32916993292224)
+  ('Drawing each layer', 72.84333185545722)
   ('Circuits at the ends of lines: size, and that they do not shrink', 58.780564117690346)
   ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 46.689341809454746)
-  ('Smaller cells: half the area', 37.18492490228503)
+  ('Smaller cells: half the area', 37.55344821170564)
   ('Time of a read', 28.53854201762767)
   ('Package, test, power chip', 24.36354201762767)
   ('Multipliers for weights of 4 bits, exact', 21.825491260721115)

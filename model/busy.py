@@ -61,7 +61,7 @@ def whole(e,chips,copies=0,n=4000,seed=1):
 def layer(e,how,L=None,lmax=None,nl=None):
     """memory without the conversation. how: 'drawn', 'hole', 'half' (a cut through the holes gives two cells in each)"""
     if how=='drawn': return T.mach(e,'once',W,**({'lmax':lmax} if lmax else {}))
-    return T.mach(e,'res',W,nl=nl or T.DIODE[e],cell=.5 if how=='half' else 1.,**({'lmax':lmax} if lmax else {}))
+    return T.mach(e,'res',W,dio=True,nl=nl or T.DIODE[e],cell=.5 if how=='half' else 1.,**({'lmax':lmax} if lmax else {}))
 VOLT=(.5,1.,1.5,2.)
 def volts():
     o=[]
@@ -103,7 +103,8 @@ def page():
 """+head('How the layers are made','Drawings at 4, 24, 128 layers','Layers at most: 8','16','32','128','Cheapest number of layers')+''.join(row(n,', '.join(str(expo(h,l)) for l in (4,24,128)),*[d(c(h,l)) for l in (8,16,32,128)],' / '.join(map(str,H_[i]))) for i,(n,h) in enumerate((('<b>Each layer drawn: our design</b>','drawn'),('Holes through all layers, as in flash','hole'),('Holes cut in two, two cells in each','half'))))+END+f"""
 <ul>
 <li><b>Flash does the same</b> with 96 to 332 layers, and by our count its cells are about as large as our holes. That is why it needs so many.</li>
-<li><b>It needs many layers:</b> {HL}, with two cells in each hole and layer; <a href="https://pubs.acs.org/doi/10.1021/acs.nanolett.3c04577">eight were shown</a>, in rewritable cells.</li>
+<li><b>It needs many layers:</b> {HL}, with two cells in each hole and layer; <a href="https://link.springer.com/article/10.1007/s40820-025-02035-1">sixteen were shown</a> (2023), in rewritable cells; we know this from search extracts of a review, not from the paper. With 8 / 16 / 24 / 48 layers the poor case is {' / '.join(f"${layer(1,'half',lmax=l)['cost']+T.extra(1):,.0f}" for l in (8,16,24,48))}, so 24 layers would still lose to drawing each one.</li>
+<li><b>The diode in the hole must be nearly as good as a flat one.</b> If a half-chosen cell leaks 1 in 3,000 and not 1 in 10,000, the poor case is {'$%.0f'%(layer(1,'half',lmax=96,nl=3e3)['cost']+T.extra(1))}; at 1 in 1,000 it is {'$%.0f'%(layer(1,'half',lmax=96,nl=1e3)['cost']+T.extra(1))}. The cells of those sixteen layers are reported to pass over 5,000 times more when chosen than when half-chosen, and cells in <a href="https://ieeexplore.ieee.org/document/10275130/">two layers</a> over 10,000 times. So such a ratio is not out of reach. But they are rewritable cells, and we could not read the current they give; a small one reads too slowly for us. For a cell written once in a hole we found no measurement.</li>
 <li><b>Written-once cells in holes are not new.</b> <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10490562">Patents</a> describe them. They also say that the diode which forms by itself in the hole leaks. The table gives it the same diode as in flat layers, which is too kind.</li>
 </ul>
 <p><b>So our base keeps drawn layers for now.</b> Their cost, $150 / $400 a wafer for each, stays a guess until a maker names a price.</p>

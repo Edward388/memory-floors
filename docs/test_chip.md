@@ -1,7 +1,7 @@
 # One test chip: can a memory written once be read for five years?
 December 31, 2026. Nobody has drawn or ordered it. All money values of our design are calculated.
 
-**Why.** We design a memory whose cells are written once, by breaking a thin film, and then just read. On paper it costs $24 with good and $95 with poor assumptions (January 1, 2027). Unknowns that need a chip to settle: how much a half-chosen cell leaks ($241 and not $95 if it is 10 times more than we assume), how small a switch can be that stands the writing voltage ($78), and how small a cell can be ($76). Each value is alone, all else poor. See `docs/ends.md`.
+**Why.** We design a memory whose cells are written once, by breaking a thin film, and then just read. On paper it costs $24 with good and $97 with poor assumptions (January 1, 2027). Unknowns that need a chip to settle: how much current a cell 20 nm wide gives ($190 and not $97 if it falls like the area of the cells measured so far), how much a half-chosen cell leaks at 0.3 V, cold and hot ($123 if heat makes it 3 to 10 times more), how small a switch can be that stands the writing voltage ($78), and how small a cell can be ($76). Each value is alone, all else poor. See `docs/ends.md`.
 
 **Idea.** The thin oxide of the smallest transistors in any 28 nm plant is such a film. So a plain chip of 1 mm2, with no special layer, can show all of them.
 
@@ -11,7 +11,7 @@ December 31, 2026. Nobody has drawn or ordered it. All money values of our desig
 | **2. Switches**, 12 sizes, 0.05 to 1 um2: one, two in a row, thick oxide | leak while holding 3 to 8 V; current when on | one takes at most 0.16 um2 (0.08 is the best we can use), holds the voltage found in 1, passes 50 uA | over 0.25 um2 |
 | **3. Unwritten cells**, the same kind | 1 V held for 210 and 2,100 s, at 25 and 85 C. 210 s = 21 billion reads of 10 ns = five years | under 1 in 1,000 changed after 210 s | more |
 | **4. 64 lines** on one shared circuit | write one line, read the other 63. Then set a line, open its switch, watch its voltage at 85 C | no cell changes; the line moves less than 5% in 0.1 ms | a whole line changes, or it moves faster |
-| **5. 3,000 cells** with diodes on one line | one chosen cell against the sum of the leaks | at least 3 times the sum | less |
+| **5. 3,000 cells** with diodes on one line | one chosen cell against the sum of the leaks, half-chosen cells at 0.3 V and at half the reading voltage, at 25 and 85 degrees | at least 3 times the sum | less |
 
 **Order.** 1, 5, 2, 3. Our calculation (`model/breakfilm.py`) says that about 1.0 nm of oxide breaks at 3 V, and that 3 passes at 1 V with a spare factor of 1.4 in the poor case. If 3 fails, the small switch is of no use.
 
