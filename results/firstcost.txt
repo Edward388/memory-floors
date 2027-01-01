@@ -16,8 +16,8 @@ lines of 100,000 to 1 [22.9, 159.2]
 and cells half as large [12.9, 81.6]
 and a quarter as large, or 2 bits in those [7.9, 43.0]
 and 256 layers, with a quarter of the circuit at a line end [7.9, 17.9]
-Flash, starting cost as we guessed in one sum $50 / $300 | HBM 47,000 / 199,000 | DDR5 139,000 / 547,000
-Flash, starting cost by pieces $20 / $256 | HBM 19,000 / 170,000 | DDR5 56,000 / 467,000
+Flash, starting cost as we guessed in one sum $50 / $300 | HBM 47,000 / 199,000 | DDR5 140,000 / 544,000
+Flash, starting cost by pieces $20 / $256 | HBM 19,000 / 170,000 | DDR5 56,000 / 464,000
 New memory $70 / $266 | HBM 63,000 / 329,000 | DDR5 180,000 / never
 New memory, every saving made $7.4 / $81 | HBM 7,000 / 101,000 | DDR5 19,000 / never
 Pressed film, with its plant (from a theory) $550 / $2,300 | HBM 494,000 / 2.5 million | DDR5 1.4 million / never

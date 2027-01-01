@@ -61,7 +61,7 @@ down:
   (None, 138.61899589933495)
   ('Circuits at the ends of lines: size, and that they do not shrink', 101.46898025097735)
   ('Drawing each layer', 74.91922105275631)
-  ('Multipliers: 16-bit numbers, and wires between chips', 58.3425659074333)
+  ('Multipliers: 16-bit numbers, dear attention, and wires between chips', 58.3425659074333)
   ('Time of a read', 50.12116148483791)
   ('Package, test, power chip', 44.14616148483791)
   ('Smaller cells: half the area', 38.94978006937964)

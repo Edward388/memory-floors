@@ -49,7 +49,12 @@ def life(m,e,pas,ex,cell,harm=1.,skip=0.,a=True):
     q=[math.exp(F.SK[e]*x) for x in F.ZQ]; t=sum(q); q=sorted(q)[:round(F.NX*(1-skip))]; c=([(m['a'],pas)] if a else [])+[(m['xs']/F.NX,pas*min(1.,ex*F.NX*x/t)) for x in q]
     E=F.cyc(cell,e); return E*sum(g for g,_ in c)/sum(g/gap(cell,e,f/harm) for g,f in c)/F.Y
 SRAM=(8.5,35.)         # mm2 for 4 MB in the circuit wafer: cells of 0.127 um2 (28 nm class) or 0.525 (65 nm class), times two for the rest. E; model/nodram.py
-def ours(m,e,r,cell=P.BASE,spec=None,layers=1,warm=False,hot=0.,share=None,zero=None):
+def ours(m,e,r,*a,**k):
+    """the cheapest speed of reading above the average, from the timetable (timing.py); models other than V3.2: at the average"""
+    if m.get('name')!='DeepSeek V3.2': return _ours(m,e,r,*a,**k)
+    import timing as T
+    o=_ours(m,e,r,*a,**k); own=k.get('zero') is None; return T.choose(lambda up:_ours(m,e,r,*a,**dict(k,up=up)),e,r,m,o['fl'],CI.TR[e]*slow(e),o['dr'] if own else None)
+def _ours(m,e,r,cell=P.BASE,spec=None,layers=1,warm=False,hot=0.,share=None,zero=None,up=1.):
     if spec is None: spec=traffic(m,e,r)[0]<traffic(m,e,r,False)[0]
     ov=F.OV
     if share: F.OV=(share,)*2
@@ -57,17 +62,23 @@ def ours(m,e,r,cell=P.BASE,spec=None,layers=1,warm=False,hot=0.,share=None,zero=
     q=[math.exp(F.SK[e]*x) for x in F.ZQ]; q.sort(); top=sum(q[round(F.NX*(1-hot)):])/sum(q) if hot else 0.
     if warm: fl-=m['a']*per; dr+=m['a']*per; need+=m['a']
     if hot: y=m['x']*ex*m['N']*top*per; fl-=y; dr+=y; need+=m['xs']*hot
-    D=dram(need,dr); mm=0.
+    D=dram(need,dr*up); mm=0.
     if zero is not None: gb+=m['kv']*zero[e]+(m['draft'][e][0] if spec else 0); fl+=dr; dr=0.; D=m.get('state',0); mm=SRAM[e]      # conversation in 1-bit flash; zero: times its size set aside
-    c=P.cost(1,e)*gb*Q.RES/P.WIDE[e]*layer(e); n=max(8,math.ceil(fl*Q.CODE/PINS/4)*4,math.ceil(CI.array(gb*Q.RES,LAYERS)/DIE/4)*4); k=n+D/2; packs=max(1,round(k/20))
-    o={'cells':c,'reading circuits':CI.cost(e,gb*Q.RES,fl,c,1,slow(e),h,LAYERS)+mm*CI.CW[e]/(S.A*CI.YC),'DRAM':D*S.DDR[e],'packages':packs*H.BIG[e]+k*Q.WIRE[e],'test':k*M.TEST[e]*H.QUICK,'controller':H.CMOS[e],'board, power':H.POWER[e]}
+    c=P.cost(1,e)*gb*Q.RES/P.WIDE[e]*layer(e); n=max(8,math.ceil(fl*up*Q.CODE/PINS/4)*4,math.ceil(CI.array(gb*Q.RES,LAYERS)/DIE/4)*4); k=n+D/2; packs=max(1,round(k/20))
+    o={'cells':c,'reading circuits':CI.cost(e,gb*Q.RES,fl*up,c,1,slow(e),h,LAYERS)+mm*CI.CW[e]/(S.A*CI.YC),'DRAM':D*S.DDR[e],'packages':packs*H.BIG[e]+k*Q.WIRE[e],'test':k*M.TEST[e]*H.QUICK,'controller':H.CMOS[e],'board, power':H.POWER[e]}
     o['thrown away']=((1/(1-H.BAD[e]))**(k/packs)-1)*sum(o[x] for x in ('cells','reading circuits','DRAM','packages','test'))
     w=fl*8e-3*(MA.CELL[e]*charge(layers)+MA.WAY[e])+dr*8e-3*MA.DR[e]+D*MA.DI
     return dict(cost=sum(o.values()),o=o,life=life(m,e,pas,ex,cell,h,hot,not warm),watts=w,n=n,D=D,fl=fl,dr=dr,spec=spec)
 SHELL=lambda e:MA.CTRL[e]+M.BOARD[e]
-def ddr(m,e,r):
+def ddr(m,e,r,full=False):
     """cheapest mix of equal modules of 16 to 64 GB"""
-    fl,dr,_,need,_=min((traffic(m,e,r,s) for s in (True,False)),key=lambda t:t[0]+t[1]); c,n,g=MA.modules(e,m['gb']+need,fl+dr); return c+SHELL(e),n,g,(fl+dr)*8e-3*MA.DR[e]+n*g*MA.DI
+    fl,dr,_,need,_=min((traffic(m,e,r,s) for s in (True,False)),key=lambda t:t[0]+t[1]); 
+    def f(up): c,n,g=MA.modules(e,m['gb']+need,(fl+dr)*up); return dict(cost=c+SHELL(e),n=n,g=g,W=(fl+dr)*8e-3*MA.DR[e]+n*g*MA.DI)
+    if m.get('name')!='DeepSeek V3.2': o=f(1.)
+    else:
+        import timing as T
+        o=T.choose(f,e,r,m,fl+dr,T.DRAMT)
+    return o if full else (o['cost'],o['n'],o['g'],o['W'])
 def hbm(m,e,r):
     fl,dr,_,need,_=traffic(m,e,r); n=max(math.ceil((m['gb']+need)/36),math.ceil((fl+dr)/1200)); return n*(36*F.HBM+MA.STK[e]+H.LAY[e])+SHELL(e),n,(fl+dr)*8e-3*MA.HRD+n*36*MA.HI/141
 def ssd(m,e,r):

@@ -81,7 +81,7 @@ def page_shell():
 <p><b>A whole machine made of one film and one bare processor.</b> The controller moves into the processor, and the film is the board. This is the whole machine, not the memory alone. SSD, case and mains supply are left out.</p>
 '''+F.head('Machine','Cost','Processor in it','Size of the processor, mm<sup>2</sup>')+'\n'.join(F.row(n,'<b>'+m2([sum(x[0].values()) for x in v])+'</b>',m2([x[0]['processor'] for x in v]),' / '.join(f'{x[1]["area"]:,.0f}' for x in v)) for n,v,_ in sh)+F.END+'''
 <ul>
-<li><b>For flash, it takes the whole machine from $58 / $92 to ${:.0f} / ${:.0f}.</b> The chips stay bare chips on the film, 8 / 13 of them.</li>
+<li><b>For flash, it takes the whole machine from $60 / $96 to ${:.0f} / ${:.0f}.</b> The chips stay bare chips on the film, 8 / 13 of them.</li>
 <li><b>For the pressed film, one processor works with good assumptions alone.</b> It needs one pad for each slow wire, 290,000 / 8 million. With poor assumptions that is 16,000 mm<sup>2</sup>, which is no longer one chip. Cheap chips of old silicon take in the wires for less.</li>
 <li><b>Sizes of the controller and the cost of coils and switches</b> are our estimates.</li>
 </ul>

@@ -18,6 +18,12 @@ def density(p,aim,make=False): w=mm2(p)*(1-PROC[p][1] if make else 1); return N/
 def by_number(p,area,q): w,g,n,_=PROC[p]; return area*w/WAF/.85+n/q,area*w*(1-g)/WAF/.85+n/q
 # --- flash at this speed
 def flash():
+    """built to give 18 TB/s, whatever the words: no peak above it"""
+    import timing as T
+    w,T.ON=T.ON,False
+    try: return _flash()
+    finally: T.ON=w
+def _flash():
     o=[]
     for e in e2:
         g=[(X.flash(e,WORDS[e],pl,L,t),pl,L) for pl in ((1,1,1),(1,1.5,2,.3),(1,2,3,.3)) for L in (96,160,332,500) for t in ((),('good','layers','volt'))]; b=min(g,key=lambda x:x[0]['cost']); o.append(b)
@@ -36,13 +42,39 @@ JOIN=(100.,300.); BLANK=100.             # E: gluing two wafers; the second wafe
 YL=(.0005,.002)                          # E: share of chips lost for each layer
 BASE=PROC['28 nm'][0]; MEND=I.EA[0]       # mm2 a GB/s at 28 nm
 USE=(0,1); SHE=(0,1); LOSS=(.001,.002)   # which end for multipliers, for the shell; E: share of a chip's area lost to faults, for each mm2
-def build(e,kind='hole',inside=True,short=True,each=False,join='grown',L=None,n=None,rb=RB,words=None,node=1.,base=None,lmax=None,tau=None,nl=None,cell=None,mul=True):
+FULL=500.                                # words a second asked at 18 TB/s: weights, keys and picked words follow one another, so the memory works part of the time. Chosen by us, the same for every memory
+LINK=(2.5,1.25); NET=(1,2)               # GB/s of a wire between chips, as in busy.py; which end for the bytes sent
+import functools
+@functools.lru_cache(None)
+def MULT(u,r,B,tau,n):
+    """mm2 of multipliers and of wires between n chips under the cells, when the memory gives B GB/s; None if the words cannot be reached. u: end"""
+    import timing as T
+    if not T.ON: return V.work(u,r)
+    Tp=D['s'][u]/r; by=I.out(u,n,True,sparse=True)[1]*D['n'][u]; best=None
+    for p in ((0,) if n<2 else (16,32,64,128,256,512,1024,2048)):
+        t=by/(p*LINK[u]*1e9)/Tp if p else 0.; m=T.need(u,r,B,tau,t) if t<.9 else None
+        if m is not None: a=m+2*p*n*I.PHY[u]; best=a if best is None else min(a,best)
+    return best
+def build(e,*a,**k):
+    """with multipliers: also the cheapest speed of sensing above the average"""
+    import timing as T
+    if k.get('mul') is False or k.get('inside') is False or (len(a)>1 and not a[1]) or not T.ON: return _build(e,*a,**k)
+    v=[_build(e,*a,**dict(k,sx=x)) for x in ((1.,) if k.get('rb',RB)==RB else (1.1,1.2,1.3,1.5,1.7,2.,2.5,3.2,4.,5.))]; return min((x for x in v if x),key=lambda x:x['cost'],default=None)
+def _build(e,kind='hole',inside=True,short=True,each=False,join='grown',L=None,n=None,rb=RB,words=None,node=1.,base=None,lmax=None,tau=None,nl=None,cell=None,mul=True,sx=1.):
     """cheapest machine. inside: multipliers under the cells; short: length of line free; each: circuits on each layer"""
-    words=WORDS[e] if words is None else words; bits=N*CODE; top=(nl or NLIN[e])/3; best=None; base=base or BASE
+    speed=words or FULL; words=WORDS[e] if words is None else words; bits=N*CODE; top=(nl or NLIN[e])/3; best=None; base=base or BASE
     for l in ([L] if L else [x for x in (1,2,4,8,16,32,64,96,128) if x<=(lmax or LMAX[e])]):
         for k in ([n] if n else ([2**i for i in range(4,15) if 2**i<=top]+[top] if short is True else [top] if not short else [short])):
             t=(tau or TAU[e])+k*CC[e]*DV[e]/ION[e]; m=rb*CODE*t; ends=bits/k*(1+1/8)                # E: a word plane shared by many lines counts an eighth
-            cells=bits*(cell or (CELL[e] if kind=='hole' else FLAT))*1e-6/l; cir=(m*SA[e]+ends*DRV[e])*1e-6*node; mult=(V.work(USE[e],words)*(1 if inside and mul else 0)+(0 if inside else 2*rb/8e9*V.HPHY[e]))*node; mend=rb/8e9*MEND*node
+            cells=bits*(cell or (CELL[e] if kind=='hole' else FLAT))*1e-6/l; cir=(m*SA[e]*sx+ends*DRV[e])*1e-6*node; mult=(0.+(0 if inside else 2*rb/8e9*V.HPHY[e]))*node; mend=rb/8e9*MEND*node
+            if inside and mul:
+                nn=1
+                for _ in range(4):       # chips and wires between them must agree
+                    q_=MULT(USE[e],speed,rb/8e9*sx,t,nn); k_=None if q_ is None else max(1,math.ceil(max(cells,cir+q_*node+mend)/100))
+                    if k_ is None or k_<=nn: break
+                    nn=k_
+                if q_ is None: continue
+                mult+=q_*node
             if each: cir_b=mult+mend; extra=DRAW[e]; area=max(cells+cir*4/l,cir_b)                 # film transistors four times larger, on each layer
             else: extra=0.; area=max(cells,cir+mult+mend)
             mem=FIX[e]+l*STEP[e] if kind=='hole' else l*DRAW[e]
@@ -60,7 +92,7 @@ def one(names,**kw):
     for k in names: g[k]=(o[k][0],)*2
     try: return build(1,**kw)
     finally: g.update(o)
-def mulw(e): return sum(I.macs(I.CTX,True,e))*WORDS[e]*I.PJ*1e-12
+def mulw(e): return sum(I.macs(I.CTX,True,e))*FULL*I.PJ*1e-12
 PAS=[WORDS[e]/D['s'][e] for e in e2]                 # times a second that the always-read part is read
 KVW=D['kv']*1e9/131072                              # bytes of conversation for a word
 def endless(e,cell,step): return N*CODE*cell*1e-6*step/WAF/.9
@@ -79,11 +111,12 @@ def sides(r):
     """{name: [(memory $, whole $, memory W)]}. r None: all of 18 TB/s"""
     o={k:[] for k in ('new','flash','hbm')}
     for e in e2:
-        w=r or WORDS[e]; a=new(e,w); o['new'].append((a['cost'],new(e,w,True)['cost']+ctl(e),a['W']))
+        w=r or FULL; a=new(e,r) if r else build(e,mul=False); o['new'].append((a['cost'],(new(e,r,True) if r else build(e))['cost']+ctl(e),a['W']))
         if r: m=X.flash(e,r)
         else: m=flash()[e][0]
-        o['flash'].append((m['cost'],m['cost']+V.whole(D,e,w)-R.ours(D,e,w,zero=V.z)['cost'],m['W']))
-        c=R.hbm(D,e,20)[0]; o['hbm'].append((c,c+V.proc(e,w,'hbm',None,9 if r else 18),PERWORD[e]*w*8e-12*B.MA.HRD+9*36*B.MA.HI/141))     # HBM4 has twice the pins; its GB at the cost of HBM3E
+        import timing as T; mm=m['mm'] if r else T.need(e,w,TB/1e9,CI.TR[e]*1.)
+        o['flash'].append((m['cost'],m['cost']+V.chip(e,mm,m['fl'],m['n']*80),m['W']))
+        c=R.hbm(D,e,20)[0]; o['hbm'].append((c,c+V.proc(e,w,'hbm',D,9 if r else 18,B=9*1200. if r else TB/1e9),PERWORD[e]*(r or WORDS[e])*8e-12*B.MA.HRD+9*36*B.MA.HI/141))     # HBM4 has twice the pins; its GB at the cost of HBM3E
     return o
 def stairs():
     """from all poor to all good, each time the piece that saves most"""
@@ -93,18 +126,19 @@ def stairs():
     return o
 LAY=(4,8,16,32,64,128)
 def fast_page():
-    row,head,END=F.row,F.head,F.END; t=[(n,sides(x)) for n,x in (('250 words a second',FAST),('All of HBM4, 18 TB a second',None))]; NM=dict(new='New memory',flash='Flash',hbm='HBM'); z=lambda v,i:d([x[i] for x in v]); b=stairs(); lead=lambda c:c[0].upper()+c[1:].replace('um2','um<sup>2</sup>')
+    row,head,END=F.row,F.head,F.END; t=[(n,sides(x)) for n,x in (('250 words a second',FAST),('All of HBM4, 18 TB a second; 500 words',None))]; NM=dict(new='New memory',flash='Flash',hbm='HBM'); z=lambda v,i:d([x[i] for x in v]); b=stairs(); lead=lambda c:c[0].upper()+c[1:].replace('um2','um<sup>2</sup>')
     ratio=lambda nl:build(1,rb=PERWORD[1]*FAST*8,words=FAST,mul=False,nl=nl)['cost']
     f=dict((n,o) for n,o in t); a=f['250 words a second']; lay=[('All good',lambda L:build(0,L=L)),('All poor',lambda L:build(1,L=L)),('Poor, but 10,000 to 1',lambda L:one(['NLIN'],L=L)),('The same, and small line ends',lambda L:one(['NLIN','DRV'],L=L))]
     return f'''<h3 id="endfast">The same memory at two speeds, next to flash and HBM</h3>
 <p><b>At 250 words a second, the fastest measured for one person on HBM, the new memory costs {z(a['new'],0)} on paper, and flash {z(a['flash'],0)}. So it beats flash with good assumptions and loses with poor ones.</b> The memory alone and the whole machine are kept apart, and every side gets a processor for that speed.</p>
-'''+head('Speed','Memory','Memory alone','Whole machine','Memory, W','Multipliers, W').replace('<table>','<table style="min-width:44em">')+'\n'.join(row(n,NM[k],z(o[k],0),z(o[k],1),g([x[2] for x in o[k]]),g([macw(e,FAST if '250' in n else WORDS[e]) for e in e2])) for n,o in t for k in ('new','flash','hbm'))+END+f'''
+'''+head('Speed','Memory','Memory alone','Whole machine','Memory, W','Multipliers, W').replace('<table>','<table style="min-width:44em">')+'\n'.join(row(n,NM[k],z(o[k],0),z(o[k],1),g([x[2] for x in o[k]]),g([macw(e,FAST if '250' in n else FULL) for e in e2])) for n,o in t for k in ('new','flash','hbm'))+END+f'''
 <ul>
-<li><b>At the full speed the memory alone is {z(t[1][1]['new'],0)}.</b> With every assumption good it stands on the $30 line, not under it. With poor ones it is 26 times over. The $60 / $910 above has the multipliers in it, which HBM needs too, in its processor.</li>
+<li><b>At the full speed the memory alone is {z(t[1][1]['new'],0)}.</b> With every assumption good it stands on the $30 line, not under it. With poor ones it is 26 times over. The {d([x['cost'] for x in (build(0),build(1))])} above has the multipliers in it, which HBM needs too, in its processor.</li>
+<li><b>Counted again on December 31, 2026</b> with one timetable for all of them. Before, 18 TB a second was said to give one person over 1,000 words. With {FULL:.0f} words fewer multipliers are needed, so the sums fell, and so did the speed.</li>
 <li><b>The processors are ideal:</b> just the multipliers, pins and mending at 28 nm. The measured 250 words took eight large processors. We found no speed for one person measured at the full bandwidth of HBM4. Its cost for a GB is taken as that of HBM3E.</li>
 <li><b>Flash at 250 words lasts {' / '.join(F.z2(X.flash(e,FAST)['life']) for e in e2)} years.</b> For the new memory we cannot give years. Each bit is read {PERWORD[0]*FAST/303e9*Y/1e9:.1f} / {PERWORD[1]*FAST/303e9*Y/1e9:.1f} billion times in 5 years on average, and about {FAST/D['s'][1]*Y/1e9:.0f} billion times in the part that each word needs. Tests stopped near 50 million. If just that many are safe, that part must be written again about {FAST/D['s'][1]*Y/5e7:.0f} times.</li>
 </ul>
-<p><b>What makes the 15 times between good and poor.</b> Full speed, multipliers included. One piece made good alone, and then one after the other, the largest saving next:</p>
+<p><b>What makes the {build(1)['cost']/build(0)['cost']:.0f} times between good and poor.</b> Full speed, multipliers included. One piece made good alone, and then one after the other, the largest saving next:</p>
 '''+head('Good instead of poor','Alone','Added to those above')+row('All poor','',d([build(1)['cost']]))+'\n'.join(row(lead(GOOD[k]),d([x]),d([y])) for k,x,y in b)+END+f'''
 <p>The last step is {d([b[-1][2]])} and not {d([build(0)['cost']])}: the speed in words and small pieces of the reading current still differ.</p>
 <p><b>Layers are not what makes it.</b> With poor assumptions more layers do not help, because the circuits under the cells fill the base, not the cells.</p>
@@ -126,8 +160,8 @@ def page():
     nodes=[(n,[build(e,node=c,base=PROC[p][0]) for e in e2],PROC[p][3]) for n,p,c in (('65 nm','65 to 180 nm',(65/28)**2),('<b>28 nm, our base</b>','28 nm',1.),('14 nm class, to compare','14 nm class',.35),('7 nm, to compare','7 nm',.12),('3 nm, to compare','3 nm',.05))]
     procs=[(('<b>'+p+'</b>' if p=='28 nm' else p),f'{PROC[p][0]:,.0f} / {PROC[p][0]*(1-PROC[p][1]):,.0f}',' / '.join(f'{density(p,a):,.0f}' if density(p,a)>=100 else f'{density(p,a):.1f}' for a in (30,1)),' / '.join(f'{density(p,a)*.0064*1000:,.0f}' for a in (30,1)),*[d(by_number(p,300,q)) for q in (1e4,1e6,1e8)],PROC[p][3]) for p in PROC]
     return f'''<h3 id="endgoal">Path 2, the last goal: not flash, not DRAM, at the speed of HBM4 for $30</h3>
-<p><b>Not reached. On paper it costs {d([x['cost'] for x in b])}, good / poor, which is {b[0]['cost']/30:.0f} / {b[1]['cost']/30:.0f} times too much.</b> The goals: (a) $30 at the full speed of HBM4, 18 TB a second in all; (b) $1 at 20 words a second. DeepSeek V3.2 as a whole, with package and test, no DRAM, at least 5 years. The base is a chip of 28 nm or older, which three or more companies can make. Calculated, not built. The multipliers are in this cost; <a href="#endfast">the memory alone</a> is less.</p>
-<p><b>What $30 asks for.</b> 600 GB a second for each dollar; HBM4 itself gives {g([TB/1e9/R.hbm(D,e,20)[0] for e in e2])} by our cost. If memory were the limit, one person would get {g(WORDS)} words a second. By the <a href="#speedlaw">theorem above</a>, bits read at once are at least speed times the time of a read: 1.5 million at 10 ns, 610 million at the 4 millionths of a second of flash. With $15 for keeping and $10 for reading, a circuit may cost $0.0000066 at 10 ns, and $0.000000016 at 4 millionths.</p>
+<p><b>Not reached. On paper it costs {d([x['cost'] for x in b])}, good / poor, which is {b[0]['cost']/30:.1f} / {b[1]['cost']/30:.0f} times too much.</b> The goals: (a) $30 at the full speed of HBM4, 18 TB a second in all; (b) $1 at 20 words a second. DeepSeek V3.2 as a whole, with package and test, no DRAM, at least 5 years. The base is a chip of 28 nm or older, which three or more companies can make. Calculated, not built. The multipliers are in this cost; <a href="#endfast">the memory alone</a> is less.</p>
+<p><b>What $30 asks for.</b> 600 GB a second for each dollar; HBM4 itself gives {g([TB/1e9/R.hbm(D,e,20)[0] for e in e2])} by our cost. If memory were the limit, one person would get {g(WORDS)} words a second. It is not: weights, keys and picked words follow one another, and the multipliers must keep up. With our <a href="#busy">timetable</a> we count {FULL:.0f} words, for all three memories in this section. By the <a href="#speedlaw">theorem above</a>, bits read at once are at least speed times the time of a read: 1.5 million at 10 ns, 610 million at the 4 millionths of a second of flash. With $15 for keeping and $10 for reading, a circuit may cost $0.0000066 at 10 ns, and $0.000000016 at 4 millionths.</p>
 <p><b>Flash cannot do it: {d([x[0]['cost'] for x in fl])} and {g([x[0]['W'] for x in fl])} W at that speed.</b> Its circuits cost $0.0000005 / $0.0000017 each, so it would have to read in {10/(P.silicon(0)*RB*CODE)*1e9:.0f} / {10/(P.silicon(1)*RB*CODE)*1e9:.0f} ns. It needs about 4,000.</p>
 <p><b>Which cells are left.</b> Sorted by what others have measured. We ask that reads do not wear it out, that it keeps without power, and that three companies could make it. Writing may be slow.</p>
 '''+head('Cell','Read','Wear','Layers','Result')+'\n'.join(row(*r) for r in cand)+END+f'''
@@ -149,7 +183,7 @@ def page():
 <li><b>Grown on the base, or made apart and glued:</b> {d([x['cost'] for x in b])} against {d([x['cost'] for x in gl])}. Growing on top must stay below about 400 degrees.</li>
 <li><b>Who could make it.</b> Resistance memory at 22 or 28 nm: TSMC makes it, by an <a href="https://www.yolegroup.com/product/report/emerging-non-volatile-memory-2024">industry report</a>, and <a href="https://fuse.wikichip.org/?p=2801">Intel</a> has shown it. The same firm names <a href="https://www.yolegroup.com/product/report/emerging-non-volatile-memory-2026/">SMIC and UMC</a> with plans. Gluing memory to logic: <a href="https://www.umc.com/en/News/press_release/Content/technology_related/20231031">UMC with Winbond</a>; Winbond sells DRAM itself. So three are possible, and we found none that offers many layers of it. Our rules ask for 28 nm lines, one kind of hole and no special wiring, so that the design is not tied to one of them.</li>
 </ul>
-<p><b>Electricity and waiting.</b> At 18 TB a second each pJ for a bit is 144 W. Under 200 W it must be below 1.4 pJ; HBM3E was measured at 5.8 without its idle part. Ours is {g([x['pj'] for x in b],'.2f')} by calculation. <b>With 1 V for reading, the good case takes 382 W and misses the 200.</b> Until today we had taken 0.5 V, and 110 W. Shorter lines bring it under 200 W for $71, or $41 for the memory alone; with 64 lines to a circuit, $57 or $28. The multipliers add {g([mulw(e) for e in e2])} W. Waiting for reads takes under 2% of the time.</p>
+<p><b>Electricity and waiting.</b> At 18 TB a second each pJ for a bit is 144 W. Under 200 W it must be below 1.4 pJ; HBM3E was measured at 5.8 without its idle part. Ours is {g([x['pj'] for x in b],'.2f')} by calculation. <b>With 1 V for reading, the good case takes 382 W and misses the 200.</b> Until today we had taken 0.5 V, and 110 W. Shorter lines bring it under 200 W for $41, or $28 with 64 lines to a circuit, memory alone. The multipliers add {g([mulw(e) for e in e2])} W at {FULL:.0f} words. Waiting for reads takes under 2% of the time.</p>
 <p><b>The conversation</b> stays in the same cells, so there is no DRAM. At full speed without a pause, its 10 GB would be written {1.25:.2f} million times in 5 years, and 24,000 times at 20 words a second. A sold chip of this kind is rated for <a href="https://cdn.sparkfun.com/assets/c/3/8/0/7/MB85AS8MT_datasheet.pdf">1 million</a>. So at full speed it must move around in the whole memory; then each place is written about 42,000 times.</p>
 <p><b>Do reads wear it out?</b> Not known. In 5 years a bit is read 9 billion times on average, and 90 billion in the part that each word needs. The longest <a href="https://par.nsf.gov/servlets/purl/10181614">test</a> we found stopped near 50 million. If just that many are safe, everything must be written again about 1,900 times in 5 years, which such cells stand.</p>
 <p><b>What decides the cost,</b> with everything else poor:</p>

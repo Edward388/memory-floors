@@ -15,6 +15,7 @@ PIN8=(3.6,2.4)                    # GB/s of an ordinary chip with 8 data pins. S
 TM=65536*.7e9; MMT=TM/(331/4); PJ=40/TM*1e12
 SC,SE=(1.,(65/28)**2),(1.,3.)     # good: 28 nm, as in NVLLM; poor: 65 nm, as in Cambricon-LLM. Energy of 65 nm against 28: E
 FK=(2.,4.); FW=(1.,2.)            # E: attention with 16-bit floating numbers, and weights x 16-bit inputs, against 8 x 8 bits
+FS=None; AW=None                  # FS: the same for the keys, if other than FW; AW: bytes of a number sent in for the weights, if other than AB
 UT=(.7,.4)                        # E: share of the time the multipliers find work
 # mending wrong bits. good: NVLLM, 28 nm: 0.406 mm2 and 0.267 W for 100 GB/s. poor: KVNAND, 20 nm: 0.1478 mm2 and 5.24 mW for 14.6 Gb/s, brought to 65 nm by area
 EA=(.4059/100,.1478*8/14.6*(65/20)**2); EP=(.26735/800*1e3,5.24/14.6*3)        # mm2 for a GB/s; pJ for a bit
@@ -22,7 +23,7 @@ def n_pass(r,e,spec): return (r/D['s'][e],D['n'][e]) if spec else (r,1)        #
 def macs(ctx=CTX,sparse=False,e=None):
     """multiplications for one word: weights, attention over the conversation. With e: in units of 8 x 8 bits"""
     w=37e9*(1 if e is None else FW[e]); f=1 if e is None else FK[e]
-    return w,LAY*(HD*(2*KR+KP)*(min(ctx,IDX[2]) if sparse else ctx)*f+(IDX[0]*IDX[1]*ctx*(1 if e is None else FW[e]) if sparse else 0))
+    return w,LAY*(HD*(2*KR+KP)*(min(ctx,IDX[2]) if sparse else ctx)*f+(IDX[0]*IDX[1]*ctx*(1 if e is None else (FS or FW)[e]) if sparse else 0))
 def kv(ctx=CTX,sparse=False):
     """GB of conversation read for one pass"""
     return ((KR+KP)*2*ctx if not sparse else IDX[1]*ctx+min(ctx,IDX[2])*16384)*LAY/1e9     # sparse: the indexer's own keys, and at worst one page of 16 KB for every word kept
@@ -30,8 +31,8 @@ TWO=HD*VH*KR*2*LAY/1e9              # billion weights: the two matrices between 
 def out(e,chips,copies=False,sums=False,sparse=False):
     """bytes for one word through the pins of ONE chip (in, out). Matrices are cut by output rows over all chips, so weights need no partial sums between chips. Attention does: words of the conversation lie in different chips.
     copies: every chip holds TWO itself; then just queries go in and short partial sums come out. sums: experts cut by inputs instead, the bad way"""
-    a,s=AB[e],SB[e]; m=LAY-DENSE
-    fi=(m*(HID+(X+SH)*FF)+DENSE*(HID+DF))*a; fo=(m*((X+SH)*FF+HID)+DENSE*(DF+HID))*a/chips
+    a,s=AB[e],SB[e]; m=LAY-DENSE; b=(AW or AB)[e]
+    fi=(m*(HID+(X+SH)*FF)+DENSE*(HID+DF))*b; fo=(m*((X+SH)*FF+HID)+DENSE*(DF+HID))*b/chips
     if sums: fo=(m*((X+SH)*2*FF+HID)+DENSE*(2*DF+HID))*s
     ai=LAY*(HID+QR+HD*(VH+KP)+HD*VH); ao=LAY*(QR+KR+KP+HD*(VH+KP)+HID)/chips; ps=LAY*(HD*VH+2*HD)
     if not copies: ai+=LAY*2*HD*KR; ao+=LAY*(HD*KR+HD*VH)/chips; ps=LAY*(HD*KR+2*HD)
@@ -43,13 +44,27 @@ def small(r=20):
 FAB=3000.                          # E: $ for a bought wafer of 28 nm circuits; the processor outside may use it at both ends
 PHY=(.05,.1); PKG=(3.,8.)          # E: mm2 of a data pin on the processor side; package with about 1,000 data pins
 def machine(e,r,ctx=CTX,sparse=False,inside=True,spec=True,chips=8,copies=False,pins=8,away=0.,cool=False,wide=80):
+    """V3.2: the cheapest speed of reading above the average, from the timetable of timing.py; V3: as counted before, at the average"""
+    a=(e,r,ctx,sparse,inside,spec,chips,copies,pins,away,cool,wide)
+    if not sparse: return _machine(*a)
+    import timing as T
+    o=_machine(*a)
+    if o is None or not T.ON: return o
+    v=[]
+    for up in T.GRID:
+        u=_machine(*a,up=up)
+        if not u: continue
+        mm=T.need(e,r,o['fl']*up,CI.TR[e]*R.slow(e),u['u'],ctx=ctx)
+        if mm is not None: v.append(dict(_machine(*a,up=up,mm=mm),up=up,mm=mm))
+    return min(v,key=lambda m:m['cost']) if v else None
+def _machine(e,r,ctx=CTX,sparse=False,inside=True,spec=True,chips=8,copies=False,pins=8,away=0.,cool=False,wide=80,up=1.,mm=None):
     p,n=n_pass(r,e,spec); iw=R.IW*2 if sparse else 0.; fl=R.traffic(D,e,r,spec)[0]+(kv(ctx,sparse)+iw)*p; x=(chips-1)*TWO*R.ALW/8 if inside and copies else 0.; fl+=x*p
     gb=D['gb']+iw+x+D['kv']*z[e]*(1+(IDX[1]/(2*(KR+KP)) if sparse else 0)); q=sum(macs(ctx,sparse,e))*p*n; arr=CI.array(gb*Q.RES,R.LAYERS); W=CI.CW[e]/(R.S.A*CI.YC)
-    nd=SC[e] if inside else 1.; en=SE[e] if inside else 1.; lm=q/UT[e]/MMT*nd; em=fl*Q.CODE*EA[e]/(1 if inside else SC[e]); sram=R.SRAM[e]*(3 if inside else 1)       # E: 12 MB of buffers inside
+    nd=SC[e] if inside else 1.; en=SE[e] if inside else 1.; lm=(q/UT[e]/MMT if mm is None else mm)*nd; em=fl*Q.CODE*EA[e]/(1 if inside else SC[e]); sram=R.SRAM[e]*(3 if inside else 1)       # E: 12 MB of buffers inside
     if inside: b=out(e,chips,copies,sparse=sparse); bus=sum(b[:2])*n*p/1e9+away*fl*Q.CODE/chips; u=bus/PIN8[e]/(pins/8)
-    else: u=bus=0.; chips=max(8,math.ceil(fl*Q.CODE/(R.PINS*wide/80)/4)*4)
+    else: u=bus=0.; chips=max(8,math.ceil(fl*up*Q.CODE/(R.PINS*wide/80)/4)*4)
     if u>=.95: return None
-    sense=CI.kb(e,fl/(1-u),R.slow(e))*CI.MM[e]; over=max(0.,sense+sram+((lm+em)*(1-away) if inside else 0.)-arr); base=max(0.,sense-arr)       # reading waits while the pins talk, so it must be faster
+    sense=CI.kb(e,fl*up/(1-u),R.slow(e))*CI.MM[e]; over=max(0.,sense+sram+((lm+em)*(1-away) if inside else 0.)-arr); base=max(0.,sense-arr)       # reading waits while the pins talk, so it must be faster
     w=dict(read=fl*8e-3*MA.CELL[e]*R.charge(),mult=q*PJ*en*1e-12,mend=fl*Q.CODE*8e-3*EP[e]/(1 if inside else (1,3)[e]),pins=(bus*chips if inside else fl)*8e-3*MA.WAY[e])
     hot=sum(w.values())-(0 if inside else w['mult']+w['mend']+w['pins']/2); packs=max(1,math.ceil(chips/16),1 if cool else math.ceil(hot/30)); k=math.ceil(chips/packs)*packs; c=R.P.cost(1,e)*gb*Q.RES/R.P.WIDE[e]*R.layer(e)
     o={'cells':c,'reading circuits':base*W+CI.STAIR[e]*c,'multipliers, mending, buffers':(over-base)*W,'packages':packs*H.BIG[e]+k*Q.WIRE[e],'test':k*M.TEST[e]*H.QUICK}

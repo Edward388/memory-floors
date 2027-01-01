@@ -1,33 +1,33 @@
 1. the same machine, one step after another
-   The best point, in packages: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.9 584 y 21 W | $62.0 5.57 y 83 W
-   no package: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.4 584 y 21 W | $60.5 5.57 y 83 W
-   bad chips found before they are put on: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $43.7 584 y 21 W | $54.1 5.57 y 83 W
-   8 layers on one charge: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $43.7 681 y 18 W | $51.2 8.63 y 70 W
-   pass voltage 3.8 V: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $43.7 887 y 18 W | $51.2 12.4 y 70 W
+   The best point, in packages: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $45.8 584 y 21 W | $64.2 5.57 y 83 W
+   no package: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $45.2 584 y 21 W | $62.8 5.57 y 83 W
+   bad chips found before they are put on: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.2 584 y 21 W | $56.1 5.57 y 83 W
+   8 layers on one charge: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.2 681 y 18 W | $51.2 8.63 y 70 W
+   pass voltage 3.8 V: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.2 887 y 18 W | $51.2 12.4 y 70 W
 2. searched again at each step: for the poor end, for the good end, and one design for both aims
    The best point, in packages
-      poor: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.9 584 y 21 W | $62.0 5.57 y 83 W
-      good: bits 1/2.5/3 hot 70%, 430 layers, cut 1: $24.4 6.8 y 41 W | $86.3 0.206 y 168 W
-      both: bits 1/1.5/2 hot 70%, 160 layers, cut 1: $36.2 515 y 23 W | $64.1 5.45 y 92 W
+      poor: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $45.8 584 y 21 W | $64.2 5.57 y 83 W
+      good: bits 1/2.5/3 hot 70%, 430 layers, cut 1: $24.8 6.8 y 41 W | $91.6 0.206 y 168 W
+      both: bits 1/1.5/2 hot 70%, 160 layers, cut 1: $37.0 515 y 23 W | $66.6 5.45 y 92 W
    no package
-      poor: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.4 584 y 21 W | $60.5 5.57 y 83 W
-      good: bits 1/2.5/3 hot 70%, 430 layers, cut 1: $23.3 6.8 y 41 W | $84.6 0.206 y 168 W
-      both: bits 1/1.5/2 hot 70%, 160 layers, cut 1: $35.4 515 y 23 W | $62.4 5.45 y 92 W
+      poor: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $45.2 584 y 21 W | $62.8 5.57 y 83 W
+      good: bits 1/2.5/3 hot 70%, 430 layers, cut 1: $23.7 6.8 y 41 W | $89.9 0.206 y 168 W
+      both: bits 1/1.5/2 hot 70%, 160 layers, cut 1: $36.1 515 y 23 W | $64.9 5.45 y 92 W
    bad chips found before they are put on
-      poor: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $43.7 584 y 21 W | $54.1 5.57 y 83 W
-      good: bits 1/2.5/3 hot 70%, 430 layers, cut 1: $23.0 6.8 y 41 W | $75.4 0.206 y 168 W
-      both: bits 1/1/1.5 hot 5%, 200 layers, cut 1: $33.7 511 y 24 W | $58.2 5.71 y 94 W
+      poor: bits 1/1.5/2 hot 30%, 96 layers, cut 1: $44.2 584 y 21 W | $56.1 5.57 y 83 W
+      good: bits 1/2.5/3 hot 70%, 430 layers, cut 1: $23.4 6.8 y 41 W | $80.1 0.206 y 168 W
+      both: bits 1/1.5/2 hot 70%, 160 layers, cut 1: $35.4 515 y 23 W | $58.0 5.45 y 92 W
    8 layers on one charge
-      poor: bits 1/1.5/2.5 hot 50%, 128 layers, cut 1: $35.6 277 y 19 W | $45.9 5.16 y 72 W
-      good: bits 1/2.5/3 hot 50%, 430 layers, cut 1: $20.7 5.22 y 23 W | $58.0 0.261 y 95 W
-      both: bits 1/1.5/2 hot 50%, 200 layers, cut 1: $29.8 524 y 18 W | $47.6 5.73 y 72 W
+      poor: bits 1/1.5/2 hot 10%, 112 layers, cut 1: $38.2 574 y 18 W | $47.3 5.37 y 72 W
+      good: bits 1/2.5/3 hot 50%, 430 layers, cut 1: $21.0 5.22 y 23 W | $61.1 0.261 y 95 W
+      both: bits 1/1.5/2 hot 50%, 200 layers, cut 1: $30.3 524 y 18 W | $49.1 5.73 y 72 W
    pass voltage 3.8 V
-      poor: bits 1/1.5/2 hot 5%, 128 layers, cut 1: $34.3 774 y 18 W | $45.7 5.01 y 73 W
-      good: bits 1/2.5/3 hot 50%, 430 layers, cut 1: $20.7 5.27 y 23 W | $57.5 0.26 y 95 W
-      both: bits 1/1.5/2 hot 20%, 200 layers, cut 1: $28.0 839 y 19 W | $46.7 5.11 y 73 W
-3. all tricks, 1 bit alone (no estimate for 1.5 or 2 bits needed), poor: bits 1/1/1 hot 0%, 200 layers, cut 1: $45.6 2.31e+03 y 16 W | $57.7 70.6 y 63 W ; good: bits 1/1/1 hot 0%, 500 layers, cut 1: $33.6 2.31e+03 y 17 W | $68.5 49.8 y 68 W
-   all tricks, no half steps, poor: bits 1/1/2 hot 5%, 128 layers, cut 1: $35.2 801 y 18 W | $45.8 5.43 y 70 W
-4. pieces of the best poor machine: {'cells': 25.6, 'reading circuits': 7.3, 'film in place of a package': 0.5, 'putting chips on': 2.4, 'cover, heat plate': 1.0, 'test': 2.4, 'thrown away': 0.5, 'controller': 3.0, 'board, power': 3.0} {'n': 12, 'die': 35.40524705437424, 'spare': False, 'lost': 0.0119342195057911, 'W': 72.6546559200363, 'life': 5.005648741471153}
-   all but {'good'} bits 1/1.5/2 hot 5%, 128 layers, cut 1: $34.8 774 y 18 W | $50.9 5.01 y 73 W
-   all but {'layers'} bits 1/1.5/2.5 hot 50%, 112 layers, cut 1: $38.7 302 y 22 W | $53.6 5.06 y 87 W
-   all but {'volt'} bits 1/1.5/2.5 hot 50%, 128 layers, cut 1: $35.6 277 y 19 W | $45.9 5.16 y 72 W
+      poor: bits 1/1.5/2 hot 10%, 128 layers, cut 1: $35.2 796 y 18 W | $47.1 5.91 y 72 W
+      good: bits 1/2.5/3 hot 50%, 430 layers, cut 1: $21.0 5.27 y 23 W | $60.6 0.26 y 95 W
+      both: bits 1/1.5/2 hot 20%, 200 layers, cut 1: $28.4 839 y 19 W | $48.3 5.11 y 73 W
+3. all tricks, 1 bit alone (no estimate for 1.5 or 2 bits needed), poor: bits 1/1/1 hot 0%, 200 layers, cut 1: $46.1 2.31e+03 y 16 W | $58.7 70.6 y 63 W ; good: bits 1/1/1 hot 0%, 500 layers, cut 1: $33.8 2.31e+03 y 17 W | $70.6 49.8 y 68 W
+   all tricks, no half steps, poor: bits 1/1/2 hot 5%, 128 layers, cut 1: $35.6 801 y 18 W | $47.2 5.43 y 70 W
+4. pieces of the best poor machine: {'cells': 26.0, 'reading circuits': 8.3, 'film in place of a package': 0.5, 'putting chips on': 2.4, 'cover, heat plate': 1.0, 'test': 2.4, 'thrown away': 0.5, 'controller': 3.0, 'board, power': 3.0} {'n': 12, 'die': 35.8970688057798, 'spare': False, 'lost': 0.0119342195057911, 'W': 72.1178211569389, 'life': 5.908765997746984}
+   all but {'good'} bits 1/1.5/2 hot 10%, 128 layers, cut 1: $36.0 796 y 18 W | $52.6 5.91 y 72 W
+   all but {'layers'} bits 1/1.5/2.5 hot 50%, 112 layers, cut 1: $39.2 302 y 22 W | $55.7 5.06 y 87 W
+   all but {'volt'} bits 1/1.5/2 hot 10%, 112 layers, cut 1: $38.2 574 y 18 W | $47.3 5.37 y 72 W

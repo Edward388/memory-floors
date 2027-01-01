@@ -10,8 +10,10 @@ H4=(3300.,2800.)                  # S (press): GB/s of one HBM4 stack of 36 GB, 
 def steps(e,r,tau): return r/D['s'][e]*183*tau               # share of the time spent waiting for reads that depend on one another: 61 layers x 3
 def flash(e,r,plan=(1,1,1),L=160,t=()):
     """with packages enough for the heat"""
-    m=B.machine(e,*plan,L=L,t=t,r=r); o=dict(m['o']); p=max(1,round(m['n']/20),math.ceil(m['W']/HOT)); n=math.ceil(m['n']/p)*p; bad=.001 if 'good' in t else H.BAD[e]
-    o['packages']=p*H.BIG[e]+n*Q.WIRE[e]; o['test']=n*M.TEST[e]*H.QUICK; o['thrown away']=((1/(1-bad))**(n/p)-1)*sum(o[k] for k in ('cells','reading circuits','packages','test')); return dict(cost=sum(o.values()),W=m['W'],life=m['life'],n=n,p=p,o=o,wait=steps(e,r,CI.TR[e]*B.slow(e,L,1)))
+    m=B.machine(e,*plan,L=L,t=t,r=r)
+    if m is None: return None      # waiting alone fills the time
+    o=dict(m['o']); p=max(1,round(m['n']/20),math.ceil(m['W']/HOT)); n=math.ceil(m['n']/p)*p; bad=.001 if 'good' in t else H.BAD[e]
+    o['packages']=p*H.BIG[e]+n*Q.WIRE[e]; o['test']=n*M.TEST[e]*H.QUICK; o['thrown away']=((1/(1-bad))**(n/p)-1)*sum(o[k] for k in ('cells','reading circuits','packages','test')); return dict(cost=sum(o.values()),W=m['W'],life=m['life'],n=n,p=p,o=o,mm=m['mm'],fl=m['fl'],wait=steps(e,r,CI.TR[e]*B.slow(e,L,1)))
 def film(e,r):
     """pressed film with its own package, and the chips that take the bits off it"""
     o=P.J; P.J=[P.job(0,r),P.job(1,r)]
@@ -24,12 +26,13 @@ def film(e,r):
 def hbm4(e):
     """(stacks, words a second if the memory alone were the limit)"""
     f,d,_,need,_=R.traffic(D,e,1.); n=math.ceil((D['gb']+need)/36); return n,n*H4[e]/(f+d)
-def compute(e,r): return V.work(e,r)                          # mm2 of multipliers, 28 nm
+def compute(e,r): m=flash(e,r); return m and m['mm']                          # mm2 of multipliers, 28 nm
 def edge(f,lo,hi,good):
     """largest speed at which good(f(r))"""
-    if not good(f(lo)): return 0.
+    ok=lambda v:v is not None and (not isinstance(v,tuple) or v[0] is not None) and good(v)
+    if not ok(f(lo)): return 0.
     for _ in range(40):
-        m=math.sqrt(lo*hi); lo,hi=(m,hi) if good(f(m)) else (lo,m)
+        m=math.sqrt(lo*hi); lo,hi=(m,hi) if ok(f(m)) else (lo,m)
     return lo
 def under(target=10.): return [(0.,edge(lambda r:film(e,r),.05,1000,lambda y:y and y['cost']<=target)) for e in e2]
 def least_flash():
@@ -74,14 +77,14 @@ def page():
 <div class="wide">'''+svg()+'''</div>
 '''+table()+'''
 <ul>
-<li><b>One person, equal at 250 words a second.</b> That is the fastest we found measured for one person with a model of this size on HBM: <a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-world-record-deepseek-r1-inference-performance/">over 250 words a second</a>, DeepSeek-R1 on eight processors with HBM3E. On paper our flash gives the same speed for $115 / $439, against $1,123 / $1,581. Many people at once are another matter: HBM serves them and ours does not.</li>
+<li><b>One person, equal at 250 words a second.</b> That is the fastest we found measured for one person with a model of this size on HBM: <a href="https://developer.nvidia.com/blog/nvidia-blackwell-delivers-world-record-deepseek-r1-inference-performance/">over 250 words a second</a>, DeepSeek-R1 on eight processors with HBM3E. On paper our flash gives the same speed for $128 / $501, against $1,123 / $1,581. Many people at once are another matter: HBM serves them and ours does not.</li>
 <li><b>For HBM4 we found no measured speed for one person.</b> Nine stacks could send enough for 1,850 / 1,400 words a second if memory were the limit. It is not: the measured 250 words are 6 to 7% of what the memory of those eight processors could send. Computing and the links between processors stop it before that.</li>
-<li><b>Where the processor stops us:</b> multipliers for V3.2 fill a chip of 800 mm<sup>2</sup> at about 2,150 / 600 words, at 28 nm. Up to 250 words the memory is the limit, not the processor.</li>
-<li><b>Under $10:</b> flash never. The cheapest flash machine of any kind, at 1 word a second, costs $16 / $30. Film: 26 words with good assumptions, and no speed at all with poor ones.</li>
+<li><b>Where the processor stops us:</b> multipliers for V3.2 fill a chip of 800 mm<sup>2</sup> at about 540 / 230 words, at 28 nm. So in the poor case 250 words need more than one such chip. Before our <a href="#busy">timetable</a> we had said 2,150 / 600.</li>
+<li><b>Under $10:</b> flash never. The cheapest flash machine of any kind, at 1 word a second, costs $16 / $31. Film: 26 words with good assumptions, and no speed at all with poor ones.</li>
 <li><b>Five years:</b> with good assumptions at every speed here. With poor ones flash holds five years up to 47 words a second; at 250 it lasts 0.9 years. How long film lasts is not known.</li>
 <li><b>Electricity:</b> if the memory may use 300 W, flash can go to 295 / 75 words. At 250 it uses 254 / 1,000 W. The poor case is too hot for a desk.</li>
-<li><b>With the three open tricks</b> (3.8 V, 8 layers on one charge, bad chips found early) 250 words would cost $100 / $317 and last over 15 years, at 200 / 780 W. If confirmed.</li>
-<li>This table uses more packages than the table at the top, so that none gets hotter than 30 W. Fewer chips in a package also means less thrown away, so the poor case is a little lower: $120 and not $127 at 50 words.</li>
+<li><b>With the three open tricks</b> (3.8 V, 8 layers on one charge, bad chips found early) 250 words would cost $110 / $370 and last over 15 years, at 200 / 780 W. If confirmed.</li>
+<li>This table uses more packages than the table at the top, so that none gets hotter than 30 W. Fewer chips in a package also means less thrown away, so the poor case is a little lower: $125 and not $133 at 50 words.</li>
 </ul>
 <p><b>Sold at cost, what would one machine cost?</b> The memory alone, 20 words a second, good / poor. The earliest ones are very dear, because the design and the factory are shared by few.</p>
 '''+made()+'''

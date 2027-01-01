@@ -9,15 +9,15 @@ def best():
     for n,p,L in (('<b>1, 160 layers: our machine above</b>',(1,1,1),160),('1.5, 112 layers',(1.5,1.5,1.5),112),('<b>1, 1.5 and 2 by how often it is read, 96 layers</b>',(1,1.5,2,.3),96),('1, 2.5 and 3 by how often it is read, 430 layers',(1,2.5,3,.7),430)):
         m=[B.machine(e,*p,L=L) for e in e2]; o.append(F.row(n,d([x['cost'] for x in m]),d([x['o']['cells'] for x in m]),d([x['o']['reading circuits'] for x in m]),y([x['life'] for x in m]),' / '.join(f'{x["W"]:.0f}' for x in m)))
     return '''<h3 id="best">The best point of flash: how many bits in a cell, and how many layers?</h3>
-<p><b>With poor assumptions it is $62.0, against $73 for our machine above and $81 for the one with 332 layers.</b> It has 96 layers, and 1, 1.5 or 2 bits by how often a place is read. The line for ten times under DDR5 is $62.1, so it is at the line with no room to spare. Same machine as above: memory alone, DeepSeek V3.2, 20 words, no DRAM. Mending bits are counted. Calculated, not built; good / poor assumptions.</p>
+<p><b>With poor assumptions it is $64.2, against $75 for our machine above and $84 for the one with 332 layers.</b> It has 96 layers, and 1, 1.5 or 2 bits by how often a place is read. The line for ten times under DDR5 is $62.6, so it misses by $1.6. Same machine as above: memory alone, DeepSeek V3.2, 20 words, no DRAM. Mending bits are counted. Calculated, not built; good / poor assumptions.</p>
 <div class="wide"><table style="min-width:46em">
 '''+F.head('Bits in a cell','Memory alone','Cells','Circuits that read','Life, years (5 needed)','Watts').replace('<div class="wide"><table>\n','')+'\n'.join(o)+F.END+'''
 <ul>
-<li><b>Why fewer layers:</b> the circuits that read are free as long as they fit under the cells. With 332 layers the chip is so small that they no longer fit. With 160 layers the cells cost $7 more and the circuits $14 less, with poor assumptions. With good ones fewer layers cost more: $53 and not $38.</li>
+<li><b>Why fewer layers:</b> the circuits that read are free as long as they fit under the cells. With 332 layers the chip is so small that they no longer fit. With 160 layers the cells cost $7 more and the circuits $15 less, with poor assumptions. With good ones fewer layers cost more: $54 and not $39.</li>
 <li><b>More bits lose with poor assumptions:</b> 2 bits need 1.5 times longer to read, so more circuits, and they last 0.6 years. 3 bits last three weeks.</li>
-<li><b>1.5 bits</b> means three levels, two cells for 3 bits. We found no measurement of its speed or wear, so both are our estimate between 1 and 2 bits. If its writes, its harm or its speed is as much as twice as bad, the best machine costs $64 to $65. That is why it is not our machine above.</li>
+<li><b>1.5 bits</b> means three levels, two cells for 3 bits. We found no measurement of its speed or wear, so both are our estimate between 1 and 2 bits. If its writes, its harm or its speed is as much as twice as bad, the best machine costs $65. That is why it is not our machine above.</li>
 <li><b>What is already inside both, and not measured:</b> the conversation in flash, a pass voltage 0.3 V lower, and flat packages with 80 data pins after a short test. The best point also rests on 1.5 bits. Shared experts are in neither.</li>
-<li><b>A correction on December 31, 2026:</b> we had counted the flash set aside for the conversation as if it always had 332 layers. Counted at the layers of the machine itself, 160 layers cost $73 and not $74, and the best point moves from 112 layers ($62.5) to 96 ($62.0). 112 layers would cost $61.8, but last 4.9 years.</li>
+<li><b>A correction on December 31, 2026:</b> we had counted the flash set aside for the conversation as if it always had 332 layers. Counted at the layers of the machine itself, the best point moved from 112 layers to 96. 112 layers would cost $64.1, but last 4.9 years. Later the same day the <a href="#busy">timetable</a> added $2: from $73 to $75, and from $62.0 to $64.2.</li>
 <li>This table rounds the size of the file a little differently from the one at the top, so 11 years there is 12 here.</li>
 <li><b>Blocks:</b> cutting a string in 2 or 4 parts makes it last longer and takes more area. It never won.</li>
 <li><b>DDR5 gets nothing from this:</b> it stores 1 bit in a cell. It got the same size of weights.</li>
@@ -66,7 +66,7 @@ def paths():
 '''+w+'''
 '''+pairs()+'''
 <ul>
-<li><b>The best three, two at a time and all together,</b> are in the table below. With poor wires the film loses to flash ($73 and $62) in every row. With good wires, any one of the three is enough to beat our machine, and the switch alone or any two beat the best point.</li>
+<li><b>The best three, two at a time and all together,</b> are in the table below. With poor wires the film loses to flash ($75 and $64) in every row. With good wires, any one of the three is enough to beat our machine, and the switch alone or any two beat the best point.</li>
 <li><b>So the slow film transistors now come before the leak:</b> at 0.4 million steps a second the film fails whatever else is good. At 10 million, which has been shown with silicon on steel, it costs $3.5.</li>
 <li><b>$10 is not reached,</b> not even with every poor number made good: that is $11 with a package, and $8.9 <a href="#bare">without one</a>.</li>
 <li><b>Electricity:</b> 1 to 4 W if just the chosen lines move, and 140 to 200 W if all lines of a field are lifted for each read, which is the usual way to stop leaks. This wall is as hard as the cost.</li>
@@ -87,9 +87,9 @@ def paths():
 <div class="wide"><table>
 <tr><th>Habit</th><th>Without</th><th>With</th><th>Saves?</th></tr>
 <tr><td>Read just what is needed (8 experts of 256)</td><td>circuits $39 / $230 (332 layers)</td><td>circuits $0.5 / $18</td><td><b>Most of all.</b> Already in our machine</td></tr>
-<tr><td>Be as careless as the answer allows (3.6 bits, not 8)</td><td>memory $114 / $153</td><td>$53 / $73</td><td><b>Half.</b> Already in; quality at 3.6 bits is not confirmed</td></tr>
+<tr><td>Be as careless as the answer allows (3.6 bits, not 8)</td><td>memory $114 / $155</td><td>$54 / $75</td><td><b>Half.</b> Already in; quality at 3.6 bits is not confirmed</td></tr>
 <tr><td>Let some cells be dead</td><td>process 1</td><td>0.82 / 0.94</td><td>A little, if dead cells do not block others</td></tr>
-<tr><td>Compute where it is stored</td><td>machine $58 / $92</td><td>$53 / $96</td><td>Pins, not money, with poor assumptions</td></tr>
+<tr><td>Compute where it is stored</td><td>machine $60 / $96</td><td>$53 / $105</td><td>Pins, not money, with poor assumptions</td></tr>
 </table></div>
 '''
 def pairs():

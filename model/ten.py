@@ -68,7 +68,7 @@ def same(kind='res'):
     """one design for both ends: bits and base chosen by the poor end"""
     c=min(((cost(1,kind,**pick(dict(ALL,bits=b,node=n),1)),b,n) for b in (1,2,3) for n in NODE)); return [cost(0,kind,**pick(dict(ALL,bits=c[1],node=c[2]),0)),c[0],c[1],c[2]]
 GROUP={ # what is poor, taken together by cause
- 'A chosen cell against half-chosen ones':('NLIN',),'Circuits at the ends of lines: size, and that they do not shrink':('DRV','SW','HV'),'Drawing each layer':('DRAW',),'Reading voltage and current, which make heat':('VR','SENSE'),'Faults on each mm2 and for each layer':('LOSS','YL'),'Multipliers: 16-bit numbers, and wires between chips':('USE',),
+ 'A chosen cell against half-chosen ones':('NLIN',),'Circuits at the ends of lines: size, and that they do not shrink':('DRV','SW','HV'),'Drawing each layer':('DRAW',),'Reading voltage and current, which make heat':('VR','SENSE'),'Faults on each mm2 and for each layer':('LOSS','YL'),'Multipliers: 16-bit numbers, dear attention, and wires between chips':('USE',),
  'Package, test, power chip':('SHE',),'Size of a cell':('CELL',),'Charge of a cell':('PR','AR','CLIN'),'A transistor in the base for each pillar':('PT',),'Smallest voltage a circuit can tell':('DVF',),'Holes, stairs, layers':('FIX','STEP','LMAX','LF'),'Time of a read':('TAU','TF','CC','SA')}
 def block(kind='res',n=5,savings=True):
     b,node=(together(kind)[1][1:] if savings else (1,'28')); a=pick(dict(ALL,bits=b,node=node),1) if savings else {}; got=[]; g=(); o=[(None,cost(1,kind,**a))]
@@ -120,7 +120,7 @@ def page():
 <li><b>No number of machines brings any of them under $10 today.</b> With every saving, and $307 million of starting cost at 7 nm, the good case gets under $10 after {g7/1e6:.0f} million machines. The poor case never does, and never gets under $40.</li>
 <li><b>Ferroelectric cells lose their bit when read,</b> in the kind that can be packed most densely: <a href="https://arxiv.org/html/2504.09713v1">the charge is read by emptying it</a>, and each read must write it back. In 5 years that is {E.PERWORD[0]*W0/303e9*E.Y/1e9:.1f} / {E.PERWORD[1]*W0/303e9*E.Y/1e9:.1f} billion times on average, and 21 billion in the part that each word needs. Over 10 billion was shown in a 22 nm array, by a slide we read in an extract. So at 250 words it holds if data change places, and at the full speed of HBM4 it is at the edge.</li>
 <li><b>Others work on that kind.</b> <a href="https://www.keplercompute.com/">Kepler</a> says it stacks ferroelectric memory on 28 nm logic and that a line was made ready in eight months. It announces samples for the end of 2026. Cost, layers, number of writes and way of reading are not published, so we do not compare.</li>
-<li><b>What would narrow the poor case of the cell we chose?</b> A line-end circuit of 28 nm that stands the writing voltage, takes less than 1 um<sup>2</sup> and serves 64 lines, with two switches for each. A price from a maker for drawing one more layer. Whether numbers of 8 bits give the same answers as 16, which a program can show without any chip. And the leak of 3,000 half-chosen cells on one line.</li>
+<li><b>What would narrow the poor case of the cell we chose?</b> A line-end circuit of 28 nm that stands the writing voltage, takes less than 1 um<sup>2</sup> and serves 64 lines, with two switches for each. A price from a maker for drawing one more layer. Whether keys and attention can do with 8 bits, which a program can show without any chip. And the leak of 3,000 half-chosen cells on one line.</li>
 </ul>
 '''
 if __name__=='__main__':

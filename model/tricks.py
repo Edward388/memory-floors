@@ -17,12 +17,15 @@ def ours(t,e=1,r=20,at='160',flash=True,share=None):
     pl,L=PLAN[at]; v=B.machine(e,*pl,L=L,t=t,r=r,share=share); o=dict(v['o']); n=v['n']; k=n
     if not flash:            # back to 16 GB of DRAM: its chips, their places, their test; the flash that held the conversation goes
         m=16*S.DDR[e]; z=D['kv']*B.kept(L)[e]; c=R.P.cost(1,e)/R.P.WIDE[e]*R.layer(e,L)*z*Q.RES; k=n+8; bad=.001 if 'good' in t else H.BAD[e]; o['cells']-=c; o['DRAM']=m; o['packages']=max(1,round(k/20))*H.BIG[e]+k*Q.WIRE[e]; o['test']=k*R.M.TEST[e]*H.QUICK; o['thrown away']=((1/(1-bad))**(k/max(1,round(k/20)))-1)*sum(o[x] for x in ('cells','reading circuits','DRAM','packages','test'))
-    p=(V.work(e,r)+v['fl']*Q.CODE*I.EA[e]/I.SC[e]+n*80*I.PHY[e])*I.FAB/(S.A*R.CI.YC)+I.PKG[e]+R.M.TEST[e]; return sum(o.values()),p,v['life'],v['W'],o,n
+    p=V.chip(e,v['mm'],v['fl'],n*80); return sum(o.values()),p,v['life'],v['W'],o,n
 def ddr(e=1,r=20):
     """DDR5 with the one trick it can use as well: its conversation in flash, if cheaper (cells alone are charged, in its favour)"""
-    best=R.ddr(D,e,r)[:2]; fl=min(R.traffic(D,e,r,s)[0] for s in (True,False)); c,n,_g=R.MA.modules(e,D['gb']+1,fl); z=N.person()[e]*D['kv']*Q.RES; c+=R.SHELL(e)+R.P.cost(1,e)*z/R.P.WIDE[e]*R.layer(e)
-    if c<best[0]: best=(c,n)
-    return best[0],V.proc(e,r,'ddr',None,best[1]),best[1]
+    import timing as T
+    b=R.ddr(D,e,r,True); best=(b['cost'],b['n'],V.proc(e,r,'ddr',D,b['n'],B=None if b['mm'] is None else sum(R.traffic(D,e,r)[:2])*b['up'])); fl,dr=min((R.traffic(D,e,r,s)[:2] for s in (True,False))); z=N.person()[e]*D['kv']*Q.RES; more=R.SHELL(e)+R.P.cost(1,e)*z/R.P.WIDE[e]*R.layer(e)
+    def f(up): c,n,_=R.MA.modules(e,D['gb']+1,fl*up); return dict(cost=c+more,n=n)
+    o=T.choose(f,e,r,D,fl,T.DRAMT,dr)
+    if o['cost']<best[0]: best=(o['cost'],o['n'],T.price(o['mm'])+V.proc(e,r,'ddr',D,o['n'],B=1e9)-T.price(T.need(e,r,1e9,T.DRAMT,d=T.data(e,D))))
+    return best[0],best[2],best[1]
 def sets(e=1,r=20,at='160'): return {t:ours(t,e,r,at) for k in range(4) for t in itertools.combinations(KEYS,k)}
 def times(c,x): return x[0]/c[0],(x[0]+x[1])/(c[0]+c[1])
 ALL=KEYS
@@ -38,18 +41,18 @@ def table():
     return F.head('Trick','160 layers, 1 bit: alone','160 layers: if this one fails and the rest hold','Best point: alone','Best point: if this one fails','What to measure','What it takes').replace('<table>','<table style="min-width:62em">')+'\n'.join(r)+F.END
 def page():
     return '''<h3 id="ten">Ten times cheaper than DDR5, with poor assumptions too?</h3>
-<p><b>Not yet: 8.5 times today. If four tricks are confirmed it is 9.7 times with our machine of 160 layers, and 11.6 times with the best point of flash.</b> The aim is $62 for the memory alone, a tenth of DDR5. Our machine is at $73. We changed no poor assumption to get there. Calculated, not built. Each box gives the cost, the times cheaper than DDR5, and the years of life, with poor assumptions.</p>
+<p><b>Not yet: 8.3 times today. If four tricks are confirmed it is 9.7 times with our machine of 160 layers, and 11.7 times with the best point of flash.</b> The aim is $63 for the memory alone, a tenth of DDR5. Our machine is at $75. We changed no poor assumption to get there. Calculated, not built. Each box gives the cost, the times cheaper than DDR5, and the years of life, with poor assumptions.</p>
 '''+table()+'''
 <ul>
-<li><b>Our machine does not reach ten, even with all four:</b> $64. The <a href="#best">best point</a>, with 96 layers and 1 to 2 bits in a cell, is at ten today with nothing to spare, and its 1.5 bits are not measured. With all four it is $53.</li>
+<li><b>Our machine does not reach ten, even with all four:</b> $64. The <a href="#best">best point</a>, with 96 layers and 1 to 2 bits in a cell, is at 9.7 today, a little short of ten, and its 1.5 bits are not measured. With all four it is $53.</li>
 <li><b>Each set of tricks is a whole machine counted again,</b> so a gain that two tricks share is counted once.</li>
 <li><b>Dropped: guess words whose experts are being read anyway.</b> Almost no effect on DeepSeek. <a href="https://arxiv.org/abs/2607.12696">EcoSpec</a> did it on DeepSeek-V3.1: 31.4 different experts for a layer became 31.2, and the words kept fell from 2.85 to 2.79. Other models gain more: 23.7 to 20.5 with Qwen3-235B, 11.6 to 10.6 with GPT-OSS. None of this was measured on V3.2. We had counted $59.8 and 10.4 times with this trick and 332 layers. Without it that was $63.4, so we take 10.4 back.</li>
-<li><b>Neighbouring words do share some experts by themselves.</b> From the same 31.4 we work out about 22% for DeepSeek-V3.1, if five words are checked at once. We still count 3%, pure chance, in the poor case. With 22% our machine would cost $67. We do not count that until it is measured on V3.2.</li>
+<li><b>Neighbouring words do share some experts by themselves.</b> From the same 31.4 we work out about 22% for DeepSeek-V3.1, if five words are checked at once. We still count 3%, pure chance, in the poor case. With 22% our machine would cost $74. We do not count that until it is measured on V3.2.</li>
 <li><b>We counted it ourselves on two small public models, not on V3.2.</b> In DeepSeek-V2-Lite the next word shares 26 to 31% of its experts, and 11 to 15% would be chance. Five words in a row ask for about 20 different experts of 30. In OLMoE it is 36 to 47%, and 21 to 24 of 40. Five kinds of text, 6,144 words each.</li>
-<li><b>If the conversation cannot stay in flash,</b> the tricks that are left give 7.9 times with our machine and 9.2 with the best point. With no trick at all, and the conversation in DRAM, it is 6.5 and 7.5 times.</li>
-<li><b>DDR5 gets the same tricks.</b> It can keep the conversation in flash as well. That does not make it cheaper here, because it needs its seven modules for their size and speed. It is not charged for bad chips at all.</li>
-<li><b>The whole machine, with its processor:</b> 6.8 times cheaper today, 7.6 with all four, and 8.7 with all four at the best point. The processor costs us $18 to $19 and it does not shrink.</li>
-<li><b>Good assumptions</b> give 7.8 times with our machine. Fewer layers help the poor case and cost more in the good one.</li>
+<li><b>If the conversation cannot stay in flash,</b> the tricks that are left give 7.9 times with our machine and 9.3 with the best point. With no trick at all, and the conversation in DRAM, it is 6.4 and 7.3 times.</li>
+<li><b>DDR5 gets the same tricks.</b> It can keep the conversation in flash as well. That does not make it cheaper here, because it needs its modules, 7 / 10 of them, for their size and speed. It is not charged for bad chips at all.</li>
+<li><b>The whole machine, with its processor:</b> 6.6 times cheaper today, 7.6 with all four, and 8.8 with all four at the best point. The processor costs us $19 to $21 and it hardly shrinks.</li>
+<li><b>Good assumptions</b> give 7.7 times with our machine. Fewer layers help the poor case and cost more in the good one.</li>
 </ul>
 '''
 if __name__=='__main__':

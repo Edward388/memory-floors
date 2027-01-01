@@ -44,9 +44,11 @@ def machine(e,ba,bh,bx,hot=0.,L=332,k=1,r=20,t=(),share=None):
     if "volt" in t: WANT=LOW
     if "good" in t: H.BAD=(.001,.001)
     if share is not None: F.OV=(share,)*2
-    try: return _machine(e,ba,bh,bx,hot,L,k,r,m,kept(L,m,"volt" in t,share)[e])
+    try:
+        import timing as T
+        z=kept(L,m,"volt" in t,share)[e]; return T.choose(lambda up:_machine(e,ba,bh,bx,hot,L,k,r,m,z,up),e,r,D,_machine(e,ba,bh,bx,hot,L,k,r,m,z)['fl'],CI.TR[e]*slow(e,L,k)*max(TIME[x] for x in (ba,bh,bx)))
     finally: WANT,H.BAD,F.OV=o
-def _machine(e,ba,bh,bx,hot,L,k,r,m,z):
+def _machine(e,ba,bh,bx,hot,L,k,r,m,z,up=1.):
     h=Q.wear(m,e) if m>1 else 1.
     fl,dr,pas,need,ex=min((R.traffic(D,e,r,x) for x in (True,False)),key=lambda y:y[0]); q=sorted((math.exp(F.SK[e]*x) for x in F.ZQ),reverse=True); t=sum(q); nh=round(F.NX*hot); per=r/D['s'][e]
     pl=[(D['a'],pas,ba,D['a']*per),(D['kv']*z,0.,1,dr)]+[(D['xs']/F.NX,pas*min(1.,ex*F.NX*x/t),bh if i<nh else bx,0.) for i,x in enumerate(q)]+[(max(0.,D['gb']-D['a']-D['xs']),0.,bx,0.)]; xr=fl-D['a']*per
@@ -56,8 +58,8 @@ def _machine(e,ba,bh,bx,hot,L,k,r,m,z):
         c=g/b*CODE[b]/Q.CODE; cells+=c; sense+=w*TIME[b]*CODE[b]/Q.CODE; en+=w*SEN[b]
         if f: used+=c/(CYC[b][e]*gap(b,e,f/h,L,k))
     fl+=dr; one=P.cost(1,e)/P.WIDE[e]*layer(e,L,k); cc=cells*Q.RES*one; sl=sense/fl*slow(e,L,k); arr=CI.array(cells*Q.RES,L)*CUT[k][e]
-    rc=max(0.,CI.kb(e,fl,sl,h)*CI.MM[e]-arr)*CI.CW[e]/(S.A*CI.YC)+CI.STAIR[e]*cc+R.SRAM[e]*CI.CW[e]/(S.A*CI.YC)
-    n=max(8,math.ceil(fl*Q.CODE/R.PINS/4)*4,math.ceil(arr/R.DIE/4)*4); packs=max(1,round(n/20))
+    rc=max(0.,CI.kb(e,fl*up,sl,h)*CI.MM[e]-arr)*CI.CW[e]/(S.A*CI.YC)+CI.STAIR[e]*cc+R.SRAM[e]*CI.CW[e]/(S.A*CI.YC)
+    n=max(8,math.ceil(fl*up*Q.CODE/R.PINS/4)*4,math.ceil(arr/R.DIE/4)*4); packs=max(1,round(n/20))
     o={'cells':cc,'reading circuits':rc,'packages':packs*H.BIG[e]+n*Q.WIRE[e],'test':n*M.TEST[e]*H.QUICK}; o['thrown away']=((1/(1-H.BAD[e]))**(n/packs)-1)*sum(o.values()); o['controller']=H.CMOS[e]; o['board, power']=H.POWER[e]
     wat=8e-3*(MA.CELL[e]*(.5*en*L/k/332*(1/m+2*(m-1)/(m*L/k))+.5*en)+MA.WAY[e]*fl); return dict(cost=sum(o.values()),o=o,life=cells/used/F.Y,W=wat,n=n,fl=fl,avg=(D['gb']+D['kv']*z)/cells)
 def grid(plans,lay=LAY,cut=(1,2,4)): return [(p,L,k,[machine(e,*p,L=L,k=k) for e in e2]) for p in plans for L in lay for k in cut]

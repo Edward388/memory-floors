@@ -1,4 +1,4 @@
-film alone: all good $2.13 (job of the poor end), all poor $102.6; shell $5.7 / $23.2
+film alone: all good $2.13 (job of the poor end), all poor $102.6; shell $5.7 / $23.5
   only "Current of a chosen cell against a half-chosen one" good (1,000,000 not 10,000): $32.2; 16384 cells a line
   only "Side of the transistor that ends a line" good (8 um not 15 um): $35.7; 2896 cells a line
   only "Film transistors, for a m2" good ($50 not $150): $40.2; 2896 cells a line
@@ -8,13 +8,13 @@ film alone: all good $2.13 (job of the poor end), all poor $102.6; shell $5.7 / 
   only "Film under everything, for a m2" good ($7 not $20): $102.3; 2896 cells a line
   only "Resistance of the metal" good (3e-8 ohm m not 6e-8 ohm m): $102.6; 2896 cells a line
   only "Side of a sensing circuit, in film" good (60 um not 120 um): $102.6; 2896 cells a line
-  our flash today, shell counted: 1 good assumptions are enough: switch $55.4; end $58.8; tft $63.4
-  flash at its best point, shell counted: 1 good assumptions are enough: switch $55.4; end $58.8
+  our flash today, shell counted: 1 good assumptions are enough: switch $55.7; end $59.2; tft $63.7
+  flash at its best point, shell counted: 1 good assumptions are enough: switch $55.7; end $59.2
   film alone $10: 4 good assumptions are enough: switch+end+step+on $6.4; switch+tft+step+on $7.2; switch+end+tft+step $8.1; end+tft+step+dead $9.0
   film alone $5: 5 good assumptions are enough: switch+end+tft+step+on $3.3
   film alone $2.5: 7 good assumptions are enough: switch+end+tft+step+dead+on+sense $2.3
   film alone $1: not with all nine good
-  ten dollars with the shell: [(5.7, 5), (23.2, 0)]
+  ten dollars with the shell: [(5.7, 5), (23.5, 0)]
   side of a line end for the film alone, all else good: $1 at 4.1 um, $0.60 at 0.9 um; all else poor: $10 at 1.5 um, $39 (flash best less shell) at 8.5 um
   switch 1e+04, all else poor: $102.6
   switch 3e+04, all else poor: $44.7
@@ -22,12 +22,12 @@ film alone: all good $2.13 (job of the poor end), all poor $102.6; shell $5.7 / 
   switch 3e+05, all else poor: $32.2
   switch 1e+06, all else poor: $32.2
   electricity of the film, good: 4.2 W if just the chosen lines move, 196 W if all lines of a field are lifted; total $7.6 with shell; one cell read 1.7e+09 times in 5 years
-  electricity of the film, poor: 0.8 W if just the chosen lines move, 141 W if all lines of a field are lifted; total $125.8 with shell; one cell read 1.7e+09 times in 5 years
+  electricity of the film, poor: 0.8 W if just the chosen lines move, 141 W if all lines of a field are lifted; total $126.1 with shell; one cell read 1.7e+09 times in 5 years
 two and three good at once. Film alone; with the shell; and with the chips that take the bits off the film (film transistors slow / fast)
-   switch+end $20.0; $43.2; $534 / $47.1
-   switch+tft $21.1; $44.3; $535 / $48.2
-   end+tft $17.9; $41.1; $532 / $45.0
-   switch+end+tft $14.8; $38.0; $529 / $41.9
-   all nine good, shell and wires poor: $516; wires good: $29.2
+   switch+end $20.0; $43.5; $534 / $47.4
+   switch+tft $21.1; $44.6; $535 / $48.6
+   end+tft $17.9; $41.4; $532 / $45.4
+   switch+end+tft $14.8; $38.3; $529 / $42.2
+   all nine good, shell and wires poor: $516; wires good: $29.6
    as on the page with the wires: 11.1
-   as on the page with the wires: 616.5
+   as on the page with the wires: 616.8

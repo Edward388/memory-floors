@@ -4,18 +4,25 @@ import ruler as R, nodram as N, inflash as I
 F,Q,S=R.F,R.Q,R.S; e2=(0,1); z=N.person(); d=lambda v:' / '.join('$'+Q.H.z(x) for x in v); g=lambda v:' / '.join(Q.H.z(x) for x in v)
 HPHY=(.011,.02)                 # E: mm2 of a data pin of HBM on the processor side: very short wires, so far less than for other memory
 def work(e,r,sparse=True): p,n=I.n_pass(r,e,True); return sum(I.macs(I.CTX,sparse,e))*p*n/I.UT[e]/I.MMT
-def proc(e,r,kind,m,n,sparse=True):
+def chip(e,mm,fl,wires):
+    """processor beside our flash: multipliers, mending, pins"""
+    return (mm+fl*Q.CODE*I.EA[e]/I.SC[e]+wires*I.PHY[e])*I.FAB/(S.A*R.CI.YC)+I.PKG[e]+R.M.TEST[e]
+BW=dict(hbm=1200.,ddr=12.8*4)         # GB/s of a stack of HBM3E, of a module of DDR5
+def proc(e,r,kind,m,n,sparse=True,B=None):
     """processor of 28 nm at both ends, as in inflash.py: the same multipliers for every memory; data pins as that memory needs"""
     fl=0; pins={'hbm':n*1024*HPHY[e],'ddr':n*64*I.PHY[e]}[kind]
-    return (work(e,r,sparse)+fl*Q.CODE*I.EA[e]/I.SC[e]+pins)*I.FAB/(S.A*R.CI.YC)+I.PKG[e]+R.M.TEST[e]
+    import timing as T
+    mm=T.need(e,r,B or n*BW[kind],T.DRAMT,d=T.data(e,m)) if sparse and T.ON else work(e,r,sparse)
+    return (mm+fl*Q.CODE*I.EA[e]/I.SC[e]+pins)*I.FAB/(S.A*R.CI.YC)+I.PKG[e]+R.M.TEST[e]
 def whole(m,e,r,sparse=True):
-    """ours with its processor: the machine of inflash.py with wide pins, for this file of weights"""
+    """ours with its processor"""
+    if sparse: a=R.ours(m,e,r,zero=z); return a['cost']+chip(e,a['mm'],a['fl'],a['n']*80)
     o=I.D,I.z; iw=R.IW*2 if sparse else 0; I.D=dict(m,gb=m['gb']-iw,a=m['a']-iw,kv=9.2); I.D.pop('kvr',None); I.z=z
     v=I.machine(e,r,I.CTX,sparse,False)['cost']; I.D,I.z=o; return v
 def row(m,r,sparse=True):
     o=[R.ours(m,e,r,zero=z) for e in e2]; h=[R.hbm(m,e,r) for e in e2]; x=[R.ddr(m,e,r) for e in e2]
     return dict(ours=[a['cost'] for a in o],hbm=[a[0] for a in h],ddr=[a[0] for a in x],W=[a['watts'] for a in o],hW=[a[2] for a in h],dW=[a[3] for a in x],life=[a['life'] for a in o],n=[a['n'] for a in o],hn=[a[1] for a in h],dn=[a[1] for a in x],fl=[a['fl'] for a in o],
-      po=[whole(m,e,r,sparse)-o[e]['cost'] for e in e2],ph=[proc(e,r,'hbm',None,h[e][1],sparse) for e in e2],pd=[proc(e,r,'ddr',None,x[e][1],sparse) for e in e2],floor=[sum(R.floor(m,e,r,True)) for e in e2])
+      po=[whole(m,e,r,sparse)-o[e]['cost'] for e in e2],ph=[proc(e,r,'hbm',m,h[e][1],sparse) for e in e2],pd=[proc(e,r,'ddr',m,x[e][1],sparse) for e in e2],floor=[sum(R.floor(m,e,r,True)) for e in e2])
 ROWS=((20,3,'3.6'),(20,4,'4'),(20,8,'8'),(50,3,'3.6'),(100,3,'3.6'))
 same=lambda a:str(a[0]) if a[0]==a[1] else f'{a[0]} / {a[1]}'
 add=lambda a,b:[x+y for x,y in zip(a,b)]
