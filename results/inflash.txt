@@ -1,0 +1,75 @@
+estimate by hand, GB/s at 20 words, 8 / 16 bits: [0.14, 0.28]
+V3, all words : multiplications for a word, billion: weights 37, attention 1113; conversation read 9.2 GB
+V3.2, sparse : multiplications for a word, billion: weights 37, attention 83; conversation read 3.1 GB
+good as it is : MB a word, one chip: in 12.6 out 9.1; experts alone 1.6 + 0.2; all 8 chips at 20 words 3.5 GB/s
+good copies : MB a word, one chip: in 4.6 out 2.5; experts alone 1.6 + 0.2; all 8 chips at 20 words 1.1 GB/s
+good experts cut by inputs : MB a word, one chip: in 12.6 out 14.3; experts alone 1.6 + 5.4; all 8 chips at 20 words 4.3 GB/s
+poor as it is : MB a word, one chip: in 25.2 out 18.2; experts alone 3.1 + 0.4; all 8 chips at 20 words 6.9 GB/s
+poor copies : MB a word, one chip: in 9.2 out 5.0; experts alone 3.1 + 0.4; all 8 chips at 20 words 2.3 GB/s
+poor experts cut by inputs : MB a word, one chip: in 25.2 out 28.6; experts alone 3.1 + 10.7; all 8 chips at 20 words 8.6 GB/s
+TPU: 0.55 T a second for a mm2, 0.87 pJ
+8192 V3 20 INSIDE: $39 / 100 W 22 / 110 T/s 2.2 / 2.3 (weights 0.8 / 0.8) mm2: mult 10 / 185 mend 1 / 345 under cells 294 / 304 sense 329 / 1085 | pins GB/s a chip 0.46 / 0.31 busy 0.13 / 0.13 chips 8 / 8 packs 1 / 4 copies 0 / 1 flash 277 / 361
+      {'cells': [30.4, 34.6], 'reading circuits': [2.0, 26.8], 'multipliers, mending, buffers': [0.5, 17.6], 'packages': [1.8, 10.4], 'test': [0.6, 2.0], 'thrown away': [0.3, 1.9], 'controller': [1.3, 3.8], 'board, power': [2.0, 3.0], 'processor': [0.0, 0.0]} {'read': [17.7, 86.5], 'mult': [3.2, 19.9], 'mend': [0.8, 3.5], 'pins': [0.1, 0.1]}
+8192 V3 20 inside, 16 pins: $39 / 97 W 22 / 98 T/s 2.2 / 2.3 (weights 0.8 / 0.8) mm2: mult 10 / 185 mend 1 / 300 under cells 294 / 300 sense 306 / 1020 | pins GB/s a chip 0.46 / 0.94 busy 0.06 / 0.20 chips 8 / 8 packs 1 / 4 copies 0 / 0 flash 277 / 313
+8192 V3 20 OUTSIDE: $43 / 91 W 26 / 97 T/s 2.2 / 2.3 (weights 0.8 / 0.8) mm2: mult 10 / 34 mend 1 / 56 under cells 294 / 300 sense 287 / 821 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 8 / 9 packs 1 / 3 copies False / False flash 277 / 313
+      {'cells': [30.4, 34.2], 'reading circuits': [1.5, 19.6], 'multipliers, mending, buffers': [0.0, 1.0], 'packages': [1.8, 8.7], 'test': [0.6, 2.2], 'thrown away': [0.3, 2.0], 'controller': [1.0, 3.0], 'board, power': [2.0, 3.0], 'processor': [5.7, 17.5]} {'read': [17.7, 75.0], 'mult': [3.2, 6.6], 'mend': [0.8, 1.0], 'pins': [4.4, 14.5]}
+8192 V3 50 INSIDE: $49 / 202 W 55 / 275 T/s 5.6 / 5.8 (weights 1.9 / 2.0) mm2: mult 24 / 463 mend 3 / 864 under cells 294 / 304 sense 1051 / 3473 | pins GB/s a chip 1.14 / 0.76 busy 0.32 / 0.32 chips 8 / 10 packs 2 / 10 copies 0 / 1 flash 692 / 901
+8192 V3 50 inside, 16 pins: $47 / 183 W 55 / 275 T/s 5.6 / 5.8 (weights 1.9 / 2.0) mm2: mult 24 / 463 mend 3 / 864 under cells 294 / 304 sense 853 / 2814 | pins GB/s a chip 1.14 / 0.76 busy 0.16 / 0.16 chips 8 / 10 packs 2 / 10 copies 0 / 1 flash 692 / 901
+8192 V3 50 OUTSIDE: $56 / 154 W 66 / 243 T/s 5.6 / 5.8 (weights 1.9 / 2.0) mm2: mult 24 / 86 mend 3 / 139 under cells 294 / 300 sense 717 / 2052 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 20 / 21 packs 2 / 7 copies False / False flash 692 / 782
+8192 V3 100 INSIDE: $67 / 530 W 125 / 550 T/s 11.2 / 11.5 (weights 3.9 / 4.0) mm2: mult 48 / 926 mend 7 / 1727 under cells 298 / 304 sense 2114 / 13048 | pins GB/s a chip 0.74 / 1.53 busy 0.21 / 0.64 chips 10 / 19 packs 5 / 19 copies 1 / 1 flash 1618 / 1803
+8192 V3 100 inside, 16 pins: $64 / 359 W 125 / 550 T/s 11.2 / 11.5 (weights 3.9 / 4.0) mm2: mult 48 / 926 mend 7 / 1727 under cells 298 / 304 sense 1870 / 6945 | pins GB/s a chip 0.74 / 1.53 busy 0.10 / 0.32 chips 10 / 19 packs 5 / 19 copies 1 / 1 flash 1618 / 1803
+8192 V3 100 OUTSIDE: $75 / 261 W 131 / 486 T/s 11.2 / 11.5 (weights 3.9 / 4.0) mm2: mult 48 / 172 mend 6 / 278 under cells 294 / 300 sense 1435 / 4104 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 36 / 42 packs 4 / 14 copies False / False flash 1385 / 1563
+131072 V3 20 INSIDE: $44 / 192 W 66 / 370 T/s 24.2 / 24.9 (weights 0.8 / 0.8) mm2: mult 123 / 2379 mend 2 / 435 under cells 294 / 304 sense 437 / 1365 | pins GB/s a chip 0.46 / 0.31 busy 0.13 / 0.13 chips 9 / 13 packs 3 / 13 copies 0 / 1 flash 368 / 454
+      {'cells': [30.4, 34.6], 'reading circuits': [3.4, 34.6], 'multipliers, mending, buffers': [1.9, 81.0], 'packages': [3.9, 29.9], 'test': [0.7, 3.2], 'thrown away': [0.1, 1.9], 'controller': [1.3, 3.8], 'board, power': [2.0, 3.0], 'processor': [0.0, 0.0]} {'read': [23.5, 108.9], 'mult': [41.6, 256.1], 'mend': [1.1, 4.4], 'pins': [0.1, 0.1]}
+131072 V3 20 inside, 16 pins: $43 / 186 W 66 / 358 T/s 24.2 / 24.9 (weights 0.8 / 0.8) mm2: mult 123 / 2379 mend 2 / 389 under cells 294 / 300 sense 407 / 1319 | pins GB/s a chip 0.46 / 0.92 busy 0.06 / 0.19 chips 9 / 12 packs 3 / 12 copies 0 / 0 flash 368 / 406
+131072 V3 20 OUTSIDE: $53 / 127 W 72 / 203 T/s 24.2 / 24.9 (weights 0.8 / 0.8) mm2: mult 123 / 441 mend 2 / 72 under cells 294 / 300 sense 381 / 1066 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 12 / 12 packs 1 / 4 copies False / False flash 368 / 406
+      {'cells': [30.4, 34.2], 'reading circuits': [2.6, 26.4], 'multipliers, mending, buffers': [0.1, 1.0], 'packages': [2.2, 11.6], 'test': [0.9, 3.0], 'thrown away': [0.4, 2.3], 'controller': [1.0, 3.0], 'board, power': [2.0, 3.0], 'processor': [12.9, 42.8]} {'read': [23.5, 97.4], 'mult': [41.6, 85.4], 'mend': [1.1, 1.3], 'pins': [5.9, 18.8]}
+131072 V3 50 INSIDE: $60 / 441 W 173 / 924 T/s 60.6 / 62.2 (weights 1.9 / 2.0) mm2: mult 307 / 5948 mend 5 / 1087 under cells 298 / 304 sense 1197 / 4372 | pins GB/s a chip 0.37 / 0.76 busy 0.10 / 0.32 chips 12 / 31 packs 6 / 31 copies 1 / 1 flash 1036 / 1135
+131072 V3 50 inside, 16 pins: $59 / 418 W 166 / 924 T/s 60.6 / 62.2 (weights 1.9 / 2.0) mm2: mult 307 / 5948 mend 4 / 1087 under cells 294 / 304 sense 1129 / 3543 | pins GB/s a chip 1.12 / 0.76 busy 0.16 / 0.16 chips 12 / 31 packs 6 / 31 copies 0 / 1 flash 920 / 1135
+131072 V3 50 OUTSIDE: $77 / 240 W 180 / 507 T/s 60.6 / 62.2 (weights 1.9 / 2.0) mm2: mult 307 / 1104 mend 4 / 180 under cells 294 / 300 sense 953 / 2664 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 24 / 27 packs 3 / 9 copies False / False flash 920 / 1015
+131072 V3 100 INSIDE: $89 / 1056 W 347 / 1848 T/s 121.1 / 124.4 (weights 3.9 / 4.0) mm2: mult 614 / 11896 mend 9 / 2174 under cells 298 / 304 sense 2707 / 16426 | pins GB/s a chip 0.74 / 1.53 busy 0.21 / 0.64 chips 12 / 62 packs 12 / 62 copies 1 / 1 flash 2072 / 2269
+131072 V3 100 inside, 16 pins: $85 / 840 W 347 / 1848 T/s 121.1 / 124.4 (weights 3.9 / 4.0) mm2: mult 614 / 11896 mend 9 / 2174 under cells 298 / 304 sense 2395 / 8743 | pins GB/s a chip 0.74 / 1.53 busy 0.10 / 0.32 chips 12 / 62 packs 12 / 62 copies 1 / 1 flash 2072 / 2269
+131072 V3 100 OUTSIDE: $117 / 432 W 360 / 1014 T/s 121.1 / 124.4 (weights 3.9 / 4.0) mm2: mult 614 / 2207 mend 8 / 361 under cells 294 / 300 sense 1906 / 5329 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 45 / 54 packs 5 / 18 copies False / False flash 1839 / 2030
+131072 V3.2 20 INSIDE: $39 / 103 W 23 / 112 T/s 2.5 / 2.6 (weights 0.8 / 0.8) mm2: mult 7 / 144 mend 1 / 371 under cells 295 / 306 sense 363 / 1197 | pins GB/s a chip 0.48 / 0.36 busy 0.13 / 0.15 chips 8 / 8 packs 1 / 4 copies 0 / 1 flash 303 / 387
+      {'cells': [30.5, 34.8], 'reading circuits': [2.4, 29.9], 'multipliers, mending, buffers': [0.4, 17.2], 'packages': [1.8, 10.4], 'test': [0.6, 2.0], 'thrown away': [0.3, 1.9], 'controller': [1.3, 3.8], 'board, power': [2.0, 3.0], 'processor': [0.0, 0.0]} {'read': [19.4, 93.0], 'mult': [2.5, 15.5], 'mend': [0.9, 3.7], 'pins': [0.1, 0.1]}
+131072 V3.2 20 inside, 16 pins: $39 / 99 W 23 / 101 T/s 2.5 / 2.6 (weights 0.8 / 0.8) mm2: mult 7 / 144 mend 1 / 325 under cells 295 / 302 sense 337 / 1124 | pins GB/s a chip 0.48 / 0.99 busy 0.07 / 0.21 chips 8 / 8 packs 1 / 4 copies 0 / 0 flash 303 / 340
+131072 V3.2 20 OUTSIDE: $44 / 93 W 28 / 103 T/s 2.5 / 2.6 (weights 0.8 / 0.8) mm2: mult 7 / 27 mend 1 / 60 under cells 295 / 302 sense 314 / 892 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 8 / 9 packs 1 / 3 copies False / False flash 303 / 340
+      {'cells': [30.5, 34.4], 'reading circuits': [1.8, 21.5], 'multipliers, mending, buffers': [0.1, 1.0], 'packages': [1.8, 8.7], 'test': [0.6, 2.2], 'thrown away': [0.3, 2.1], 'controller': [1.0, 3.0], 'board, power': [2.0, 3.0], 'processor': [5.6, 17.4]} {'read': [19.4, 81.5], 'mult': [2.5, 5.2], 'mend': [0.9, 1.1], 'pins': [4.9, 15.7]}
+131072 V3.2 50 INSIDE: $51 / 217 W 65 / 281 T/s 6.3 / 6.5 (weights 1.9 / 2.0) mm2: mult 19 / 361 mend 4 / 928 under cells 299 / 306 sense 1032 / 4068 | pins GB/s a chip 0.44 / 0.90 busy 0.12 / 0.37 chips 9 / 10 packs 3 / 10 copies 1 / 1 flash 875 / 969
+131072 V3.2 50 inside, 16 pins: $48 / 191 W 57 / 281 T/s 6.3 / 6.5 (weights 1.9 / 2.0) mm2: mult 19 / 361 mend 3 / 928 under cells 295 / 306 sense 944 / 3130 | pins GB/s a chip 1.21 / 0.90 busy 0.17 / 0.19 chips 8 / 10 packs 2 / 10 copies 0 / 1 flash 758 / 969
+131072 V3.2 50 OUTSIDE: $56 / 163 W 69 / 259 T/s 6.3 / 6.5 (weights 1.9 / 2.0) mm2: mult 19 / 67 mend 3 / 151 under cells 295 / 302 sense 785 / 2229 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 20 / 24 packs 2 / 8 copies False / False flash 758 / 849
+131072 V3.2 100 INSIDE: $71 / 733 W 130 / 562 T/s 12.6 / 13.0 (weights 3.9 / 4.0) mm2: mult 37 / 721 mend 8 / 1856 under cells 299 / 306 sense 2395 / 20334 | pins GB/s a chip 0.88 / 1.80 busy 0.24 / 0.75 chips 10 / 19 packs 5 / 19 copies 1 / 1 flash 1749 / 1937
+131072 V3.2 100 inside, 16 pins: $66 / 391 W 130 / 562 T/s 12.6 / 13.0 (weights 3.9 / 4.0) mm2: mult 37 / 721 mend 8 / 1856 under cells 299 / 306 sense 2063 / 8137 | pins GB/s a chip 0.88 / 1.80 busy 0.12 / 0.37 chips 10 / 19 packs 5 / 19 copies 1 / 1 flash 1749 / 1937
+131072 V3.2 100 OUTSIDE: $76 / 274 W 138 / 517 T/s 12.6 / 13.0 (weights 3.9 / 4.0) mm2: mult 37 / 134 mend 7 / 302 under cells 295 / 302 sense 1571 / 4458 | pins GB/s a chip 0.00 / 0.00 busy 0.00 / 0.00 chips 36 / 45 packs 4 / 15 copies False / False flash 1516 / 1698
+heat from below, W [42.7, 260.5] K [14.2, 60.1] charge lost faster x [4.7, 315.3] life y [562.7, 6.0] -> [352.4, 0.3]
+  reading 100 words, s: multipliers, pins, flash [[0.1, 0.6, 0.8], [0.1, 0.6, 0.7]]
+  reading 2048 words, s: multipliers, pins, flash [[2.3, 12.3, 0.8], [2.3, 11.8, 0.7]]
+  reading 15777 words, s: multipliers, pins, flash [[56.6, 94.5, 6.6], [55.1, 90.7, 5.3]]
+  reading 131072 words, s: multipliers, pins, flash [[3163.8, 785.4, 52.5], [3080.6, 753.7, 42.5]]
+heat from below, W [3.4, 19.3] K [3.4, 14.5] charge lost faster x [1.5, 4.8] life y [562.7, 6.0] -> [546.9, 5.6]
+  reading 100 words, s: multipliers, pins, flash [[1.3, 0.6, 1.0], [1.3, 0.7, 0.8]]
+  reading 2048 words, s: multipliers, pins, flash [[38.9, 13.1, 1.0], [37.9, 14.2, 0.8]]
+  reading 15777 words, s: multipliers, pins, flash [[413.4, 100.5, 8.0], [402.5, 109.4, 6.2]]
+  reading 131072 words, s: multipliers, pins, flash [[4740.8, 835.2, 63.7], [4616.1, 909.2, 49.8]]
+poor end, circuits of 65 nm, V3.2, 20 words: $103, 112 W, mult 144 mend 371 mm2
+poor end, circuits of 55 nm, V3.2, 20 words: $99, 110 W, mult 103 mend 266 mm2
+poor end, circuits of 40 nm, V3.2, 20 words: $94, 105 W, mult 55 mend 141 mm2
+poor end, circuits of 28 nm, V3.2, 20 words: $91, 102 W, mult 27 mend 69 mm2
+the wide machine without its processor, V3.2: [38.1, 75.9]
+|
+|What goes through the pins at 20 words a second|One chip, GB/s|8 chips, GB/s|
+|Experts alone|0.04 / 0.08|0.3 / 0.6|
+|With attention|0.46 / 0.94|3.7 / 7.5|
+|With attention, two small matrices copied into each chip|0.15 / 0.31|1.2 / 2.4|
+| 
+
+|
+|DeepSeek|Words a second|Multiplications, trillion a second|Through the 8 pins of a chip, GB/s|Pins busy|Inside: whole machine|W|Outside: wide pins and a processor|W|
+|V3: looks at every earlier word|20|24.2 / 24.9|0.5 / 0.3|13% / 13%||$44 / $192||66 / 370|$53 / $127|72 / 203|
+|V3: looks at every earlier word|50|60.6 / 62.2|0.4 / 0.8|10% / 32%||$60 / $441||173 / 924|$77 / $240|180 / 507|
+|V3: looks at every earlier word|100|121.1 / 124.4|0.7 / 1.5|21% / 64%||$89 / $1056||347 / 1848|$117 / $432|360 / 1014|
+|V3.2: picks 2,048 earlier words|20|2.5 / 2.6|0.5 / 0.4|13% / 15%||$39 / $103||23 / 112|$44 / $93|28 / 103|
+|V3.2: picks 2,048 earlier words|50|6.3 / 6.5|0.4 / 0.9|12% / 37%||$51 / $217||65 / 281|$56 / $163|69 / 259|
+|V3.2: picks 2,048 earlier words|100|12.6 / 13.0|0.9 / 1.8|24% / 75%||$71 / $733||130 / 562|$76 / $274|138 / 517|
+| 
+
