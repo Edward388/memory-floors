@@ -136,7 +136,7 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 | Short talks, and 14 new words read for each word written | 15 million | 0.34 / 0.0034 | 12 / 11 | ferroelectric / ferroelectric | $29 / $1,829 |
 | Long talks, and 14 new words read for each word written | 0.93 million | 5.4 / 0.054 | 12 / 11 | ferroelectric / ferroelectric | $472 / $29,076 |
 
-사람이 늘어도 자리마다의 쓰기 횟수는 같다(자리가 같이 느니까). 강유전체는 읽을 때도 닳는 것으로 셌고, 배열에서 잰 1e10번을 썼다. 그런데 **만들어진 층은 2층까지만 찾았고 우리는 64 / 8층으로 봤다.** 나쁜 가정 384명에서 대화 자리가 값의 55%(8K) / 93%(128K). 128K에서 HBM과 비기려면 1.5배 싸져야 한다($29,076 -> $19,160).
+사람이 늘어도 자리마다의 쓰기 횟수는 같다(자리가 같이 느니까). 강유전체는 읽을 때도 닳는 것으로 셌고, 배열에서 잰 1e10번을 썼다. 그런데 **기둥 하나에 세로로 쌓은 축전기는 3층까지만 찾았고 우리는 64 / 8층으로 봤다.** 나쁜 가정 384명에서 대화 자리가 값의 55%(8K) / 93%(128K). 128K에서 HBM과 비기려면 1.5배 싸져야 한다($29,076 -> $19,160).
 
 혼자 쓰는 기계의 $139(대화는 저항 칸)도 나쁜 가정이면 하루 약 70만 토큰까지만 5년 간다. 한 사람이면 충분하다.
 
@@ -195,7 +195,23 @@ V3.2, 3.6비트. 값과 5년 전기의 합이 제일 작은 기계. HBM은 HBM4 
 | 32 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
 | 64 | $3.27 | $15,797 | by 1,024 | not up to 4,096 |
 
-만들어진 강유전체 층은 2층까지만 찾았다.
+### 24층을 무엇이 막나 (`model/ferlayers.py`, `results/ferlayers.txt`)
+**우리 계산에서는 막는 것이 없다. 없는 것은 시험이다.** 나쁜 가정의 기본값은 8층 그대로 둔다.
+| Layers | $ for 1 GB, poor case | Volts between 0 and 1 (0.10 needed) | Pulses on a cell that was not chosen, 5 years | Write it again every | Depth of the hole against its width |
+|---|---|---|---|---|---|
+| 8 | $7.41 | 0.18 | 30 billion | 88 minutes | 6 times |
+| 12 | $6.19 | 0.16 | 47 billion | 56 minutes | 9 times |
+| 16 | $4.73 | 0.14 | 64 billion | 41 minutes | 12 times |
+| 24 | $3.27 | 0.11 | 98 billion | 27 minutes | 18 times |
+| 32 | $3.27 | 0.10 (too little) | 132 billion | 20 minutes | 25 times |
+| 64 | $3.27 | 0.06 (too little) | 269 billion | 10 minutes | 49 times |
+
+- **신호:** 층마다 같은 기둥에 전하가 붙어 0과 1의 차이가 준다. 24층은 겨우 되고 32층은 안 된다.
+- **안 고른 칸을 끊으면** 층이 늘어도 신호가 안 준다: 나쁜 가정 24층 $2.67, 64층 $1.21/GB. 64층이면 나쁜 가정에서도 짧은 대화, 긴 대화 모두 4,096명까지 값에서 안 진다(긴 질문 읽기는 안 넣음, 조건이지 우리 값이 아니다). [축전기 64개를 한 트랜지스터에 단 것](https://www.osti.gov/pages/biblio/3029551-towards-scalable-integration-nc-feram-hundreds-layer-stacking)은 만들어졌고 64개 모두 0과 1이 갈렸다(원문 읽음). 그런데 쌓은 것이 아니라 옆으로 놓은 것이고, 끊는 저항이 1조 옴 이상이어야 한다.
+- **옆 칸 흔들림:** 쓰는 전압의 1/3로 100만 번에 전하 6.5% 손해([원문](https://arxiv.org/abs/2604.15131), 읽음). 우리는 5년에 980억 번. 27분마다 다시 쓰면 잰 범위 안이고 수명은 거의 안 쓴다. 그 약한 펄스 자체로 닳는지는 모른다.
+- **구멍:** 폭의 18배. 오늘 낸드보다 얕다.
+- **만들어진 것:** 세로 기둥 하나에 축전기 [3층](https://pure.psu.edu/en/publications/first-demonstration-of-vertical-2t-nc-feram-hybrid-cell-and-its-s/), 다른 강유전체 소자 [4층](https://advanced.onlinelibrary.wiley.com/doi/10.1002/aelm.202400438) (둘 다 검색 요약). 차례로 쌓은 32 Gb 칩은 2층. 8층 강유전체 다이오드는 그림 설명만 보였고 원문이 사람 확인 화면에 막혀 못 읽었다.
+- **가르는 실험:** 24층 기둥 하나. 한 층을 100억 번 읽고, 100만 번마다 전부 다시 쓴다. 맨 위와 맨 아래 층이 0.1 V 이상이면 합격.
 
 ## 웨이퍼가 얼마나 풀리나 (물량만, 값 예측 아님)
 AI 추론이 HBM을 하나도 안 쓸 때. HBM 몫은 TrendForce(2026년 22%, 2027년 30%는 전망). HBM을 추론과 학습으로 나눈 자료는 **못 찾아서** AI 계산의 추론 몫(38~67%)과 같다고 가정했다.

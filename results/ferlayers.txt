@@ -1,0 +1,9 @@
+24 layers, cells not chosen cut off: $2.67 a GB, machine $14311, loses on cost by (short, long) [2048, None]
+64 layers, cells not chosen cut off: $1.21 a GB, machine $10704, loses on cost by (short, long) [None, None]
+layers 8 | V 0.179 (need 0.10), cut off 0.24 | pulses in 5 y 3.0e+10 | rewrite every 88 min, 3.0e-06 of its life | 320 nm deep, 6 times its width
+layers 12 | V 0.156 (need 0.10), cut off 0.24 | pulses in 5 y 4.7e+10 | rewrite every 56 min, 4.7e-06 of its life | 480 nm deep, 9 times its width
+layers 16 | V 0.139 (need 0.10), cut off 0.24 | pulses in 5 y 6.4e+10 | rewrite every 41 min, 6.4e-06 of its life | 640 nm deep, 12 times its width
+layers 24 | V 0.114 (need 0.10), cut off 0.24 | pulses in 5 y 9.8e+10 | rewrite every 27 min, 9.8e-06 of its life | 960 nm deep, 18 times its width
+layers 32 | V 0.096 (need 0.10), cut off 0.24 | pulses in 5 y 1.3e+11 | rewrite every 20 min, 1.3e-05 of its life | 1280 nm deep, 25 times its width
+layers 64 | V 0.060 (need 0.10), cut off 0.24 | pulses in 5 y 2.7e+11 | rewrite every 10 min, 2.7e-05 of its life | 2560 nm deep, 49 times its width
+CC (5e-17, 1e-16) CLIN (1.7e-16, 8e-17)
