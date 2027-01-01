@@ -17,9 +17,9 @@ def loss(cm=10.,f=2.4,w=30e-6,t=8e-6,er=3.4,tan=.008):
     d=2.06e-6/math.sqrt(f); r=1.72e-8*1.3/(1.5*(w+t)*d); return cm/100*(8.686*r/100+91*f*math.sqrt(er*.7+.3)*tan)
 def pads(data=80,pitch=45e-6,rows=2): return (data*1.5+60)*pitch/rows*1e3          # mm of chip edge: data, strobes and ground between, 60 for supply and commands
 def bad(n,q,spare): return 1-(1-q)**n if not spare else 1-(1-q)**(n+1)-(n+1)*q*(1-q)**n
-def flash(e,plan,L,t=(),r=20):
+def flash(e,plan,L,t=(),r=20,cut=1):
     """(with package, without) pieces"""
-    m=B.machine(e,*plan,L=L,t=t,r=r); a=dict(m['o']); n=m['n']; die=CI.array((R.D32['gb']+R.D32['kv'])*Q.RES/m['avg'],L)/n; best=None
+    m=B.machine(e,*plan,L=L,k=cut,t=t,r=r); a=dict(m['o']); n=m['n']; die=CI.array((R.D32['gb']+R.D32['kv'])*Q.RES/m['avg'],L)*B.CUT[cut][e]/n; best=None
     for sp in (False,True):
         k=n+sp; b={x:a[x]*(1+(1/n if sp else 0)) for x in ('cells','reading circuits')}; b['film in place of a package']=k*die*1e-6*ROOM*FILM[e]; b['putting chips on']=k*BOND[e]; b['cover, heat plate']=COVER[e]; b['test']=k*M.TEST[e]*LEFT[e]; q=bad(n,SLIP[e] if 'good' not in t else .001,sp)
         b['thrown away']=(1/(1-q)-1)*sum(b.values()); b['controller']=a['controller']; b['board, power']=a['board, power']

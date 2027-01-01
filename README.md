@@ -42,3 +42,9 @@ Lean 4.36.0 with Mathlib. What is proved is "if the assumptions hold, then this 
 The height and thickness of the wall: Zhirnov, Cavin and Gammaitoni (2014). Heat of clearing: Landauer (1961). Two kinds of failure, series and parallel: Moore and Shannon (1956). That the cost of a bit flattens out with more layers is known from the makers of flash.
 
 Apache License 2.0, see `LICENSE`. No files of others are included.
+
+## Goals that are not reached (December 31, 2026)
+Good / poor assumptions, DeepSeek V3.2, memory alone. Calculated, never built.
+- Flash at $30 / $50: the best point is $45 / $62; $28 / $47 if four further steps are confirmed (`model/goal50.py`).
+- Not flash, at the speed of HBM4 (18 TB/s), $30: $60 / $910 on paper (`model/endgame.py`). The cells were shown with four layers, in other devices.
+- Not flash, 20 words a second, $1: the closest is a pressed film at $8.9 / $671, a range from a theory and not a design (`model/dollar.py`).
