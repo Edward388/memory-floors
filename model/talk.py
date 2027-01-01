@@ -71,7 +71,8 @@ def page():
 """+head('Words','Resistance cells','Fast flash, no SRAM, hidden','Whole memory with resistance cells')+'\n'.join(row_(n,*size(q)) for n,q in (('32K',32768),('128K',131072),('1M',1048576)))+END+f"""
 <p>V3.2 is made for 160K words at most, so the last row is a calculation and not a promise of good answers. There flash would win in the poor case, if the wait can be hidden. At 32K words the cells are rewritten 1.2 million times in 5 years, a little over what that sold chip allows, so a fifth more cells are needed; that is not in the cost.</p>
 <h3 id="down">From ${l[0][1]:.0f} to $40, with poor assumptions</h3>
-<p><b>If the conversation were free, ${x['cost']:.0f} would be left.</b> It is: line ends ${x['lines']*f:.0f}, multipliers ${x['mult']*f:.0f}, sensing and mending ${(x['sense']+x['mend'])*f:.0f}, layers and base that circuits do not fill ${x['store']:.0f}, package, test and power chip ${x['shell']:.0f}. The conversation adds ${con:.0f}.</p>
+<p><a href="#solved">Which of these are solved by drawing, and which must be measured, is told below.</a></p>
+<p><b>If the conversation were free, ${x['cost']:.0f} would be left.</b> It is: line ends ${x['lines']*f:.0f}, multipliers and the wires between chips ${x['mult']*f:.0f}, sensing and mending ${(x['sense']+x['mend'])*f:.0f}, layers and base that circuits do not fill ${x['store']:.0f}, package, test and power chip ${x['shell']:.0f}. The conversation adds ${con:.0f}.</p>
 """+head('Step, the largest at the top; each keeps those above','Whole memory')+'\n'.join(row_('Today' if n is None else n,f'<b>${v:.0f}</b>' if i==k else f'${v:.0f}') for i,(n,v) in enumerate(l))+END+f"""
 <p><b>{k} steps are needed to get under $40.</b> Most rows mean that one of our poor guesses must turn out to be our good one. None was measured for this design, so the poor case stays at ${l[0][1]:.0f}.</p>
 """

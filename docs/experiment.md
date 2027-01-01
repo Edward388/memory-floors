@@ -100,3 +100,26 @@ Also failed: more than 30% of the crossings shorted or broken, or the far cell b
 
 ---
 **한국어 요약.** 준비물: 유리(다음은 플라스틱), 흔한 금속, 산화막 메모리와 다이오드, 폭 10 um 선 3,000개(60 mm). 순서: 아래 선 하나에 위 선 3,000개를 교차시키고, 한 칸만 켠 뒤 그 선에 읽기 전압, 나머지에 절반을 걸어 전류를 잰다. 그 칸을 끄고 다시 재면 새는 전류의 합이다. 제일 나쁜 경우는 나머지가 전부 켜진 때다. **합격: 그때도 고른 칸이 새는 합의 3배 이상**(비율 약 1만). 30배 이상이면 비율 약 10만이고 필름만 $32까지 내려간다. 통과해도 필름 밖으로 나가는 느린 선($491)이 남는다. 연락은 아무 데도 하지 않았다.
+
+# Third experiment: one plain 28 nm chip for line ends, cell size and reading voltage
+For the memory written once (`docs/ten.md`). Written December 31, 2026. Nobody has drawn or ordered it. Money values are calculated, poor case, each one alone: $139 today.
+
+**Idea.** The thin oxide of the smallest transistors of any 28 nm plant is a film that can be broken through once. So a plain chip without any special layer holds our kind of cell. One square millimetre is enough: EUR 9,169 in the [2027 price list](https://europractice-ic.com/schedules-prices-2027) (28 nm, shared wafers, price outside the EU; who may order is for the seller to say). Board, package and wages are not in it.
+
+| Draw | Measure | Pass | Fail | If it passes |
+|---|---|---|---|---|
+| Switches of 12 sizes, 0.05 to 1 um2: single, two in a row, thick oxide | leak while holding 3, 4, 5, 6, 8 V; current when on | two take at most 0.16 um2, hold the writing voltage, pass 50 uA | over 0.5 um2 for two | $101 |
+| 64 lines on one shared circuit | write one line, read the 63 others | no cell changes | a whole line changes | our base is allowed |
+| Oxide cells of 6 sizes, 65,536 of each | voltage and current to break; current at 0.5, 1, 1.5, 2 V | 5 uA at 1 V, the same in the smaller cells | under 1 uA at 1.5 V | $123 |
+| The same, half as large as the smallest cell of the base | the same | as above | as above | $120 |
+| The same, read voltage held | 210 s and 2,100 s at 25 and 85 C; 210 s is 21 billion reads of 10 ns | under 1 in 1,000 changed | more | 5 years of reading |
+| 3,000 cells with diodes on one line | sum of leaks, one chosen cell | chosen at least 3 times the sum | less | long lines |
+
+**Order.** Breaking voltage, then switches at that voltage, then held reading. If the film breaks at 3 V but reading at 1 V breaks unwritten cells, the small switch is of no use.
+
+**What it cannot show.** Layers on top of each other, crossings of 20 nm lines, a diode between metal layers, the price of drawing a layer. Transistor oxide is not our film: a pass means the idea holds at this size, not that our cell works.
+
+**The EUR 8,715 chip** (130 nm, one layer of resistance cells) can show the shared circuit, mending and the currents of resistance cells. It cannot show the size of a 28 nm switch or a film written once.
+
+---
+**한국어 요약.** 특별한 층 없는 28 nm 칩 1 mm2(9,169유로, 2027 가격표)에 스위치 12가지, 회로 하나를 나눠 쓰는 64줄, 산화막 칸 6가지 크기를 그린다. 제일 작은 트랜지스터의 얇은 산화막이 곧 한 번 뚫리는 막이다. 합격: 스위치 둘이 0.16 um2 안에서 새기는 전압을 견디고 50 uA를 흘림, 1 V에서 5 uA, 읽는 전압을 210초(읽기 210억 번) 걸어도 1,000개 중 1개 미만만 변함. 못 보는 것: 층 쌓기, 20 nm 선, 금속 사이 다이오드, 층 그리는 값. 연락은 아무 데도 하지 않았다.

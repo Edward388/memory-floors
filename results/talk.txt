@@ -56,17 +56,17 @@ poor keys 1.02 GB, rest 9.21 GB; reads 138 + 38.9 GB/s (two words looked at, 1.8
       fast flash, 128 Gb SRAM hidden by 2 layers {'cost': 74.24, 'keys': 11.59, 'sram': 36.6, 'chips': 26.05, 'n': 6, 'last': '95 us', 'life': 5.19}
       fast flash, 128 Gb no SRAM shown {'cost': 1774.44, 'keys': 11.59, 'sram': 0.0, 'chips': 1762.85, 'n': 406, 'last': '10 us', 'life': 351.49}
       fast flash, 128 Gb no SRAM hidden by 2 layers {'cost': 50.67, 'keys': 11.59, 'sram': 0.0, 'chips': 39.08, 'n': 9, 'last': '130 us', 'life': 7.79}
-the $110: {'lines': 41.7, 'mult': 19.2, 'sense': 2.3, 'mend': 1.0} base not filled, and layers 34.24674348946506 shell 11.600000000000001 all 110.05938753221204
+the $110: {'lines': 42.1, 'mult': 17.6, 'sense': 7.4, 'mend': 1.1} base not filled, and layers 36.379495077337545 shell 20.6 all 125.19104834734543
 down:
-  (None, 123.48733508420155)
-  ('Circuits at the ends of lines: size, and that they do not shrink', 87.9587876441878)
-  ('Drawing each layer', 64.07360670622144)
-  ('Multipliers idle more of the time', 48.20044505308515)
-  ('Smaller cells: half the area', 42.95960857473492)
-  ('Reading voltage and current, which make heat', 35.280805279886685)
-  ('Package, test, power chip', 31.405805279886682)
-  ('Time of a read', 28.280042345153753)
-  ('Faults on each mm2 and for each layer', 26.02434645371607)
-  ('A chosen cell against half-chosen ones', 24.23772903481798)
-  ('2 bits in a cell', 17.402688227669522)
-  ('Multipliers for weights of 4 bits, exact', 14.516187951981937)
+  (None, 138.61899589933495)
+  ('Circuits at the ends of lines: size, and that they do not shrink', 101.46898025097735)
+  ('Drawing each layer', 74.91922105275631)
+  ('Multipliers: 16-bit numbers, and wires between chips', 58.3425659074333)
+  ('Time of a read', 50.12116148483791)
+  ('Package, test, power chip', 44.14616148483791)
+  ('Smaller cells: half the area', 38.94978006937964)
+  ('Reading voltage and current, which make heat', 31.610584326603473)
+  ('A chosen cell against half-chosen ones', 27.442571793716986)
+  ('2 bits in a cell', 21.622896450857862)
+  ('Multipliers for weights of 4 bits, exact', 18.290764001252054)
+  ('Faults on each mm2 and for each layer', 17.01694147967236)

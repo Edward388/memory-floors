@@ -69,7 +69,7 @@ def page():
 <p><b>A new model, when the contents are printed:</b> new plates for ${n*m[0]/1e6:.1f} / {n*m[1]/1e6:.0f} million, months in the plant, and a new board for {d([p[e][0]-p[e][2]-p[e][3] for e in e2])} plus its share of the plates. With cells written once it is a board and hours.</p>
 <p><b>Cells printed wrong:</b> a fault on a plate is the same in each chip, so one list mends all; those bits are kept in cells that can be written. Single dead cells are mended by the 6% of extra bits. For dead lines we keep {SPARE[0]*100:.1f}% / {SPARE[1]*100:.1f}% of the data again in resistance cells, for less than $0.1 / {d([p[1][3]])}.</p>
 <p><b>Weakest here:</b> the size of a switch, {HV[0]} / {HV[1]} um<sup>2</sup> for two, and the cost of a pressed plate. We found no public number for either.</p>
-<p><b>The voltage for reading.</b> The good case now reads at 1 V, not 0.5 V. If 0.5 V worked, our design would cost ${volt((.5,1.5),0):.0f} and not ${sh[0][0]:.0f}. The poor case stays at 1.5 V. A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> on such cells gives their current at 2 V; if ours need 2 V, the poor case is ${volt((1.,2.),1):.0f} and not ${sh[1][0]:.0f}.</p>
+<p><b>The voltage for reading.</b> Good 1 V, poor 1.5 V. <a href="#readvolt">All voltages side by side are below.</a> A <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7830697">patent</a> on such cells gives their current at 2 V; if ours need 2 V, the poor case is ${volt((1.,2.),1):.0f} and not ${sh[1][0]:.0f}.</p>
 """
 def volt(v,e):
     with use(VR=v): return today(e,64)[0]

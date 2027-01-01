@@ -17,12 +17,13 @@ DVF=(.05,.1); LF=(64,8)  # E: V to tell; layers tried. Made: two (32 Gb, one cap
 PT=(0.,.06)              # um2 of base for the transistor of a pillar; good: a film transistor in the pillar itself. E
 FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide); over 1e12 in single capacitors (the review)
 HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the poor end does not let them shrink with the base
+TABLE=dict(busy=(1.145,.642),link=(8.7,89.5),peak=(2.13,3.21)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
 NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
-def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False):
-    """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory"""
+def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=100.,sx=None):
+    """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory; die: mm2 of a chip at most; sx: how much faster than the average bits must be read"""
     BITS=bits_ or E.N*E.CODE
     x=lambda n,t:t[0] if n in good else t[e]
-    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; mult=(V.work(E.USE[0] if 'USE' in good else e,w)*mm if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
+    sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; u_=0 if 'USE' in good else e; tab=mul and sx is None; sx=sx or (TABLE['peak'][u_] if tab else 1.); mult=((V.work(u_,w)*mm*(TABLE['busy'][u_] if tab else 1.)+(TABLE['link'][u_]*w/W0 if tab else 0.)) if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=2**bits-1; best=None
     drv=x('DRV',E.DRV); drv=drv/share+(x('SW',SWITCH) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
     c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/lv
     for l in [z for z in (1,2,4,8,12,16,24,32,48,64,96,128,192,256,384) if z<=cap]:
@@ -35,10 +36,11 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
             else:
                 if k>top: continue
                 t=x('TAU',E.TAU)+k*x('CC',E.CC)*x('DV',E.DV)/x('ION',E.ION); ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+k/64/4)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
-            cells=BITS/bits*c0*cell*1e-6/l; m=rb*t/bits; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*lv*1e-6*sz; area=max(cells,lines+sense+mult+mend)
-            top_=l*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP); n=max(1,math.ceil(area/100)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**l
+            cells=BITS/bits*c0*cell*1e-6/l; m=rb*t/bits; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*sx*lv*1e-6*sz; area=max(cells,lines+sense+mult+mend)
+            top_=l*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP); n=max(1,math.ceil(area/die)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**l
             s=lambda a,u:a*u/E.WAF/y; she=0 if 'SHE' in good else e
             sh=n*(H.BIG[she]*0+ (.05,.2)[she]+M.TEST[she]*H.QUICK)+(1.,3.)[she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
+            if tab: sh+=n*MATE(she)
             if guest: sh-=(1.,3.)[she]+H.POWER[she] if bare else H.BIG[she]+H.POWER[she]
             used=lines+sense+mult+mend; o=dict(circ=s(used,base),store=s(area-used,base)+s(area,top_),shell=sh,L=l,k=k,area=area,cells=cells,lines=lines,sense=sense,mult=mult,mend=mend,n=n,W=(pj+E.LOC[e])*1e-12*rb,t=t); o['cost']=o['circ']+o['store']+sh
             if o['W']<=HOT and (best is None or o['cost']<best['cost']): best=o
@@ -66,7 +68,7 @@ def same(kind='res'):
     """one design for both ends: bits and base chosen by the poor end"""
     c=min(((cost(1,kind,**pick(dict(ALL,bits=b,node=n),1)),b,n) for b in (1,2,3) for n in NODE)); return [cost(0,kind,**pick(dict(ALL,bits=c[1],node=c[2]),0)),c[0],c[1],c[2]]
 GROUP={ # what is poor, taken together by cause
- 'A chosen cell against half-chosen ones':('NLIN',),'Circuits at the ends of lines: size, and that they do not shrink':('DRV','SW','HV'),'Drawing each layer':('DRAW',),'Reading voltage and current, which make heat':('VR','SENSE'),'Faults on each mm2 and for each layer':('LOSS','YL'),'Multipliers idle more of the time':('USE',),
+ 'A chosen cell against half-chosen ones':('NLIN',),'Circuits at the ends of lines: size, and that they do not shrink':('DRV','SW','HV'),'Drawing each layer':('DRAW',),'Reading voltage and current, which make heat':('VR','SENSE'),'Faults on each mm2 and for each layer':('LOSS','YL'),'Multipliers: 16-bit numbers, and wires between chips':('USE',),
  'Package, test, power chip':('SHE',),'Size of a cell':('CELL',),'Charge of a cell':('PR','AR','CLIN'),'A transistor in the base for each pillar':('PT',),'Smallest voltage a circuit can tell':('DVF',),'Holes, stairs, layers':('FIX','STEP','LMAX','LF'),'Time of a read':('TAU','TF','CC','SA')}
 def block(kind='res',n=5,savings=True):
     b,node=(together(kind)[1][1:] if savings else (1,'28')); a=pick(dict(ALL,bits=b,node=node),1) if savings else {}; got=[]; g=(); o=[(None,cost(1,kind,**a))]
@@ -118,7 +120,7 @@ def page():
 <li><b>No number of machines brings any of them under $10 today.</b> With every saving, and $307 million of starting cost at 7 nm, the good case gets under $10 after {g7/1e6:.0f} million machines. The poor case never does, and never gets under $40.</li>
 <li><b>Ferroelectric cells lose their bit when read,</b> in the kind that can be packed most densely: <a href="https://arxiv.org/html/2504.09713v1">the charge is read by emptying it</a>, and each read must write it back. In 5 years that is {E.PERWORD[0]*W0/303e9*E.Y/1e9:.1f} / {E.PERWORD[1]*W0/303e9*E.Y/1e9:.1f} billion times on average, and 21 billion in the part that each word needs. Over 10 billion was shown in a 22 nm array, by a slide we read in an extract. So at 250 words it holds if data change places, and at the full speed of HBM4 it is at the edge.</li>
 <li><b>Others work on that kind.</b> <a href="https://www.keplercompute.com/">Kepler</a> says it stacks ferroelectric memory on 28 nm logic and that a line was made ready in eight months. It announces samples for the end of 2026. Cost, layers, number of writes and way of reading are not published, so we do not compare.</li>
-<li><b>What would narrow the poor case of the cell we chose?</b> A line-end circuit of 28 nm that stands the writing voltage, takes less than 1 um<sup>2</sup> and serves 64 lines, with two switches for each. A price from a maker for drawing one more layer. How busy the multipliers are, which a program can show without any chip. And the leak of 3,000 half-chosen cells on one line.</li>
+<li><b>What would narrow the poor case of the cell we chose?</b> A line-end circuit of 28 nm that stands the writing voltage, takes less than 1 um<sup>2</sup> and serves 64 lines, with two switches for each. A price from a maker for drawing one more layer. Whether numbers of 8 bits give the same answers as 16, which a program can show without any chip. And the leak of 3,000 half-chosen cells on one line.</li>
 </ul>
 '''
 if __name__=='__main__':
