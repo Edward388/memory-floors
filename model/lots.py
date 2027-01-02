@@ -33,16 +33,21 @@ def share(kind,Tn,s,g,v):
     return u,b
 def reach(a,T_):                                     # a short wave stops at the first dead line: share of the block it reaches, lines alive
     return (1-a)*(1-(1-a)**T_)/a/T_ if a>0 else 1.
+NODE='28'; SNAPS=None; MIX=None      # docs/wave14.md: the base; how much is left of the circuit that takes over from the film, (good, plain), None: as the node for the good case and all of it for the plain one; what is kept in two states, as ten.MIX
 def one(kind,e,tab,v=None,w=W,bits=1.,only=None):
+    sz,wafer=T.NODE[NODE]; base=E.BASE*wafer/T.NODE['28'][1]; sn=1. if NODE=='28' else (SNAPS or (sz,1.))[e]; mix=MIX[e] if MIX else None; ML=3*T.MLS[e]
     x=lambda n:v[n] if v and n in v else H.P[n][e]; sg=v['SIG'] if v and 'SIG' in v else SIG[e]; gg=v['G'] if v and 'G' in v else G[e]
-    rb=E.PERWORD[e]*w*8*E.CODE*bits; mult=T.V.work(e,w)*(.5,.6)[e]*tab['busy'][e]+tab['link'][e]; mend=rb/E.CODE/8e9*E.MEND; best=None; a=x('DEAD'); n_=H.BITS*bits*(1+H.A4*(x('COPY')-1)); S=H.S
+    rb=E.PERWORD[e]*w*8*E.CODE*bits; mult=T.V.work(e,w)*(.5,.6)[e]*tab['busy'][e]+tab['link'][e]; mult*=sz; mend=rb/E.CODE/8e9*E.MEND*sz; best=None; a=x('DEAD'); n_=H.BITS*bits*(1+H.A4*(x('COPY')-1)); S=H.S
     use={}
     for Tn in TS:
         u,b=share(kind,Tn,sg,gg,E.VR[e]); use[Tn]=(u*(reach(a,Tn) if kind=='wave' else 1-a),b)
     uc,bc=use[min(4,max(use)) if kind=='wave' else 8]      # crossing lines: a wave does best in blocks of 4, since a dead line stops it
-    for l in (4,8,12,16,24,32,48,64,96):
-        if l>E.LMAX[e]: continue
+    for l in T.layers(E.LMAX[e],lambda:best,(4,8,12,16,24,32,48,64,96)):
         for k in (256,512,1024,1536,2048,2560,4096):
+            if mix:
+                o=mixed(kind,e,l,k,x,tab,rb,n_,use,uc,bc,S,mix,ML,sz,sn,base,mult,mend,w)
+                if o and (best is None or o['cost']<best['cost']): best=o
+                continue
             t=E.TAU[e]+k*E.CC[e]*x('SWING')/E.ION[e]+.19*T.RL[e]*E.CC[e]*k*k+x('STEP')*1e-9
             if k>T.DIODE[e]/3 or E.ION[e]*T.RL[e]*k/2*k/S>T.SAG*E.VR[e]*k/8: continue
             lift=(LIFT+LINE*8)*(1.5 if kind=='lots' else 0.)                          # charging a group again; half of the groups need a second time
@@ -52,11 +57,33 @@ def one(kind,e,tab,v=None,w=W,bits=1.,only=None):
                 if u<.02 or uc<.02: continue
                 each=row+(b-1)*t+b*LIFT+((LIFT+LINE*Tn)*1.5/(Tn*u) if kind=='lots' else 0.); c=max(rb*each/S*tab['peak'][e],n_/(k*S*l))
                 need=.96*n_/EXPERTS/(c*S)/(Tn*u); c*=math.ceil(need-1e-9)/need if need<1 else min(2.,math.ceil(need-1e-9)/need)   # an expert takes whole blocks
-                cells=n_*E.FLAT*1e-6/l*(1+x('CHAIN')/(k*.04))**2/(u*uc)*k/(k-NAME); start=n_/(k*Tn*u*uc*l)*x('SNAP')*1e-6; take=c*x('SNAP')*1e-6; circ=take+start+mult+mend; area=max(cells,circ); n=max(1,math.ceil(area/tab['die'][e]))
-                y=.9*math.exp(-area/n*E.LOSS[e])*(1-E.YL[e])**l; q=lambda A,U:A*U/E.WAF/y; lay=q(area,(l+1)*x('LAYER')); sh=n*(T.Q.WIRE[e]+T.M.TEST[e]*T.H.QUICK+T.MATE(e))+T.H.BIG[e]+T.H.POWER[e]; tk=T.extra(e,w)
-                o=dict(cost=q(area,E.BASE)+lay+sh+tk,base=q(area,E.BASE),layers=lay,shell=sh,talk=tk,L=l,k=k,T=Tn,use=u,cols=uc,beats=b,n=n,area=area,cells=cells,start=start,take=take,mult=mult,mend=mend,ns=each*1e9,plain_ns=S*t*1e9,fires=H.rep()['expert'][1]*2*b*max(1.,1/need))
-                if best is None or o['cost']<best['cost']: best=o
+                cells=n_*E.FLAT*1e-6/l*(1+x('CHAIN')/(k*.04))**2/(u*uc)*k/(k-NAME); start=n_/(k*Tn*u*uc*l)*x('SNAP')*1e-6; start*=sn; take=c*x('SNAP')*1e-6*sn; circ=(take+start+mult+mend)*(1+T.OFF[e] if T.SAVE else 1.); area=max(cells,circ); n=max(1,math.ceil(area/tab['die'][e]))
+                y=T.works(e,area/n,l,T.ZONE[e],E.YL[e]) if T.SAVE else .9*math.exp(-area/n*E.LOSS[e])*(1-E.YL[e])**l; q=lambda A,U:A*U/E.WAF/y; lay=q(area,(l+1)*x('LAYER')); sh=n*(T.Q.WIRE[e]+T.M.TEST[e]*T.H.QUICK*(T.MORE[e] if T.SAVE else 1.)+T.MATE(e))+T.H.BIG[e]+T.H.POWER[e]; tk=T.extra(e,w)
+                o=dict(cost=q(area,base)+lay+sh+tk,base=q(area,base),layers=lay,shell=sh,talk=tk,L=l,k=k,T=Tn,use=u,cols=uc,beats=b,n=n,area=area,cells=cells,start=start,take=take,mult=mult,mend=mend,ns=each*1e9,plain_ns=S*t*1e9,fires=H.rep()['expert'][1]*2*b*max(1.,1/need))
+                if best is None or o['cost']<best['cost']*(1-1e-9) or (o['cost']<=best['cost']*(1+1e-9) and o['k']<best['k']): best=o
     return best or dict(cost=9999.)
+def mixed(kind,e,l,k1,x,tab,rb,n_,use,uc,bc,S,mix,ML,sz,sn,base,mult,mend,w):
+    """long lines with two states in some layers, short lines with four in the others. k1: cells on a long line. A film tells only above from below, so four states are read twice, 2 bits"""
+    if l<2 or k1>T.DIODE[e]/3 or E.ION[e]*T.RL[e]*k1/2*k1/S>T.SAG*E.VR[e]*k1/8: return None
+    tm=lambda k,m:E.TAU[e]*(max(1.,T.SLOWI*m/E.ION[e]) if m>1 else 1.)+k*E.CC[e]*x('SWING')*m/E.ION[e]+.19*T.RL[e]*E.CC[e]*k*k+x('STEP')*1e-9
+    t1=tm(k1,1.); best=None; q0,q1=mix; c1=n_*q0; c2=n_*(1-q0)*T.MLC[e]/2; l1=min((z for z in {max(1,min(l-1,int(l*c1/(c1+c2))+j)) for j in (0,1)}),key=lambda z:max(c1/z,c2/(l-z))); l2=l-l1
+    for k2 in (128,256,384,512,768,1024,1536,2048):
+        if k2>min(k1,T.DIODE[e]/3/ML) or E.ION[e]*T.RL[e]*k2/2*k2/S>T.SAG*E.VR[e]*k2/8: continue
+        t2=tm(k2,ML)
+        for Tn in TS:
+            u,b=use[Tn]
+            if u<.02 or uc<.02: continue
+            lift=(LIFT+LINE*8)*(1.5 if kind=='lots' else 0.); each=lambda t:S*t*bc+lift+(b-1)*t+b*LIFT+((LIFT+LINE*Tn)*1.5/(Tn*u) if kind=='lots' else 0.)
+            a1=rb*q1*each(t1)/S; a2=rb*(1-q1)*T.MLC[e]*each(t2)/S          # 2 reads for 2 bits
+            fa=a1/(a1+a2); fb=q1
+            for i in range(5):
+                f=min(.999,max(.001,fa+(fb-fa)*i/4)); g=max(q1/f,(1-q1)/(1-f)); c=max(max(a1/f,a2/(1-f))*tab['peak'][e],c1/(k1*S*l1),c2/(k2*S*l2))
+                need=.96*(c1+c2)/EXPERTS/(c*S)/(Tn*u); c*=math.ceil(need-1e-9)/need if need<1 else min(2.,math.ceil(need-1e-9)/need)
+                fl=lambda c_,k,l_:c_*E.FLAT*1e-6/l_*(1+x('CHAIN')/(k*.04))**2/(u*uc)*k/(k-NAME); cells=max(fl(c1,k1,l1),fl(c2,k2,l2)); start=(c1/k1/l1+c2/k2/l2)/(Tn*u*uc)*x('SNAP')*1e-6*sn; take=c*x('SNAP')*1e-6*sn*(1+T.MODES[e])
+                mu=mult*g; circ=(take+start+mu+mend)*(1+T.OFF[e] if T.SAVE else 1.); area=max(cells,circ); n=max(1,math.ceil(area/tab['die'][e])); y=T.works(e,area/n,l,T.ZONE[e],E.YL[e]) if T.SAVE else .9*math.exp(-area/n*E.LOSS[e])*(1-E.YL[e])**l
+                q=lambda A,U:A*U/E.WAF/y; lay=q(area,(l+1)*x('LAYER')); sh=n*(T.Q.WIRE[e]+T.M.TEST[e]*T.H.QUICK*(T.MORE[e] if T.SAVE else 1.)+T.MATE(e))+T.H.BIG[e]+T.H.POWER[e]; tk=T.extra(e,w); o=dict(cost=q(area,base)+lay+sh+tk,base=q(area,base),layers=lay,shell=sh,talk=tk,L=l,k=k1,k2=k2,T=Tn,use=u,cols=uc,beats=b,n=n,area=area,cells=cells,start=start,take=take,mult=mu,mend=mend,ns=each(t2)*1e9)
+                if best is None or o['cost']<best['cost']*(1-1e-9) or (o['cost']<=best['cost']*(1+1e-9) and o['k']<best['k']): best=o
+    return best
 OWN={**H.OWN,'spread of thresholds':('SIG',),'pull between lines':('G',)}
 P_=None
 def price(kind,tab,u):

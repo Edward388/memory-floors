@@ -62,10 +62,14 @@ def build(e,*a,**k):
     import timing as T
     if k.get('mul') is False or k.get('inside') is False or (len(a)>1 and not a[1]) or not T.ON: return _build(e,*a,**k)
     v=[_build(e,*a,**dict(k,sx=x)) for x in ((1.,) if k.get('rb',RB)==RB else (1.1,1.2,1.3,1.5,1.7,2.,2.5,3.2,4.,5.))]; return min((x for x in v if x),key=lambda x:x['cost'],default=None)
+def every(cap,best,st=(1,2,4,8,16,32,64,96,128)):
+    """numbers of layers: in steps, then each one between the neighbors of the best step"""
+    yield from (x for x in st if x<=cap)
+    if best() and best()['L'] in st: i=st.index(best()['L']); yield from (x for x in range(st[i-1]+1 if i else 1,(st+(129,))[i+1]) if x<=cap and x!=st[i])
 def _build(e,kind='hole',inside=True,short=True,each=False,join='grown',L=None,n=None,rb=RB,words=None,node=1.,base=None,lmax=None,tau=None,nl=None,cell=None,mul=True,sx=1.):
     """cheapest machine. inside: multipliers under the cells; short: length of line free; each: circuits on each layer"""
     speed=words or FULL; words=WORDS[e] if words is None else words; bits=N*CODE; top=(nl or NLIN[e])/3; best=None; base=base or BASE
-    for l in ([L] if L else [x for x in (1,2,4,8,16,32,64,96,128) if x<=(lmax or LMAX[e])]):
+    for l in ([L] if L else every(lmax or LMAX[e],lambda:best)):
         for k in ([n] if n else ([2**i for i in range(4,15) if 2**i<=top]+[top] if short is True else [top] if not short else [short])):
             t=(tau or TAU[e])+k*CC[e]*DV[e]/ION[e]; m=rb*CODE*t; ends=bits/k*(1+1/8)                # E: a word plane shared by many lines counts an eighth
             cells=bits*(cell or (CELL[e] if kind=='hole' else FLAT))*1e-6/l; cir=(m*SA[e]*sx+ends*DRV[e])*1e-6*node; mult=(0.+(0 if inside else 2*rb/8e9*V.HPHY[e]))*node; mend=rb/8e9*MEND*node

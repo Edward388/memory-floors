@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The main goal: a new memory, V3.2 as a whole, one person, 250 words a second, package and test included, under $10. Three cells on the same base: resistance, written once, ferroelectric. CALCULATED, NEVER BUILT. (good end, plain end)
 Floor terms: area for a bit, circuits for speed. Multipliers are under the cells and in this cost; the small chip that runs the program is not ($1.3 / 3.8)."""
-import math,itertools
+import functools,math,itertools
 import endgame as E,firstcost as FC
 R,Q,S,F,M,H,V,I,D=E.R,E.Q,E.S,E.F,E.M,E.H,E.V,E.I,E.D; e2=(0,1); AIM=(10.,50.); WAS=40.; W0=250.; BITS=E.N*E.CODE      # AIM: $ of making; the plain line was WAS until January 1, 2027
 STIFF=(False,False)      # how large the circuit that tells 0 from 1 stays on a smaller base: False as logic, True or 1 not smaller, or a factor; used in cross.py and sense.py
@@ -26,8 +26,38 @@ DVF=(.05,.1); LF=(64,8)  # E: V to tell; layers tried. Made: two (32 Gb, one cap
 PT=(0.,.06)              # um2 of base for the transistor of a pillar; good: a film transistor in the pillar itself. E
 FERE=1e10                # S2: write cycles shown in a 22 nm array (same slide); over 1e12 in single capacitors (the review)
 HOT=200.                 # W: the most for the memory, as asked for the last goal. hv: circuits at line ends must stand the writing voltage, so the plain end does not let them shrink with the base
-TABLE=dict(busy=(0.9232,0.7197),link=(7.14,63.75),peak=(2.754,2.826),die=(100.0,100.0)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
+TABLE=dict(busy=(0.8331,0.7197),link=(6.819,63.75),peak=(3.315,2.826),die=(100.0,100.0)); MATE=lambda e:(.05,.2)[e]+Q.WIRE[e]+M.TEST[e]*H.QUICK     # from the timetable of busy.py (checked there): mm2 of multipliers against the old guess; mm2 of wires between chips and to the small conversation chip on each; how much faster than the average weights must be read
 NO=dict(cost=math.inf,circ=math.inf,store=math.inf,shell=math.inf,L=0,k=0,area=0,cells=0,lines=0,sense=0,mult=0,mend=0,n=0,W=0,t=0)
+# docs/salvage.md, all E. Off unless salvage.py switches them on. Each (good, plain)
+FINE=True                      # look at every number of layers, not at steps of a half. Since Jan 1, 2027 everywhere; before, in steps
+SAVE=False; KILL=(.1,.3); ZONE=(1.,2.); OFF=(.02,.05); NEXT=(.1,.3); CLUMP=(2.,2.); MORE=(1.25,1.5)      # faults that no spare saves; mm2 of a part that can be switched off; its switches, share of the circuits; a fault kills the next part too; clustering; more testing
+TWO=False; PAIR=(.65,.9); PFLT=(1.5,2.); PROOM=(1.,1.2); PSIG=(1.1,1.3)      # one plate for two layers: price against two plates; faults of a layer; room of a cell; signal
+def works(e,a,l,parts_mm2,yl):
+    """share of chips that work over (1 + spare), for models with a search of their own: a mm2 of one chip, l layers, yl lost for each"""
+    fa=a*E.LOSS[e]; fl=-l*math.log(1-yl); pa=max(1.,a/parts_mm2); z,_=keeps(float('%.3g'%fa),float('%.3g'%fl),float('%.4g'%pa),KILL[e],NEXT[e],CLUMP[e]); return .9*z/(1+(1-KILL[e])*fl/pa/l)
+@functools.lru_cache(200000)
+def keeps(a,lay,parts,kill,nxt,alpha):
+    """(share of chips that work) / (1 + spare parts), best number of spares. a, lay: mean faults of the area and of the layers on one chip"""
+    lam=(1-kill)*a; dead=math.exp(-kill*(a+lay)); best=0.
+    for al in (alpha,1e6):
+        p=[(1+lam/al)**-al]
+        for i in range(1,13): p.append(p[-1]*(al+i-1)/i*lam/(al+lam))
+        q=[]                                        # q[j]: chance that j parts are dead, each fault takes 1 or 2
+        for j in range(13): q.append(sum(p[n]*math.comb(n,j-n)*nxt**(j-n)*(1-nxt)**(2*n-j) for n in range((j+1)//2,j+1)))
+        c=0.; b=(0.,0)
+        for j in range(13):
+            c+=q[j]; b=max(b,(c*parts/(parts+j),j))
+        if not best or b[0]<best[0]: best=b
+    return dead*best[0],best[1]
+# docs/mix.md. MIX: None, or for (good, plain) the share of the stored bits kept in two states and the share of what is read from them; the rest is in four
+APART=False      # docs/mix.md, 4: two kinds of layers, long lines for two states and short ones for four
+MIX=None; MODES=(.03,.08)       # E: room for a circuit that reads both ways
+STEPS=(1,2,4,8,12,16,24,32,48,64,96,128,192,256,384)
+def layers(cap,best,STEPS=STEPS):
+    """numbers of layers to try: the steps, and with FINE then every number between the neighbors of the best step"""
+    yield from (z for z in STEPS if z<=cap)
+    b=best()
+    if FINE and b: i=STEPS.index(b['L']); yield from (z for z in range(STEPS[i-1]+1 if i else 1,(STEPS+(385 if len(STEPS)>9 else 129,))[i+1]) if z<=cap and z!=b['L'])
 def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,share=64,node='28',nl=None,good=(),bits_=None,rb_=None,guest=False,die=None,sx=None,dio=False,film=False,lv=None):
     """the cheapest. good: names of things taken from the good end. bits_, rb_: another amount to keep and bits to read a second; guest: it shares the package and power chip of a larger memory; die: mm2 of a chip at most; sx: how much faster than the average bits must be read"""
     BITS=(bits_ or E.N*E.CODE)*(MLC[e] if bits>1 else 1.)
@@ -36,8 +66,14 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
     sz,base=NODE[node]; hv=sz if (e==0 or 'HV' in good) else max(sz,1.); rb=rb_ or E.PERWORD[e]*w*8*E.CODE; u_=0 if 'USE' in good else e; tab=mul and sx is None; sx=sx or (TABLE['peak'][u_] if tab else 1.); die=die or (TABLE['die'][u_] if tab else 100.); mult=((V.work(u_,w)*mm*(TABLE['busy'][u_] if tab else 1.)+(TABLE['link'][u_]*w/W0 if tab else 0.)) if mul else 0.)*sz; mend=rb/E.CODE/8e9*E.MEND*sz; lv=lv or 2**bits-1; rb*=MLC[e] if bits>1 else 1.; ML=lv*MLS[e] if bits>1 else 1.; best=None
     DR=x('DRV',E.DRV); drv=DR/share+(x('SW',SWITCH) if share>1 else 0.)        # E: a small switch for each line when `share` lines use one circuit
     c0=x('CELL',E.CELL) if kind!='once' else E.FLAT; cap=lmax or (x('LF',LF) if kind=='fer' else x('LMAX',E.LMAX)); r=nl or x('NLIN',E.NLIN if kind=='res' else DIODE); top=r/3/(lv if kind=='fer' else ML); top=top if kind=='fer' else min(top,SAG*x('VR',E.VR)/(x('ION',E.ION)*x('RL',RL)/2))
-    for l in [z for z in (1,2,4,8,12,16,24,32,48,64,96,128,192,256,384) if z<=cap]:
-        for k in [2**i for i in range(4,15)]+([1536,2560,3072,3333]+[top] if kind!='fer' else []):
+    on=1+x('OFF',OFF) if SAVE else 1.; two=TWO and kind=='once'; sig=x('PSIG',PSIG) if two else 1.
+    if two: c0*=x('PROOM',PROOM)
+    mix=MIX[e] if MIX and mul and bits>1 and kind=='once' else None; all_=BITS/bits; raw=rb/MLC[e] if mix else 0.
+    if mix: all_=E.N*E.CODE*(mix[0]+(1-mix[0])*MLC[e]/bits)          # cells
+    for l in layers(cap,lambda:best):
+        if best and kind!='fer' and all_*c0*cell*1e-6/l*(base+((l+1)*x('DRAW',E.DRAW)*(x('PAIR',PAIR) if two and l>1 else 1.) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP)))/E.WAF/.9>=best['cost']: continue        # the cells alone, with no fault, already cost more
+        ks=[2**i for i in range(4,15)]+([1536,2560,3072,3333]+[top] if kind!='fer' else []); top1=min(r/3,SAG*x('VR',E.VR)/(x('ION',E.ION)*x('RL',RL)/2)) if mix else 0
+        for k,k1 in ([(a,b) for a in ks if 200<a<=top for b in [1024,1536,2048,2560,3072,4096,top1] if a<=b<=top1] if mix and APART and l>1 else [(a,a) for a in ks]):
             if kind=='fer':
                 q=x('PR',PR)*x('AR',AR)/lv; c=k*x('CC',E.CC)+l*x('CLIN',CLIN)
                 if q/c<x('DVF',DVF): continue
@@ -45,19 +81,32 @@ def mach(e,kind='res',w=W0,mul=True,bits=1,cell=1.,lmax=None,bare=False,mm=1.,sh
                 pt=BITS/bits/l*x('PT',PT)
             else:
                 if k>top: continue
-                t=x('TAU',E.TAU)*(max(1.,SLOWI*ML/x('ION',E.ION)) if ML>1 else 1.)+k*x('CC',E.CC)*x('DV',E.DV)*ML/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k*k; ends=BITS/bits/k*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k))*(SWING[e] if dio else 1.)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
-            sh_=share; m=rb*t/bits; one=m*sx*k*k*bits/BITS                       # one: cells read at once in a field of k x k on one layer, if the data lie evenly over all fields
+                t=x('TAU',E.TAU)*(max(1.,SLOWI*ML/x('ION',E.ION)) if ML>1 else 1.)+k*x('CC',E.CC)*x('DV',E.DV)*sig*ML/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k*k; ends=((E.N*E.CODE*(mix[0]/k1+(1-mix[0])*MLC[e]/bits/k)) if mix else all_/k)*(1+1/8); pt=0.; pj=(k*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k))*(SWING[e] if dio else 1.)+x('ION',E.ION)*x('VR',E.VR)*t+x('SENSE',E.SENSE))*1e12
+            sh_=share; m=rb*t/bits; gm=1.
+            if mix:
+                t1=x('TAU',E.TAU)+k1*x('CC',E.CC)*x('DV',E.DV)*sig/x('ION',E.ION)+.19*x('RL',RL)*x('CC',E.CC)*k1*k1; a1=raw*mix[1]*t1; a2=raw*(1-mix[1])*MLC[e]*t/bits; w_=None; fa=a1/(a1+a2*lv); fb=mix[1]
+                for i in range(7):        # share of the time given to what is in two states: the best lies between the share that levels the sensing circuits and the one that levels the multipliers
+                    f=min(.999,max(.001,fa+(fb-fa)*i/6)); g=max(mix[1]/f,(1-mix[1])/(1-f)); cs=max(a1/f,a2*lv/(1-f)); u=cs*x('SA',E.SA)*(sz if STIFF[e] is False else float(STIFF[e]))*sx*(1+x('MODES',MODES))+mult*1e6*g
+                    if w_ is None or u<w_[0]: w_=(u,cs,g,max(a1/f,a2/(1-f)),a1/f,a2/(1-f))
+                m=w_[3]; gm=w_[2]; comp=w_[1]*(1+x('MODES',MODES)); pj=(pj*(1-mix[1])*MLC[e]+mix[1]*(k1*x('CC',E.CC)*x('VR',E.VR)**2*(1+E.REST(k1))*(SWING[e] if dio else 1.)+x('ION',E.ION)*x('VR',E.VR)*t1+x('SENSE',E.SENSE))*1e12)/MLC[e]
+            if mix and APART: n1=E.N*E.CODE*mix[0]; one1=w_[4]*sx*k1*k1/n1; one=w_[5]*sx*k*k/(all_-n1) if all_>n1*1.0001 else 0.
+            else: one=m*sx*k*k/all_; one1=0.
+            one_=one; one=max(one,one1*k/k1)                       # one: cells read at once in a field of k x k on one layer, if the data lie evenly over all fields
             while kind!='fer' and sh_>1 and one>(FREE-(AGAIN[e] if dio and sh_>1 else 0))*k/sh_: sh_/=2       # fewer lines to a circuit where much is read at once
             drv=DR/sh_+(x('SW',SWITCH)*(2 if kind=='fer' else 1) if sh_>1 and not film else 0.)        # ferroelectric: still two, a floating line may disturb a cell that reading empties; not studied
-            if kind!='fer' and (one*x('ION',E.ION)*x('RL',RL)*k/8>SAG*x('VR',E.VR)): continue      # each circuit reads one line of its group; the current of a word line, which up to 8 layers share as one switch, must not pull it down
-            cells=BITS/bits*c0*cell*1e-6/l; lines=(ends*drv+pt)*1e-6*hv; sense=m*x('SA',E.SA)*sx*lv*1e-6*(sz if STIFF[e] is False else float(STIFF[e])); area=max(cells,lines+sense+mult+mend)
-            nf=math.ceil(ends*x('FILM',FILM)*1e-6/area) if film and sh_>1 else 0; top_=((l+1)*x('DRAW',E.DRAW) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP))+nf*x('FILMC',FILMC); n=max(1,math.ceil(area/die)); y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-x('YL',E.YL))**(l+nf)
-            s=lambda a,u:a*u/E.WAF/y; she=0 if 'SHE' in good else e
-            sh=n*(BARE[0][she]+M.TEST[she]*H.QUICK)+BARE[1][she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
+            if kind!='fer' and (one_*x('ION',E.ION)*x('RL',RL)*k/8>SAG*x('VR',E.VR) or (mix and APART and one1*x('ION',E.ION)*x('RL',RL)*k1/8>SAG*x('VR',E.VR))): continue      # each circuit reads one line of its group; the current of a word line, which up to 8 layers share as one switch, must not pull it down
+            cells=(min(max(n1/i,(all_-n1)/(l-i)) for i in {max(1,min(l-1,int(l*n1/all_)+j)) for j in (0,1)}) if mix and APART and l>1 and all_>n1*1.0001 else all_/l)*c0*cell*1e-6; lines=(ends*drv+pt)*1e-6*hv; sense=(comp if mix else m*lv)*x('SA',E.SA)*sx*1e-6*(sz if STIFF[e] is False else float(STIFF[e])); lines,sense,mult_,mend_=lines*on,sense*on,mult*gm*on,mend*on; area=max(cells,lines+sense+mult_+mend_)
+            nf=math.ceil(ends*x('FILM',FILM)*1e-6/area) if film and sh_>1 else 0; top_=((l+1)*x('DRAW',E.DRAW)*(x('PAIR',PAIR) if two and l>1 else 1.) if kind=='once' else x('FIX',E.FIX)+l*x('STEP',E.STEP))+nf*x('FILMC',FILMC); n=max(1,math.ceil(area/die)); yl=min(.5,x('YL',E.YL)*(x('PFLT',PFLT) if two and l>1 else 1.)); sp=0; y=.9*math.exp(-area/n*x('LOSS',E.LOSS))*(1-yl)**l*(1-x('YL',E.YL))**nf
+            if SAVE:
+                fa=area/n*x('LOSS',E.LOSS); fl=-l*math.log(1-yl)-nf*math.log(1-x('YL',E.YL))
+                if best and best['cost']<1e9 and area*(base+top_)/E.WAF/(.9*math.exp(-x('KILL',KILL)*(fa+fl)))>=best['cost']: continue        # not even with every other fault saved
+                pa=max(1.,area/n/x('ZONE',ZONE)); z_,sp=keeps(float('%.3g'%fa),float('%.3g'%fl),float('%.4g'%pa),x('KILL',KILL),x('NEXT',NEXT),x('CLUMP',CLUMP)); z_/=1+(1-x('KILL',KILL))*fl/pa/l; y=.9*z_
+            s=lambda a,u:a*u/E.WAF/y; she=0 if 'SHE' in good else e; tst=x('MORE',MORE) if SAVE else 1.
+            sh=n*(BARE[0][she]+M.TEST[she]*H.QUICK*tst)+BARE[1][she]+H.POWER[she] if bare else n*(Q.WIRE[she]+M.TEST[she]*H.QUICK*tst)+H.BIG[she]+H.POWER[she]        # bare E: placing, and one film or board of its own, $1 / 3
             if tab: sh+=n*MATE(she)
             if guest: sh-=BARE[1][she]+H.POWER[she] if bare else H.BIG[she]+H.POWER[she]
-            used=lines+sense+mult+mend; o=dict(circ=s(used,base),store=s(area-used,base)+s(area,top_),shell=sh,L=l,k=k,area=area,cells=cells,lines=lines,sense=sense,mult=mult,mend=mend,n=n,nf=nf,W=(pj+E.LOC[e])*1e-12*rb+(BACKW[e]*BITS/(E.N*E.CODE) if dio else 0.),t=t); o['cost']=o['circ']+o['store']+sh
-            if o['W']<=HOT and (best is None or o['cost']<best['cost']): best=o
+            used=lines+sense+mult_+mend_; o=dict(circ=s(used,base),store=s(area-used,base)+s(area,top_),shell=sh,L=l,k=k,k1=k1,area=area,cells=cells,lines=lines,sense=sense,mult=mult_,mend=mend_,spare=sp,y=y,n=n,nf=nf,W=(pj+E.LOC[e]*(1+sp/max(1.,area/n/x('ZONE',ZONE)) if SAVE else 1.))*1e-12*rb+(BACKW[e]*BITS/(E.N*E.CODE) if dio else 0.),t=t); o['cost']=o['circ']+o['store']+sh
+            if o['W']<=HOT and (best is None or o['cost']<best['cost']*(1-1e-9) or (o['cost']<=best['cost']*(1+1e-9) and o['W']<best['W'])): best=o
     return best or NO
 CTX=131072; STEP=(1.9,1.85); BYTE=(1,2)      # words of conversation; words won for each pass, two looked at (ruler.py); bytes a number: 8 bits good E, 16 bits plain, as the model keeps it
 def chat(e,w=W0,ctx=None):

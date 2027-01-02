@@ -15,7 +15,7 @@ SEED=(('32 steps','5.25','32','0.01 to 0.02','93 to 96%'),('12 steps','3.83','12
 def page():
     d=dollars(); a=d[3.3454]; b=d[3.541]; u=lambda x:' / '.join(f'${v:.1f}' for v in x); q=decoder(); s=K.slack()
     return f"""<h3 id="seeds">Keep a rule in place of the numbers? Closed for models that are already trained</h3>
-<p><b>At most about a quarter of a bit for each weight can be won, {u(a)} of our $26 / $89.</b> The idea was to make weights from a seed, a number that starts a chain of random numbers, and to keep the number of the seed that fits best.</p>
+<p><b>At most about a quarter of a bit for each weight can be won, {u(a)} of our $26 / $85.</b> The idea was to make weights from a seed, a number that starts a chain of random numbers, and to keep the number of the seed that fits best.</p>
 <ul>
 <li><b>The wall:</b> even steps with a perfect code for how often each step occurs come within &frac12; log<sub>2</sub>(2&pi;e/12) = 0.255 bits of the best that any method can do at the same squared error. That was shown by <a href="https://ieeexplore.ieee.org/document/1054193">Gish and Pierce in 1968</a>; we could not open their paper and read it in <a href="https://arxiv.org/pdf/2608.25188">a paper of 2026, theorem 3.2</a>. It holds for many steps. We worked it out for bell-shaped weights with few steps too: 0.24 to 0.255 from 1 to 5 bits.</li>
 <li><b>What it does not say:</b> squared error is not the same as worse answers. How many sets of weights give nearly the same answers is a different question, and we ask it next.</li>

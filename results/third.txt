@@ -20,12 +20,12 @@ pulled threads: ms before a 20 nm wire breaks up in glass at 1e5 Pa s : 3.33
 edges of films: m2 of film for the two edges of 64 layers : 10.3
 names by chance: coarse wires for 400 lines : 41.5
 reads of a cell in five years {'always': 39447000000.0, 'expert': [2085784009.2463787, 2325610457.88591]}
-wave | good 11.6 plain 48.0 | mid 44.85 lo 29.9 hi 68.28 worst 120.3 best 20.82 u11 0 u40 3240 u1123 1e+04 | first 200 draws together 9277.458
-    layers that sort themselves 28% | multipliers and wires 28% | package and test 9% | faults 7% | resistance cells 3% | switches at line ends 3%
+wave | good 11.0 plain 41.7 | mid 42.96 lo 29.43 hi 62.84 worst 116.9 best 20.97 u11 0 u40 3797 u1123 1e+04 | first 200 draws together 8790.987
+    layers that sort themselves 35% | multipliers and wires 14% | package and test 12% | faults 9% | resistance cells 4% | switches at line ends 4%
 the film wears out after 1e10 firings | no design: 64 lines to a taker need 1.5e+11 firings, 8 lines 1.9e+10
-layers cost as much as drawn ones | good 11.6 plain 48.0 | mid 58.69 lo 44.67 hi 81.28 worst 124.9 best 36.47 u11 0 u40 71 u1123 1e+04 | first 200 draws together 12011.957
-spread of the film at its worst | good 11.6 plain 48.0 | mid 48.88 lo 31.87 hi 76.04 worst 120.8 best 20.99 u11 0 u40 2243 u1123 1e+04 | first 200 draws together 10051.259
-one in ten lines skipped | good 11.6 plain 48.0 | mid 47.52 lo 32.08 hi 71.32 worst 126.7 best 23.21 u11 0 u40 2407 u1123 1e+04 | first 200 draws together 9774.050
-wave, half the bits | good 8.4 plain 37.9 | mid 34.91 lo 22.18 hi 56.51 worst 96.86 best 14.68 u11 0 u40 6750 u1123 1e+04 | first 200 draws together 7314.621
-good {'cost': 11.6, 'base': 3.4, 'layers': 4.3, 'shell': 3.4, 'talk': 0.5, 'L': 64, 'k': 4096, 'n': 1, 'area': 65.7, 'cells': 65.7, 'take': 2.0, 'mult': 37.0, 'mend': 16.3, 't': 15.6}
-plain {'cost': 48.0, 'base': 15.0, 'layers': 16.8, 'shell': 8.9, 'talk': 7.3, 'L': 24, 'k': 2048, 'n': 3, 'area': 255.1, 'cells': 215.9, 'take': 24.8, 'mult': 212.2, 'mend': 18.1, 't': 92.9}
+layers cost as much as drawn ones | good 11.0 plain 41.7 | mid 56.58 lo 44.16 hi 74.38 worst 121.3 best 36.47 u11 0 u40 79 u1123 1e+04 | first 200 draws together 11431.366
+spread of the film at its worst | good 11.0 plain 41.7 | mid 47.3 lo 31.66 hi 71.46 worst 116.9 best 21.23 u11 0 u40 2458 u1123 1e+04 | first 200 draws together 9672.828
+one in ten lines skipped | good 11.0 plain 41.7 | mid 45.68 lo 31.7 hi 65.8 worst 119.8 best 23.21 u11 0 u40 2827 u1123 1e+04 | first 200 draws together 9324.237
+wave, half the bits | good 8.3 plain 33.1 | mid 33.06 lo 21.67 hi 49.6 worst 87.42 best 14.68 u11 0 u40 7724 u1123 1e+04 | first 200 draws together 6800.459
+good {'cost': 11.0, 'base': 2.9, 'layers': 4.2, 'shell': 3.4, 'talk': 0.5, 'L': 76, 'k': 4096, 'n': 1, 'area': 55.3, 'cells': 55.3, 'take': 1.9, 'mult': 37.0, 'mend': 16.3, 't': 15.6}
+plain {'cost': 41.7, 'base': 11.8, 'layers': 13.8, 'shell': 8.9, 'talk': 7.3, 'L': 25, 'k': 2048, 'n': 3, 'area': 207.3, 'cells': 207.3, 'take': 29.6, 'mult': 159.5, 'mend': 18.1, 't': 92.9}

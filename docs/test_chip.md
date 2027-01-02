@@ -1,4 +1,5 @@
 # Experiment 2, one page: one test chip. Can a memory written once be read for five years?
+> **고침(2027-01-01):** 층 수를 몇 개만 보던 것을 하나씩 다 보게 바꿨다. 그래서 지금 설계 $26 / 89는 이제 **$26 / 85**다. 세는 법이 바뀐 것이지 설계가 좋아진 것이 아니다. 아래 숫자는 바꾸기 전 방식 그대로다. 지금 숫자는 `results/`와 웹에 있다.
 December 31, 2026. Nobody has drawn or ordered it. All money values of our design are calculated.
 
 **Why.** We design a memory whose cells are written once, by breaking a thin film, and then just read. On paper it costs $26 with good and $89 with plain assumptions (middle $95). A chip must settle: how small and fast a circuit can tell 0 from 1, how much current a cell 20 nm wide gives, how small a switch can hold the writing voltage, and how much a half-chosen cell leaks.

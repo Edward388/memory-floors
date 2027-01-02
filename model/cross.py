@@ -53,15 +53,18 @@ def check(r):
 def page():
     R_,H_,END=T.F.row,T.F.head,T.F.END; D=lambda v:f'${v:,.0f}'; D1=lambda v:f'${v:,.1f}'; r=rank(); t=told(); q={x['name']:x for x in t if 'name' in x}; a,b=t[0][DES[3][0]],t[1][DES[3][0]]; z=q[DES[3][0]]; pc=W.pc; lack=lambda v,g:'<b>reached</b>' if v<g else D1(v-g)
     hold={k.split('dearest: ')[1]:x for k,x in q.items() if 'dearest' in k}; n=sorted(hold.items(),key=lambda x:-x[1]['make']['mid'])[:2]
-    check(r)
+    _,wc,wv=next(x for x in __import__('salvpage').rows() if x[0]=='1.0 with waves of 2 lines'); wc=wc['bad parts off']; assert wv['make']['u50']>wv['n']/2 and wc[0]>10 and wc[1]>50
     assert b[1]>50 and z['make']['u50']<5000 and all(x[1]>10 or x[2]>50 for x in r)
+    SP=__import__('salvpage'); m2=sum(x[2]['make']['u50']>x[2]['n']/2 for x in SP.rows())
     return f"""<h3 id="score">Scoreboard: how far is each design from both lines?</h3>
-<p><b>None is under both. The goal is a making cost under $10 with good and under $50 with plain assumptions.</b> V3.2, one person, 250 words a second, no DRAM. From December 31, 2026 to January 1, 2027 the plain line was $40; that line stays in the table. Sorted by the dollars above both lines added up, the fewest at the top: $2.3 and $3.1 count as $5.4. Calculated, not built.</p>
-"""+H_('Design','Good / plain','Above $10, good','Above $50, plain','Both added up','Middle of 10,000 draws','Under $50','Under $40, the old line','With electricity: middle','Under $50','Under $40')+''.join(R_(nm,f'{D1(g)} / {D1(p)}',lack(g,10),lack(p,50),D1(lacks(g,p)),D(x['make']['mid']),pc(x['make']['u50']),pc(x['make']['u40']),D(x['all']['mid']),pc(x['all']['u50']),pc(x['all']['u40'])) for nm,g,p,x,_ in r)+END+f"""
+<p><b>None is under both. The goal is a making cost under $10 with good and under $50 with plain assumptions.</b> V3.2, one person, 250 words a second, no DRAM. From December 31, 2026 to January 1, 2027 the plain line was $40; that line stays in the table. Sorted by the dollars above the lines added up, the fewest at the top. Calculated, not built.</p>
+<p><b>We have counted {SP.tried()} designs for this goal, and show the nearest ones. Picking the best of many makes the best look better than it is.</b> The right column of costs adds <a href="#salvage">bad parts that are switched off</a>, and the draws are for that one.</p>
+"""+__import__('salvpage').table()+f"""
 <ul>
-<li><b>One of them was under both lines, and we broke it.</b> Lots and four states on a base of 14 nm came to {D1(a[0])} / {D1(a[1])}. We had counted that the circuit which tells 0 from 1 shrinks as much as the multipliers. It works with small currents, and such circuits often do not shrink. If it stays as large as at 28 nm in the plain case, the sum is {D1(b[0])} / {D1(b[1])}. That is how all rows with 14 nm are counted here.</li>
+<li><b>One of them was under both lines, and we broke it.</b> Lots and four states on a base of 14 nm came to {D1(a[0])} / {D1(a[1])}. We had counted that the circuit which tells 0 from 1 shrinks as much as the multipliers. It works with small currents, and such circuits often do not shrink. If it stays as large as at 28 nm in the plain case, the sum is {D1(b[0])} / {D1(b[1])}. That is how all rows with 14 nm are counted here. (These numbers are without switching parts off.)</li>
 <li><b>The second try broke it too.</b> We had written down that more than half of the draws must be under $50. It was {pc(z['make']['u50'])}. With the current of a small cell at its worst the middle is {D(hold['current of a small cell']['make']['mid'])}, and with the circuit that tells 0 from 1 at its worst {D(hold['telling 0 from 1']['make']['mid'])}.</li>
-<li><b>Even the rows that reach $10 rest on things nobody has confirmed:</b> film switches, printed layers, lots, and four states in many cells. If all were confirmed, the good line would be reached and the plain one still not.</li>
+<li><b>Even the rows that reach $10 rest on things nobody has confirmed:</b> film switches, printed layers, lots, and four states in many cells. If all were confirmed, no row would be under both lines.</li>
+<li><b>{'Two rows have' if m2==2 else 'One row has' if m2==1 else f'{m2} rows have'} more than half of the draws under $50,</b> both with waves of 2 lines. On 28 nm it is {pc(wv['make']['u50'])}. Its two costs are {D1(wc[0])} / {D1(wc[1])}, so that row is above both lines. It also uses more electricity; with that, {pc(wv['all']['u50'])} are under $50.</li>
 <li>5 or 6 companies make chips of the 14 nm class. The ranges are ours, the shares are not chances, and a design that fails outright is not in them.</li>
 </ul>"""
 if __name__=='__main__' and 'again' in sys.argv:

@@ -1,22 +1,22 @@
-target good {'circ': 3.37, 'store': 6.93, 'shell': 3.4, 'L': 64, 'k': 4096, 'area': 64.88, 'cells': 64.24, 'lines': 3.31, 'n': 1, 'all': 15.87, 'watt': 45.58, 'five': 1.66}
-target plain {'circ': 19.71, 'store': 23.83, 'shell': 10.2, 'L': 12, 'k': 2560, 'area': 342.59, 'cells': 342.59, 'lines': 17.64, 'n': 4, 'all': 71.68, 'watt': 116.48, 'five': 10.64}
-rows good {'circ': 6.51, 'store': 6.07, 'shell': 3.8, 'L': 32, 'k': 3333, 'area': 130.68, 'cells': 130.68, 'lines': 56.24, 'n': 2, 'all': 18.59, 'watt': 46.51, 'five': 1.7, 'T': 8, 'groups': 17, 'u': 0.99, 'beats': 1.12, 'more': 14.85}
-rows plain {'circ': 31.3, 'store': 20.79, 'shell': 12.8, 'L': 8, 'k': 3333, 'area': 546.48, 'cells': 546.48, 'lines': 169.39, 'n': 6, 'all': 84.07, 'watt': 130.04, 'five': 11.87, 'T': 8, 'groups': 14, 'u': 0.95, 'beats': 1.59, 'more': 18.96}
-rows, film good {'circ': 3.38, 'store': 5.73, 'shell': 3.4, 'L': 64, 'k': 4096, 'area': 65.34, 'cells': 65.34, 'lines': 2.07, 'n': 1, 'all': 14.7, 'watt': 46.01, 'five': 1.68, 'T': 4, 'groups': 64, 'u': 0.99, 'beats': 1.07, 'more': 2.08}
-rows, film plain {'circ': 19.99, 'store': 20.08, 'shell': 10.2, 'L': 12, 'k': 2560, 'area': 364.07, 'cells': 364.07, 'lines': 11.03, 'n': 4, 'all': 68.27, 'watt': 117.03, 'five': 10.69, 'T': 4, 'groups': 39, 'u': 0.95, 'beats': 1.11, 'more': 4.66}
-both good {'shell': 3.8, 'L': 24, 'k': 4096, 'T': 2, 'beats': 1.08, 'n': 2, 'area': 178.63, 'cells': 178.63, 'all': 20.99, 'watt': 78.65, 'five': 2.87}
-both plain {'shell': 12.8, 'L': 12, 'k': 2560, 'T': 2, 'beats': 1.08, 'n': 6, 'area': 599.22, 'cells': 435.78, 'all': 94.28, 'watt': 199.39, 'five': 18.21}
-the target, with electricity | mid 72.78 lo 48.69 hi 109.4 worst 197.6 best 33 u11 0 u40 57 u62 2602 u1123 1e+04 cheaper than the target 0 | first 200 draws together 15035.527
-    drawing and wafers 19% | multipliers and wires 17% | telling 0 from 1 13% | faults 6% | price of electricity 6% | film switches 6% | package and test 5%
-lots for the rows only, the switch of a block in film too | mid 67.54 lo 46.15 hi 99.34 worst 180.9 best 31.66 u11 0 u40 89 u62 3624 u1123 1e+04 cheaper than the target 8631 | first 200 draws together 13843.829
-    multipliers and wires 21% | telling 0 from 1 16% | drawing and wafers 9% | price of electricity 7% | faults 7% | package and test 6% | film switches 4%
-lots in both directions, lines resting at -0.4 V | mid 98.9 lo 57.91 hi 205.3 worst 664.6 best 35.14 u11 0 u40 7 u62 792 u1123 1e+04 cheaper than the target 1677 | first 200 draws together 21627.970
-    the switch of a block 37% | current of a small cell 8% | multipliers and wires 8% | width of firing 7% | layers that sort themselves 6% | lines 6% | price of electricity 5%
-lots for the rows only, with electricity | mid 90.23 lo 59.38 hi 152.5 worst 440.7 best 37.14 u11 0 u40 2 u62 719 u1123 1e+04 cheaper than the target 484 | first 200 draws together 18971.895
-lots for the rows only, self-sorted layers as dear as printed ones at worst | mid 97.06 lo 66.12 hi 161 worst 465.9 best 45.41 u11 0 u40 0 u62 254 u1123 1e+04 cheaper than the target 47 | first 200 draws together 20394.600
-lots for the rows only, one in ten lines dead | mid 91.33 lo 60.46 hi 154.3 worst 440.7 best 38.23 u11 0 u40 1 u62 635 u1123 1e+04 cheaper than the target 348 | first 200 draws together 19192.537
-film switch, self-sorted layers at their dearest | mid 73.62 lo 52.51 hi 106.2 worst 192.2 best 39.31 u11 0 u40 4 u62 2115 u1123 1e+04 cheaper than the target 4084 | first 200 draws together 15088.473
-film switch, one in ten lines dead | mid 68.68 lo 47.25 hi 101.2 worst 186.1 best 31.66 u11 0 u40 65 u62 3295 u1123 1e+04 cheaper than the target 7980 | first 200 draws together 14053.182
-film switch, lots at their widest | mid 68.01 lo 46.45 hi 100.5 worst 177.5 best 31.75 u11 0 u40 84 u62 3498 u1123 1e+04 cheaper than the target 8431 | first 200 draws together 13944.558
-short wave in both directions, with electricity | mid 68.1 lo 44.88 hi 116.1 worst 350.4 best 29.31 u11 0 u40 166 u62 3588 u1123 1e+04 cheaper than the target 5932 | first 200 draws together 14220.675
-wave of 2 lines in both directions, film as uneven as measured | mid 70.53 lo 45.99 hi 121.2 worst 348.2 best 30.01 u11 0 u40 129 u62 3126 u1123 1e+04 cheaper than the target 5401 | first 200 draws together 14767.285
+target good {'circ': 3.37, 'store': 6.88, 'shell': 3.4, 'L': 63, 'k': 4096, 'area': 65.26, 'cells': 65.26, 'lines': 3.31, 'n': 1, 'all': 15.83, 'watt': 45.55, 'five': 1.66}
+target plain {'circ': 18.08, 'store': 23.2, 'shell': 10.2, 'L': 13, 'k': 2560, 'area': 317.39, 'cells': 316.24, 'lines': 17.64, 'n': 4, 'all': 69.37, 'watt': 116.48, 'five': 10.64}
+rows good {'circ': 6.51, 'store': 5.9, 'shell': 3.8, 'L': 33, 'k': 3333, 'area': 127.27, 'cells': 126.72, 'lines': 56.24, 'n': 2, 'all': 18.41, 'watt': 46.48, 'five': 1.7, 'T': 8, 'groups': 17, 'u': 0.99, 'beats': 1.12, 'more': 14.85}
+rows plain {'circ': 31.13, 'store': 20.95, 'shell': 12.8, 'L': 8, 'k': 3072, 'area': 546.48, 'cells': 546.48, 'lines': 183.78, 'n': 6, 'all': 83.68, 'watt': 126.32, 'five': 11.53, 'T': 8, 'groups': 14, 'u': 0.95, 'beats': 1.59, 'more': 18.96}
+rows, film good {'circ': 3.39, 'store': 5.72, 'shell': 3.4, 'L': 64, 'k': 3072, 'area': 65.34, 'cells': 65.34, 'lines': 2.76, 'n': 1, 'all': 14.61, 'watt': 43.42, 'five': 1.59, 'T': 4, 'groups': 64, 'u': 0.99, 'beats': 1.07, 'more': 2.08}
+rows, film plain {'circ': 19.08, 'store': 18.63, 'shell': 10.2, 'L': 13, 'k': 3072, 'area': 336.06, 'cells': 336.06, 'lines': 9.19, 'n': 4, 'all': 66.52, 'watt': 124.33, 'five': 11.35, 'T': 4, 'groups': 39, 'u': 0.95, 'beats': 1.11, 'more': 4.66}
+both good {'shell': 3.8, 'L': 26, 'k': 4096, 'T': 2, 'beats': 1.08, 'n': 2, 'area': 165.43, 'cells': 164.89, 'all': 20.22, 'watt': 78.62, 'five': 2.87}
+both plain {'shell': 14.1, 'L': 12, 'k': 2048, 'T': 2, 'beats': 1.08, 'n': 7, 'area': 676.93, 'cells': 437.52, 'all': 100.87, 'watt': 182.81, 'five': 16.69}
+the target, with electricity | mid 71.05 lo 47.6 hi 107.9 worst 199.7 best 32.73 u11 0 u40 63 u62 2937 u1123 1e+04 cheaper than the target 0 | first 200 draws together 14642.856
+    telling 0 from 1 20% | drawing and wafers 19% | multipliers and wires 9% | film switches 7% | faults 6% | price of electricity 6% | package and test 5%
+lots for the rows only, the switch of a block in film too | mid 65.84 lo 45.56 hi 98.38 worst 191.8 best 30.13 u11 0 u40 102 u62 3994 u1123 1e+04 cheaper than the target 8678 | first 200 draws together 13537.667
+    telling 0 from 1 25% | multipliers and wires 11% | drawing and wafers 8% | price of electricity 7% | faults 6% | package and test 6% | film switches 5%
+lots in both directions, lines resting at -0.4 V | mid 109.5 lo 61.64 hi 256.3 worst 792.5 best 36.7 u11 0 u40 5 u62 524 u1123 1e+04 cheaper than the target 1099 | first 200 draws together 24935.663
+    the switch of a block 42% | width of firing 10% | current of a small cell 10% | lines 5% | layers that sort themselves 5% | pull between lines 3% | multipliers and wires 3%
+lots for the rows only, with electricity | mid 90.3 lo 59.24 hi 160.9 worst 492.3 best 37.65 u11 0 u40 2 u62 744 u1123 1e+04 cheaper than the target 337 | first 200 draws together 19141.326
+lots for the rows only, self-sorted layers as dear as printed ones at worst | mid 96.67 lo 65.85 hi 168.4 worst 512.2 best 45.77 u11 0 u40 0 u62 298 u1123 1e+04 cheaper than the target 27 | first 200 draws together 20450.406
+lots for the rows only, one in ten lines dead | mid 91.43 lo 60.07 hi 161.8 worst 492.3 best 38.24 u11 0 u40 1 u62 653 u1123 1e+04 cheaper than the target 216 | first 200 draws together 19367.550
+film switch, self-sorted layers at their dearest | mid 71.71 lo 51.62 hi 104.5 worst 203 best 38.53 u11 0 u40 7 u62 2433 u1123 1e+04 cheaper than the target 4094 | first 200 draws together 14725.006
+film switch, one in ten lines dead | mid 67.04 lo 46.61 hi 99.59 worst 195.9 best 30.68 u11 0 u40 73 u62 3682 u1123 1e+04 cheaper than the target 8141 | first 200 draws together 13768.677
+film switch, lots at their widest | mid 66.35 lo 45.79 hi 99.59 worst 185.6 best 30.59 u11 0 u40 96 u62 3879 u1123 1e+04 cheaper than the target 8473 | first 200 draws together 13636.896
+short wave in both directions, with electricity | mid 66.46 lo 44.56 hi 119.5 worst 384.4 best 29.86 u11 0 u40 182 u62 3926 u1123 1e+04 cheaper than the target 5847 | first 200 draws together 14023.741
+wave of 2 lines in both directions, film as uneven as measured | mid 68.38 lo 45.33 hi 123.7 worst 380.7 best 30.19 u11 0 u40 146 u62 3509 u1123 1e+04 cheaper than the target 5381 | first 200 draws together 14522.478

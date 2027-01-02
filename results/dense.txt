@@ -1,37 +1,37 @@
-closed: now 26.1 / 88.6 | lines of 40 nm, one exposure 30.8 / 108.9 | base of 40 nm 32.3 / 126.4
-film, 4-bit multipliers | good 20.1 plain 65.0 | mid 69.88 lo 45.05 hi 107.8 worst 197.1 best 30.05 u10 0 u40 162 u1123 1e+04
-    drawing and wafers 31% | multipliers and wires 16% | telling 0 from 1 15% | faults 8% | package and test 4%
-now, four states | good 18.2 plain 124.2 | mid 115.6 lo 58.45 hi 314.8 worst 1031 best 30.35 u10 0 u40 29 u1123 1e+04
-    telling 0 from 1 24% | current of a small cell 17% | switches at line ends 15% | states in a cell 10% | leak of half-chosen cells 6%
-three states | good 17.2 plain 69.7 | mid 77.54 lo 46.68 hi 164.7 worst 594.3 best 27.62 u10 0 u40 123 u1123 1e+04
-    telling 0 from 1 32% | current of a small cell 15% | drawing and wafers 10% | film switches 7% | states in a cell 5%
-four states | good 14.5 plain 76.6 | mid 76.47 lo 41.7 hi 167.4 worst 640.9 best 23.39 u10 0 u40 365 u1123 1e+04
-    telling 0 from 1 24% | multipliers and wires 17% | current of a small cell 15% | film switches 6% | drawing and wafers 6%
-printed layers | good 14.2 plain 61.4 | mid 62.27 lo 39.63 hi 98.53 worst 182.3 best 24.85 u10 0 u40 548 u1123 1e+04
-    drawing and wafers 20% | multipliers and wires 18% | telling 0 from 1 17% | faults 7% | package and test 5%
-weights of 3 bits | good 18.3 plain 58.5 | mid 64.39 lo 42.16 hi 99.76 worst 176 best 27.38 u10 0 u40 307 u1123 1e+04
-    drawing and wafers 27% | telling 0 from 1 19% | multipliers and wires 13% | faults 7% | package and test 5%
-three states, weights of 3 bits | good 14.8 plain 65.9 | mid 69.42 lo 41.45 hi 148.9 worst 560.2 best 24.55 u10 0 u40 371 u1123 1e+04
-    telling 0 from 1 33% | current of a small cell 15% | drawing and wafers 9% | film switches 6% | multipliers and wires 6%
-four states, weights of 3 bits | good 13.1 plain 66.0 | mid 69.83 lo 39.5 hi 158.9 worst 657.6 best 22.62 u10 0 u40 550 u1123 1e+04
-    telling 0 from 1 28% | current of a small cell 17% | multipliers and wires 11% | film switches 6% | drawing and wafers 6%
-printed layers, weights of 3 bits | good 13.4 plain 55.4 | mid 57.95 lo 37.66 hi 91.31 worst 173.4 best 23.37 u10 0 u40 842 u1123 1e+04
-    telling 0 from 1 21% | drawing and wafers 18% | multipliers and wires 14% | faults 6% | package and test 6%
-three states, printed layers, weights of 3 bits | good 11.5 plain 63.0 | mid 64.37 lo 37.71 hi 142.3 worst 548.1 best 21.87 u10 0 u40 777 u1123 1e+04
-    telling 0 from 1 34% | current of a small cell 15% | film switches 7% | multipliers and wires 6% | drawing and wafers 6%
-printed layers, weights of 2.5 bits | good 11.8 plain 51.6 | mid 52.49 lo 33.93 hi 85.43 worst 152.5 best 20.93 u10 0 u40 1624 u1123 1e+04
-    telling 0 from 1 27% | drawing and wafers 15% | multipliers and wires 10% | package and test 6% | faults 6%
-four states, printed layers, weights of 3 bits | good 10.6 plain 64.1 | mid 65.57 lo 36.53 hi 152.8 worst 642 best 20.25 u10 0 u40 916 u1123 1e+04
-    telling 0 from 1 28% | current of a small cell 17% | multipliers and wires 11% | film switches 6% | states in a cell 5%
+closed: now 25.6 / 85.1 | lines of 40 nm, one exposure 30.4 / 106.6 | base of 40 nm 31.9 / 125.8
+film, 4-bit multipliers | good 20.0 plain 62.6 | mid 67.98 lo 44.19 hi 106.6 worst 199.9 best 30.05 u10 0 u40 186 u1123 1e+04
+    drawing and wafers 30% | telling 0 from 1 23% | multipliers and wires 8% | faults 7% | current of a small cell 5%
+now, four states | good 18.2 plain 124.2 | mid 113.6 lo 56.86 hi 316.3 worst 1032 best 30.31 u10 0 u40 28 u1123 1e+04
+    telling 0 from 1 25% | current of a small cell 17% | switches at line ends 15% | states in a cell 10% | leak of half-chosen cells 6%
+three states | good 16.0 plain 67.5 | mid 72.4 lo 43.3 hi 158.2 worst 591.5 best 25.35 u10 0 u40 272 u1123 1e+04
+    telling 0 from 1 31% | current of a small cell 15% | drawing and wafers 9% | film switches 8% | multipliers and wires 6%
+four states | good 14.1 plain 68.9 | mid 71.83 lo 40.91 hi 181.7 worst 783.7 best 23.25 u10 0 u40 418 u1123 1e+04
+    telling 0 from 1 32% | current of a small cell 19% | film switches 7% | multipliers and wires 6% | states in a cell 5%
+printed layers | good 14.2 plain 59.0 | mid 60.7 lo 38.98 hi 97.59 worst 187.7 best 24.85 u10 0 u40 639 u1123 1e+04
+    telling 0 from 1 25% | drawing and wafers 20% | multipliers and wires 9% | faults 6% | current of a small cell 6%
+weights of 3 bits | good 17.7 plain 58.4 | mid 61.52 lo 40.03 hi 95.43 worst 170.8 best 26.14 u10 0 u40 497 u1123 1e+04
+    drawing and wafers 27% | telling 0 from 1 19% | multipliers and wires 14% | faults 7% | package and test 6%
+three states, weights of 3 bits | good 14.4 plain 64.0 | mid 65.83 lo 39.43 hi 137.2 worst 493.9 best 23.15 u10 0 u40 565 u1123 1e+04
+    telling 0 from 1 28% | current of a small cell 14% | multipliers and wires 10% | drawing and wafers 9% | film switches 7%
+four states, weights of 3 bits | good 12.8 plain 64.4 | mid 66.19 lo 37.76 hi 173.9 worst 774.2 best 21.34 u10 0 u40 746 u1123 1e+04
+    telling 0 from 1 34% | current of a small cell 20% | film switches 6% | multipliers and wires 6% | states in a cell 5%
+printed layers, weights of 3 bits | good 12.9 plain 55.3 | mid 55.51 lo 35.6 hi 87.52 worst 161.6 best 21.84 u10 0 u40 1198 u1123 1e+04
+    telling 0 from 1 21% | drawing and wafers 18% | multipliers and wires 15% | package and test 6% | faults 6%
+three states, printed layers, weights of 3 bits | good 11.2 plain 61.7 | mid 62.71 lo 36.56 hi 145.3 worst 599.2 best 20.35 u10 0 u40 959 u1123 1e+04
+    telling 0 from 1 33% | current of a small cell 16% | film switches 8% | multipliers and wires 6% | drawing and wafers 5%
+printed layers, weights of 2.5 bits | good 11.8 plain 50.7 | mid 51.34 lo 32.91 hi 80.94 worst 148.9 best 20.17 u10 0 u40 1824 u1123 1e+04
+    telling 0 from 1 23% | drawing and wafers 15% | multipliers and wires 15% | package and test 7% | faults 5%
+four states, printed layers, weights of 3 bits | good 10.3 plain 62.3 | mid 62.4 lo 35.09 hi 166.8 worst 757.3 best 18.98 u10 0 u40 1159 u1123 1e+04
+    telling 0 from 1 35% | current of a small cell 20% | film switches 7% | multipliers and wires 6% | states in a cell 5%
 flash, now | good 53.6 plain 75.5 life 980 11.2 | mid 105.3 lo 63.57 hi 183.5 worst 301.2 best 40.6 u30 0 u50 50 u62.6 449 | years: middle 29.9 9 of 10 3.6 to 170.3 under five 1167 | under $62.6 and five years or more 393
     circuits that read 44% | price of flash cells 25% | what a layer costs 9% | package and test 4%
 flash, half strings | good 55.0 plain 78.7 life 1.96e+03 18.7 | mid 110.2 lo 66.69 hi 189.6 worst 306.2 best 41.87 u30 0 u50 25 u62.6 300 | years: middle 41.9 9 of 10 5.0 to 246.9 under five 507 | under $62.6 and five years or more 290
     circuits that read 42% | price of flash cells 27% | what a layer costs 9% | package and test 3%
-flash, always-read part in cells written once | good 51.6 plain 65.9 life 1.61e+03 19.1 | mid 91.71 lo 58.68 hi 144.5 worst 217.8 best 40.53 u30 0 u50 90 u62.6 853 | years: middle 49.0 9 of 10 6.2 to 222.6 under five 53 | under $62.6 and five years or more 846
+flash, always-read part in cells written once | good 51.6 plain 65.9 life 1.61e+03 19.1 | mid 91.64 lo 58.62 hi 144.4 worst 217.7 best 40.45 u30 0 u50 90 u62.6 858 | years: middle 49.0 9 of 10 6.2 to 222.6 under five 53 | under $62.6 and five years or more 851
     price of flash cells 38% | circuits that read 26% | what a layer costs 13% | package and test 4%
 flash, fill once, read four layers | good 53.6 plain 70.9 life 1.2e+03 16 | mid 99.63 lo 61.82 hi 161.6 worst 256.4 best 40.46 u30 0 u50 57 u62.6 545 | years: middle 37.1 9 of 10 4.6 to 187.5 under five 666 | under $62.6 and five years or more 508
     price of flash cells 33% | circuits that read 32% | what a layer costs 11% | package and test 5%
-flash, half strings, always-read part moved | good 53.0 plain 68.9 life 3.23e+03 31.9 | mid 96.22 lo 61.74 hi 150.6 worst 227 best 41.74 u30 0 u50 49 u62.6 583 | years: middle 68.5 9 of 10 8.6 to 327.4 under five 0 | under $62.6 and five years or more 583
+flash, half strings, always-read part moved | good 53.0 plain 68.9 life 3.23e+03 31.9 | mid 96.17 lo 61.66 hi 150.6 worst 227 best 41.66 u30 0 u50 50 u62.6 587 | years: middle 68.5 9 of 10 8.6 to 327.4 under five 0 | under $62.6 and five years or more 587
     price of flash cells 39% | circuits that read 25% | what a layer costs 13% | package and test 4%
-flash, all three | good 53.0 plain 68.9 life 3.74e+03 44.9 | mid 92.55 lo 60.47 hi 138.5 worst 202.6 best 41.74 u30 0 u50 56 u62.6 685 | years: middle 82.7 9 of 10 11.0 to 345.5 under five 0 | under $62.6 and five years or more 685
+flash, all three | good 53.0 plain 68.9 life 3.74e+03 44.9 | mid 92.48 lo 60.39 hi 138.5 worst 202.6 best 41.66 u30 0 u50 58 u62.6 688 | years: middle 82.7 9 of 10 11.0 to 345.5 under five 0 | under $62.6 and five years or more 688
     price of flash cells 48% | what a layer costs 16% | circuits that read 14% | package and test 5%

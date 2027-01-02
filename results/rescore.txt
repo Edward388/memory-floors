@@ -1,23 +1,23 @@
-now | good 26.1 plain 88.9 | mid 94.76 lo 58.23 hi 160.1 worst 314.4 best 37.43 u10 0 u40 5 u1123 1e+04
-    telling 0 from 1 25% | switches at line ends 21% | drawing and wafers 18% | current of a small cell 7% | multipliers and wires 6% | faults 5%
-film | good 23.8 plain 70.9 | mid 76.73 lo 50.82 hi 121 worst 229.1 best 34.63 u10 0 u40 28 u1123 1e+04
-    drawing and wafers 29% | telling 0 from 1 25% | faults 8% | multipliers and wires 7% | current of a small cell 5% | package and test 4%
-film, 4-bit multipliers | good 20.1 plain 65.0 | mid 69.88 lo 45.05 hi 107.8 worst 197.1 best 30.05 u10 0 u40 162 u1123 1e+04
-    drawing and wafers 31% | multipliers and wires 16% | telling 0 from 1 15% | faults 8% | package and test 4% | current of a small cell 4%
-film, 4-bit multipliers, no package | good 20.1 plain 65.6 | mid 69.94 lo 45.86 hi 107.4 worst 200.3 best 30.05 u10 0 u40 134 u1123 1e+04
-    drawing and wafers 32% | multipliers and wires 16% | telling 0 from 1 15% | faults 8% | current of a small cell 4% | film switches 4%
-film, 4-bit multipliers, no package, holes | good 28.9 plain 76.2 | mid 106.6 lo 67.82 hi 169.7 worst 263.5 best 43.75 u10 0 u40 0 u1123 1e+04
-    resistance cells 54% | faults 11% | multipliers and wires 7% | 4-bit multipliers 4% | telling 0 from 1 3% | package and test 2%
-film, 4-bit multipliers, no package, base of 14 nm | good 19.3 plain 53.8 | mid 62.21 lo 44.19 hi 89.9 worst 151.6 best 32.92 u10 0 u40 113 u1123 1e+04
-    drawing and wafers 49% | faults 12% | telling 0 from 1 6% | film switches 5% | switches at line ends 4% | current of a small cell 3%
-now at 50 words | good 19.8 plain 60.1 | mid 63.81 lo 40.82 hi 100.6 worst 177.3 best 28.61 u10 0 u40 411 u1123 1e+04
-    drawing and wafers 35% | switches at line ends 28% | faults 7% | package and test 4% | leak of half-chosen cells 4% | telling 0 from 1 3%
-now at 100 words | good 23.4 plain 65.7 | mid 72.88 lo 46.88 hi 120.1 worst 203.3 best 31.95 u10 0 u40 87 u1123 1e+04
-    drawing and wafers 29% | switches at line ends 29% | telling 0 from 1 10% | faults 7% | package and test 4% | current of a small cell 4%
-film, 4-bit multipliers, no package at 50 words | good 18.0 plain 48.5 | mid 54.95 lo 38.68 hi 78.02 worst 105.6 best 28.39 u10 0 u40 740 u1123 1e+04
-    drawing and wafers 61% | faults 11% | switches at line ends 3% | film switches 3% | package and test 3% | multipliers and wires 3%
-film, 4-bit multipliers, no package at 100 words | good 18.1 plain 48.4 | mid 56.64 lo 39.2 hi 82.17 worst 132.3 best 28.39 u10 0 u40 628 u1123 1e+04
-    drawing and wafers 53% | faults 11% | telling 0 from 1 6% | film switches 5% | switches at line ends 4% | package and test 3%
+now | good 25.6 plain 85.3 | mid 90.25 lo 55.89 hi 154.2 worst 313.6 best 35.78 u10 0 u40 10 u1123 1e+04
+    telling 0 from 1 24% | switches at line ends 21% | drawing and wafers 18% | current of a small cell 7% | multipliers and wires 6% | faults 6%
+film | good 22.3 plain 68.8 | mid 72.72 lo 47.38 hi 114.9 worst 225.9 best 31.67 u10 0 u40 97 u1123 1e+04
+    drawing and wafers 28% | telling 0 from 1 26% | multipliers and wires 9% | faults 7% | current of a small cell 5% | film switches 5%
+film, 4-bit multipliers | good 20.0 plain 62.6 | mid 67.98 lo 44.19 hi 106.6 worst 199.9 best 30.05 u10 0 u40 186 u1123 1e+04
+    drawing and wafers 30% | telling 0 from 1 23% | multipliers and wires 8% | faults 7% | current of a small cell 5% | package and test 5%
+film, 4-bit multipliers, no package | good 20.0 plain 63.2 | mid 68.3 lo 44.98 hi 106.3 worst 203.1 best 30.05 u10 0 u40 153 u1123 1e+04
+    drawing and wafers 31% | telling 0 from 1 23% | multipliers and wires 8% | faults 8% | current of a small cell 5% | film switches 5%
+film, 4-bit multipliers, no package, holes | good 28.9 plain 76.0 | mid 105.5 lo 67.14 hi 169 worst 250.6 best 43.68 u10 0 u40 0 u1123 1e+04
+    resistance cells 55% | faults 10% | multipliers and wires 7% | 4-bit multipliers 4% | telling 0 from 1 2% | package and test 2%
+film, 4-bit multipliers, no package, base of 14 nm | good 19.3 plain 53.7 | mid 61.51 lo 43.99 hi 86.84 worst 142.9 best 32.92 u10 0 u40 119 u1123 1e+04
+    drawing and wafers 52% | faults 12% | film switches 5% | telling 0 from 1 5% | switches at line ends 4% | package and test 3%
+now at 50 words | good 19.1 plain 57.8 | mid 61.1 lo 39.07 hi 96.19 worst 168.2 best 27.95 u10 0 u40 634 u1123 1e+04
+    drawing and wafers 35% | switches at line ends 29% | faults 6% | package and test 5% | telling 0 from 1 3% | leak of half-chosen cells 3%
+now at 100 words | good 21.8 plain 63.5 | mid 69.07 lo 43.74 hi 111.2 worst 192.3 best 29.95 u10 0 u40 201 u1123 1e+04
+    switches at line ends 29% | drawing and wafers 28% | telling 0 from 1 10% | faults 6% | package and test 4% | current of a small cell 4%
+film, 4-bit multipliers, no package at 50 words | good 18.0 plain 48.4 | mid 54.39 lo 38.47 hi 76.28 worst 100.1 best 28.39 u10 0 u40 805 u1123 1e+04
+    drawing and wafers 63% | faults 11% | switches at line ends 3% | film switches 3% | package and test 3% | resistance cells 3%
+film, 4-bit multipliers, no package at 100 words | good 18.1 plain 48.3 | mid 55.81 lo 38.94 hi 80.03 worst 131.9 best 28.39 u10 0 u40 676 u1123 1e+04
+    drawing and wafers 56% | faults 10% | film switches 5% | telling 0 from 1 5% | switches at line ends 4% | package and test 3%
 flash | plain 75.5 | mid 105.3 lo 63.57 hi 183.5 worst 301.2 best 40.6 u30 0 u50 50 u62.6 449 u411 1e+04 u1123 1e+04 dearer than plain 8530 | years: middle 29.9, 9 of 10 3.6 to 170.3, under five 1167, under five or over 50 9955
     circuits that read 44% | price of flash cells 25% | what a layer costs 9% | package and test 4% | a wafer of circuits 3% | bad chips in a package 3% | edge of the cells 2% | conversation in flash 0%
 flash, cells up to the price of HBF | plain 75.5 | mid 151.7 lo 70.84 hi 295.4 worst 470.9 best 42.7 u30 0 u50 22 u62.6 213 u411 9989 u1123 1e+04 dearer than plain 9303 | years: middle 29.9, 9 of 10 3.6 to 170.3, under five 1167, under five or over 50 9980

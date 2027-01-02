@@ -1,30 +1,30 @@
-pressing beats today / sharing from, machines of one model [944060.8762859226, 22387211.385683376] [None, None]
+pressing beats today / sharing from, machines of one model [530884.4442309879, 398107.1705534969] [None, None]
 every other saving and pressed, lines of 20 nm [(18.8, [16.2, 1.86, 0.51]), (71.2, [64.44, 10.44, 5.04])]
-every other saving and drawn, lines of 20 nm, 4 exposures [(24.7, [60.0, 6.0, 0.6]), (90.5, [120.0, 12.0, 1.2])]
+every other saving and drawn, lines of 20 nm, 4 exposures [(24.7, [60.0, 6.0, 0.6]), (90.4, [120.0, 12.0, 1.2])]
 today
-  good share 1: $36.2 conversation 0.6 spare 0.0 | circ 16.6 store 14.3 shell 4.6 L12 k4096 area 343 cells 343 lines 212 mult 87 W 16
-  good share 64: $26.1 conversation 0.5 spare 0.0 | circ 8.8 store 12.9 shell 3.8 L24 k4096 area 171 cells 171 lines 60 mult 87 W 16
-  plain share 1: $155.5 conversation 26.1 spare 0.0 | circ 74.2 store 33.3 shell 21.9 L4 k3333 area 1282 cells 1028 lines 867 mult 240 W 78
-  plain share 64: $88.6 conversation 7.3 spare 0.0 | circ 37.2 store 30.0 shell 14.1 L8 k3333 area 645 cells 514 lines 230 mult 240 W 78
+  good share 1: $34.5 conversation 0.6 spare 0.0 | circ 16.2 store 13.2 shell 4.6 L13 k4096 area 316 cells 316 lines 212 mult 79 W 16
+  good share 64: $25.6 conversation 0.5 spare 0.0 | circ 8.5 store 12.8 shell 3.8 L25 k4096 area 164 cells 164 lines 60 mult 79 W 16
+  plain share 1: $155.3 conversation 25.9 spare 0.0 | circ 74.2 store 33.3 shell 21.9 L4 k3333 area 1282 cells 1028 lines 867 mult 240 W 78
+  plain share 64: $85.1 conversation 7.3 spare 0.0 | circ 37.1 store 26.6 shell 14.1 L7 k3333 area 645 cells 587 lines 230 mult 240 W 78
 outside
-  good share 1: $31.3 conversation 0.6 spare 0.0 | circ 13.4 store 13.1 shell 4.2 L16 k4096 area 259 cells 257 lines 148 mult 87 W 16
-  good share 64: $26.1 conversation 0.5 spare 0.0 | circ 8.8 store 13.0 shell 3.8 L24 k4096 area 171 cells 171 lines 59 mult 87 W 16
-  plain share 1: $130.7 conversation 26.1 spare 0.0 | circ 58.4 store 26.9 shell 19.3 L4 k3072 area 1028 cells 1028 lines 612 mult 240 W 75
-  plain share 64: $88.0 conversation 7.3 spare 0.0 | circ 36.8 store 29.8 shell 14.1 L8 k3333 area 640 cells 514 lines 226 mult 240 W 78
+  good share 1: $31.1 conversation 0.6 spare 0.0 | circ 13.0 store 13.3 shell 4.2 L16 k4096 area 257 cells 257 lines 148 mult 79 W 16
+  good share 64: $25.6 conversation 0.5 spare 0.0 | circ 8.4 store 12.9 shell 3.8 L25 k4096 area 164 cells 164 lines 59 mult 79 W 16
+  plain share 1: $130.5 conversation 25.9 spare 0.0 | circ 58.4 store 26.9 shell 19.3 L4 k3072 area 1028 cells 1028 lines 612 mult 240 W 75
+  plain share 64: $84.5 conversation 7.3 spare 0.0 | circ 36.8 store 26.4 shell 14.1 L7 k3333 area 640 cells 587 lines 226 mult 240 W 78
 drawn, lines of 40 nm
-  good share 1: $84.5 conversation 0.6 spare 0.2 | circ 10.7 store 68.8 shell 4.2 L64 k4096 area 257 cells 257 lines 92 mult 87 W 16 masks 23 plates at 1e5/1e6/1e7 57.50 5.75 0.57
-  good share 32: $80.3 conversation 0.5 spare 0.2 | circ 9.1 store 66.7 shell 3.8 L96 k4096 area 171 cells 171 lines 59 mult 87 W 16 masks 23 plates at 1e5/1e6/1e7 57.50 5.75 0.57
-  plain share 1: $242.5 conversation 26.1 spare 3.8 | circ 45.6 store 151.7 shell 15.4 L24 k3333 area 762 cells 685 lines 347 mult 240 W 78 masks 23 plates at 1e5/1e6/1e7 115.00 11.50 1.15
-  plain share 64: $201.2 conversation 7.3 spare 1.4 | circ 36.2 store 142.2 shell 14.1 L24 k3072 area 685 cells 685 lines 194 mult 240 W 75 masks 23 plates at 1e5/1e6/1e7 115.00 11.50 1.15
+  good share 1: $80.5 conversation 0.6 spare 0.2 | circ 10.3 store 65.3 shell 4.2 L82 k4096 area 201 cells 201 lines 92 mult 79 W 16 masks 23 plates at 1e5/1e6/1e7 57.50 5.75 0.57
+  good share 64: $79.7 conversation 0.5 spare 0.2 | circ 8.7 store 66.5 shell 3.8 L101 k4096 area 163 cells 163 lines 58 mult 79 W 16 masks 23 plates at 1e5/1e6/1e7 57.50 5.75 0.57
+  plain share 1: $229.0 conversation 25.9 spare 3.8 | circ 45.6 store 138.4 shell 15.4 L21 k3333 area 783 cells 783 lines 347 mult 240 W 78 masks 23 plates at 1e5/1e6/1e7 115.00 11.50 1.15
+  plain share 64: $193.3 conversation 7.3 spare 1.4 | circ 35.6 store 134.9 shell 14.1 L27 k3072 area 609 cells 609 lines 194 mult 240 W 75 masks 23 plates at 1e5/1e6/1e7 115.00 11.50 1.15
 drawn, lines of 20 nm, 4 exposures
-  good share 1: $46.4 conversation 0.6 spare 0.2 | circ 13.3 store 28.1 shell 4.2 L16 k2560 area 257 cells 257 lines 147 mult 87 W 12 masks 6 plates at 1e5/1e6/1e7 60.00 6.00 0.60
-  good share 32: $41.1 conversation 0.5 spare 0.2 | circ 8.8 store 27.8 shell 3.8 L24 k4096 area 171 cells 171 lines 59 mult 87 W 16 masks 6 plates at 1e5/1e6/1e7 60.00 6.00 0.60
-  plain share 1: $185.5 conversation 26.1 spare 3.8 | circ 54.1 store 82.3 shell 19.3 L4 k2048 area 1028 cells 1028 lines 565 mult 240 W 60 masks 6 plates at 1e5/1e6/1e7 120.00 12.00 1.20
-  plain share 64: $138.1 conversation 7.3 spare 1.4 | circ 34.2 store 81.1 shell 14.1 L8 k3072 area 602 cells 514 lines 194 mult 240 W 75 masks 6 plates at 1e5/1e6/1e7 120.00 12.00 1.20
+  good share 1: $42.8 conversation 0.6 spare 0.2 | circ 10.0 store 27.9 shell 4.2 L20 k4096 area 206 cells 206 lines 92 mult 79 W 16 masks 6 plates at 1e5/1e6/1e7 60.00 6.00 0.60
+  good share 32: $40.6 conversation 0.5 spare 0.2 | circ 8.4 store 27.6 shell 3.8 L25 k4096 area 164 cells 164 lines 59 mult 79 W 16 masks 6 plates at 1e5/1e6/1e7 60.00 6.00 0.60
+  plain share 1: $167.6 conversation 25.9 spare 3.8 | circ 44.8 store 76.4 shell 16.7 L5 k3072 area 822 cells 822 lines 376 mult 240 W 75 masks 6 plates at 1e5/1e6/1e7 120.00 12.00 1.20
+  plain share 64: $128.8 conversation 7.3 spare 1.4 | circ 34.2 store 71.9 shell 14.1 L7 k3072 area 602 cells 587 lines 194 mult 240 W 75 masks 6 plates at 1e5/1e6/1e7 120.00 12.00 1.20
 pressed, lines of 20 nm
-  good share 1: $33.6 conversation 0.6 spare 0.2 | circ 10.3 store 18.3 shell 4.2 L24 k4096 area 202 cells 171 lines 92 mult 87 W 16 masks 6 plates at 1e5/1e6/1e7 16.20 2.36 1.01
-  good share 32: $29.2 conversation 0.5 spare 0.2 | circ 8.8 store 15.9 shell 3.8 L24 k4096 area 171 cells 171 lines 59 mult 87 W 16 masks 6 plates at 1e5/1e6/1e7 16.20 2.23 0.88
-  plain share 1: $142.3 conversation 26.1 spare 3.8 | circ 44.2 store 52.9 shell 15.4 L8 k3333 area 762 cells 514 lines 347 mult 240 W 78 masks 6 plates at 1e5/1e6/1e7 72.93 18.93 13.53
-  plain share 64: $97.7 conversation 7.3 spare 1.4 | circ 34.7 store 41.5 shell 12.8 L8 k3333 area 594 cells 514 lines 179 mult 240 W 78 masks 6 plates at 1e5/1e6/1e7 70.08 16.08 10.68
-reading at 0.5 V, good; at 2 V, plain 27.766344847802724 88.60530618226082
+  good share 1: $30.9 conversation 0.6 spare 0.2 | circ 10.3 store 16.1 shell 3.8 L21 k4096 area 196 cells 196 lines 92 mult 79 W 16 masks 6 plates at 1e5/1e6/1e7 16.20 2.23 0.88
+  good share 32: $28.8 conversation 0.5 spare 0.2 | circ 8.4 store 15.8 shell 3.8 L25 k4096 area 164 cells 164 lines 59 mult 79 W 16 masks 6 plates at 1e5/1e6/1e7 16.20 2.23 0.88
+  plain share 1: $130.0 conversation 25.9 spare 3.8 | circ 44.0 store 41.0 shell 15.4 L6 k3333 area 762 cells 685 lines 347 mult 240 W 78 masks 6 plates at 1e5/1e6/1e7 69.70 15.70 10.30
+  plain share 64: $92.9 conversation 7.3 spare 1.4 | circ 34.6 store 36.8 shell 12.8 L7 k3333 area 594 cells 587 lines 179 mult 240 W 78 masks 6 plates at 1e5/1e6/1e7 68.82 14.82 9.42
+reading at 0.5 V, good; at 2 V, plain 26.542788201590774 85.09008866793718
 busy at once over lines there are [0.0006036290154450418, 0.0026497904846969037]

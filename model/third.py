@@ -48,15 +48,14 @@ A4=12.5/303                                      # share of the weights read for
 def wave(e,tab,v=None,w=W,bits=1.):
     """v: {name: value}; else the values of this end. bits: times the bits of today"""
     x=lambda n:v[n] if v and n in v else P[n][e]; rb=E.PERWORD[e]*w*8*E.CODE*bits; mult=T.V.work(e,w)*(.5,.6)[e]*tab['busy'][e]+tab['link'][e]; mend=rb/E.CODE/8e9*E.MEND; best=None; N_=BITS*bits
-    for l in (4,8,12,16,24,32,48,64,96):
-        if l>E.LMAX[e]: continue
+    for l in T.layers(E.LMAX[e],lambda:best,(4,8,12,16,24,32,48,64,96)):
         for k in (256,512,1024,1536,2048,2560,4096):
             t=E.TAU[e]+k*E.CC[e]*x('SWING')/E.ION[e]+.19*T.RL[e]*E.CC[e]*k*k+x('STEP')*1e-9
             if k>T.DIODE[e]/3 or E.ION[e]*T.RL[e]*k/2*k/S>T.SAG*E.VR[e]*k/8: continue
             n_=N_*(1+A4*(x('COPY')-1)); cells=n_*E.FLAT*1e-6/l*(1+x('CHAIN')/(k*.04))**2/(1-x('DEAD'))**2; c=max(rb*t*tab['peak'][e],n_/(k*S*l)); take=c*x('SNAP')*1e-6; start=n_/(k*TAP*l)*x('SNAP')*1e-6; circ=take+start+mult+mend; area=max(cells,circ); n=max(1,math.ceil(area/tab['die'][e]))
             y=.9*math.exp(-area/n*E.LOSS[e])*(1-E.YL[e])**l; q=lambda a,u:a*u/E.WAF/y; base=T.NODE['28'][1] if False else E.BASE; sh=n*(T.Q.WIRE[e]+T.M.TEST[e]*T.H.QUICK+T.MATE(e))+T.H.BIG[e]+T.H.POWER[e]
             o=dict(cost=q(area,base)+q(area,(l+1)*x('LAYER'))+sh+T.extra(e,w),base=q(area,base),layers=q(area,(l+1)*x('LAYER')),shell=sh,talk=T.extra(e,w),L=l,k=k,n=n,area=area,cells=cells,take=take+start,mult=mult,mend=mend,t=t*1e9)
-            if best is None or o['cost']<best['cost']: best=o
+            if best is None or o['cost']<best['cost']*(1-1e-9) or (o['cost']<=best['cost']*(1+1e-9) and o['k']<best['k']): best=o
     return best
 # --- shaken 10,000 times like the rest. Ranges fixed in docs/third_chip.md before the run
 import random

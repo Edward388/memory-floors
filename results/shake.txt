@@ -1,14 +1,14 @@
-A corners: all at the good end 50.5, all at the worst end 210.9
-B corners: all at the good end 28.4, all at the worst end 556.3
-A log in groups mid 87.96 lo 65.2 hi 124.4 worst 156.2 best 53.98 none 0 over 0.4872 goal10 0 goal40 0 hbm 0
-   bins of $10 from 0: 0 0 0 0 0 62 1177 2094 2071 1609 1365 847 504 197 63 11 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    switches at line ends 51% | telling 0 from 1 14% | faults 11% | package and test 10% | lines 4% | resistance cells 1%
-A even in groups mid 109.7 lo 76.74 hi 141.7 worst 179.3 best 57.75 none 0 over 0.8269 goal10 0 goal40 0 hbm 0
-    switches at line ends 50% | telling 0 from 1 14% | faults 13% | package and test 10% | lines 5% | resistance cells 1%
-A log each alone mid 87.43 lo 68.16 hi 120.7 worst 145.6 best 60.31 none 0 over 0.475 goal10 0 goal40 0 hbm 0
-B log in groups mid 94.76 lo 58.23 hi 160.1 worst 314.4 best 37.43 none 0 over 0.5796 goal10 0 goal40 0.0005 hbm 0
-   bins of $10 from 0: 0 0 0 5 130 502 1057 1334 1346 1237 1125 855 685 540 407 273 153 105 68 40 45 24 24 19 11 8 1 3 1 0 0 2 0 0 0 0 0 0 0 0
-    telling 0 from 1 25% | switches at line ends 21% | drawing and wafers 18% | current of a small cell 7% | multipliers and wires 6% | faults 5% | package and test 3% | lines 3% | resistance cells 0% | leak of half-chosen cells 0%
-B even in groups mid 121.7 lo 75.19 hi 179.9 worst 328.2 best 45.76 none 0 over 0.857 goal10 0 goal40 0 hbm 0
-    switches at line ends 24% | telling 0 from 1 23% | drawing and wafers 20% | faults 7% | multipliers and wires 6% | package and test 4% | lines 3% | current of a small cell 2% | resistance cells 0% | leak of half-chosen cells 0%
-B log each alone mid 92.91 lo 62.29 hi 143.7 worst 247 best 44.63 none 0 over 0.5629 goal10 0 goal40 0 hbm 0
+A corners: all at the good end 48.7, all at the worst end 201.4
+B corners: all at the good end 27.8, all at the worst end 555.9
+A log in groups mid 84.18 lo 63.84 hi 116.4 worst 152 best 50.97 none 0 over 0.4772 goal10 0 goal40 0 hbm 0
+   bins of $10 from 0: 0 0 0 0 0 184 1339 2422 2353 1824 1013 517 237 74 29 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    switches at line ends 47% | package and test 13% | faults 13% | telling 0 from 1 13% | lines 4% | resistance cells 2%
+A even in groups mid 101.6 lo 75.02 hi 136.3 worst 176.3 best 53.91 none 0 over 0.8268 goal10 0 goal40 0 hbm 0
+    switches at line ends 49% | telling 0 from 1 14% | faults 13% | package and test 12% | lines 5% | resistance cells 1%
+A log each alone mid 83.88 lo 67.03 hi 110.8 worst 145.5 best 56.09 none 0 over 0.4678 goal10 0 goal40 0 hbm 0
+B log in groups mid 90.25 lo 55.89 hi 154.2 worst 313.6 best 35.78 none 0 over 0.5776 goal10 0 goal40 0.001 hbm 0
+   bins of $10 from 0: 0 0 0 10 177 652 1163 1460 1506 1386 1040 750 570 409 302 166 126 88 55 38 36 21 15 9 9 5 1 3 1 0 0 2 0 0 0 0 0 0 0 0
+    telling 0 from 1 24% | switches at line ends 21% | drawing and wafers 18% | current of a small cell 7% | multipliers and wires 6% | faults 6% | package and test 4% | lines 3% | resistance cells 0% | leak of half-chosen cells 0%
+B even in groups mid 114 lo 72.76 hi 175.8 worst 327.9 best 44.96 none 0 over 0.8585 goal10 0 goal40 0 hbm 0
+    switches at line ends 24% | telling 0 from 1 24% | drawing and wafers 19% | faults 7% | multipliers and wires 7% | package and test 4% | lines 4% | current of a small cell 2% | resistance cells 0% | leak of half-chosen cells 0%
+B log each alone mid 88.72 lo 59.7 hi 137.1 worst 233.1 best 43.03 none 0 over 0.5625 goal10 0 goal40 0 hbm 0

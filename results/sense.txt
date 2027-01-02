@@ -3,12 +3,11 @@
 {"signal": 1, "um2": [1.122, 12.829]}
 {"signal": 2, "um2": [0.28, 3.207]}
 {"signal": 4, "um2": [0.07, 0.802]}
-{"case": "does not shrink", "way": "signal x1", "lots": [12.307235413511851, 53.092456034443735], "four": [9.101085812068398, 60.70366349368475]}
-{"case": "does not shrink", "way": "signal x2", "lots": [12.307235413511851, 51.733022535786716], "four": [9.128850493570432, 59.251841832463086]}
-{"case": "does not shrink", "way": "corrects itself, a fifth of the spread left, 5 / 10 ns more for each read", "sa": [4.633223191552, 11.834155490304], "lots": [12.307235413511851, 50.19423897815973], "four": [9.19120556947625, 52.27932434645527]}
-{"case": "does not shrink", "way": "corrected at power on, a fifth left, no time in a read", "lots": [12.307235413511851, 45.52437645523655], "four": [8.885738360881955, 49.90386340665314]}
-{"case": "shrinks like logic", "way": "signal x1", "lots": [12.307235413511851, 45.58261979547781], "four": [9.101085812068398, 48.326466587252746]}
-{"case": "shrinks like logic", "way": "signal x2", "lots": [12.307235413511851, 45.54803515174446], "four": [9.128850493570432, 47.73923566758328]}
-{"case": "shrinks like logic", "way": "corrects itself, a fifth of the spread left, 5 / 10 ns more for each read", "sa": [4.633223191552, 11.834155490304], "lots": [12.307235413511851, 45.546683817015754], "four": [9.19120556947625, 42.6021238169435]}
-{"case": "shrinks like logic", "way": "corrected at power on, a fifth left, no time in a read", "lots": [12.307235413511851, 45.52920631104234], "four": [8.885738360881955, 42.584646310970086]}
-{"name": "lots and four states, 14 nm, circuit shrinks like logic", "n": 10000, "make": {"mid": 47.64656528611229, "lo": 29.554222612346923, "hi": 109.43369473894398, "worst": 438.6289226048056, "u10": 0, "u40": 2901, "u50": 5558}, "all": {"mid": 57.235907917131556, "lo": 37.30238827668745, "hi": 118.39267357641398, "worst": 456.56346900028444, "u10": 0, "u40": 902, "u50": 3187}}
+{"case": "does not shrink", "way": "signal x1", "lots": [12.307235413511851, 52.56946954703684], "four": [8.740207846430696, 60.65212589665894]}
+{"case": "does not shrink", "way": "signal x2", "lots": [12.307235413511854, 50.55969627893918], "four": [8.755223347749176, 58.4958943628765]}
+{"case": "does not shrink", "way": "corrects itself, a fifth of the spread left, 5 / 10 ns more for each read", "sa": [4.633223191552, 11.834155490304], "lots": [12.307235413511854, 47.127294803568915], "four": [8.765700485223011, 51.406751637165556]}
+{"case": "does not shrink", "way": "corrected at power on, a fifth left, no time in a read", "lots": [12.307235413511851, 45.6506058237604], "four": [8.644475552486004, 49.85273305699367]}
+{"case": "shrinks like logic", "way": "signal x1", "lots": [12.307235413511851, 45.531082198452026], "four": [8.740207846430696, 46.81457596512644]}
+{"case": "shrinks like logic", "way": "signal x2", "lots": [12.307235413511854, 45.496761242909486], "four": [8.755223347749176, 45.30699286247845]}
+{"case": "shrinks like logic", "way": "corrects itself, a fifth of the spread left, 5 / 10 ns more for each read", "sa": [4.633223191552, 11.834155490304], "lots": [12.307235413511854, 45.49542021133765], "four": [8.765700485223011, 42.5508602112654]}
+{"case": "shrinks like logic", "way": "corrected at power on, a fifth left, no time in a read", "lots": [12.307235413511851, 45.478075961382885], "four": [8.644475552486004, 40.929299024747266]}
