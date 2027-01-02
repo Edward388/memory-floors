@@ -13,17 +13,17 @@
 <!-- list -->
 | Version | Date | New | Cost of making | State |
 |---|---|---|---|---|
-| [22. The wave of 2 lines on 14 nm](versions/22.md) | 2027-01-01 | The wave gets a base of 14 nm, and bad parts are switched off. A new combination; the three parts were there before. | WITHDRAWN: counted wrong. Right: \$22.1 / \$318.5 | withdrawn |
-| [21. Two kinds of layers](versions/21.md) | 2027-01-01 | Long lines with two states for what every word reads; short lines with four states for what is seldom called. | \$10.1 / \$50.4, middle \$53 | kept |
-| [20. Bad parts switched off](versions/20.md) | 2027-01-01 | One bad spot no longer throws away the chip. The model is written once, so we test before writing and leave the bad parts out. With lots, on 14 nm. | \$11.9 / \$47.7, middle \$51 | kept |
-| [19. Four states in a cell, with lots, on 14 nm](versions/19.md) | 2027-01-01 | Two bits in a cell that is written once, read through lots, on a newer base. | \$8.7 / \$60.7, middle \$60 | closed |
-| [18. A wave of 2 lines](versions/18.md) | 2027-01-01 | What is left of version 16: each line wakes just one other, then a real switch follows. | WITHDRAWN: counted wrong. Right: \$33.3 / \$244.2 | withdrawn |
-| [17. Lines that draw lots](versions/17.md) | 2027-01-01 | Four lines get ready together. The quickest film wins, and its line says its own name. | \$13.0 / \$55.2, middle \$56 | kept |
+| [22. The wave of 2 lines on 14 nm](versions/22.md) | 2027-01-01 | The wave gets a base of 14 nm, and bad parts are switched off. A new combination; the three parts were there before. | withdrawn; counted right: \$22.1 / \$318.5 | withdrawn |
+| [21. Two kinds of layers](versions/21.md) | 2027-01-01 | Long lines with two states for what every word reads; short lines with four states for what is seldom called. | \$10.1 / \$50.4, middle \$53 | kept; being counted again |
+| [20. Bad parts switched off](versions/20.md) | 2027-01-01 | One bad spot no longer throws away the chip. The model is written once, so we test before writing and leave the bad parts out. With lots, on 14 nm. | \$11.9 / \$47.7, middle \$51 | kept; being counted again |
+| [19. Four states in a cell, with lots, on 14 nm](versions/19.md) | 2027-01-01 | Two bits in a cell that is written once, read through lots, on a newer base. | \$8.7 / \$60.7, middle \$60 | closed; being counted again |
+| [18. A wave of 2 lines](versions/18.md) | 2027-01-01 | What is left of version 16: each line wakes just one other, then a real switch follows. | withdrawn; counted right: \$33.3 / \$244.2 | withdrawn |
+| [17. Lines that draw lots](versions/17.md) | 2027-01-01 | Four lines get ready together. The quickest film wins, and its line says its own name. | \$13.0 / \$55.2, middle \$56 | kept; being counted again |
 | [16. A wave through 64 lines](versions/16.md) | 2027-01-01 | A line that is on wakes the next one, so that 64 lines need one switch. | withdrawn | closed |
-| [15. Design 1.0](versions/15.md) | 2027-01-01 | Lines of each layer are pressed, not drawn with light, on top of version 14. | \$14.2 / \$58.7, middle \$61 | kept |
-| [14. Switches in a film](versions/14.md) | 2027-01-01 | The switch at each line end moves out of the silicon into a film above it. Multipliers take inputs of 4 bits, twice. | \$20.0 / \$62.3, middle \$68 | kept |
+| [15. Design 1.0](versions/15.md) | 2027-01-01 | Lines of each layer are pressed, not drawn with light, on top of version 14. | \$14.2 / \$58.7, middle \$61 | kept; being counted again |
+| [14. Switches in a film](versions/14.md) | 2027-01-01 | The switch at each line end moves out of the silicon into a film above it. Multipliers take inputs of 4 bits, twice. | \$20.0 / \$62.3, middle \$68 | kept; being counted again |
 | [13. Contents pressed in the plant](versions/13.md) | 2026-12-31 | The chip never has to write: the model is pressed in, like a record. | \$33.0 / \$146.0 | closed |
-| [12. Written once: a memory that is not flash](versions/12.md) | 2026-12-31 | AI weights do not change, so a cell may be written one time. 64 lines share one circuit, and the multipliers sit under the cells. | \$25.6 / \$85.1, middle \$90 | our base |
+| [12. Written once: a memory that is not flash](versions/12.md) | 2026-12-31 | AI weights do not change, so a cell may be written one time. 64 lines share one circuit, and the multipliers sit under the cells. | \$25.6 / \$85.1, middle \$90 | our base; being counted again |
 | [11. A film as large as a table](versions/11.md) | 2026-12-31 | Press the lines on a cheap sheet, in place of a silicon wafer. | \$12 good / \$617 plain with everything | kept |
 | [10. Bits by how often a place is read](versions/10.md) | 2026-12-31 | 1, 1.5 or 2 bits in a cell, by how often that place is read. | \$46 good / \$64 plain, 96 layers | kept |
 | [9. Compute under the flash cells](versions/09.md) | 2026-12-31 | The weights never leave the chip; just results do. | whole machine \$53 good / \$103 plain, against \$60 / \$96 with the multipliers outside | kept |
