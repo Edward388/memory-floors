@@ -35,7 +35,9 @@ The model is DeepSeek V3.2, 303 GB, for one person. Cost of making, good / plain
 
 **Counted again on January 1, 2027.** We now try every number of layers, not a few. That took our design today from $26 / $89 to $26 / $85. The way of counting changed; the design did not get better.
 
-**All versions, newest on top:** `docs/versions.md`, one card for each of 22 designs, closed ones too. All are designs on paper. The newest is a wave of 2 lines on a base of 14 nm with bad parts switched off: $11.0 / $44.7, with five years of electricity $13.3 / $59.2. It is under the plain line and $1 above the good one (`docs/wave14.md`).
+**Withdrawn on January 1, 2027: versions 18 and 22, waves of 2 lines.** We had let all layers share one starting switch. Then nothing tells which layer a cell is in, so the wiring cannot work. Counted right, version 22 costs $22.1 / $318.5 to make, not $11.0 / $44.7, and version 18 costs $33.3 / $244.2, not $11.6 / $54.8. Files in `results/` and `model/` that count these waves still hold the old numbers; they are being counted again.
+
+**All versions, newest on top:** `docs/versions.md`, one card for each of 22 designs, closed and withdrawn ones too. All are designs on paper.
 
 ## Three experiments, one page each
 `docs/exp_flash.md`, `docs/test_chip.md`, `docs/exp_film.md`: what to make, what to measure, when it passes, money and time.
@@ -46,7 +48,7 @@ The model is DeepSeek V3.2, 303 GB, for one person. Cost of making, good / plain
 `docs/design_1_0.md` (Korean, with pictures) and `model/design1.py`: what we have, the design we aim at ($14 / $59, middle $61, 9 of 10: $39 to $98, worst $188), and what must be true for it. It rests on four things nobody has confirmed, and it does not reach the goal.
 
 ## A third chip, from a new principle (January 1, 2027)
-`docs/third_chip.md` (Korean, with a picture), `model/third.py`, `model/lots1.py` and `docs/wave_sim.md`: 31 ideas that each remove a piece of the cost, with the reason for each one that is closed. The one drawn in full lets lines draw lots and say their own name afterwards. On paper, with five years of electricity: middle $65.8 against $71.1 for the design we aimed at, 1.0% of the draws under $40 against 0.63%. The saving is gone if self-sorted lines cost as much as drawn ones. We found nobody who has shown it running. An earlier drawing, a wave through 64 lines, does not run as drawn in our own simulation; a wave of 2 lines does, at a middle of $68.4. The record is kept. Circuit simulation: `cc -O3 -o lots_t measure/wave/lots_t.c -lm`, then `python3 measure/wave/lots_scan.py ./lots_t`. `docs/rule.md` and `measure/pages/rule.py`: a test of how few bits of a model must be kept if the rest comes from a rule.
+`docs/third_chip.md` (Korean, with a picture), `model/third.py`, `model/lots1.py` and `docs/wave_sim.md`: 31 ideas that each remove a piece of the cost, with the reason for each one that is closed. The one drawn in full lets lines draw lots and say their own name afterwards. On paper, with five years of electricity: middle $65.8 against $71.1 for the design we aimed at, 1.0% of the draws under $40 against 0.63%. The saving is gone if self-sorted lines cost as much as drawn ones. We found nobody who has shown it running. An earlier drawing, a wave through 64 lines, does not run as drawn in our own simulation; a wave of 2 lines does, but its cost was counted wrong and is withdrawn. The record is kept. Circuit simulation: `cc -O3 -o lots_t measure/wave/lots_t.c -lm`, then `python3 measure/wave/lots_scan.py ./lots_t`. `docs/rule.md` and `measure/pages/rule.py`: a test of how few bits of a model must be kept if the rest comes from a rule.
 
 ## Distance to the floor
     python3 share/distance.py          # DRAM, HBM, flash and our design
